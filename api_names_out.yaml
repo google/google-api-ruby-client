@@ -368469,8 +368469,12 @@
 "/networkservices:v1/ProducerExtension/name": name
 "/networkservices:v1/ProducerExtension/phase": phase
 "/networkservices:v1/ProducerExtension/updateTime": update_time
+"/networkservices:v1/ProducerExtensionExtensionBehavior": producer_extension_extension_behavior
+"/networkservices:v1/ProducerExtensionExtensionBehavior/requestBodyAction": request_body_action
+"/networkservices:v1/ProducerExtensionExtensionBehavior/responseBodyAction": response_body_action
 "/networkservices:v1/ProducerExtensionExtensionSettings": producer_extension_extension_settings
 "/networkservices:v1/ProducerExtensionExtensionSettings/authority": authority
+"/networkservices:v1/ProducerExtensionExtensionSettings/extensionBehavior": extension_behavior
 "/networkservices:v1/ProducerExtensionExtensionSettings/observabilityMode": observability_mode
 "/networkservices:v1/ProducerExtensionExtensionSettings/service": service
 "/networkservices:v1/ProducerExtensionExtensionSettings/supportedEvents": supported_events
@@ -368586,6 +368590,8 @@
 "/networkservices:v1/WasmPlugin": wasm_plugin
 "/networkservices:v1/WasmPlugin/createTime": create_time
 "/networkservices:v1/WasmPlugin/description": description
+"/networkservices:v1/WasmPlugin/kmsKeyName": kms_key_name
+"/networkservices:v1/WasmPlugin/kmsKeyVersion": kms_key_version
 "/networkservices:v1/WasmPlugin/labels": labels
 "/networkservices:v1/WasmPlugin/labels/label": label
 "/networkservices:v1/WasmPlugin/logConfig": log_config
