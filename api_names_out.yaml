@@ -417046,9 +417046,15 @@
 "/searchconsole:v1/ApiDimensionFilter/expression": expression
 "/searchconsole:v1/ApiDimensionFilter/operator": operator
 "/searchconsole:v1/ApiDimensionFilterGroup": api_dimension_filter_group
+"/searchconsole:v1/ApiDimensionFilterGroup/filterLists": filter_lists
+"/searchconsole:v1/ApiDimensionFilterGroup/filterLists/filter_list": filter_list
 "/searchconsole:v1/ApiDimensionFilterGroup/filters": filters
 "/searchconsole:v1/ApiDimensionFilterGroup/filters/filter": filter
 "/searchconsole:v1/ApiDimensionFilterGroup/groupType": group_type
+"/searchconsole:v1/ApiDimensionFilterList": api_dimension_filter_list
+"/searchconsole:v1/ApiDimensionFilterList/dimension": dimension
+"/searchconsole:v1/ApiDimensionFilterList/expressions": expressions
+"/searchconsole:v1/ApiDimensionFilterList/expressions/expression": expression
 "/searchconsole:v1/BlockedResource": blocked_resource
 "/searchconsole:v1/BlockedResource/url": url
 "/searchconsole:v1/DetectedItems": detected_items
