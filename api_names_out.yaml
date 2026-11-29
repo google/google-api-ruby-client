@@ -388216,6 +388216,7 @@
 "/realtimebidding:v1/key": key
 "/realtimebidding:v1/quotaUser": quota_user
 "/realtimebidding:v1/realtimebidding.bidders.creatives.list": list_bidder_creatives
+"/realtimebidding:v1/realtimebidding.bidders.creatives.list/adCategoryTaxonomyOverride": ad_category_taxonomy_override
 "/realtimebidding:v1/realtimebidding.bidders.creatives.list/filter": filter
 "/realtimebidding:v1/realtimebidding.bidders.creatives.list/pageSize": page_size
 "/realtimebidding:v1/realtimebidding.bidders.creatives.list/pageToken": page_token
@@ -388283,9 +388284,11 @@
 "/realtimebidding:v1/realtimebidding.buyers.creatives.create": create_buyer_creative
 "/realtimebidding:v1/realtimebidding.buyers.creatives.create/parent": parent
 "/realtimebidding:v1/realtimebidding.buyers.creatives.get": get_buyer_creative
+"/realtimebidding:v1/realtimebidding.buyers.creatives.get/adCategoryTaxonomyOverride": ad_category_taxonomy_override
 "/realtimebidding:v1/realtimebidding.buyers.creatives.get/name": name
 "/realtimebidding:v1/realtimebidding.buyers.creatives.get/view": view
 "/realtimebidding:v1/realtimebidding.buyers.creatives.list": list_buyer_creatives
+"/realtimebidding:v1/realtimebidding.buyers.creatives.list/adCategoryTaxonomyOverride": ad_category_taxonomy_override
 "/realtimebidding:v1/realtimebidding.buyers.creatives.list/filter": filter
 "/realtimebidding:v1/realtimebidding.buyers.creatives.list/pageSize": page_size
 "/realtimebidding:v1/realtimebidding.buyers.creatives.list/pageToken": page_token
