@@ -211759,6 +211759,9 @@
 "/devicerun:v1alpha/CatalogXcodeDetails": catalog_xcode_details
 "/devicerun:v1alpha/CatalogXcodeDetails/supportedIosVersions": supported_ios_versions
 "/devicerun:v1alpha/CatalogXcodeDetails/supportedIosVersions/supported_ios_version": supported_ios_version
+"/devicerun:v1alpha/ClientInfo": client_info
+"/devicerun:v1alpha/ClientInfo/client": client
+"/devicerun:v1alpha/ClientInfo/version": version
 "/devicerun:v1alpha/Date": date
 "/devicerun:v1alpha/Date/day": day
 "/devicerun:v1alpha/Date/month": month
@@ -211933,6 +211936,7 @@
 "/devicerun:v1alpha/Session/sessionConfig": session_config
 "/devicerun:v1alpha/Session/sessionReport": session_report
 "/devicerun:v1alpha/SessionConfig": session_config
+"/devicerun:v1alpha/SessionConfig/clientInfo": client_info
 "/devicerun:v1alpha/SessionConfig/displayName": display_name
 "/devicerun:v1alpha/SessionConfig/jobConfigs": job_configs
 "/devicerun:v1alpha/SessionConfig/jobConfigs/job_config": job_config
