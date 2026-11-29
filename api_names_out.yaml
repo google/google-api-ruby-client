@@ -471225,6 +471225,7 @@
 "/youtube:v3/ThumbnailDetails/maxres": maxres
 "/youtube:v3/ThumbnailDetails/medium": medium
 "/youtube:v3/ThumbnailDetails/qhd": qhd
+"/youtube:v3/ThumbnailDetails/shortsAspectRatio": shorts_aspect_ratio
 "/youtube:v3/ThumbnailDetails/standard": standard
 "/youtube:v3/ThumbnailDetails/uhd": uhd
 "/youtube:v3/ThumbnailSetResponse": set_thumbnail_response
