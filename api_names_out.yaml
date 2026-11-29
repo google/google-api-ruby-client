@@ -46151,6 +46151,9 @@
 "/androidpublisher:v3/ActivateBasePlanRequest/latencyTolerance": latency_tolerance
 "/androidpublisher:v3/ActivateBasePlanRequest/packageName": package_name
 "/androidpublisher:v3/ActivateBasePlanRequest/productId": product_id
+"/androidpublisher:v3/ActivateOfferTargetingRequest": activate_offer_targeting_request
+"/androidpublisher:v3/ActivateOfferTargetingRequest/offerId": offer_id
+"/androidpublisher:v3/ActivateOfferTargetingResponse": activate_offer_targeting_response
 "/androidpublisher:v3/ActivateOneTimeProductOfferRequest": activate_one_time_product_offer_request
 "/androidpublisher:v3/ActivateOneTimeProductOfferRequest/latencyTolerance": latency_tolerance
 "/androidpublisher:v3/ActivateOneTimeProductOfferRequest/offerId": offer_id
@@ -46282,6 +46285,7 @@
 "/androidpublisher:v3/AutoRenewingPlan": auto_renewing_plan
 "/androidpublisher:v3/AutoRenewingPlan/autoRenewEnabled": auto_renew_enabled
 "/androidpublisher:v3/AutoRenewingPlan/installmentDetails": installment_details
+"/androidpublisher:v3/AutoRenewingPlan/planTransitionDetails": plan_transition_details
 "/androidpublisher:v3/AutoRenewingPlan/priceChangeDetails": price_change_details
 "/androidpublisher:v3/AutoRenewingPlan/priceStepUpConsentDetails": price_step_up_consent_details
 "/androidpublisher:v3/AutoRenewingPlan/recurringPrice": recurring_price
@@ -46297,6 +46301,7 @@
 "/androidpublisher:v3/BasePlan/regionalConfigs": regional_configs
 "/androidpublisher:v3/BasePlan/regionalConfigs/regional_config": regional_config
 "/androidpublisher:v3/BasePlan/state": state
+"/androidpublisher:v3/BasePlan/transitionTargetConfig": transition_target_config
 "/androidpublisher:v3/BasePriceOfferPhase": base_price_offer_phase
 "/androidpublisher:v3/BatchDeleteOneTimeProductOffersRequest": batch_delete_one_time_product_offers_request
 "/androidpublisher:v3/BatchDeleteOneTimeProductOffersRequest/requests": requests
@@ -46402,6 +46407,10 @@
 "/androidpublisher:v3/CancelOneTimeProductOfferRequest/packageName": package_name
 "/androidpublisher:v3/CancelOneTimeProductOfferRequest/productId": product_id
 "/androidpublisher:v3/CancelOneTimeProductOfferRequest/purchaseOptionId": purchase_option_id
+"/androidpublisher:v3/CancelPlanTransitionRequest": cancel_plan_transition_request
+"/androidpublisher:v3/CancelPlanTransitionRequest/etag": etag
+"/androidpublisher:v3/CancelPlanTransitionRequest/productId": product_id
+"/androidpublisher:v3/CancelPlanTransitionResponse": cancel_plan_transition_response
 "/androidpublisher:v3/CancelSubscriptionPurchaseRequest": cancel_subscription_purchase_request
 "/androidpublisher:v3/CancelSubscriptionPurchaseRequest/cancellationContext": cancellation_context
 "/androidpublisher:v3/CancelSubscriptionPurchaseResponse": cancel_subscription_purchase_response
@@ -46415,6 +46424,7 @@
 "/androidpublisher:v3/CanceledStateContext/userInitiatedCancellation": user_initiated_cancellation
 "/androidpublisher:v3/CancellationContext": cancellation_context
 "/androidpublisher:v3/CancellationContext/cancellationType": cancellation_type
+"/androidpublisher:v3/CancellationContext/etag": etag
 "/androidpublisher:v3/CancellationEvent": cancellation_event
 "/androidpublisher:v3/CancellationEvent/eventTime": event_time
 "/androidpublisher:v3/CatalogAppView": catalog_app_view
@@ -46519,6 +46529,9 @@
 "/androidpublisher:v3/DeactivateBasePlanRequest/latencyTolerance": latency_tolerance
 "/androidpublisher:v3/DeactivateBasePlanRequest/packageName": package_name
 "/androidpublisher:v3/DeactivateBasePlanRequest/productId": product_id
+"/androidpublisher:v3/DeactivateOfferTargetingRequest": deactivate_offer_targeting_request
+"/androidpublisher:v3/DeactivateOfferTargetingRequest/offerId": offer_id
+"/androidpublisher:v3/DeactivateOfferTargetingResponse": deactivate_offer_targeting_response
 "/androidpublisher:v3/DeactivateOneTimeProductOfferRequest": deactivate_one_time_product_offer_request
 "/androidpublisher:v3/DeactivateOneTimeProductOfferRequest/latencyTolerance": latency_tolerance
 "/androidpublisher:v3/DeactivateOneTimeProductOfferRequest/offerId": offer_id
@@ -46548,6 +46561,7 @@
 "/androidpublisher:v3/DeferredItemRemoval": deferred_item_removal
 "/androidpublisher:v3/DeferredItemReplacement": deferred_item_replacement
 "/androidpublisher:v3/DeferredItemReplacement/productId": product_id
+"/androidpublisher:v3/DefiniteTransition": definite_transition
 "/androidpublisher:v3/DeleteOneTimeProductOfferRequest": delete_one_time_product_offer_request
 "/androidpublisher:v3/DeleteOneTimeProductOfferRequest/latencyTolerance": latency_tolerance
 "/androidpublisher:v3/DeleteOneTimeProductOfferRequest/offerId": offer_id
@@ -46580,6 +46594,9 @@
 "/androidpublisher:v3/DeveloperDetails/phoneNumber": phone_number
 "/androidpublisher:v3/DeveloperDetails/website": website
 "/androidpublisher:v3/DeveloperInitiatedCancellation": developer_initiated_cancellation
+"/androidpublisher:v3/DeveloperTargetedOffer": developer_targeted_offer
+"/androidpublisher:v3/DeveloperTargetedOffer/activateTime": activate_time
+"/androidpublisher:v3/DeveloperTargetedOffer/offerId": offer_id
 "/androidpublisher:v3/DeviceCompatibilityRequirements": device_compatibility_requirements
 "/androidpublisher:v3/DeviceCompatibilityRequirements/compatibleScreens": compatible_screens
 "/androidpublisher:v3/DeviceCompatibilityRequirements/compatibleScreens/compatible_screen": compatible_screen
@@ -47209,6 +47226,11 @@
 "/androidpublisher:v3/PausedStateContext": paused_state_context
 "/androidpublisher:v3/PausedStateContext/autoResumeTime": auto_resume_time
 "/androidpublisher:v3/PendingCancellation": pending_cancellation
+"/androidpublisher:v3/PlanTransitionDetails": plan_transition_details
+"/androidpublisher:v3/PlanTransitionDetails/basePlanId": base_plan_id
+"/androidpublisher:v3/PlanTransitionDetails/offerId": offer_id
+"/androidpublisher:v3/PlanTransitionDetails/productId": product_id
+"/androidpublisher:v3/PlanTransitionDetails/transitionInfo": transition_info
 "/androidpublisher:v3/PointsDetails": points_details
 "/androidpublisher:v3/PointsDetails/pointsCouponValue": points_coupon_value
 "/androidpublisher:v3/PointsDetails/pointsDiscountRateMicros": points_discount_rate_micros
@@ -47398,6 +47420,12 @@
 "/androidpublisher:v3/RestrictedPaymentCountries": restricted_payment_countries
 "/androidpublisher:v3/RestrictedPaymentCountries/regionCodes": region_codes
 "/androidpublisher:v3/RestrictedPaymentCountries/regionCodes/region_code": region_code
+"/androidpublisher:v3/RetentionPerUserTargetingRule": retention_per_user_targeting_rule
+"/androidpublisher:v3/RetentionTargetingRule": retention_targeting_rule
+"/androidpublisher:v3/RetentionTargetingRule/allowMultipleClaims": allow_multiple_claims
+"/androidpublisher:v3/RetentionTargetingRule/minDuration": min_duration
+"/androidpublisher:v3/RetentionTargetingRule/minOfferCooldownDuration": min_offer_cooldown_duration
+"/androidpublisher:v3/RetentionTargetingRule/scope": scope
 "/androidpublisher:v3/Review": review
 "/androidpublisher:v3/Review/authorName": author_name
 "/androidpublisher:v3/Review/comments": comments
@@ -47416,6 +47444,7 @@
 "/androidpublisher:v3/ReviewsReplyResponse": reviews_reply_response
 "/androidpublisher:v3/ReviewsReplyResponse/result": result
 "/androidpublisher:v3/RevocationContext": revocation_context
+"/androidpublisher:v3/RevocationContext/etag": etag
 "/androidpublisher:v3/RevocationContext/fullRefund": full_refund
 "/androidpublisher:v3/RevocationContext/itemBasedRefund": item_based_refund
 "/androidpublisher:v3/RevocationContext/proratedRefund": prorated_refund
@@ -47437,6 +47466,14 @@
 "/androidpublisher:v3/SafetyLabelsUpdateRequest": safety_labels_update_request
 "/androidpublisher:v3/SafetyLabelsUpdateRequest/safetyLabels": safety_labels
 "/androidpublisher:v3/SafetyLabelsUpdateResponse": safety_labels_update_response
+"/androidpublisher:v3/SchedulePlanTransitionRequest": schedule_plan_transition_request
+"/androidpublisher:v3/SchedulePlanTransitionRequest/definiteTransition": definite_transition
+"/androidpublisher:v3/SchedulePlanTransitionRequest/earliestTransitionEffectiveTime": earliest_transition_effective_time
+"/androidpublisher:v3/SchedulePlanTransitionRequest/etag": etag
+"/androidpublisher:v3/SchedulePlanTransitionRequest/productId": product_id
+"/androidpublisher:v3/SchedulePlanTransitionRequest/tentativeTransition": tentative_transition
+"/androidpublisher:v3/SchedulePlanTransitionResponse": schedule_plan_transition_response
+"/androidpublisher:v3/SchedulePlanTransitionResponse/planTransitionDetails": plan_transition_details
 "/androidpublisher:v3/ScreenDensity": screen_density
 "/androidpublisher:v3/ScreenDensity/densityAlias": density_alias
 "/androidpublisher:v3/ScreenDensity/densityDpi": density_dpi
@@ -47519,6 +47556,7 @@
 "/androidpublisher:v3/SubscriptionListing/title": title
 "/androidpublisher:v3/SubscriptionOffer": subscription_offer
 "/androidpublisher:v3/SubscriptionOffer/basePlanId": base_plan_id
+"/androidpublisher:v3/SubscriptionOffer/endTime": end_time
 "/androidpublisher:v3/SubscriptionOffer/offerId": offer_id
 "/androidpublisher:v3/SubscriptionOffer/offerTags": offer_tags
 "/androidpublisher:v3/SubscriptionOffer/offerTags/offer_tag": offer_tag
@@ -47529,6 +47567,7 @@
 "/androidpublisher:v3/SubscriptionOffer/productId": product_id
 "/androidpublisher:v3/SubscriptionOffer/regionalConfigs": regional_configs
 "/androidpublisher:v3/SubscriptionOffer/regionalConfigs/regional_config": regional_config
+"/androidpublisher:v3/SubscriptionOffer/startTime": start_time
 "/androidpublisher:v3/SubscriptionOffer/state": state
 "/androidpublisher:v3/SubscriptionOffer/targeting": targeting
 "/androidpublisher:v3/SubscriptionOfferPhase": subscription_offer_phase
@@ -47539,6 +47578,8 @@
 "/androidpublisher:v3/SubscriptionOfferPhase/regionalConfigs/regional_config": regional_config
 "/androidpublisher:v3/SubscriptionOfferTargeting": subscription_offer_targeting
 "/androidpublisher:v3/SubscriptionOfferTargeting/acquisitionRule": acquisition_rule
+"/androidpublisher:v3/SubscriptionOfferTargeting/retentionPerUserRule": retention_per_user_rule
+"/androidpublisher:v3/SubscriptionOfferTargeting/retentionRule": retention_rule
 "/androidpublisher:v3/SubscriptionOfferTargeting/upgradeRule": upgrade_rule
 "/androidpublisher:v3/SubscriptionPriceChange": subscription_price_change
 "/androidpublisher:v3/SubscriptionPriceChange/newPrice": new_price
@@ -47577,6 +47618,8 @@
 "/androidpublisher:v3/SubscriptionPurchaseLineItem/autoRenewingPlan": auto_renewing_plan
 "/androidpublisher:v3/SubscriptionPurchaseLineItem/deferredItemRemoval": deferred_item_removal
 "/androidpublisher:v3/SubscriptionPurchaseLineItem/deferredItemReplacement": deferred_item_replacement
+"/androidpublisher:v3/SubscriptionPurchaseLineItem/developerTargetedOffers": developer_targeted_offers
+"/androidpublisher:v3/SubscriptionPurchaseLineItem/developerTargetedOffers/developer_targeted_offer": developer_targeted_offer
 "/androidpublisher:v3/SubscriptionPurchaseLineItem/expiryTime": expiry_time
 "/androidpublisher:v3/SubscriptionPurchaseLineItem/itemReplacement": item_replacement
 "/androidpublisher:v3/SubscriptionPurchaseLineItem/latestSuccessfulOrderId": latest_successful_order_id
@@ -47654,6 +47697,7 @@
 "/androidpublisher:v3/TargetingUpdate/allUsers": all_users
 "/androidpublisher:v3/TargetingUpdate/androidSdks": android_sdks
 "/androidpublisher:v3/TargetingUpdate/regions": regions
+"/androidpublisher:v3/TentativeTransition": tentative_transition
 "/androidpublisher:v3/TestPurchase": test_purchase
 "/androidpublisher:v3/TestPurchaseContext": test_purchase_context
 "/androidpublisher:v3/TestPurchaseContext/fopType": fop_type
@@ -47704,6 +47748,13 @@
 "/androidpublisher:v3/TracksListResponse/kind": kind
 "/androidpublisher:v3/TracksListResponse/tracks": tracks
 "/androidpublisher:v3/TracksListResponse/tracks/track": track
+"/androidpublisher:v3/TransitionInfo": transition_info
+"/androidpublisher:v3/TransitionInfo/expectedTransitionTime": expected_transition_time
+"/androidpublisher:v3/TransitionInfo/price": price
+"/androidpublisher:v3/TransitionInfo/transitionState": transition_state
+"/androidpublisher:v3/TransitionTargetConfig": transition_target_config
+"/androidpublisher:v3/TransitionTargetConfig/basePlanId": base_plan_id
+"/androidpublisher:v3/TransitionTargetConfig/productId": product_id
 "/androidpublisher:v3/UpdateAppStoreHostedAppPublishStatusRequest": update_app_store_hosted_app_publish_status_request
 "/androidpublisher:v3/UpdateAppStoreHostedAppPublishStatusRequest/publishState": publish_state
 "/androidpublisher:v3/UpdateAppStoreHostedAppPublishStatusResponse": update_app_store_hosted_app_publish_status_response
@@ -48331,9 +48382,18 @@
 "/androidpublisher:v3/androidpublisher.purchases.subscriptions.revoke/packageName": package_name
 "/androidpublisher:v3/androidpublisher.purchases.subscriptions.revoke/subscriptionId": subscription_id
 "/androidpublisher:v3/androidpublisher.purchases.subscriptions.revoke/token": token
+"/androidpublisher:v3/androidpublisher.purchases.subscriptionsv2.activateoffertargeting": activateoffertargeting_purchase_subscriptionsv2
+"/androidpublisher:v3/androidpublisher.purchases.subscriptionsv2.activateoffertargeting/packageName": package_name
+"/androidpublisher:v3/androidpublisher.purchases.subscriptionsv2.activateoffertargeting/purchaseToken": purchase_token
 "/androidpublisher:v3/androidpublisher.purchases.subscriptionsv2.cancel": cancel_subscriptionsv2_subscription_purchase
 "/androidpublisher:v3/androidpublisher.purchases.subscriptionsv2.cancel/packageName": package_name
 "/androidpublisher:v3/androidpublisher.purchases.subscriptionsv2.cancel/token": token
+"/androidpublisher:v3/androidpublisher.purchases.subscriptionsv2.cancelplantransition": cancelplantransition_purchase_subscriptionsv2
+"/androidpublisher:v3/androidpublisher.purchases.subscriptionsv2.cancelplantransition/packageName": package_name
+"/androidpublisher:v3/androidpublisher.purchases.subscriptionsv2.cancelplantransition/token": token
+"/androidpublisher:v3/androidpublisher.purchases.subscriptionsv2.deactivateoffertargeting": deactivateoffertargeting_purchase_subscriptionsv2
+"/androidpublisher:v3/androidpublisher.purchases.subscriptionsv2.deactivateoffertargeting/packageName": package_name
+"/androidpublisher:v3/androidpublisher.purchases.subscriptionsv2.deactivateoffertargeting/purchaseToken": purchase_token
 "/androidpublisher:v3/androidpublisher.purchases.subscriptionsv2.defer": defer_subscriptionsv2_subscription_purchase
 "/androidpublisher:v3/androidpublisher.purchases.subscriptionsv2.defer/packageName": package_name
 "/androidpublisher:v3/androidpublisher.purchases.subscriptionsv2.defer/token": token
@@ -48343,6 +48403,9 @@
 "/androidpublisher:v3/androidpublisher.purchases.subscriptionsv2.revoke": revoke_subscriptionsv2_subscription_purchase
 "/androidpublisher:v3/androidpublisher.purchases.subscriptionsv2.revoke/packageName": package_name
 "/androidpublisher:v3/androidpublisher.purchases.subscriptionsv2.revoke/token": token
+"/androidpublisher:v3/androidpublisher.purchases.subscriptionsv2.scheduleplantransition": scheduleplantransition_purchase_subscriptionsv2
+"/androidpublisher:v3/androidpublisher.purchases.subscriptionsv2.scheduleplantransition/packageName": package_name
+"/androidpublisher:v3/androidpublisher.purchases.subscriptionsv2.scheduleplantransition/token": token
 "/androidpublisher:v3/androidpublisher.purchases.voidedpurchases.list": list_purchase_voidedpurchases
 "/androidpublisher:v3/androidpublisher.purchases.voidedpurchases.list/endTime": end_time
 "/androidpublisher:v3/androidpublisher.purchases.voidedpurchases.list/includeQuantityBasedPartialRefund": include_quantity_based_partial_refund
