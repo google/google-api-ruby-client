@@ -427456,6 +427456,10 @@
 "/servicemanagement:v1/GoSettings/common": common
 "/servicemanagement:v1/GoSettings/renamedServices": renamed_services
 "/servicemanagement:v1/GoSettings/renamedServices/renamed_service": renamed_service
+"/servicemanagement:v1/GoogleApiFieldInfo": google_api_field_info
+"/servicemanagement:v1/GoogleApiFieldInfo/format": format
+"/servicemanagement:v1/GoogleApiFieldInfo/referencedTypes": referenced_types
+"/servicemanagement:v1/GoogleApiFieldInfo/referencedTypes/referenced_type": referenced_type
 "/servicemanagement:v1/Http": http
 "/servicemanagement:v1/Http/fullyDecodeReservedExpansion": fully_decode_reserved_expansion
 "/servicemanagement:v1/Http/rules": rules
@@ -427834,6 +427838,8 @@
 "/servicemanagement:v1/Type/options/option": option
 "/servicemanagement:v1/Type/sourceContext": source_context
 "/servicemanagement:v1/Type/syntax": syntax
+"/servicemanagement:v1/TypeReference": type_reference
+"/servicemanagement:v1/TypeReference/typeName": type_name
 "/servicemanagement:v1/UndeleteServiceResponse": undelete_service_response
 "/servicemanagement:v1/UndeleteServiceResponse/service": service
 "/servicemanagement:v1/Usage": usage
