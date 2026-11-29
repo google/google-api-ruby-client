@@ -284152,10 +284152,12 @@
 "/displayvideo:v4/CarrierAndIspTargetingOptionDetails/type": type
 "/displayvideo:v4/CategoryAssignedTargetingOptionDetails": category_assigned_targeting_option_details
 "/displayvideo:v4/CategoryAssignedTargetingOptionDetails/displayName": display_name
+"/displayvideo:v4/CategoryAssignedTargetingOptionDetails/exclusionStatus": exclusion_status
 "/displayvideo:v4/CategoryAssignedTargetingOptionDetails/negative": negative
 "/displayvideo:v4/CategoryAssignedTargetingOptionDetails/targetingOptionId": targeting_option_id
 "/displayvideo:v4/CategoryTargetingOptionDetails": category_targeting_option_details
 "/displayvideo:v4/CategoryTargetingOptionDetails/displayName": display_name
+"/displayvideo:v4/CategoryTargetingOptionDetails/exclusionStatus": exclusion_status
 "/displayvideo:v4/Channel": channel
 "/displayvideo:v4/Channel/advertiserId": advertiser_id
 "/displayvideo:v4/Channel/channelId": channel_id
