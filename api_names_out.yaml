@@ -371943,7 +371943,12 @@
 "/ondemandscanning:v1/GrafeasV1FileLocation/filePath": file_path
 "/ondemandscanning:v1/GrafeasV1FileLocation/layerDetails": layer_details
 "/ondemandscanning:v1/GrafeasV1FileLocation/lineNumber": line_number
+"/ondemandscanning:v1/GrafeasV1LayerAttribute": grafeas_v1_layer_attribute
+"/ondemandscanning:v1/GrafeasV1LayerAttribute/plugin": plugin
+"/ondemandscanning:v1/GrafeasV1LayerAttribute/value": value
 "/ondemandscanning:v1/GrafeasV1LayerDetails": grafeas_v1_layer_details
+"/ondemandscanning:v1/GrafeasV1LayerDetails/attributes": attributes
+"/ondemandscanning:v1/GrafeasV1LayerDetails/attributes/attribute": attribute
 "/ondemandscanning:v1/GrafeasV1LayerDetails/baseImages": base_images
 "/ondemandscanning:v1/GrafeasV1LayerDetails/baseImages/base_image": base_image
 "/ondemandscanning:v1/GrafeasV1LayerDetails/chainId": chain_id

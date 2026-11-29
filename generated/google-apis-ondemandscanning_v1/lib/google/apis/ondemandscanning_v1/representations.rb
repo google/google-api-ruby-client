@@ -292,6 +292,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GrafeasV1LayerAttribute
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GrafeasV1LayerDetails
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1199,9 +1205,19 @@ module Google
         end
       end
       
+      class GrafeasV1LayerAttribute
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :plugin, as: 'plugin'
+          property :value, as: 'value'
+        end
+      end
+      
       class GrafeasV1LayerDetails
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          collection :attributes, as: 'attributes', class: Google::Apis::OndemandscanningV1::GrafeasV1LayerAttribute, decorator: Google::Apis::OndemandscanningV1::GrafeasV1LayerAttribute::Representation
+      
           collection :base_images, as: 'baseImages', class: Google::Apis::OndemandscanningV1::GrafeasV1BaseImage, decorator: Google::Apis::OndemandscanningV1::GrafeasV1BaseImage::Representation
       
           property :chain_id, as: 'chainId'
