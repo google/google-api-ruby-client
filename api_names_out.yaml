@@ -444051,6 +444051,7 @@
 "/testing:v1/AndroidInstrumentationTest/appApk": app_apk
 "/testing:v1/AndroidInstrumentationTest/appBundle": app_bundle
 "/testing:v1/AndroidInstrumentationTest/appPackageId": app_package_id
+"/testing:v1/AndroidInstrumentationTest/instrumentInPrivateComputeCore": instrument_in_private_compute_core
 "/testing:v1/AndroidInstrumentationTest/orchestratorOption": orchestrator_option
 "/testing:v1/AndroidInstrumentationTest/shardingOption": sharding_option
 "/testing:v1/AndroidInstrumentationTest/testApk": test_apk
