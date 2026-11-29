@@ -347805,6 +347805,8 @@
 "/manufacturers:v1/Attributes/count": count
 "/manufacturers:v1/Attributes/description": description
 "/manufacturers:v1/Attributes/disclosureDate": disclosure_date
+"/manufacturers:v1/Attributes/documentLink": document_link
+"/manufacturers:v1/Attributes/documentLink/document_link": document_link
 "/manufacturers:v1/Attributes/excludedDestination": excluded_destination
 "/manufacturers:v1/Attributes/excludedDestination/excluded_destination": excluded_destination
 "/manufacturers:v1/Attributes/featureDescription": feature_description
@@ -347821,10 +347823,12 @@
 "/manufacturers:v1/Attributes/intendedCountry": intended_country
 "/manufacturers:v1/Attributes/intendedCountry/intended_country": intended_country
 "/manufacturers:v1/Attributes/itemGroupId": item_group_id
+"/manufacturers:v1/Attributes/itemGroupTitle": item_group_title
 "/manufacturers:v1/Attributes/material": material
 "/manufacturers:v1/Attributes/mpn": mpn
 "/manufacturers:v1/Attributes/nutrition": nutrition
 "/manufacturers:v1/Attributes/pattern": pattern
+"/manufacturers:v1/Attributes/popularityRank": popularity_rank
 "/manufacturers:v1/Attributes/productDetail": product_detail
 "/manufacturers:v1/Attributes/productDetail/product_detail": product_detail
 "/manufacturers:v1/Attributes/productHighlight": product_highlight
@@ -347834,6 +347838,10 @@
 "/manufacturers:v1/Attributes/productPageUrl": product_page_url
 "/manufacturers:v1/Attributes/productType": product_type
 "/manufacturers:v1/Attributes/productType/product_type": product_type
+"/manufacturers:v1/Attributes/questionAndAnswer": question_and_answer
+"/manufacturers:v1/Attributes/questionAndAnswer/question_and_answer": question_and_answer
+"/manufacturers:v1/Attributes/relatedProduct": related_product
+"/manufacturers:v1/Attributes/relatedProduct/related_product": related_product
 "/manufacturers:v1/Attributes/releaseDate": release_date
 "/manufacturers:v1/Attributes/richProductContent": rich_product_content
 "/manufacturers:v1/Attributes/richProductContent/rich_product_content": rich_product_content
@@ -347847,6 +347855,8 @@
 "/manufacturers:v1/Attributes/targetClientId": target_client_id
 "/manufacturers:v1/Attributes/theme": theme
 "/manufacturers:v1/Attributes/title": title
+"/manufacturers:v1/Attributes/variantOption": variant_option
+"/manufacturers:v1/Attributes/variantOption/variant_option": variant_option
 "/manufacturers:v1/Attributes/videoLink": video_link
 "/manufacturers:v1/Attributes/videoLink/video_link": video_link
 "/manufacturers:v1/Attributes/virtualModelLink": virtual_model_link
@@ -347856,6 +347866,8 @@
 "/manufacturers:v1/Certification": certification
 "/manufacturers:v1/Certification/authority": authority
 "/manufacturers:v1/Certification/code": code
+"/manufacturers:v1/Certification/documentLink": document_link
+"/manufacturers:v1/Certification/labelLink": label_link
 "/manufacturers:v1/Certification/link": link
 "/manufacturers:v1/Certification/logo": logo
 "/manufacturers:v1/Certification/name": name
@@ -347884,6 +347896,8 @@
 "/manufacturers:v1/GoogleShoppingManufacturersV1ProductCertification": google_shopping_manufacturers_v1_product_certification
 "/manufacturers:v1/GoogleShoppingManufacturersV1ProductCertification/authority": authority
 "/manufacturers:v1/GoogleShoppingManufacturersV1ProductCertification/code": code
+"/manufacturers:v1/GoogleShoppingManufacturersV1ProductCertification/documentLink": document_link
+"/manufacturers:v1/GoogleShoppingManufacturersV1ProductCertification/labelLink": label_link
 "/manufacturers:v1/GoogleShoppingManufacturersV1ProductCertification/link": link
 "/manufacturers:v1/GoogleShoppingManufacturersV1ProductCertification/logo": logo
 "/manufacturers:v1/GoogleShoppingManufacturersV1ProductCertification/name": name
@@ -348011,6 +348025,16 @@
 "/manufacturers:v1/ProductDetail/attributeName": attribute_name
 "/manufacturers:v1/ProductDetail/attributeValue": attribute_value
 "/manufacturers:v1/ProductDetail/sectionName": section_name
+"/manufacturers:v1/QuestionAndAnswer": question_and_answer
+"/manufacturers:v1/QuestionAndAnswer/answer": answer
+"/manufacturers:v1/QuestionAndAnswer/question": question
+"/manufacturers:v1/RelatedProduct": related_product
+"/manufacturers:v1/RelatedProduct/identifier": identifier
+"/manufacturers:v1/RelatedProduct/identifierType": identifier_type
+"/manufacturers:v1/RelatedProduct/relationshipType": relationship_type
+"/manufacturers:v1/VariantOption": variant_option
+"/manufacturers:v1/VariantOption/name": name
+"/manufacturers:v1/VariantOption/value": value
 "/manufacturers:v1/VoluntaryNutritionFact": voluntary_nutrition_fact
 "/manufacturers:v1/VoluntaryNutritionFact/dailyPercentage": daily_percentage
 "/manufacturers:v1/VoluntaryNutritionFact/name": name
