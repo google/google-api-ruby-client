@@ -69105,9 +69105,11 @@
 "/bigqueryconnection:v1/AwsAccessRole": aws_access_role
 "/bigqueryconnection:v1/AwsAccessRole/iamRoleId": iam_role_id
 "/bigqueryconnection:v1/AwsAccessRole/identity": identity
+"/bigqueryconnection:v1/AwsAccessRole/serviceAccountId": service_account_id
 "/bigqueryconnection:v1/AwsProperties": aws_properties
 "/bigqueryconnection:v1/AwsProperties/accessRole": access_role
 "/bigqueryconnection:v1/AwsProperties/crossCloudCacheOptions": cross_cloud_cache_options
+"/bigqueryconnection:v1/AwsProperties/serviceDirectoryService": service_directory_service
 "/bigqueryconnection:v1/AzureProperties": azure_properties
 "/bigqueryconnection:v1/AzureProperties/application": application
 "/bigqueryconnection:v1/AzureProperties/clientId": client_id
@@ -69117,6 +69119,8 @@
 "/bigqueryconnection:v1/AzureProperties/identity": identity
 "/bigqueryconnection:v1/AzureProperties/objectId": object_id_prop
 "/bigqueryconnection:v1/AzureProperties/redirectUri": redirect_uri
+"/bigqueryconnection:v1/AzureProperties/serviceAccountId": service_account_id
+"/bigqueryconnection:v1/AzureProperties/serviceDirectoryService": service_directory_service
 "/bigqueryconnection:v1/Binding": binding
 "/bigqueryconnection:v1/Binding/condition": condition
 "/bigqueryconnection:v1/Binding/members": members
