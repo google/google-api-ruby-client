@@ -199468,6 +199468,9 @@
 "/datamigration:v1/FunctionEntity/customFeatures": custom_features
 "/datamigration:v1/FunctionEntity/customFeatures/custom_feature": custom_feature
 "/datamigration:v1/FunctionEntity/sqlCode": sql_code
+"/datamigration:v1/GcsSource": gcs_source
+"/datamigration:v1/GcsSource/bucket": bucket
+"/datamigration:v1/GcsSource/prefix": prefix
 "/datamigration:v1/GenerateSshScriptRequest": generate_ssh_script_request
 "/datamigration:v1/GenerateSshScriptRequest/vm": vm
 "/datamigration:v1/GenerateSshScriptRequest/vmCreationConfig": vm_creation_config
@@ -199894,6 +199897,7 @@
 "/datamigration:v1/SeedConversionWorkspaceRequest": seed_conversion_workspace_request
 "/datamigration:v1/SeedConversionWorkspaceRequest/autoCommit": auto_commit
 "/datamigration:v1/SeedConversionWorkspaceRequest/destinationConnectionProfile": destination_connection_profile
+"/datamigration:v1/SeedConversionWorkspaceRequest/gcsSource": gcs_source
 "/datamigration:v1/SeedConversionWorkspaceRequest/sourceConnectionProfile": source_connection_profile
 "/datamigration:v1/SeedJobDetails": seed_job_details
 "/datamigration:v1/SeedJobDetails/connectionProfile": connection_profile
@@ -199958,6 +199962,8 @@
 "/datamigration:v1/SourceObjectIdentifier/table": table
 "/datamigration:v1/SourceObjectIdentifier/type": type
 "/datamigration:v1/SourceObjectsConfig": source_objects_config
+"/datamigration:v1/SourceObjectsConfig/excludedObjectConfigs": excluded_object_configs
+"/datamigration:v1/SourceObjectsConfig/excludedObjectConfigs/excluded_object_config": excluded_object_config
 "/datamigration:v1/SourceObjectsConfig/objectConfigs": object_configs
 "/datamigration:v1/SourceObjectsConfig/objectConfigs/object_config": object_config
 "/datamigration:v1/SourceObjectsConfig/objectsSelectionType": objects_selection_type
