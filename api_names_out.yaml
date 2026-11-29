@@ -324016,6 +324016,7 @@
 "/gkeonprem:v1/VmwareNodePool/status": status
 "/gkeonprem:v1/VmwareNodePool/uid": uid
 "/gkeonprem:v1/VmwareNodePool/updateTime": update_time
+"/gkeonprem:v1/VmwareNodePool/validationCheck": validation_check
 "/gkeonprem:v1/VmwareNodePoolAutoscalingConfig": vmware_node_pool_autoscaling_config
 "/gkeonprem:v1/VmwareNodePoolAutoscalingConfig/maxReplicas": max_replicas
 "/gkeonprem:v1/VmwareNodePoolAutoscalingConfig/minReplicas": min_replicas
