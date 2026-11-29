@@ -70053,6 +70053,17 @@
 "/bigqueryreservation:v1/TestIamPermissionsResponse": test_iam_permissions_response
 "/bigqueryreservation:v1/TestIamPermissionsResponse/permissions": permissions
 "/bigqueryreservation:v1/TestIamPermissionsResponse/permissions/permission": permission
+"/bigqueryreservation:v1/UpgradeEditionRequest": upgrade_edition_request
+"/bigqueryreservation:v1/UpgradeEditionRequest/capacityCommitments": capacity_commitments
+"/bigqueryreservation:v1/UpgradeEditionRequest/capacityCommitments/capacity_commitment": capacity_commitment
+"/bigqueryreservation:v1/UpgradeEditionRequest/reservations": reservations
+"/bigqueryreservation:v1/UpgradeEditionRequest/reservations/reservation": reservation
+"/bigqueryreservation:v1/UpgradeEditionRequest/targetEdition": target_edition
+"/bigqueryreservation:v1/UpgradeEditionResponse": upgrade_edition_response
+"/bigqueryreservation:v1/UpgradeEditionResponse/capacityCommitments": capacity_commitments
+"/bigqueryreservation:v1/UpgradeEditionResponse/capacityCommitments/capacity_commitment": capacity_commitment
+"/bigqueryreservation:v1/UpgradeEditionResponse/reservations": reservations
+"/bigqueryreservation:v1/UpgradeEditionResponse/reservations/reservation": reservation
 "/bigqueryreservation:v1/bigqueryreservation.operations.delete": delete_operation
 "/bigqueryreservation:v1/bigqueryreservation.operations.delete/name": name
 "/bigqueryreservation:v1/bigqueryreservation.operations.list": list_operations
@@ -70131,6 +70142,7 @@
 "/bigqueryreservation:v1/bigqueryreservation.projects.locations.reservations.getIamPolicy/options.requestedPolicyVersion": options_requested_policy_version
 "/bigqueryreservation:v1/bigqueryreservation.projects.locations.reservations.getIamPolicy/resource": resource
 "/bigqueryreservation:v1/bigqueryreservation.projects.locations.reservations.list": list_project_location_reservations
+"/bigqueryreservation:v1/bigqueryreservation.projects.locations.reservations.list/filter": filter
 "/bigqueryreservation:v1/bigqueryreservation.projects.locations.reservations.list/pageSize": page_size
 "/bigqueryreservation:v1/bigqueryreservation.projects.locations.reservations.list/pageToken": page_token
 "/bigqueryreservation:v1/bigqueryreservation.projects.locations.reservations.list/parent": parent
@@ -70154,6 +70166,8 @@
 "/bigqueryreservation:v1/bigqueryreservation.projects.locations.updateBiReservation": update_project_location_bi_reservation
 "/bigqueryreservation:v1/bigqueryreservation.projects.locations.updateBiReservation/name": name
 "/bigqueryreservation:v1/bigqueryreservation.projects.locations.updateBiReservation/updateMask": update_mask
+"/bigqueryreservation:v1/bigqueryreservation.projects.locations.upgradeEdition": upgrade_location_edition
+"/bigqueryreservation:v1/bigqueryreservation.projects.locations.upgradeEdition/parent": parent
 "/bigqueryreservation:v1/fields": fields
 "/bigqueryreservation:v1/key": key
 "/bigqueryreservation:v1/quotaUser": quota_user
