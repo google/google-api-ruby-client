@@ -77789,6 +77789,7 @@
 "/chromemanagement:v1/GoogleChromeManagementV1ChromeAppInfo/minUserCount": min_user_count
 "/chromemanagement:v1/GoogleChromeManagementV1ChromeAppInfo/permissions": permissions
 "/chromemanagement:v1/GoogleChromeManagementV1ChromeAppInfo/permissions/permission": permission
+"/chromemanagement:v1/GoogleChromeManagementV1ChromeAppInfo/riskAssessment": risk_assessment
 "/chromemanagement:v1/GoogleChromeManagementV1ChromeAppInfo/siteAccess": site_access
 "/chromemanagement:v1/GoogleChromeManagementV1ChromeAppInfo/siteAccess/site_access": site_access
 "/chromemanagement:v1/GoogleChromeManagementV1ChromeAppInfo/supportEnabled": support_enabled
@@ -78376,6 +78377,9 @@
 "/chromemanagement:v1/GoogleChromeManagementV1UserRequestingExtensionDetails": google_chrome_management_v1_user_requesting_extension_details
 "/chromemanagement:v1/GoogleChromeManagementV1UserRequestingExtensionDetails/email": email
 "/chromemanagement:v1/GoogleChromeManagementV1UserRequestingExtensionDetails/justification": justification
+"/chromemanagement:v1/GoogleChromeManagementVersionsV1AnnualSubscriptionInfo": google_chrome_management_versions_v1_annual_subscription_info
+"/chromemanagement:v1/GoogleChromeManagementVersionsV1AnnualSubscriptionInfo/counts": counts
+"/chromemanagement:v1/GoogleChromeManagementVersionsV1AnnualSubscriptionInfo/subscriptionEndTime": subscription_end_time
 "/chromemanagement:v1/GoogleChromeManagementVersionsV1AttestationCredential": google_chrome_management_versions_v1_attestation_credential
 "/chromemanagement:v1/GoogleChromeManagementVersionsV1AttestationCredential/keyRotationTime": key_rotation_time
 "/chromemanagement:v1/GoogleChromeManagementVersionsV1AttestationCredential/keyTrustLevel": key_trust_level
@@ -78620,6 +78624,10 @@
 "/chromemanagement:v1/GoogleChromeManagementVersionsV1GoogleSecOpsConfig/apiKey": api_key
 "/chromemanagement:v1/GoogleChromeManagementVersionsV1GoogleSecOpsConfig/host": host
 "/chromemanagement:v1/GoogleChromeManagementVersionsV1GoogleSecOpsConfig/reportingSettings": reporting_settings
+"/chromemanagement:v1/GoogleChromeManagementVersionsV1LicenseCounts": google_chrome_management_versions_v1_license_counts
+"/chromemanagement:v1/GoogleChromeManagementVersionsV1LicenseCounts/assignedCount": assigned_count
+"/chromemanagement:v1/GoogleChromeManagementVersionsV1LicenseCounts/totalPurchasedCount": total_purchased_count
+"/chromemanagement:v1/GoogleChromeManagementVersionsV1LicenseCounts/unassignedCount": unassigned_count
 "/chromemanagement:v1/GoogleChromeManagementVersionsV1ListChromeBrowserProfileCommandsResponse": google_chrome_management_versions_v1_list_chrome_browser_profile_commands_response
 "/chromemanagement:v1/GoogleChromeManagementVersionsV1ListChromeBrowserProfileCommandsResponse/chromeBrowserProfileCommands": chrome_browser_profile_commands
 ? "/chromemanagement:v1/GoogleChromeManagementVersionsV1ListChromeBrowserProfileCommandsResponse/chromeBrowserProfileCommands/chrome_browser_profile_command"
@@ -78662,6 +78670,10 @@
 "/chromemanagement:v1/GoogleChromeManagementVersionsV1PaloAltoNetworksConfig/apiKey": api_key
 "/chromemanagement:v1/GoogleChromeManagementVersionsV1PaloAltoNetworksConfig/host": host
 "/chromemanagement:v1/GoogleChromeManagementVersionsV1PaloAltoNetworksConfig/reportingSettings": reporting_settings
+"/chromemanagement:v1/GoogleChromeManagementVersionsV1PerpetualLicenseInfo": google_chrome_management_versions_v1_perpetual_license_info
+"/chromemanagement:v1/GoogleChromeManagementVersionsV1PerpetualLicenseInfo/conditionallyAvailableCount": conditionally_available_count
+"/chromemanagement:v1/GoogleChromeManagementVersionsV1PerpetualLicenseInfo/counts": counts
+"/chromemanagement:v1/GoogleChromeManagementVersionsV1PerpetualLicenseInfo/retiredCount": retired_count
 "/chromemanagement:v1/GoogleChromeManagementVersionsV1Plugin": google_chrome_management_versions_v1_plugin
 "/chromemanagement:v1/GoogleChromeManagementVersionsV1Plugin/description": description
 "/chromemanagement:v1/GoogleChromeManagementVersionsV1Plugin/filename": filename
@@ -78791,6 +78803,11 @@
 "/chromemanagement:v1/GoogleChromeManagementVersionsV1SubjectAltName": google_chrome_management_versions_v1_subject_alt_name
 "/chromemanagement:v1/GoogleChromeManagementVersionsV1SubjectAltName/type": type
 "/chromemanagement:v1/GoogleChromeManagementVersionsV1SubjectAltName/value": value
+"/chromemanagement:v1/GoogleChromeManagementVersionsV1SubscriptionInfo": google_chrome_management_versions_v1_subscription_info
+"/chromemanagement:v1/GoogleChromeManagementVersionsV1SubscriptionInfo/chromeEnterpriseUpgradeAnnual": chrome_enterprise_upgrade_annual
+"/chromemanagement:v1/GoogleChromeManagementVersionsV1SubscriptionInfo/chromePerpetualUpgrade": chrome_perpetual_upgrade
+"/chromemanagement:v1/GoogleChromeManagementVersionsV1SubscriptionInfo/kioskSignageUpgradeAnnual": kiosk_signage_upgrade_annual
+"/chromemanagement:v1/GoogleChromeManagementVersionsV1SubscriptionInfo/name": name
 "/chromemanagement:v1/GoogleChromeManagementVersionsV1ThirdPartyProfileUser": google_chrome_management_versions_v1_third_party_profile_user
 "/chromemanagement:v1/GoogleChromeManagementVersionsV1ThirdPartyProfileUser/name": name
 "/chromemanagement:v1/GoogleChromeManagementVersionsV1ThirdPartyProfileUser/orgUnitId": org_unit_id
@@ -78969,6 +78986,8 @@
 "/chromemanagement:v1/chromemanagement.customers.enterprise.securityInsights.queryUrlVisitsBreakdowns/metric": metric
 "/chromemanagement:v1/chromemanagement.customers.enterprise.securityInsights.queryUrlVisitsBreakdowns/pageSize": page_size
 "/chromemanagement:v1/chromemanagement.customers.enterprise.securityInsights.queryUrlVisitsBreakdowns/pageToken": page_token
+"/chromemanagement:v1/chromemanagement.customers.getSubscriptionInfo": get_customer_subscription_info
+"/chromemanagement:v1/chromemanagement.customers.getSubscriptionInfo/name": name
 "/chromemanagement:v1/chromemanagement.customers.profiles.commands.create": create_customer_profile_command
 "/chromemanagement:v1/chromemanagement.customers.profiles.commands.create/parent": parent
 "/chromemanagement:v1/chromemanagement.customers.profiles.commands.get": get_customer_profile_command
