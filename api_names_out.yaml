@@ -105165,6 +105165,7 @@
 "/composer:v1beta1/EnvironmentConfig/privateEnvironmentConfig": private_environment_config
 "/composer:v1beta1/EnvironmentConfig/recoveryConfig": recovery_config
 "/composer:v1beta1/EnvironmentConfig/resilienceMode": resilience_mode
+"/composer:v1beta1/EnvironmentConfig/scheduledHibernationConfig": scheduled_hibernation_config
 "/composer:v1beta1/EnvironmentConfig/softwareConfig": software_config
 "/composer:v1beta1/EnvironmentConfig/webServerConfig": web_server_config
 "/composer:v1beta1/EnvironmentConfig/webServerNetworkAccessControl": web_server_network_access_control
@@ -105319,6 +105320,13 @@
 "/composer:v1beta1/SaveSnapshotRequest/snapshotLocation": snapshot_location
 "/composer:v1beta1/SaveSnapshotResponse": save_snapshot_response
 "/composer:v1beta1/SaveSnapshotResponse/snapshotPath": snapshot_path
+"/composer:v1beta1/ScheduledHibernationConfig": scheduled_hibernation_config
+"/composer:v1beta1/ScheduledHibernationConfig/enabled": enabled
+"/composer:v1beta1/ScheduledHibernationConfig/hibernationSchedules": hibernation_schedules
+"/composer:v1beta1/ScheduledHibernationConfig/hibernationSchedules/hibernation_schedule": hibernation_schedule
+"/composer:v1beta1/ScheduledHibernationConfig/resumptionSchedules": resumption_schedules
+"/composer:v1beta1/ScheduledHibernationConfig/resumptionSchedules/resumption_schedule": resumption_schedule
+"/composer:v1beta1/ScheduledHibernationConfig/timeZone": time_zone
 "/composer:v1beta1/ScheduledSnapshotsConfig": scheduled_snapshots_config
 "/composer:v1beta1/ScheduledSnapshotsConfig/enabled": enabled
 "/composer:v1beta1/ScheduledSnapshotsConfig/snapshotCreationSchedule": snapshot_creation_schedule
