@@ -105550,6 +105550,7 @@
 "/composer:v1/FetchDatabasePropertiesResponse/isFailoverReplicaAvailable": is_failover_replica_available
 "/composer:v1/FetchDatabasePropertiesResponse/primaryGceZone": primary_gce_zone
 "/composer:v1/FetchDatabasePropertiesResponse/secondaryGceZone": secondary_gce_zone
+"/composer:v1/HibernateEnvironmentRequest": hibernate_environment_request
 "/composer:v1/IPAllocationPolicy": ip_allocation_policy
 "/composer:v1/IPAllocationPolicy/clusterIpv4CidrBlock": cluster_ipv4_cidr_block
 "/composer:v1/IPAllocationPolicy/clusterSecondaryRangeName": cluster_secondary_range_name
@@ -105674,6 +105675,7 @@
 "/composer:v1/RecoveryConfig": recovery_config
 "/composer:v1/RecoveryConfig/scheduledSnapshotsConfig": scheduled_snapshots_config
 "/composer:v1/RestartWebServerRequest": restart_web_server_request
+"/composer:v1/ResumeEnvironmentRequest": resume_environment_request
 "/composer:v1/SaveSnapshotRequest": save_snapshot_request
 "/composer:v1/SaveSnapshotRequest/snapshotLocation": snapshot_location
 "/composer:v1/SaveSnapshotResponse": save_snapshot_response
@@ -105769,6 +105771,8 @@
 "/composer:v1/composer.projects.locations.environments.fetchDatabaseProperties/environment": environment
 "/composer:v1/composer.projects.locations.environments.get": get_project_location_environment
 "/composer:v1/composer.projects.locations.environments.get/name": name
+"/composer:v1/composer.projects.locations.environments.hibernate": hibernate_environment
+"/composer:v1/composer.projects.locations.environments.hibernate/name": name
 "/composer:v1/composer.projects.locations.environments.list": list_project_location_environments
 "/composer:v1/composer.projects.locations.environments.list/pageSize": page_size
 "/composer:v1/composer.projects.locations.environments.list/pageToken": page_token
@@ -105782,6 +105786,8 @@
 "/composer:v1/composer.projects.locations.environments.pollAirflowCommand/environment": environment
 "/composer:v1/composer.projects.locations.environments.restartWebServer": restart_environment_web_server
 "/composer:v1/composer.projects.locations.environments.restartWebServer/name": name
+"/composer:v1/composer.projects.locations.environments.resume": resume_environment
+"/composer:v1/composer.projects.locations.environments.resume/name": name
 "/composer:v1/composer.projects.locations.environments.saveSnapshot": save_environment_snapshot
 "/composer:v1/composer.projects.locations.environments.saveSnapshot/environment": environment
 "/composer:v1/composer.projects.locations.environments.stopAirflowCommand": stop_environment_airflow_command
