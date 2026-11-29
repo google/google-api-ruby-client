@@ -306112,6 +306112,8 @@
 "/firebase:v1beta1/WebApp/displayName": display_name
 "/firebase:v1beta1/WebApp/etag": etag
 "/firebase:v1beta1/WebApp/expireTime": expire_time
+"/firebase:v1beta1/WebApp/labels": labels
+"/firebase:v1beta1/WebApp/labels/label": label
 "/firebase:v1beta1/WebApp/name": name
 "/firebase:v1beta1/WebApp/projectId": project_id
 "/firebase:v1beta1/WebApp/state": state
