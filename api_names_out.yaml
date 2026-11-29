@@ -405924,6 +405924,8 @@
 "/searchads360:v0/GoogleAdsSearchads360V0Common__Segments/verticalAdsListingCity": vertical_ads_listing_city
 "/searchads360:v0/GoogleAdsSearchads360V0Common__Segments/verticalAdsListingCountry": vertical_ads_listing_country
 "/searchads360:v0/GoogleAdsSearchads360V0Common__Segments/verticalAdsListingRegion": vertical_ads_listing_region
+"/searchads360:v0/GoogleAdsSearchads360V0Common__Segments/verticalAdsListingUserRating": vertical_ads_listing_user_rating
+"/searchads360:v0/GoogleAdsSearchads360V0Common__Segments/verticalAdsListingVenue": vertical_ads_listing_venue
 "/searchads360:v0/GoogleAdsSearchads360V0Common__Segments/verticalAdsPartnerAccount": vertical_ads_partner_account
 "/searchads360:v0/GoogleAdsSearchads360V0Common__Segments/verticalAdsVertical": vertical_ads_vertical
 "/searchads360:v0/GoogleAdsSearchads360V0Common__Segments/week": week
@@ -406373,6 +406375,7 @@
 "/searchads360:v0/GoogleAdsSearchads360V0Resources__Audience/name": name
 "/searchads360:v0/GoogleAdsSearchads360V0Resources__Audience/resourceName": resource_name
 "/searchads360:v0/GoogleAdsSearchads360V0Resources__BiddingStrategy": google_ads_searchads360_v0_resources__bidding_strategy
+"/searchads360:v0/GoogleAdsSearchads360V0Resources__BiddingStrategy/auctionTimeBiddingEnabled": auction_time_bidding_enabled
 "/searchads360:v0/GoogleAdsSearchads360V0Resources__BiddingStrategy/campaignCount": campaign_count
 "/searchads360:v0/GoogleAdsSearchads360V0Resources__BiddingStrategy/currencyCode": currency_code
 "/searchads360:v0/GoogleAdsSearchads360V0Resources__BiddingStrategy/effectiveCurrencyCode": effective_currency_code
@@ -406382,6 +406385,7 @@
 "/searchads360:v0/GoogleAdsSearchads360V0Resources__BiddingStrategy/maximizeConversions": maximize_conversions
 "/searchads360:v0/GoogleAdsSearchads360V0Resources__BiddingStrategy/name": name
 "/searchads360:v0/GoogleAdsSearchads360V0Resources__BiddingStrategy/nonRemovedCampaignCount": non_removed_campaign_count
+"/searchads360:v0/GoogleAdsSearchads360V0Resources__BiddingStrategy/portfolioGroupEnabled": portfolio_group_enabled
 "/searchads360:v0/GoogleAdsSearchads360V0Resources__BiddingStrategy/resourceName": resource_name
 "/searchads360:v0/GoogleAdsSearchads360V0Resources__BiddingStrategy/status": status
 "/searchads360:v0/GoogleAdsSearchads360V0Resources__BiddingStrategy/targetCpa": target_cpa
@@ -406675,6 +406679,9 @@
 "/searchads360:v0/GoogleAdsSearchads360V0Resources__ProductBiddingCategoryConstant/status": status
 "/searchads360:v0/GoogleAdsSearchads360V0Resources__ProductGroupView": google_ads_searchads360_v0_resources__product_group_view
 "/searchads360:v0/GoogleAdsSearchads360V0Resources__ProductGroupView/resourceName": resource_name
+"/searchads360:v0/GoogleAdsSearchads360V0Resources__SearchAds360BiddingStrategy": google_ads_searchads360_v0_resources__search_ads360_bidding_strategy
+"/searchads360:v0/GoogleAdsSearchads360V0Resources__SearchAds360BiddingStrategy/portfolioGroupBiddingStrategy": portfolio_group_bidding_strategy
+"/searchads360:v0/GoogleAdsSearchads360V0Resources__SearchAds360BiddingStrategy/resourceName": resource_name
 "/searchads360:v0/GoogleAdsSearchads360V0Resources__SearchAds360Field": google_ads_searchads360_v0_resources__search_ads360_field
 "/searchads360:v0/GoogleAdsSearchads360V0Resources__SearchAds360Field/attributeResources": attribute_resources
 "/searchads360:v0/GoogleAdsSearchads360V0Resources__SearchAds360Field/attributeResources/attribute_resource": attribute_resource
@@ -406800,6 +406807,7 @@
 "/searchads360:v0/GoogleAdsSearchads360V0Services__SearchAds360Row/metrics": metrics
 "/searchads360:v0/GoogleAdsSearchads360V0Services__SearchAds360Row/productBiddingCategoryConstant": product_bidding_category_constant
 "/searchads360:v0/GoogleAdsSearchads360V0Services__SearchAds360Row/productGroupView": product_group_view
+"/searchads360:v0/GoogleAdsSearchads360V0Services__SearchAds360Row/searchAds360BiddingStrategy": search_ads360_bidding_strategy
 "/searchads360:v0/GoogleAdsSearchads360V0Services__SearchAds360Row/segments": segments
 "/searchads360:v0/GoogleAdsSearchads360V0Services__SearchAds360Row/shoppingPerformanceView": shopping_performance_view
 "/searchads360:v0/GoogleAdsSearchads360V0Services__SearchAds360Row/userList": user_list
