@@ -522,7 +522,7 @@ module Google
         # @return [Google::Apis::DatastreamV1::OracleProfile]
         attr_accessor :oracle_profile
       
-        # Profile for connecting to a PostgreSQL source.
+        # Profile for connecting to a PostgreSQL source or destination.
         # Corresponds to the JSON property `postgresqlProfile`
         # @return [Google::Apis::DatastreamV1::PostgresqlProfile]
         attr_accessor :postgresql_profile
@@ -3326,7 +3326,7 @@ module Google
         end
       end
       
-      # Profile for connecting to a PostgreSQL source.
+      # Profile for connecting to a PostgreSQL source or destination.
       class PostgresqlProfile
         include Google::Apis::Core::Hashable
       
