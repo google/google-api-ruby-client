@@ -415358,6 +415358,10 @@
 "/secretmanager:v1/CloudSQLSingleUserCredentials/instanceId": instance_id
 "/secretmanager:v1/CloudSQLSingleUserCredentials/password": password
 "/secretmanager:v1/CloudSQLSingleUserCredentials/username": username
+"/secretmanager:v1/CloudSqlSingleUserCredentials": cloud_sql_single_user_credentials
+"/secretmanager:v1/CloudSqlSingleUserCredentials/instanceId": instance_id
+"/secretmanager:v1/CloudSqlSingleUserCredentials/password": password
+"/secretmanager:v1/CloudSqlSingleUserCredentials/username": username
 "/secretmanager:v1/CustomerManagedEncryption": customer_managed_encryption
 "/secretmanager:v1/CustomerManagedEncryption/kmsKeyName": kms_key_name
 "/secretmanager:v1/CustomerManagedEncryptionStatus": customer_managed_encryption_status
