@@ -404516,6 +404516,7 @@
 "/saasservicemgmt:v1beta1/ListUnitsResponse/unreachable/unreachable": unreachable
 "/saasservicemgmt:v1beta1/Location": location
 "/saasservicemgmt:v1beta1/Location/name": name
+"/saasservicemgmt:v1beta1/Location/type": type
 "/saasservicemgmt:v1beta1/MaintenanceSettings": maintenance_settings
 "/saasservicemgmt:v1beta1/MaintenanceSettings/pinnedUntilTime": pinned_until_time
 "/saasservicemgmt:v1beta1/Provision": provision
@@ -404611,6 +404612,7 @@
 "/saasservicemgmt:v1beta1/RolloutKind/etag": etag
 "/saasservicemgmt:v1beta1/RolloutKind/labels": labels
 "/saasservicemgmt:v1beta1/RolloutKind/labels/label": label
+"/saasservicemgmt:v1beta1/RolloutKind/locationType": location_type
 "/saasservicemgmt:v1beta1/RolloutKind/maintenancePolicyEnforcement": maintenance_policy_enforcement
 "/saasservicemgmt:v1beta1/RolloutKind/name": name
 "/saasservicemgmt:v1beta1/RolloutKind/rolloutOrchestrationStrategy": rollout_orchestration_strategy
@@ -404697,6 +404699,7 @@
 "/saasservicemgmt:v1beta1/Unit/dependencies/dependency": dependency
 "/saasservicemgmt:v1beta1/Unit/dependents": dependents
 "/saasservicemgmt:v1beta1/Unit/dependents/dependent": dependent
+"/saasservicemgmt:v1beta1/Unit/deploymentLocation": deployment_location
 "/saasservicemgmt:v1beta1/Unit/engine": engine
 "/saasservicemgmt:v1beta1/Unit/etag": etag
 "/saasservicemgmt:v1beta1/Unit/flagConfigName": flag_config_name
@@ -404794,6 +404797,7 @@
 "/saasservicemgmt:v1beta1/UnitOperation/deprovision": deprovision
 "/saasservicemgmt:v1beta1/UnitOperation/durationLimits": duration_limits
 "/saasservicemgmt:v1beta1/UnitOperation/engineState": engine_state
+"/saasservicemgmt:v1beta1/UnitOperation/error": error
 "/saasservicemgmt:v1beta1/UnitOperation/errorCategory": error_category
 "/saasservicemgmt:v1beta1/UnitOperation/etag": etag
 "/saasservicemgmt:v1beta1/UnitOperation/flagUpdate": flag_update
