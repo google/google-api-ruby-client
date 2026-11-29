@@ -1,5 +1,9 @@
 # Release history for google-apis-firestore_v1beta1
 
+### v0.57.0 (2026-11-29)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.56.0 (2026-08-30)
 
 * Regenerated from discovery document revision 20260818
