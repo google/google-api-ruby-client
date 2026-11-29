@@ -307964,6 +307964,7 @@
 "/firebasecrashlytics:v1alpha/Event/buildStamp": build_stamp
 "/firebasecrashlytics:v1alpha/Event/bundleOrPackage": bundle_or_package
 "/firebasecrashlytics:v1alpha/Event/crashlyticsSdkVersion": crashlytics_sdk_version
+"/firebasecrashlytics:v1alpha/Event/crashlyticsSessionId": crashlytics_session_id
 "/firebasecrashlytics:v1alpha/Event/customKeys": custom_keys
 "/firebasecrashlytics:v1alpha/Event/customKeys/custom_key": custom_key
 "/firebasecrashlytics:v1alpha/Event/device": device
@@ -308025,6 +308026,7 @@
 "/firebasecrashlytics:v1alpha/Frame/symbol": symbol
 "/firebasecrashlytics:v1alpha/GenerateAlertPolicyRequest": generate_alert_policy_request
 "/firebasecrashlytics:v1alpha/GenerateAlertPolicyRequest/alertType": alert_type
+"/firebasecrashlytics:v1alpha/GenerateAlertPolicyRequest/channelFormat": channel_format
 "/firebasecrashlytics:v1alpha/GenerateAlertPolicyRequest/language": language
 "/firebasecrashlytics:v1alpha/GenerateAlertPolicyResponse": generate_alert_policy_response
 "/firebasecrashlytics:v1alpha/GenerateAlertPolicyResponse/alertPolicy": alert_policy
@@ -308097,6 +308099,10 @@
 "/firebasecrashlytics:v1alpha/PlayTrack": play_track
 "/firebasecrashlytics:v1alpha/PlayTrack/title": title
 "/firebasecrashlytics:v1alpha/PlayTrack/type": type
+"/firebasecrashlytics:v1alpha/ProfilingManagerConfig": profiling_manager_config
+"/firebasecrashlytics:v1alpha/ProfilingManagerConfig/bucket": bucket
+"/firebasecrashlytics:v1alpha/ProfilingManagerConfig/heapDumpCollectionEnabled": heap_dump_collection_enabled
+"/firebasecrashlytics:v1alpha/ProfilingManagerConfig/name": name
 "/firebasecrashlytics:v1alpha/Report": report
 "/firebasecrashlytics:v1alpha/Report/displayName": display_name
 "/firebasecrashlytics:v1alpha/Report/groups": groups
@@ -308176,6 +308182,8 @@
 "/firebasecrashlytics:v1alpha/firebasecrashlytics.projects.apps.events.list/readMask": read_mask
 "/firebasecrashlytics:v1alpha/firebasecrashlytics.projects.apps.generateAlertPolicy": generate_app_alert_policy
 "/firebasecrashlytics:v1alpha/firebasecrashlytics.projects.apps.generateAlertPolicy/name": name
+"/firebasecrashlytics:v1alpha/firebasecrashlytics.projects.apps.getProfilingManagerConfig": get_project_app_profiling_manager_config
+"/firebasecrashlytics:v1alpha/firebasecrashlytics.projects.apps.getProfilingManagerConfig/name": name
 "/firebasecrashlytics:v1alpha/firebasecrashlytics.projects.apps.issues.batchUpdate": batch_update_issues
 "/firebasecrashlytics:v1alpha/firebasecrashlytics.projects.apps.issues.batchUpdate/parent": parent
 "/firebasecrashlytics:v1alpha/firebasecrashlytics.projects.apps.issues.get": get_project_app_issue
@@ -308216,6 +308224,9 @@
 "/firebasecrashlytics:v1alpha/firebasecrashlytics.projects.apps.reports.list": list_project_app_reports
 "/firebasecrashlytics:v1alpha/firebasecrashlytics.projects.apps.reports.list/parent": parent
 "/firebasecrashlytics:v1alpha/firebasecrashlytics.projects.apps.reports.list/view": view
+"/firebasecrashlytics:v1alpha/firebasecrashlytics.projects.apps.updateProfilingManagerConfig": update_project_app_profiling_manager_config
+"/firebasecrashlytics:v1alpha/firebasecrashlytics.projects.apps.updateProfilingManagerConfig/name": name
+"/firebasecrashlytics:v1alpha/firebasecrashlytics.projects.apps.updateProfilingManagerConfig/updateMask": update_mask
 "/firebasecrashlytics:v1alpha/firebasecrashlytics.projects.apps.users.deleteCrashReports": delete_project_app_user_crash_reports
 "/firebasecrashlytics:v1alpha/firebasecrashlytics.projects.apps.users.deleteCrashReports/name": name
 "/firebasecrashlytics:v1alpha/key": key
