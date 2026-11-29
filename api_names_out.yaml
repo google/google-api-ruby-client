@@ -312998,6 +312998,9 @@
 "/ftp:v1/Location/metadata": metadata
 "/ftp:v1/Location/metadata/metadatum": metadatum
 "/ftp:v1/Location/name": name
+"/ftp:v1/LoggingConfig": logging_config
+"/ftp:v1/LoggingConfig/enabled": enabled
+"/ftp:v1/LoggingConfig/verbosity": verbosity
 "/ftp:v1/Operation": operation
 "/ftp:v1/Operation/done": done
 "/ftp:v1/Operation/error": error
@@ -313027,6 +313030,7 @@
 "/ftp:v1/Server/internalConfig": internal_config
 "/ftp:v1/Server/labels": labels
 "/ftp:v1/Server/labels/label": label
+"/ftp:v1/Server/loggingConfig": logging_config
 "/ftp:v1/Server/name": name
 "/ftp:v1/Server/satisfiesPzi": satisfies_pzi
 "/ftp:v1/Server/satisfiesPzs": satisfies_pzs
