@@ -58557,8 +58557,12 @@
 "/artifactregistry:v1/PrewarmPlatform/architecture": architecture
 "/artifactregistry:v1/PrewarmPlatform/os": os
 "/artifactregistry:v1/PrewarmedArtifact": prewarmed_artifact
+"/artifactregistry:v1/PrewarmedArtifact/createTime": create_time
+"/artifactregistry:v1/PrewarmedArtifact/errorMessage": error_message
 "/artifactregistry:v1/PrewarmedArtifact/expirationTime": expiration_time
 "/artifactregistry:v1/PrewarmedArtifact/location": location
+"/artifactregistry:v1/PrewarmedArtifact/sizeBytes": size_bytes
+"/artifactregistry:v1/PrewarmedArtifact/state": state
 "/artifactregistry:v1/PrewarmedArtifact/uri": uri
 "/artifactregistry:v1/ProjectConfig": project_config
 "/artifactregistry:v1/ProjectConfig/name": name
