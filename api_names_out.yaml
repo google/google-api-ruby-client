@@ -325773,6 +325773,7 @@
 "/health:v4/OvulationTest": ovulation_test
 "/health:v4/OvulationTest/result": result
 "/health:v4/OvulationTest/sampleTime": sample_time
+"/health:v4/OvulationTest/testType": test_type
 "/health:v4/OxygenSaturation": oxygen_saturation
 "/health:v4/OxygenSaturation/percentage": percentage
 "/health:v4/OxygenSaturation/sampleTime": sample_time
