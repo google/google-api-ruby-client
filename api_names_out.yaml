@@ -278150,10 +278150,12 @@
 "/displayvideo:v2/CarrierAndIspTargetingOptionDetails/type": type
 "/displayvideo:v2/CategoryAssignedTargetingOptionDetails": category_assigned_targeting_option_details
 "/displayvideo:v2/CategoryAssignedTargetingOptionDetails/displayName": display_name
+"/displayvideo:v2/CategoryAssignedTargetingOptionDetails/exclusionStatus": exclusion_status
 "/displayvideo:v2/CategoryAssignedTargetingOptionDetails/negative": negative
 "/displayvideo:v2/CategoryAssignedTargetingOptionDetails/targetingOptionId": targeting_option_id
 "/displayvideo:v2/CategoryTargetingOptionDetails": category_targeting_option_details
 "/displayvideo:v2/CategoryTargetingOptionDetails/displayName": display_name
+"/displayvideo:v2/CategoryTargetingOptionDetails/exclusionStatus": exclusion_status
 "/displayvideo:v2/Channel": channel
 "/displayvideo:v2/Channel/advertiserId": advertiser_id
 "/displayvideo:v2/Channel/channelId": channel_id
