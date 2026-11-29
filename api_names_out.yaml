@@ -64443,6 +64443,7 @@
 "/batch:v1/AgentTimingInfo/bootTime": boot_time
 "/batch:v1/AgentTimingInfo/scriptStartupTime": script_startup_time
 "/batch:v1/AllocationPolicy": allocation_policy
+"/batch:v1/AllocationPolicy/instanceFlexibilityPolicy": instance_flexibility_policy
 "/batch:v1/AllocationPolicy/instances": instances
 "/batch:v1/AllocationPolicy/instances/instance": instance
 "/batch:v1/AllocationPolicy/labels": labels
@@ -64513,6 +64514,9 @@
 "/batch:v1/Expr/title": title
 "/batch:v1/GCS": gcs
 "/batch:v1/GCS/remotePath": remote_path
+"/batch:v1/InstanceFlexibilityPolicy": instance_flexibility_policy
+"/batch:v1/InstanceFlexibilityPolicy/instanceSelections": instance_selections
+"/batch:v1/InstanceFlexibilityPolicy/instanceSelections/instance_selection": instance_selection
 "/batch:v1/InstancePolicy": instance_policy
 "/batch:v1/InstancePolicy/accelerators": accelerators
 "/batch:v1/InstancePolicy/accelerators/accelerator": accelerator
@@ -64529,6 +64533,10 @@
 "/batch:v1/InstancePolicyOrTemplate/installOpsAgent": install_ops_agent
 "/batch:v1/InstancePolicyOrTemplate/instanceTemplate": instance_template
 "/batch:v1/InstancePolicyOrTemplate/policy": policy
+"/batch:v1/InstanceSelection": instance_selection
+"/batch:v1/InstanceSelection/machineTypes": machine_types
+"/batch:v1/InstanceSelection/machineTypes/machine_type": machine_type
+"/batch:v1/InstanceSelection/rank": rank
 "/batch:v1/InstanceStatus": instance_status
 "/batch:v1/InstanceStatus/bootDisk": boot_disk
 "/batch:v1/InstanceStatus/machineType": machine_type
