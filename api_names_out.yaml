@@ -101127,6 +101127,7 @@
 "/cloudsearch:v1/RequestOptions/countryCode": country_code
 "/cloudsearch:v1/RequestOptions/debugOptions": debug_options
 "/cloudsearch:v1/RequestOptions/languageCode": language_code
+"/cloudsearch:v1/RequestOptions/queryLanguageCode": query_language_code
 "/cloudsearch:v1/RequestOptions/searchApplicationId": search_application_id
 "/cloudsearch:v1/RequestOptions/timeZone": time_zone
 "/cloudsearch:v1/RequiredMessageFeaturesMetadata": required_message_features_metadata
@@ -101880,6 +101881,7 @@
 "/cloudsearch:v1/cloudsearch.query.sources.list/requestOptions.countryCode": request_options_country_code
 "/cloudsearch:v1/cloudsearch.query.sources.list/requestOptions.debugOptions.enableDebugging": request_options_debug_options_enable_debugging
 "/cloudsearch:v1/cloudsearch.query.sources.list/requestOptions.languageCode": request_options_language_code
+"/cloudsearch:v1/cloudsearch.query.sources.list/requestOptions.queryLanguageCode": request_options_query_language_code
 "/cloudsearch:v1/cloudsearch.query.sources.list/requestOptions.searchApplicationId": request_options_search_application_id
 "/cloudsearch:v1/cloudsearch.query.sources.list/requestOptions.timeZone": request_options_time_zone
 "/cloudsearch:v1/cloudsearch.query.suggest": suggest_query
