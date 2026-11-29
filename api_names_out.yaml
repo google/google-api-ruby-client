@@ -96374,6 +96374,7 @@
 "/cloudresourcemanager:v1/Project/labels": labels
 "/cloudresourcemanager:v1/Project/labels/label": label
 "/cloudresourcemanager:v1/Project/lifecycleState": lifecycle_state
+"/cloudresourcemanager:v1/Project/managementType": management_type
 "/cloudresourcemanager:v1/Project/name": name
 "/cloudresourcemanager:v1/Project/parent": parent
 "/cloudresourcemanager:v1/Project/projectId": project_id
