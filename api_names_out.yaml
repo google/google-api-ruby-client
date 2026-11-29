@@ -67450,6 +67450,7 @@
 "/bigquery:v2/BigLakeConfiguration": big_lake_configuration
 "/bigquery:v2/BigLakeConfiguration/connectionId": connection_id
 "/bigquery:v2/BigLakeConfiguration/fileFormat": file_format
+"/bigquery:v2/BigLakeConfiguration/metadataExportMode": metadata_export_mode
 "/bigquery:v2/BigLakeConfiguration/storageUri": storage_uri
 "/bigquery:v2/BigLakeConfiguration/tableFormat": table_format
 "/bigquery:v2/BigQueryModelTraining": big_query_model_training
@@ -67608,6 +67609,7 @@
 "/bigquery:v2/Dataset/etag": etag
 "/bigquery:v2/Dataset/externalCatalogDatasetOptions": external_catalog_dataset_options
 "/bigquery:v2/Dataset/externalDatasetReference": external_dataset_reference
+"/bigquery:v2/Dataset/failoverReservationId": failover_reservation_id
 "/bigquery:v2/Dataset/friendlyName": friendly_name
 "/bigquery:v2/Dataset/id": id
 "/bigquery:v2/Dataset/isCaseInsensitive": is_case_insensitive
@@ -67619,6 +67621,8 @@
 "/bigquery:v2/Dataset/linkedDatasetSource": linked_dataset_source
 "/bigquery:v2/Dataset/location": location
 "/bigquery:v2/Dataset/maxTimeTravelHours": max_time_travel_hours
+"/bigquery:v2/Dataset/replicas": replicas
+"/bigquery:v2/Dataset/replicas/replica": replica
 "/bigquery:v2/Dataset/resourceTags": resource_tags
 "/bigquery:v2/Dataset/resourceTags/resource_tag": resource_tag
 "/bigquery:v2/Dataset/restrictions": restrictions
@@ -67962,6 +67966,10 @@
 "/bigquery:v2/IndexUnusedReason/message": message
 "/bigquery:v2/InputDataChange": input_data_change
 "/bigquery:v2/InputDataChange/recordsReadDiffPercentage": records_read_diff_percentage
+"/bigquery:v2/InstalledPackage": installed_package
+"/bigquery:v2/InstalledPackage/name": name
+"/bigquery:v2/InstalledPackage/sourceRepository": source_repository
+"/bigquery:v2/InstalledPackage/version": version
 "/bigquery:v2/IntArray": int_array
 "/bigquery:v2/IntArray/elements": elements
 "/bigquery:v2/IntArray/elements/element": element
@@ -68234,6 +68242,7 @@
 "/bigquery:v2/JobStatistics2/reservationUsage/reservation_usage/name": name
 "/bigquery:v2/JobStatistics2/reservationUsage/reservation_usage/slotMs": slot_ms
 "/bigquery:v2/JobStatistics2/schema": schema
+"/bigquery:v2/JobStatistics2/searchIndexingStats": search_indexing_stats
 "/bigquery:v2/JobStatistics2/searchStatistics": search_statistics
 "/bigquery:v2/JobStatistics2/sparkStatistics": spark_statistics
 "/bigquery:v2/JobStatistics2/statementType": statement_type
@@ -68248,6 +68257,7 @@
 "/bigquery:v2/JobStatistics2/transferredBytes": transferred_bytes
 "/bigquery:v2/JobStatistics2/undeclaredQueryParameters": undeclared_query_parameters
 "/bigquery:v2/JobStatistics2/undeclaredQueryParameters/undeclared_query_parameter": undeclared_query_parameter
+"/bigquery:v2/JobStatistics2/vectorSearchIndexingStats": vector_search_indexing_stats
 "/bigquery:v2/JobStatistics2/vectorSearchStatistics": vector_search_statistics
 "/bigquery:v2/JobStatistics3": job_statistics3
 "/bigquery:v2/JobStatistics3/badRecords": bad_records
@@ -68452,7 +68462,10 @@
 "/bigquery:v2/PruningStats/postCmetaPruningPartitionCount": post_cmeta_pruning_partition_count
 "/bigquery:v2/PruningStats/preCmetaPruningParallelInputCount": pre_cmeta_pruning_parallel_input_count
 "/bigquery:v2/PythonOptions": python_options
+"/bigquery:v2/PythonOptions/buildConnection": build_connection
 "/bigquery:v2/PythonOptions/entryPoint": entry_point
+"/bigquery:v2/PythonOptions/extraPackageRepositories": extra_package_repositories
+"/bigquery:v2/PythonOptions/extraPackageRepositories/extra_package_repository": extra_package_repository
 "/bigquery:v2/PythonOptions/packages": packages
 "/bigquery:v2/PythonOptions/packages/package": package
 "/bigquery:v2/QueryInfo": query_info
@@ -68587,6 +68600,21 @@
 "/bigquery:v2/RemoteModelInfo/remoteModelVersion": remote_model_version
 "/bigquery:v2/RemoteModelInfo/remoteServiceType": remote_service_type
 "/bigquery:v2/RemoteModelInfo/speechRecognizer": speech_recognizer
+"/bigquery:v2/Replica": replica
+"/bigquery:v2/Replica/backfillCompletionTime": backfill_completion_time
+"/bigquery:v2/Replica/creationTime": creation_time
+"/bigquery:v2/Replica/failoverReservationUri": failover_reservation_uri
+"/bigquery:v2/Replica/id": id
+"/bigquery:v2/Replica/location": location
+"/bigquery:v2/Replica/primaryAssignmentCompletionTime": primary_assignment_completion_time
+"/bigquery:v2/Replica/primaryAssignmentTime": primary_assignment_time
+"/bigquery:v2/Replica/replicaOptions": replica_options
+"/bigquery:v2/Replica/replicaState": replica_state
+"/bigquery:v2/ReplicaOptions": replica_options
+"/bigquery:v2/ReplicaOptions/defaultKmsKeyName": default_kms_key_name
+"/bigquery:v2/ResourcePolicyMember": resource_policy_member
+"/bigquery:v2/ResourcePolicyMember/iamPolicyNamePrincipal": iam_policy_name_principal
+"/bigquery:v2/ResourcePolicyMember/iamPolicyUidPrincipal": iam_policy_uid_principal
 "/bigquery:v2/RestrictionConfig": restriction_config
 "/bigquery:v2/RestrictionConfig/type": type
 "/bigquery:v2/Routine": routine
@@ -68619,6 +68647,8 @@
 "/bigquery:v2/RoutineBuildStatus/buildStateUpdateTime": build_state_update_time
 "/bigquery:v2/RoutineBuildStatus/errorResult": error_result
 "/bigquery:v2/RoutineBuildStatus/imageSizeBytes": image_size_bytes
+"/bigquery:v2/RoutineBuildStatus/installedPackages": installed_packages
+"/bigquery:v2/RoutineBuildStatus/installedPackages/installed_package": installed_package
 "/bigquery:v2/RoutineReference": routine_reference
 "/bigquery:v2/RoutineReference/datasetId": dataset_id
 "/bigquery:v2/RoutineReference/projectId": project_id
@@ -68657,6 +68687,9 @@
 "/bigquery:v2/ScriptStatistics/evaluationKind": evaluation_kind
 "/bigquery:v2/ScriptStatistics/stackFrames": stack_frames
 "/bigquery:v2/ScriptStatistics/stackFrames/stack_frame": stack_frame
+"/bigquery:v2/SearchIndexingStats": search_indexing_stats
+"/bigquery:v2/SearchIndexingStats/baseTable": base_table
+"/bigquery:v2/SearchIndexingStats/indexName": index_name
 "/bigquery:v2/SearchStatistics": search_statistics
 "/bigquery:v2/SearchStatistics/indexPruningStats": index_pruning_stats
 "/bigquery:v2/SearchStatistics/indexPruningStats/index_pruning_stat": index_pruning_stat
@@ -68818,6 +68851,7 @@
 "/bigquery:v2/Table/num_total_logical_bytes": num_total_logical_bytes
 "/bigquery:v2/Table/num_total_physical_bytes": num_total_physical_bytes
 "/bigquery:v2/Table/partitionDefinition": partition_definition
+"/bigquery:v2/Table/policyMember": policy_member
 "/bigquery:v2/Table/rangePartitioning": range_partitioning
 "/bigquery:v2/Table/replicas": replicas
 "/bigquery:v2/Table/replicas/replica": replica
@@ -69134,6 +69168,9 @@
 "/bigquery:v2/UserDefinedFunctionResource": user_defined_function_resource
 "/bigquery:v2/UserDefinedFunctionResource/inlineCode": inline_code
 "/bigquery:v2/UserDefinedFunctionResource/resourceUri": resource_uri
+"/bigquery:v2/VectorSearchIndexingStats": vector_search_indexing_stats
+"/bigquery:v2/VectorSearchIndexingStats/baseTable": base_table
+"/bigquery:v2/VectorSearchIndexingStats/indexName": index_name
 "/bigquery:v2/VectorSearchStatistics": vector_search_statistics
 "/bigquery:v2/VectorSearchStatistics/indexUnusedReasons": index_unused_reasons
 "/bigquery:v2/VectorSearchStatistics/indexUnusedReasons/index_unused_reason": index_unused_reason
