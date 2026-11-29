@@ -4895,7 +4895,6 @@ module Google
         attr_accessor :account
       
         # Redirect URI where the user will be sent after accepting Terms of Service.
-        # Must be configured in Cloud Console as a Redirect URI.
         # Corresponds to the JSON property `redirectUri`
         # @return [String]
         attr_accessor :redirect_uri
