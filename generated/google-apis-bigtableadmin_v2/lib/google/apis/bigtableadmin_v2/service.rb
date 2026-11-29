@@ -857,9 +857,10 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Updates a cluster within an instance. Note that UpdateCluster does not support
-        # updating cluster_config.cluster_autoscaling_config. In order to update it, you
-        # must use PartialUpdateCluster.
+        # Updates a cluster within an instance. This method updates only the serve_nodes
+        # for a Cluster, and can only be used on manually scaled clusters. To update
+        # autoscaled clusters or enable autoscaling via cluster_config.
+        # cluster_autoscaling_config, use PartialUpdateCluster.
         # @param [String] name
         #   The unique name of the cluster. Values are of the form `projects/`project`/
         #   instances/`instance`/clusters/a-z*`.
