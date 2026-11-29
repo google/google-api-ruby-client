@@ -305749,6 +305749,7 @@
 "/file:v1beta1/VolumePool": volume_pool
 "/file:v1beta1/VolumePool/activeVolumeCount": active_volume_count
 "/file:v1beta1/VolumePool/activeVolumeIops": active_volume_iops
+"/file:v1beta1/VolumePool/autoFreezeDelay": auto_freeze_delay
 "/file:v1beta1/VolumePool/createTime": create_time
 "/file:v1beta1/VolumePool/defaultVolumeQuotaMib": default_volume_quota_mib
 "/file:v1beta1/VolumePool/description": description
@@ -305883,6 +305884,7 @@
 "/file:v1beta1/file.projects.locations.volumePools.create/parent": parent
 "/file:v1beta1/file.projects.locations.volumePools.create/volumePoolId": volume_pool_id
 "/file:v1beta1/file.projects.locations.volumePools.delete": delete_project_location_volume_pool
+"/file:v1beta1/file.projects.locations.volumePools.delete/force": force
 "/file:v1beta1/file.projects.locations.volumePools.delete/name": name
 "/file:v1beta1/file.projects.locations.volumePools.get": get_project_location_volume_pool
 "/file:v1beta1/file.projects.locations.volumePools.get/name": name
