@@ -446372,6 +446372,11 @@
 "/threatintelligence:v1beta/CustomThreatScenarioConfig/documentQuery": document_query
 "/threatintelligence:v1beta/CustomThreatScenarioConfig/legacyMonitorMetadata": legacy_monitor_metadata
 "/threatintelligence:v1beta/CustomThreatScenarioConfig/scenarioType": scenario_type
+"/threatintelligence:v1beta/CustomerProfileBrand": customer_profile_brand
+"/threatintelligence:v1beta/CustomerProfileBrand/brand": brand
+"/threatintelligence:v1beta/CustomerProfileBrand/citationIds": citation_ids
+"/threatintelligence:v1beta/CustomerProfileBrand/citationIds/citation_id": citation_id
+"/threatintelligence:v1beta/CustomerProfileBrand/id": id
 "/threatintelligence:v1beta/CustomerProfileCitation": customer_profile_citation
 "/threatintelligence:v1beta/CustomerProfileCitation/citationId": citation_id
 "/threatintelligence:v1beta/CustomerProfileCitation/document": document
@@ -446387,6 +446392,8 @@
 "/threatintelligence:v1beta/CustomerProfileCompany/citationIds/citation_id": citation_id
 "/threatintelligence:v1beta/CustomerProfileCompany/company": company
 "/threatintelligence:v1beta/CustomerProfileConfig": customer_profile_config
+"/threatintelligence:v1beta/CustomerProfileConfig/brands": brands
+"/threatintelligence:v1beta/CustomerProfileConfig/brands/brand": brand
 "/threatintelligence:v1beta/CustomerProfileConfig/citations": citations
 "/threatintelligence:v1beta/CustomerProfileConfig/citations/citation": citation
 "/threatintelligence:v1beta/CustomerProfileConfig/contactInfo": contact_info
