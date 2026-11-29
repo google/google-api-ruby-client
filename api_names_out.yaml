@@ -192923,6 +192923,7 @@
 "/dataflow:v1b3/IntegerMean/count": count
 "/dataflow:v1b3/IntegerMean/sum": sum
 "/dataflow:v1b3/Job": job
+"/dataflow:v1b3/Job/autoVmSelectionEnabled": auto_vm_selection_enabled
 "/dataflow:v1b3/Job/clientRequestId": client_request_id
 "/dataflow:v1b3/Job/createTime": create_time
 "/dataflow:v1b3/Job/createdFromSnapshotId": created_from_snapshot_id
@@ -193866,6 +193867,7 @@
 "/dataflow:v1b3/dataflow.projects.jobs.aggregated/createTimeRange.endTime": create_time_range_end_time
 "/dataflow:v1b3/dataflow.projects.jobs.aggregated/createTimeRange.startTime": create_time_range_start_time
 "/dataflow:v1b3/dataflow.projects.jobs.aggregated/filter": filter
+"/dataflow:v1b3/dataflow.projects.jobs.aggregated/filterExpression": filter_expression
 "/dataflow:v1b3/dataflow.projects.jobs.aggregated/location": location
 "/dataflow:v1b3/dataflow.projects.jobs.aggregated/name": name
 "/dataflow:v1b3/dataflow.projects.jobs.aggregated/pageSize": page_size
@@ -193903,6 +193905,7 @@
 "/dataflow:v1b3/dataflow.projects.jobs.list/createTimeRange.endTime": create_time_range_end_time
 "/dataflow:v1b3/dataflow.projects.jobs.list/createTimeRange.startTime": create_time_range_start_time
 "/dataflow:v1b3/dataflow.projects.jobs.list/filter": filter
+"/dataflow:v1b3/dataflow.projects.jobs.list/filterExpression": filter_expression
 "/dataflow:v1b3/dataflow.projects.jobs.list/location": location
 "/dataflow:v1b3/dataflow.projects.jobs.list/name": name
 "/dataflow:v1b3/dataflow.projects.jobs.list/pageSize": page_size
@@ -193988,6 +193991,7 @@
 "/dataflow:v1b3/dataflow.projects.locations.jobs.list/createTimeRange.endTime": create_time_range_end_time
 "/dataflow:v1b3/dataflow.projects.locations.jobs.list/createTimeRange.startTime": create_time_range_start_time
 "/dataflow:v1b3/dataflow.projects.locations.jobs.list/filter": filter
+"/dataflow:v1b3/dataflow.projects.locations.jobs.list/filterExpression": filter_expression
 "/dataflow:v1b3/dataflow.projects.locations.jobs.list/location": location
 "/dataflow:v1b3/dataflow.projects.locations.jobs.list/name": name
 "/dataflow:v1b3/dataflow.projects.locations.jobs.list/pageSize": page_size
