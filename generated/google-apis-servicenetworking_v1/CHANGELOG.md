@@ -1,5 +1,10 @@
 # Release history for google-apis-servicenetworking_v1
 
+### v0.88.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20261028
+* Regenerated using generator version 0.19.3
+
 ### v0.87.0 (2026-08-16)
 
 * Regenerated from discovery document revision 20260727
