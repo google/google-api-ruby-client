@@ -345561,6 +345561,7 @@
 "/looker:v1/ComponentMetrics/retryCount": retry_count
 "/looker:v1/ComponentMetrics/sizeGb": size_gb
 "/looker:v1/ComponentMetrics/startTime": start_time
+"/looker:v1/ComponentMetrics/type": type
 "/looker:v1/ControlledEgressConfig": controlled_egress_config
 "/looker:v1/ControlledEgressConfig/egressFqdns": egress_fqdns
 "/looker:v1/ControlledEgressConfig/egressFqdns/egress_fqdn": egress_fqdn
