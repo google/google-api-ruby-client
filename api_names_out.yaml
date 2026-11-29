@@ -195241,6 +195241,7 @@
 "/dataform:v1beta1/Interval/endTime": end_time
 "/dataform:v1beta1/Interval/startTime": start_time
 "/dataform:v1beta1/InvocationConfig": invocation_config
+"/dataform:v1beta1/InvocationConfig/concurrentActionsLimit": concurrent_actions_limit
 "/dataform:v1beta1/InvocationConfig/endUserAuthConfig": end_user_auth_config
 "/dataform:v1beta1/InvocationConfig/executionMode": execution_mode
 "/dataform:v1beta1/InvocationConfig/fullyRefreshIncrementalTablesEnabled": fully_refresh_incremental_tables_enabled
@@ -195828,6 +195829,9 @@
 "/dataform:v1beta1/dataform.projects.locations.repositories.workspaces.create": create_project_location_repository_workspace
 "/dataform:v1beta1/dataform.projects.locations.repositories.workspaces.create/parent": parent
 "/dataform:v1beta1/dataform.projects.locations.repositories.workspaces.create/workspaceId": workspace_id
+"/dataform:v1beta1/dataform.projects.locations.repositories.workspaces.createLongRunning": create_project_location_repository_workspace_long_running
+"/dataform:v1beta1/dataform.projects.locations.repositories.workspaces.createLongRunning/parent": parent
+"/dataform:v1beta1/dataform.projects.locations.repositories.workspaces.createLongRunning/workspaceId": workspace_id
 "/dataform:v1beta1/dataform.projects.locations.repositories.workspaces.delete": delete_project_location_repository_workspace
 "/dataform:v1beta1/dataform.projects.locations.repositories.workspaces.delete/name": name
 "/dataform:v1beta1/dataform.projects.locations.repositories.workspaces.deleteBranch": delete_workspace_branch
