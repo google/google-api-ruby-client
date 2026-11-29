@@ -77310,6 +77310,9 @@
 "/chat:v1/chat.users.spaces.spaceNotificationSetting.patch/updateMask": update_mask
 "/chat:v1/chat.users.spaces.threads.getThreadReadState": get_user_space_thread_thread_read_state
 "/chat:v1/chat.users.spaces.threads.getThreadReadState/name": name
+"/chat:v1/chat.users.spaces.threads.updateThreadReadState": update_user_space_thread_thread_read_state
+"/chat:v1/chat.users.spaces.threads.updateThreadReadState/name": name
+"/chat:v1/chat.users.spaces.threads.updateThreadReadState/updateMask": update_mask
 "/chat:v1/chat.users.spaces.updateSpaceReadState": update_user_space_space_read_state
 "/chat:v1/chat.users.spaces.updateSpaceReadState/name": name
 "/chat:v1/chat.users.spaces.updateSpaceReadState/updateMask": update_mask
