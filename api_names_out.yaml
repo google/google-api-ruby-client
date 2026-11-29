@@ -302595,6 +302595,7 @@
 "/drive:v3/AppList/selfLink": self_link
 "/drive:v3/Approval": approval
 "/drive:v3/Approval/approvalId": approval_id
+"/drive:v3/Approval/approvedRevisionId": approved_revision_id
 "/drive:v3/Approval/completeTime": complete_time
 "/drive:v3/Approval/createTime": create_time
 "/drive:v3/Approval/dueTime": due_time
