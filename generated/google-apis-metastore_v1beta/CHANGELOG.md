@@ -1,5 +1,9 @@
 # Release history for google-apis-metastore_v1beta
 
+### v0.87.0 (2026-11-29)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.86.0 (2026-09-24)
 
 * Regenerated from discovery document revision 20260916
