@@ -440149,6 +440149,8 @@
 "/storage:v1/BucketStorageLayout/kind": kind
 "/storage:v1/BucketStorageLayout/location": location
 "/storage:v1/BucketStorageLayout/locationType": location_type
+"/storage:v1/BucketStorageLayout/rapidCacheInfo": rapid_cache_info
+"/storage:v1/BucketStorageLayout/rapidCacheInfo/cacheType": cache_type
 "/storage:v1/Buckets": buckets
 "/storage:v1/Buckets/items": items
 "/storage:v1/Buckets/items/item": item
@@ -440334,6 +440336,9 @@
 "/storage:v1/Object/timeFinalized": time_finalized
 "/storage:v1/Object/timeStorageClassUpdated": time_storage_class_updated
 "/storage:v1/Object/updated": updated
+"/storage:v1/Object/zonalAvailabilityInfo": zonal_availability_info
+"/storage:v1/Object/zonalAvailabilityInfo/availableZones": available_zones
+"/storage:v1/Object/zonalAvailabilityInfo/availableZones/available_zone": available_zone
 "/storage:v1/ObjectAccessControl": object_access_control
 "/storage:v1/ObjectAccessControl/bucket": bucket
 "/storage:v1/ObjectAccessControl/domain": domain
