@@ -398733,6 +398733,10 @@
 "/run:v1/Binding/members": members
 "/run:v1/Binding/members/member": member
 "/run:v1/Binding/role": role
+"/run:v1/BuildStatus": build_status
+"/run:v1/BuildStatus/cloudBuildLogUrl": cloud_build_log_url
+"/run:v1/BuildStatus/message": message
+"/run:v1/BuildStatus/status": status
 "/run:v1/CSIVolumeSource": csi_volume_source
 "/run:v1/CSIVolumeSource/driver": driver
 "/run:v1/CSIVolumeSource/readOnly": read_only
@@ -398805,6 +398809,7 @@
 "/run:v1/ContainerPort/name": name
 "/run:v1/ContainerPort/protocol": protocol
 "/run:v1/ContainerStatus": container_status
+"/run:v1/ContainerStatus/buildStatus": build_status
 "/run:v1/ContainerStatus/imageDigest": image_digest
 "/run:v1/ContainerStatus/name": name
 "/run:v1/DomainMapping": domain_mapping
@@ -399508,6 +399513,8 @@
 "/run:v1/RevisionStatus": revision_status
 "/run:v1/RevisionStatus/conditions": conditions
 "/run:v1/RevisionStatus/conditions/condition": condition
+"/run:v1/RevisionStatus/containerStatuses": container_statuses
+"/run:v1/RevisionStatus/containerStatuses/container_status": container_status
 "/run:v1/RevisionStatus/desiredReplicas": desired_replicas
 "/run:v1/RevisionStatus/imageDigest": image_digest
 "/run:v1/RevisionStatus/logUrl": log_url
