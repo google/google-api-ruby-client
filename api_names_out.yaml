@@ -434190,6 +434190,10 @@
 "/spanner:v1/AddSplitPointsRequest/splitPoints": split_points
 "/spanner:v1/AddSplitPointsRequest/splitPoints/split_point": split_point
 "/spanner:v1/AddSplitPointsResponse": add_split_points_response
+"/spanner:v1/AllowedProcessingUnits": allowed_processing_units
+"/spanner:v1/AllowedProcessingUnits/maxProcessingUnits": max_processing_units
+"/spanner:v1/AllowedProcessingUnits/minProcessingUnits": min_processing_units
+"/spanner:v1/AllowedProcessingUnits/processingUnitIncrement": processing_unit_increment
 "/spanner:v1/AsymmetricAutoscalingOption": asymmetric_autoscaling_option
 "/spanner:v1/AsymmetricAutoscalingOption/overrides": overrides
 "/spanner:v1/AsymmetricAutoscalingOption/replicaSelection": replica_selection
@@ -434447,6 +434451,8 @@
 "/spanner:v1/Database/createTime": create_time
 "/spanner:v1/Database/databaseDialect": database_dialect
 "/spanner:v1/Database/defaultLeader": default_leader
+"/spanner:v1/Database/defaultReadLockMode": default_read_lock_mode
+"/spanner:v1/Database/defaultTransactionIsolation": default_transaction_isolation
 "/spanner:v1/Database/earliestVersionTime": earliest_version_time
 "/spanner:v1/Database/enableDropProtection": enable_drop_protection
 "/spanner:v1/Database/encryptionConfig": encryption_config
@@ -434585,6 +434591,8 @@
 "/spanner:v1/Instance/tags/tag": tag
 "/spanner:v1/Instance/updateTime": update_time
 "/spanner:v1/InstanceConfig": instance_config
+"/spanner:v1/InstanceConfig/allowedProcessingUnits": allowed_processing_units
+"/spanner:v1/InstanceConfig/allowedProcessingUnits/allowed_processing_unit": allowed_processing_unit
 "/spanner:v1/InstanceConfig/baseConfig": base_config
 "/spanner:v1/InstanceConfig/configType": config_type
 "/spanner:v1/InstanceConfig/displayName": display_name
