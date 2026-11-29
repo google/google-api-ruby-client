@@ -313740,6 +313740,8 @@
 "/games:v1/BatchRecordEventsRequest/droidGuardBlob": droid_guard_blob
 "/games:v1/BatchRecordEventsRequest/events": events
 "/games:v1/BatchRecordEventsRequest/events/event": event
+"/games:v1/BatchRecordEventsRequest/integrityVerdicts": integrity_verdicts
+"/games:v1/BatchRecordEventsRequest/integrityVerdicts/integrity_verdict": integrity_verdict
 "/games:v1/BatchRecordEventsRequest/packageName": package_name
 "/games:v1/BatchRecordEventsRequest/requestTime": request_time
 "/games:v1/BatchRecordEventsRequest/salt": salt
@@ -313758,6 +313760,10 @@
 "/games:v1/ContentHash": content_hash
 "/games:v1/ContentHash/digest": digest
 "/games:v1/ContentHash/version": version
+"/games:v1/DeveloperIntegrityVerdict": developer_integrity_verdict
+"/games:v1/DeveloperIntegrityVerdict/category": category
+"/games:v1/DeveloperIntegrityVerdict/description": description
+"/games:v1/DeveloperIntegrityVerdict/source": source
 "/games:v1/EndPoint": end_point
 "/games:v1/EndPoint/url": url
 "/games:v1/EventBatchRecordFailure": event_batch_record_failure
