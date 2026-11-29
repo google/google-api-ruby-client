@@ -97243,6 +97243,7 @@
 "/cloudresourcemanager:v3/Project/isManagementProject": is_management_project
 "/cloudresourcemanager:v3/Project/labels": labels
 "/cloudresourcemanager:v3/Project/labels/label": label
+"/cloudresourcemanager:v3/Project/managementType": management_type
 "/cloudresourcemanager:v3/Project/name": name
 "/cloudresourcemanager:v3/Project/parent": parent
 "/cloudresourcemanager:v3/Project/projectId": project_id
