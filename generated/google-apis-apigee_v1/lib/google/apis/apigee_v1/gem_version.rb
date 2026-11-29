@@ -16,13 +16,13 @@ module Google
   module Apis
     module ApigeeV1
       # Version of the google-apis-apigee_v1 gem
-      GEM_VERSION = "0.130.0"
+      GEM_VERSION = "0.131.0"
 
       # Version of the code generator used to generate this client
-      GENERATOR_VERSION = "0.19.0"
+      GENERATOR_VERSION = "0.19.3"
 
       # Revision of the discovery document this client was generated from
-      REVISION = "20260920"
+      REVISION = "20261006"
     end
   end
 end
