@@ -74641,6 +74641,7 @@
 "/ces:v1/ArtifactChunk/gcsUri": gcs_uri
 "/ces:v1/ArtifactChunk/mimeType": mime_type
 "/ces:v1/ArtifactChunk/state": state
+"/ces:v1/ArtifactChunk/targetApp": target_app
 "/ces:v1/AssistantConfirmationRequest": assistant_confirmation_request
 "/ces:v1/AssistantConfirmationRequest/agentName": agent_name
 "/ces:v1/AssistantConfirmationRequest/confirmationId": confirmation_id
@@ -74650,7 +74651,14 @@
 "/ces:v1/AssistantConfirmationRequest/positiveLabel": positive_label
 "/ces:v1/AssistantConfirmationRequest/questions": questions
 "/ces:v1/AssistantConfirmationRequest/questions/question": question
+"/ces:v1/AssistantConfirmationRequest/targets": targets
+"/ces:v1/AssistantConfirmationRequest/targets/target": target
 "/ces:v1/AssistantConfirmationRequest/tool": tool
+"/ces:v1/AssistantConfirmationRequestTarget": assistant_confirmation_request_target
+"/ces:v1/AssistantConfirmationRequestTarget/action": action
+"/ces:v1/AssistantConfirmationRequestTarget/displayName": display_name
+"/ces:v1/AssistantConfirmationRequestTarget/resource": resource
+"/ces:v1/AssistantConfirmationRequestTarget/targetApp": target_app
 "/ces:v1/AssistantConfirmationResponse": assistant_confirmation_response
 "/ces:v1/AssistantConfirmationResponse/answerText": answer_text
 "/ces:v1/AssistantConfirmationResponse/confirmationId": confirmation_id
@@ -75840,6 +75848,7 @@
 "/ces:v1/ToolCall/displayName": display_name
 "/ces:v1/ToolCall/id": id
 "/ces:v1/ToolCall/parentToolCallId": parent_tool_call_id
+"/ces:v1/ToolCall/targetApp": target_app
 "/ces:v1/ToolCall/tool": tool
 "/ces:v1/ToolCall/toolsetTool": toolset_tool
 "/ces:v1/ToolCalls": tool_calls
@@ -75855,6 +75864,7 @@
 "/ces:v1/ToolResponse/parentToolCallId": parent_tool_call_id
 "/ces:v1/ToolResponse/response": response
 "/ces:v1/ToolResponse/response/response": response
+"/ces:v1/ToolResponse/targetApp": target_app
 "/ces:v1/ToolResponse/tool": tool
 "/ces:v1/ToolResponse/toolsetTool": toolset_tool
 "/ces:v1/ToolResponses": tool_responses
@@ -75903,6 +75913,8 @@
 "/ces:v1/TurnCompletedEvent": turn_completed_event
 "/ces:v1/TurnCompletedEvent/finalSequenceNumber": final_sequence_number
 "/ces:v1/TurnCompletedEvent/reason": reason
+"/ces:v1/TurnCompletedEvent/touchedApps": touched_apps
+"/ces:v1/TurnCompletedEvent/touchedApps/touched_app": touched_app
 "/ces:v1/TurnCompletedEvent/turnId": turn_id
 "/ces:v1/TurnHandoffEvent": turn_handoff_event
 "/ces:v1/TurnHandoffEvent/reason": reason
