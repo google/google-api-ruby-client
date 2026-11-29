@@ -468121,6 +468121,8 @@
 "/webcontentpublisher:v1/AnswerChoiceTemplate/id": id
 "/webcontentpublisher:v1/CheckFreeAccessResponse": check_free_access_response
 "/webcontentpublisher:v1/CheckFreeAccessResponse/isAllowed": is_allowed
+"/webcontentpublisher:v1/CheckProgramAccessResponse": check_program_access_response
+"/webcontentpublisher:v1/CheckProgramAccessResponse/status": status
 "/webcontentpublisher:v1/ContentPolicyStatus": content_policy_status
 "/webcontentpublisher:v1/ContentPolicyStatus/policyInfoUrl": policy_info_url
 "/webcontentpublisher:v1/ContentPolicyStatus/state": state
@@ -468254,6 +468256,11 @@
 "/webcontentpublisher:v1/webcontentpublisher.publications.checkFreeAccess/httpReferrer": http_referrer
 "/webcontentpublisher:v1/webcontentpublisher.publications.checkFreeAccess/name": name
 "/webcontentpublisher:v1/webcontentpublisher.publications.checkFreeAccess/uri": uri
+"/webcontentpublisher:v1/webcontentpublisher.publications.checkProgramAccess": check_publication_program_access
+"/webcontentpublisher:v1/webcontentpublisher.publications.checkProgramAccess/canonicalUrl": canonical_url
+"/webcontentpublisher:v1/webcontentpublisher.publications.checkProgramAccess/name": name
+"/webcontentpublisher:v1/webcontentpublisher.publications.checkProgramAccess/productId": product_id
+"/webcontentpublisher:v1/webcontentpublisher.publications.checkProgramAccess/swgUserToken": swg_user_token
 "/webcontentpublisher:v1/webcontentpublisher.users.generatePlatformSiteTokens": generate_user_platform_site_tokens
 "/webcontentpublisher:v1/webcontentpublisher.users.generatePlatformSiteTokens/name": name
 "/webfonts:v1/Axis": axis
