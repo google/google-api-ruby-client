@@ -438323,6 +438323,14 @@
 "/sqladmin:v1/WorkloadCapturesListResponse/kind": kind
 "/sqladmin:v1/WorkloadCapturesListResponse/workloadCaptures": workload_captures
 "/sqladmin:v1/WorkloadCapturesListResponse/workloadCaptures/workload_capture": workload_capture
+"/sqladmin:v1/WorkloadCapturesStartReplayRequest": workload_captures_start_replay_request
+"/sqladmin:v1/WorkloadCapturesStartReplayRequest/startWorkloadReplayContext": start_workload_replay_context
+"/sqladmin:v1/WorkloadCapturesStartRequest": workload_captures_start_request
+"/sqladmin:v1/WorkloadCapturesStartRequest/startWorkloadCaptureContext": start_workload_capture_context
+"/sqladmin:v1/WorkloadCapturesStopReplayRequest": workload_captures_stop_replay_request
+"/sqladmin:v1/WorkloadCapturesStopReplayRequest/stopWorkloadReplayContext": stop_workload_replay_context
+"/sqladmin:v1/WorkloadCapturesStopRequest": workload_captures_stop_request
+"/sqladmin:v1/WorkloadCapturesStopRequest/stopWorkloadCaptureContext": stop_workload_capture_context
 "/sqladmin:v1/fields": fields
 "/sqladmin:v1/key": key
 "/sqladmin:v1/quotaUser": quota_user
