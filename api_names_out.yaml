@@ -200606,6 +200606,16 @@
 "/dataplex:v1/GoogleCloudDataplexV1BatchChangeMetadataResponse": google_cloud_dataplex_v1_batch_change_metadata_response
 "/dataplex:v1/GoogleCloudDataplexV1BatchChangeMetadataResponse/failedRequests": failed_requests
 "/dataplex:v1/GoogleCloudDataplexV1BatchChangeMetadataResponse/failedRequests/failed_request": failed_request
+"/dataplex:v1/GoogleCloudDataplexV1BatchOperationMetadata": google_cloud_dataplex_v1_batch_operation_metadata
+"/dataplex:v1/GoogleCloudDataplexV1BatchOperationMetadata/apiVersion": api_version
+"/dataplex:v1/GoogleCloudDataplexV1BatchOperationMetadata/createTime": create_time
+"/dataplex:v1/GoogleCloudDataplexV1BatchOperationMetadata/endTime": end_time
+"/dataplex:v1/GoogleCloudDataplexV1BatchOperationMetadata/failedRequests": failed_requests
+"/dataplex:v1/GoogleCloudDataplexV1BatchOperationMetadata/failedRequests/failed_request": failed_request
+"/dataplex:v1/GoogleCloudDataplexV1BatchOperationMetadata/requestedCancellation": requested_cancellation
+"/dataplex:v1/GoogleCloudDataplexV1BatchOperationMetadata/statusMessage": status_message
+"/dataplex:v1/GoogleCloudDataplexV1BatchOperationMetadata/target": target
+"/dataplex:v1/GoogleCloudDataplexV1BatchOperationMetadata/verb": verb
 "/dataplex:v1/GoogleCloudDataplexV1BusinessGlossaryEvent": google_cloud_dataplex_v1_business_glossary_event
 "/dataplex:v1/GoogleCloudDataplexV1BusinessGlossaryEvent/eventType": event_type
 "/dataplex:v1/GoogleCloudDataplexV1BusinessGlossaryEvent/message": message
