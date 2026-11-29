@@ -246325,6 +246325,7 @@
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1InputAudioConfig/phraseHints/phrase_hint": phrase_hint
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1InputAudioConfig/phraseSets": phrase_sets
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1InputAudioConfig/phraseSets/phrase_set": phrase_set
+"/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1InputAudioConfig/profanityFilter": profanity_filter
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1InputAudioConfig/sampleRateHertz": sample_rate_hertz
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1InputAudioConfig/singleUtterance": single_utterance
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1InputAudioConfig/speechContexts": speech_contexts
@@ -247104,6 +247105,7 @@
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1SpeechToTextConfig/model": model
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1SpeechToTextConfig/phraseSets": phrase_sets
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1SpeechToTextConfig/phraseSets/phrase_set": phrase_set
+"/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1SpeechToTextConfig/profanityFilter": profanity_filter
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1SpeechToTextConfig/sampleRateHertz": sample_rate_hertz
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1SpeechToTextConfig/speechModelVariant": speech_model_variant
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1SpeechToTextConfig/useGeminiAsr": use_gemini_asr
