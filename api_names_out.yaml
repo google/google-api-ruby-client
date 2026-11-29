@@ -73876,6 +73876,13 @@
 "/calendar:v3/Calendar/location": location
 "/calendar:v3/Calendar/summary": summary
 "/calendar:v3/Calendar/timeZone": time_zone
+"/calendar:v3/Calendar/workingHours": working_hours
+"/calendar:v3/Calendar/workingHours/availableTimes": available_times
+"/calendar:v3/Calendar/workingHours/availableTimes/available_time": available_time
+"/calendar:v3/Calendar/workingHours/availableTimes/available_time/dayOfWeek": day_of_week
+"/calendar:v3/Calendar/workingHours/availableTimes/available_time/periodEnd": period_end
+"/calendar:v3/Calendar/workingHours/availableTimes/available_time/periodStart": period_start
+"/calendar:v3/Calendar/workingHours/workingHoursEnabled": working_hours_enabled
 "/calendar:v3/CalendarList": calendar_list
 "/calendar:v3/CalendarList/etag": etag
 "/calendar:v3/CalendarList/items": items
