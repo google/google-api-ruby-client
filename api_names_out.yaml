@@ -36480,6 +36480,8 @@
 "/alloydb:v1alpha/ConnectionPoolConfig/serverIdleTimeout": server_idle_timeout
 "/alloydb:v1alpha/ConnectionPoolConfig/statsUsers": stats_users
 "/alloydb:v1alpha/ConnectionPoolConfig/statsUsers/stats_user": stats_user
+"/alloydb:v1alpha/ConnectionsCount": connections_count
+"/alloydb:v1alpha/ConnectionsCount/targetCount": target_count
 "/alloydb:v1alpha/ContinuousBackupConfig": continuous_backup_config
 "/alloydb:v1alpha/ContinuousBackupConfig/enabled": enabled
 "/alloydb:v1alpha/ContinuousBackupConfig/encryptionConfig": encryption_config
@@ -36775,6 +36777,7 @@
 "/alloydb:v1alpha/OperationMetadata/upgradeClusterStatus": upgrade_cluster_status
 "/alloydb:v1alpha/OperationMetadata/verb": verb
 "/alloydb:v1alpha/Policy": policy
+"/alloydb:v1alpha/Policy/connectionsCount": connections_count
 "/alloydb:v1alpha/Policy/coolDownPeriodSec": cool_down_period_sec
 "/alloydb:v1alpha/Policy/cpuUtilization": cpu_utilization
 "/alloydb:v1alpha/Policy/enabled": enabled
