@@ -281114,10 +281114,12 @@
 "/displayvideo:v3/CarrierAndIspTargetingOptionDetails/type": type
 "/displayvideo:v3/CategoryAssignedTargetingOptionDetails": category_assigned_targeting_option_details
 "/displayvideo:v3/CategoryAssignedTargetingOptionDetails/displayName": display_name
+"/displayvideo:v3/CategoryAssignedTargetingOptionDetails/exclusionStatus": exclusion_status
 "/displayvideo:v3/CategoryAssignedTargetingOptionDetails/negative": negative
 "/displayvideo:v3/CategoryAssignedTargetingOptionDetails/targetingOptionId": targeting_option_id
 "/displayvideo:v3/CategoryTargetingOptionDetails": category_targeting_option_details
 "/displayvideo:v3/CategoryTargetingOptionDetails/displayName": display_name
+"/displayvideo:v3/CategoryTargetingOptionDetails/exclusionStatus": exclusion_status
 "/displayvideo:v3/Channel": channel
 "/displayvideo:v3/Channel/advertiserId": advertiser_id
 "/displayvideo:v3/Channel/channelId": channel_id
