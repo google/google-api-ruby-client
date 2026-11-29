@@ -44694,6 +44694,7 @@
 "/androidmanagement:v1/DeviceRadioState/airplaneModeState": airplane_mode_state
 "/androidmanagement:v1/DeviceRadioState/cellularTwoGState": cellular_two_g_state
 "/androidmanagement:v1/DeviceRadioState/minimumWifiSecurityLevel": minimum_wifi_security_level
+"/androidmanagement:v1/DeviceRadioState/nfc": nfc
 "/androidmanagement:v1/DeviceRadioState/ultraWidebandState": ultra_wideband_state
 "/androidmanagement:v1/DeviceRadioState/userInitiatedAddEsimSettings": user_initiated_add_esim_settings
 "/androidmanagement:v1/DeviceRadioState/wifiState": wifi_state
@@ -44705,6 +44706,10 @@
 "/androidmanagement:v1/DeviceSettings/isEncrypted": is_encrypted
 "/androidmanagement:v1/DeviceSettings/unknownSourcesEnabled": unknown_sources_enabled
 "/androidmanagement:v1/DeviceSettings/verifyAppsEnabled": verify_apps_enabled
+"/androidmanagement:v1/DeviceWidePolicies": device_wide_policies
+"/androidmanagement:v1/DeviceWidePolicies/deviceRadioState": device_radio_state
+"/androidmanagement:v1/DeviceWideRadioState": device_wide_radio_state
+"/androidmanagement:v1/DeviceWideRadioState/nfc": nfc
 "/androidmanagement:v1/Display": display_prop
 "/androidmanagement:v1/Display/density": density
 "/androidmanagement:v1/Display/displayId": display_id
@@ -45102,6 +45107,7 @@
 "/androidmanagement:v1/Policy/deviceConnectivityManagement": device_connectivity_management
 "/androidmanagement:v1/Policy/deviceOwnerLockScreenInfo": device_owner_lock_screen_info
 "/androidmanagement:v1/Policy/deviceRadioState": device_radio_state
+"/androidmanagement:v1/Policy/deviceWidePolicies": device_wide_policies
 "/androidmanagement:v1/Policy/displaySettings": display_settings
 "/androidmanagement:v1/Policy/encryptionPolicy": encryption_policy
 "/androidmanagement:v1/Policy/ensureVerifyAppsEnabled": ensure_verify_apps_enabled
