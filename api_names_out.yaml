@@ -7656,6 +7656,11 @@
 "/agentregistry:v1/Skill/type": type
 "/agentregistry:v1/Skill/uid": uid
 "/agentregistry:v1/Skill/updateTime": update_time
+"/agentregistry:v1/SkillEncryptionSpec": skill_encryption_spec
+"/agentregistry:v1/SkillEncryptionSpec/createTime": create_time
+"/agentregistry:v1/SkillEncryptionSpec/cryptoKeyName": crypto_key_name
+"/agentregistry:v1/SkillEncryptionSpec/name": name
+"/agentregistry:v1/SkillEncryptionSpec/updateTime": update_time
 "/agentregistry:v1/SkillRevision": skill_revision
 "/agentregistry:v1/SkillRevision/archiveUploadSource": archive_upload_source
 "/agentregistry:v1/SkillRevision/createTime": create_time
@@ -7678,6 +7683,8 @@
 "/agentregistry:v1/Target": target
 "/agentregistry:v1/Target/identifier": identifier
 "/agentregistry:v1/Tool": tool
+"/agentregistry:v1/Tool/_meta": _meta
+"/agentregistry:v1/Tool/_meta/_metum": _metum
 "/agentregistry:v1/Tool/annotations": annotations
 "/agentregistry:v1/Tool/description": description
 "/agentregistry:v1/Tool/name": name
@@ -7766,6 +7773,8 @@
 "/agentregistry:v1/agentregistry.projects.locations.findings.list/parent": parent
 "/agentregistry:v1/agentregistry.projects.locations.get": get_project_location
 "/agentregistry:v1/agentregistry.projects.locations.get/name": name
+"/agentregistry:v1/agentregistry.projects.locations.getSkillEncryptionSpec": get_project_location_skill_encryption_spec
+"/agentregistry:v1/agentregistry.projects.locations.getSkillEncryptionSpec/name": name
 "/agentregistry:v1/agentregistry.projects.locations.list": list_project_locations
 "/agentregistry:v1/agentregistry.projects.locations.list/extraLocationTypes": extra_location_types
 "/agentregistry:v1/agentregistry.projects.locations.list/filter": filter
@@ -7865,6 +7874,9 @@
 "/agentregistry:v1/agentregistry.projects.locations.skills.setIamPolicy/resource": resource
 "/agentregistry:v1/agentregistry.projects.locations.skills.testIamPermissions": test_project_location_skill_iam_permissions
 "/agentregistry:v1/agentregistry.projects.locations.skills.testIamPermissions/resource": resource
+"/agentregistry:v1/agentregistry.projects.locations.updateSkillEncryptionSpec": update_project_location_skill_encryption_spec
+"/agentregistry:v1/agentregistry.projects.locations.updateSkillEncryptionSpec/name": name
+"/agentregistry:v1/agentregistry.projects.locations.updateSkillEncryptionSpec/updateMask": update_mask
 "/agentregistry:v1/fields": fields
 "/agentregistry:v1/key": key
 "/agentregistry:v1/quotaUser": quota_user
