@@ -936,8 +936,8 @@ module Google
         # Updates a member. For more information, see [Manage meeting space members](
         # https://developers.google.com/workspace/meet/api/guides/meeting-space-members).
         # @param [String] name
-        #   Identifier. Resource name of the member. Format: spaces/`space`/members/`
-        #   member`
+        #   Identifier. Resource name of the member. Format: `spaces/`space`/members/`
+        #   member``
         # @param [Google::Apis::MeetV2::Member] member_object
         # @param [String] update_mask
         #   Optional. Field mask used to specify the fields to be updated in the member.
