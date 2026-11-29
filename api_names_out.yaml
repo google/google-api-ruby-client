@@ -360448,6 +360448,7 @@
 "/mybusinessplaceactions:v1/OrderOnlineMetadata/fulfillmentOption/fulfillment_option": fulfillment_option
 "/mybusinessplaceactions:v1/PlaceActionLink": place_action_link
 "/mybusinessplaceactions:v1/PlaceActionLink/createTime": create_time
+"/mybusinessplaceactions:v1/PlaceActionLink/isDisabled": is_disabled
 "/mybusinessplaceactions:v1/PlaceActionLink/isEditable": is_editable
 "/mybusinessplaceactions:v1/PlaceActionLink/isPreferred": is_preferred
 "/mybusinessplaceactions:v1/PlaceActionLink/name": name
