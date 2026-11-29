@@ -330710,6 +330710,10 @@
 "/hypercomputecluster:v1/OperationStep/updatePartition": update_partition
 "/hypercomputecluster:v1/Orchestrator": orchestrator
 "/hypercomputecluster:v1/Orchestrator/slurm": slurm
+"/hypercomputecluster:v1/ServiceAccount": service_account
+"/hypercomputecluster:v1/ServiceAccount/email": email
+"/hypercomputecluster:v1/ServiceAccount/scopes": scopes
+"/hypercomputecluster:v1/ServiceAccount/scopes/scope": scope
 "/hypercomputecluster:v1/SlurmLoginNodes": slurm_login_nodes
 "/hypercomputecluster:v1/SlurmLoginNodes/bootDisk": boot_disk
 "/hypercomputecluster:v1/SlurmLoginNodes/count": count
@@ -330720,6 +330724,7 @@
 "/hypercomputecluster:v1/SlurmLoginNodes/labels": labels
 "/hypercomputecluster:v1/SlurmLoginNodes/labels/label": label
 "/hypercomputecluster:v1/SlurmLoginNodes/machineType": machine_type
+"/hypercomputecluster:v1/SlurmLoginNodes/serviceAccount": service_account
 "/hypercomputecluster:v1/SlurmLoginNodes/startupScript": startup_script
 "/hypercomputecluster:v1/SlurmLoginNodes/storageConfigs": storage_configs
 "/hypercomputecluster:v1/SlurmLoginNodes/storageConfigs/storage_config": storage_config
@@ -330729,6 +330734,7 @@
 "/hypercomputecluster:v1/SlurmNodeSet/computeInstance": compute_instance
 "/hypercomputecluster:v1/SlurmNodeSet/id": id
 "/hypercomputecluster:v1/SlurmNodeSet/maxDynamicNodeCount": max_dynamic_node_count
+"/hypercomputecluster:v1/SlurmNodeSet/serviceAccount": service_account
 "/hypercomputecluster:v1/SlurmNodeSet/staticNodeCount": static_node_count
 "/hypercomputecluster:v1/SlurmNodeSet/storageConfigs": storage_configs
 "/hypercomputecluster:v1/SlurmNodeSet/storageConfigs/storage_config": storage_config
