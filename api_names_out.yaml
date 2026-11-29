@@ -420839,6 +420839,11 @@
 "/securitycenter:v1beta1/GoogleCloudSecuritycenterV2Role/kind": kind
 "/securitycenter:v1beta1/GoogleCloudSecuritycenterV2Role/name": name
 "/securitycenter:v1beta1/GoogleCloudSecuritycenterV2Role/ns": ns
+"/securitycenter:v1beta1/GoogleCloudSecuritycenterV2RuntimeInfo": google_cloud_securitycenter_v2_runtime_info
+"/securitycenter:v1beta1/GoogleCloudSecuritycenterV2RuntimeInfo/evidence": evidence
+"/securitycenter:v1beta1/GoogleCloudSecuritycenterV2RuntimeInfo/firstObservedTime": first_observed_time
+"/securitycenter:v1beta1/GoogleCloudSecuritycenterV2RuntimeInfo/impact": impact
+"/securitycenter:v1beta1/GoogleCloudSecuritycenterV2RuntimeInfo/lastObservedTime": last_observed_time
 "/securitycenter:v1beta1/GoogleCloudSecuritycenterV2Secret": google_cloud_securitycenter_v2_secret
 "/securitycenter:v1beta1/GoogleCloudSecuritycenterV2Secret/environmentVariable": environment_variable
 "/securitycenter:v1beta1/GoogleCloudSecuritycenterV2Secret/filePath": file_path
@@ -420913,6 +420918,7 @@
 "/securitycenter:v1beta1/GoogleCloudSecuritycenterV2Vulnerability/offendingPackage": offending_package
 "/securitycenter:v1beta1/GoogleCloudSecuritycenterV2Vulnerability/providerRiskScore": provider_risk_score
 "/securitycenter:v1beta1/GoogleCloudSecuritycenterV2Vulnerability/reachable": reachable
+"/securitycenter:v1beta1/GoogleCloudSecuritycenterV2Vulnerability/runtimeInfo": runtime_info
 "/securitycenter:v1beta1/GoogleCloudSecuritycenterV2Vulnerability/securityBulletin": security_bulletin
 "/securitycenter:v1beta1/GoogleCloudSecuritycenterV2YaraRuleSignature": google_cloud_securitycenter_v2_yara_rule_signature
 "/securitycenter:v1beta1/GoogleCloudSecuritycenterV2YaraRuleSignature/yaraRule": yara_rule
@@ -421176,6 +421182,11 @@
 "/securitycenter:v1beta1/Role/name": name
 "/securitycenter:v1beta1/Role/ns": ns
 "/securitycenter:v1beta1/RunAssetDiscoveryRequest": run_asset_discovery_request
+"/securitycenter:v1beta1/RuntimeInfo": runtime_info
+"/securitycenter:v1beta1/RuntimeInfo/evidence": evidence
+"/securitycenter:v1beta1/RuntimeInfo/firstObservedTime": first_observed_time
+"/securitycenter:v1beta1/RuntimeInfo/impact": impact
+"/securitycenter:v1beta1/RuntimeInfo/lastObservedTime": last_observed_time
 "/securitycenter:v1beta1/Secret": secret
 "/securitycenter:v1beta1/Secret/environmentVariable": environment_variable
 "/securitycenter:v1beta1/Secret/filePath": file_path
@@ -421276,6 +421287,7 @@
 "/securitycenter:v1beta1/Vulnerability/offendingPackage": offending_package
 "/securitycenter:v1beta1/Vulnerability/providerRiskScore": provider_risk_score
 "/securitycenter:v1beta1/Vulnerability/reachable": reachable
+"/securitycenter:v1beta1/Vulnerability/runtimeInfo": runtime_info
 "/securitycenter:v1beta1/Vulnerability/securityBulletin": security_bulletin
 "/securitycenter:v1beta1/VulnerabilityCountBySeverity": vulnerability_count_by_severity
 "/securitycenter:v1beta1/VulnerabilityCountBySeverity/severityToFindingCount": severity_to_finding_count
