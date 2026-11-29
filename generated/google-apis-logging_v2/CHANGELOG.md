@@ -1,5 +1,9 @@
 # Release history for google-apis-logging_v2
 
+### v0.99.0 (2026-11-29)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.98.0 (2026-09-20)
 
 * Regenerated from discovery document revision 20260911
