@@ -2503,6 +2503,33 @@ module Google
         end
       end
       
+      # Cloud Storage source details for seeding.
+      class GcsSource
+        include Google::Apis::Core::Hashable
+      
+        # Required. The Cloud Storage bucket containing the schema report files.
+        # Corresponds to the JSON property `bucket`
+        # @return [String]
+        attr_accessor :bucket
+      
+        # Required. The prefix for the report paths in the bucket. Different seed
+        # versions (report versions) might reside in the same bucket, the prefix allows
+        # to identify the correct seed version.
+        # Corresponds to the JSON property `prefix`
+        # @return [String]
+        attr_accessor :prefix
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @bucket = args[:bucket] if args.key?(:bucket)
+          @prefix = args[:prefix] if args.key?(:prefix)
+        end
+      end
+      
       # Request message for 'GenerateSshScript' request.
       class GenerateSshScriptRequest
         include Google::Apis::Core::Hashable
@@ -5723,6 +5750,11 @@ module Google
         # @return [String]
         attr_accessor :destination_connection_profile
       
+        # Cloud Storage source details for seeding.
+        # Corresponds to the JSON property `gcsSource`
+        # @return [Google::Apis::DatamigrationV1::GcsSource]
+        attr_accessor :gcs_source
+      
         # Optional. Fully qualified (Uri) name of the source connection profile.
         # Corresponds to the JSON property `sourceConnectionProfile`
         # @return [String]
@@ -5736,6 +5768,7 @@ module Google
         def update!(**args)
           @auto_commit = args[:auto_commit] if args.key?(:auto_commit)
           @destination_connection_profile = args[:destination_connection_profile] if args.key?(:destination_connection_profile)
+          @gcs_source = args[:gcs_source] if args.key?(:gcs_source)
           @source_connection_profile = args[:source_connection_profile] if args.key?(:source_connection_profile)
         end
       end
@@ -6238,7 +6271,13 @@ module Google
       class SourceObjectsConfig
         include Google::Apis::Core::Hashable
       
-        # Optional. The list of the objects to be migrated.
+        # Optional. The list of the objects to be excluded from the migration. Exclusion
+        # takes precedence over inclusion in `object_configs`.
+        # Corresponds to the JSON property `excludedObjectConfigs`
+        # @return [Array<Google::Apis::DatamigrationV1::SourceObjectConfig>]
+        attr_accessor :excluded_object_configs
+      
+        # Optional. The list of the objects to be included in the migration.
         # Corresponds to the JSON property `objectConfigs`
         # @return [Array<Google::Apis::DatamigrationV1::SourceObjectConfig>]
         attr_accessor :object_configs
@@ -6254,6 +6293,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @excluded_object_configs = args[:excluded_object_configs] if args.key?(:excluded_object_configs)
           @object_configs = args[:object_configs] if args.key?(:object_configs)
           @objects_selection_type = args[:objects_selection_type] if args.key?(:objects_selection_type)
         end

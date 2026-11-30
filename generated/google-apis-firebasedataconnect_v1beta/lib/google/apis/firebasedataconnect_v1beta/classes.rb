@@ -1543,7 +1543,10 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :annotations
       
-        # Output only. The list of connectors in this service.
+        # Output only. The list of connectors in this service. Connectors returned in
+        # this collection are a summary view. Authoritative lifecycle metadata and
+        # entity tags are omitted from embedded representations. Call `GetConnector` to
+        # retrieve the complete resource.
         # Corresponds to the JSON property `connectors`
         # @return [Array<Google::Apis::FirebasedataconnectV1beta::Connector>]
         attr_accessor :connectors
@@ -1592,7 +1595,10 @@ module Google
         attr_accessor :reconciling
         alias_method :reconciling?, :reconciling
       
-        # Optional. The list of schemas in this service.
+        # Optional. The list of schemas in this service. Schemas returned in this
+        # collection are a summary view. Authoritative lifecycle metadata and entity
+        # tags are omitted from embedded representations. Call `GetSchema` to retrieve
+        # the complete resource.
         # Corresponds to the JSON property `schemas`
         # @return [Array<Google::Apis::FirebasedataconnectV1beta::Schema>]
         attr_accessor :schemas
