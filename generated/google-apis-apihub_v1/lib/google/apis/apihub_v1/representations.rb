@@ -382,6 +382,30 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudApihubV1GenerateSpecRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudApihubV1GenerateSpecResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudApihubV1GeneratedSpecApi
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudApihubV1GeneratedSpecApiSource
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudApihubV1GoogleServiceAccountConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -515,6 +539,12 @@ module Google
       end
       
       class GoogleCloudApihubV1ListExternalApisResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudApihubV1ListGeneratedSpecApisResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -911,6 +941,12 @@ module Google
       end
       
       class GoogleRpcStatus
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleTypeInterval
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1634,6 +1670,49 @@ module Google
         end
       end
       
+      class GoogleCloudApihubV1GenerateSpecRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :observation_window, as: 'observationWindow', class: Google::Apis::ApihubV1::GoogleTypeInterval, decorator: Google::Apis::ApihubV1::GoogleTypeInterval::Representation
+      
+        end
+      end
+      
+      class GoogleCloudApihubV1GenerateSpecResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :generated_spec, as: 'generatedSpec', class: Google::Apis::ApihubV1::GoogleCloudApihubV1SpecContents, decorator: Google::Apis::ApihubV1::GoogleCloudApihubV1SpecContents::Representation
+      
+        end
+      end
+      
+      class GoogleCloudApihubV1GeneratedSpecApi
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :api, as: 'api'
+          property :create_time, as: 'createTime'
+          property :deployment, as: 'deployment'
+          property :display_name, as: 'displayName'
+          property :last_spec_generated_time, as: 'lastSpecGeneratedTime'
+          property :name, as: 'name'
+          property :source, as: 'source', class: Google::Apis::ApihubV1::GoogleCloudApihubV1GeneratedSpecApiSource, decorator: Google::Apis::ApihubV1::GoogleCloudApihubV1GeneratedSpecApiSource::Representation
+      
+          property :spec, as: 'spec'
+          property :state, as: 'state'
+          property :update_time, as: 'updateTime'
+          property :version, as: 'version'
+        end
+      end
+      
+      class GoogleCloudApihubV1GeneratedSpecApiSource
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :source_display_name, as: 'sourceDisplayName'
+          property :type, as: 'type'
+          property :type_display_name, as: 'typeDisplayName'
+        end
+      end
+      
       class GoogleCloudApihubV1GoogleServiceAccountConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1845,6 +1924,15 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :external_apis, as: 'externalApis', class: Google::Apis::ApihubV1::GoogleCloudApihubV1ExternalApi, decorator: Google::Apis::ApihubV1::GoogleCloudApihubV1ExternalApi::Representation
+      
+          property :next_page_token, as: 'nextPageToken'
+        end
+      end
+      
+      class GoogleCloudApihubV1ListGeneratedSpecApisResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :generated_spec_apis, as: 'generatedSpecApis', class: Google::Apis::ApihubV1::GoogleCloudApihubV1GeneratedSpecApi, decorator: Google::Apis::ApihubV1::GoogleCloudApihubV1GeneratedSpecApi::Representation
       
           property :next_page_token, as: 'nextPageToken'
         end
@@ -2530,6 +2618,14 @@ module Google
           property :code, as: 'code'
           collection :details, as: 'details'
           property :message, as: 'message'
+        end
+      end
+      
+      class GoogleTypeInterval
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :end_time, as: 'endTime'
+          property :start_time, as: 'startTime'
         end
       end
     end
