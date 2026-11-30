@@ -745,15 +745,15 @@ module Google
         # @param [String] cdn_edge_extension_id
         #   Required. User-provided ID of the `CdnEdgeExtension` resource to be created.
         # @param [String] request_id
-        #   Optional. An optional request ID to identify requests. Specify a unique
-        #   request ID so that if you must retry your request, the server can ignore the
-        #   request if it has already been completed. The server guarantees that for 60
-        #   minutes since the first request. For example, consider a situation where you
+        #   Optional. An ID to identify requests. Specify a unique request ID so that if
+        #   you must retry your request, the server can ignore the request if it has
+        #   already been completed. The server guarantees this behavior for at least 60
+        #   minutes after the first request. For example, consider a situation where you
         #   make an initial request and the request times out. If you make the request
-        #   again with the same request ID, the server ignores the second request This
+        #   again with the same request ID, the server ignores the second request. This
         #   prevents clients from accidentally creating duplicate commitments. The request
-        #   ID must be a valid UUID with the exception that zero UUID is not supported (
-        #   00000000-0000-0000-0000-000000000000).
+        #   ID must be a valid UUID with the exception that the zero UUID isn't supported (
+        #   `00000000-0000-0000-0000-000000000000`).
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -791,15 +791,15 @@ module Google
         #   the format `projects/`project`/locations/`location`/cdnEdgeExtensions/`
         #   cdn_edge_extension``.
         # @param [String] request_id
-        #   Optional. An optional request ID to identify requests. Specify a unique
-        #   request ID so that if you must retry your request, the server can ignore the
-        #   request if it has already been completed. The server guarantees that for 60
+        #   Optional. An ID to identify requests. Specify a unique request ID so that if
+        #   you must retry your request, the server can ignore the request if it has
+        #   already been completed. The server guarantees this behavior for at least 60
         #   minutes after the first request. For example, consider a situation where you
         #   make an initial request and the request times out. If you make the request
-        #   again with the same request ID, the server ignores the second request This
+        #   again with the same request ID, the server ignores the second request. This
         #   prevents clients from accidentally creating duplicate commitments. The request
-        #   ID must be a valid UUID with the exception that zero UUID is not supported (
-        #   00000000-0000-0000-0000-000000000000).
+        #   ID must be a valid UUID with the exception that the zero UUID isn't supported (
+        #   `00000000-0000-0000-0000-000000000000`).
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -830,9 +830,9 @@ module Google
         
         # Gets details of the specified `CdnEdgeExtension` resource.
         # @param [String] name
-        #   Required. A name of the `CdnEdgeExtension` resource to get. Must be in the
-        #   format `projects/`project`/locations/`location`/cdnEdgeExtensions/`
-        #   cdn_edge_extension``.
+        #   Required. The name of the `CdnEdgeExtension` resource to get. It must be in
+        #   the `projects/`project`/locations/`location`/cdnEdgeExtensions/`
+        #   cdn_edge_extension`` format.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -860,15 +860,20 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Lists `CdnEdgeExtensions` resources in a given project and location.
+        # Lists `CdnEdgeExtension` resources in a given project and location.
         # @param [String] parent
         #   Required. The project and location from which the `CdnEdgeExtension` resources
         #   are listed. These values are specified in the following format: `projects/`
         #   project`/locations/`location``.
         # @param [String] filter
-        #   Optional. Filtering results.
+        #   Optional. Specifies a filter expression that restricts the resources listed in
+        #   the response. The expression must be of the form ` `, where `` is a field name
+        #   (in `snake_case` or `camelCase`) and `` is one of `<`, `>`, `<=`, `>=`, `!=`, `
+        #   =`, or `:` (the `HAS` operator). Multiple expressions can be combined using `
+        #   AND`, `OR`, and `NOT`. For example, `extension_chains.name = "my-chain"` or `
+        #   labels.env = "prod"`.
         # @param [String] order_by
-        #   Optional. Hint about how to order the results.
+        #   Optional. Comma-separated list of fields by which you can sort the results.
         # @param [Fixnum] page_size
         #   Optional. Requested page size. The server might return fewer items than
         #   requested. If unspecified, the server picks an appropriate default.
@@ -912,15 +917,15 @@ module Google
         #   cdn_edge_extension``.
         # @param [Google::Apis::NetworkservicesV1beta1::CdnEdgeExtension] cdn_edge_extension_object
         # @param [String] request_id
-        #   Optional. An optional request ID to identify requests. Specify a unique
-        #   request ID so that if you must retry your request, the server can ignore the
-        #   request if it has already been completed. The server guarantees that for 60
-        #   minutes since the first request. For example, consider a situation where you
+        #   Optional. An ID to identify requests. Specify a unique request ID so that if
+        #   you must retry your request, the server can ignore the request if it has
+        #   already been completed. The server guarantees this behavior for at least 60
+        #   minutes after the first request. For example, consider a situation where you
         #   make an initial request and the request times out. If you make the request
-        #   again with the same request ID, the server ignores the second request This
+        #   again with the same request ID, the server ignores the second request. This
         #   prevents clients from accidentally creating duplicate commitments. The request
-        #   ID must be a valid UUID with the exception that zero UUID is not supported (
-        #   00000000-0000-0000-0000-000000000000).
+        #   ID must be a valid UUID with the exception that the zero UUID isn't supported (
+        #   `00000000-0000-0000-0000-000000000000`).
         # @param [String] update_mask
         #   Optional. Used to specify the fields to be overwritten in the `
         #   CdnEdgeExtension` resource by the update. The fields specified in the `
@@ -1143,6 +1148,196 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
+        # Creates a new ExpressLink in a given project and location.
+        # @param [String] parent
+        #   Required. The parent resource of the ExpressLink. Must be in the format `
+        #   projects/*/locations/*`.
+        # @param [Google::Apis::NetworkservicesV1beta1::ExpressLink] express_link_object
+        # @param [String] express_link_id
+        #   Required. Short name of the ExpressLink resource to be created.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::NetworkservicesV1beta1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::NetworkservicesV1beta1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def create_project_location_express_link(parent, express_link_object = nil, express_link_id: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1beta1/{+parent}/expressLinks', options)
+          command.request_representation = Google::Apis::NetworkservicesV1beta1::ExpressLink::Representation
+          command.request_object = express_link_object
+          command.response_representation = Google::Apis::NetworkservicesV1beta1::Operation::Representation
+          command.response_class = Google::Apis::NetworkservicesV1beta1::Operation
+          command.params['parent'] = parent unless parent.nil?
+          command.query['expressLinkId'] = express_link_id unless express_link_id.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Deletes a single ExpressLink.
+        # @param [String] name
+        #   Required. A name of the ExpressLink to delete. Must be in the format `projects/
+        #   */locations/*/expressLinks/*`.
+        # @param [String] etag
+        #   Optional. The etag of the ExpressLink to delete.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::NetworkservicesV1beta1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::NetworkservicesV1beta1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def delete_project_location_express_link(name, etag: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:delete, 'v1beta1/{+name}', options)
+          command.response_representation = Google::Apis::NetworkservicesV1beta1::Operation::Representation
+          command.response_class = Google::Apis::NetworkservicesV1beta1::Operation
+          command.params['name'] = name unless name.nil?
+          command.query['etag'] = etag unless etag.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Gets details of a single ExpressLink.
+        # @param [String] name
+        #   Required. A name of the ExpressLink to get. Must be in the format `projects/*/
+        #   locations/*/expressLinks/*`.
+        # @param [String] view
+        #   Optional. Determines the information level of the ExpressLink resource
+        #   returned in the API response.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::NetworkservicesV1beta1::ExpressLink] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::NetworkservicesV1beta1::ExpressLink]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def get_project_location_express_link(name, view: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1beta1/{+name}', options)
+          command.response_representation = Google::Apis::NetworkservicesV1beta1::ExpressLink::Representation
+          command.response_class = Google::Apis::NetworkservicesV1beta1::ExpressLink
+          command.params['name'] = name unless name.nil?
+          command.query['view'] = view unless view.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Lists ExpressLinks in a given project and location.
+        # @param [String] parent
+        #   Required. The project and location from which the ExpressLinks should be
+        #   listed, specified in the format `projects/*/locations/*`.
+        # @param [Fixnum] page_size
+        #   Maximum number of ExpressLinks to return per call.
+        # @param [String] page_token
+        #   The value returned by the last `ListExpressLinksResponse` Indicates that this
+        #   is a continuation of a prior `ListExpressLinks` call, and that the system
+        #   should return the next page of data.
+        # @param [String] view
+        #   Optional. Determines the information level of the ExpressLink resources
+        #   returned in the API response.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::NetworkservicesV1beta1::ListExpressLinksResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::NetworkservicesV1beta1::ListExpressLinksResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_project_location_express_links(parent, page_size: nil, page_token: nil, view: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1beta1/{+parent}/expressLinks', options)
+          command.response_representation = Google::Apis::NetworkservicesV1beta1::ListExpressLinksResponse::Representation
+          command.response_class = Google::Apis::NetworkservicesV1beta1::ListExpressLinksResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['view'] = view unless view.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Updates the parameters of a single ExpressLink.
+        # @param [String] name
+        #   Identifier. Name of the ExpressLink resource. It matches pattern `projects/*/
+        #   locations/*/expressLinks/`.
+        # @param [Google::Apis::NetworkservicesV1beta1::ExpressLink] express_link_object
+        # @param [String] update_mask
+        #   Optional. Field mask is used to specify the fields to be overwritten in the
+        #   ExpressLink resource by the update. The fields specified in the update_mask
+        #   are relative to the resource, not the full request. A field will be
+        #   overwritten if it is in the mask. If the user does not provide a mask then all
+        #   fields will be overwritten.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::NetworkservicesV1beta1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::NetworkservicesV1beta1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def patch_project_location_express_link(name, express_link_object = nil, update_mask: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:patch, 'v1beta1/{+name}', options)
+          command.request_representation = Google::Apis::NetworkservicesV1beta1::ExpressLink::Representation
+          command.request_object = express_link_object
+          command.response_representation = Google::Apis::NetworkservicesV1beta1::Operation::Representation
+          command.response_class = Google::Apis::NetworkservicesV1beta1::Operation
+          command.params['name'] = name unless name.nil?
+          command.query['updateMask'] = update_mask unless update_mask.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Creates a new `ExtensionBinding` resource in a given project and location.
         # @param [String] parent
         #   Required. The parent resource of the `ExtensionBinding` resource. Must be in
@@ -1182,11 +1377,11 @@ module Google
         
         # Deletes the specified `ExtensionBinding` resource.
         # @param [String] name
-        #   Required. A name of the `ExtensionBinding` resource to delete. Must be in the
-        #   format `projects/`project`/locations/`location`/extensionBindings/`
+        #   Required. The name of the `ExtensionBinding` resource to delete. Must be in
+        #   the format `projects/`project`/locations/`location`/extensionBindings/`
         #   extension_binding``.
         # @param [String] etag
-        #   Optional. The etag of the ExtensionBinding to delete.
+        #   Optional. The ETag of the `ExtensionBinding` to delete.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -1217,7 +1412,7 @@ module Google
         
         # Gets details of the specified `ExtensionBinding` resource.
         # @param [String] name
-        #   Required. A name of the `ExtensionBinding` resource to get. Must be in the
+        #   Required. The name of the `ExtensionBinding` resource to get. Must be in the
         #   format `projects/`project`/locations/`location`/extensionBindings/`
         #   extension_binding``.
         # @param [String] fields
@@ -1255,7 +1450,7 @@ module Google
         # @param [Fixnum] page_size
         #   Optional. Maximum number of `ExtensionBinding` resources to return per call.
         # @param [String] page_token
-        #   Optional. The value returned by the last `ListExtensionBindingsResponse`
+        #   Optional. The value returned by the last `ListExtensionBindingsResponse`.
         #   Indicates that this is a continuation of a prior `ListExtensionBindings` call,
         #   and that the system should return the next page of data.
         # @param [String] fields
@@ -1294,10 +1489,10 @@ module Google
         # @param [Google::Apis::NetworkservicesV1beta1::ExtensionBinding] extension_binding_object
         # @param [String] update_mask
         #   Optional. Field mask is used to specify the fields to be overwritten in the `
-        #   ExtensionBinding` resource by the update. The fields specified in the
-        #   update_mask are relative to the resource, not the full request. A field will
-        #   be overwritten if it is in the mask. If the user does not provide a mask then
-        #   all fields will be overwritten.
+        #   ExtensionBinding` resource by the update. The fields specified in the `
+        #   update_mask` are relative to the resource, not the full request. A field is
+        #   overwritten if it is in the mask. If the user does not provide a mask then all
+        #   fields are overwritten.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3250,7 +3445,7 @@ module Google
         #   the format `projects/`project`/locations/`location``.
         # @param [Google::Apis::NetworkservicesV1beta1::ProducerExtension] producer_extension_object
         # @param [String] producer_extension_id
-        #   Required. Short name of the `ProducerExtension` resource to be created.
+        #   Required. The short name of the `ProducerExtension` resource to be created.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3283,11 +3478,11 @@ module Google
         
         # Deletes the specified `ProducerExtension` resource.
         # @param [String] name
-        #   Required. A name of the `ProducerExtension` resource to delete. Must be in the
-        #   format `projects/`project`/locations/`location`/producerExtensions/`
+        #   Required. The name of the `ProducerExtension` resource to delete. It must be
+        #   in this format: `projects/`project`/locations/`location`/producerExtensions/`
         #   producer_extension``.
         # @param [String] etag
-        #   Optional. The etag of the ProducerExtension to delete.
+        #   Optional. The ETag of the `ProducerExtension` to delete.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3318,8 +3513,8 @@ module Google
         
         # Gets details of the specified `ProducerExtension` resource.
         # @param [String] name
-        #   Required. A name of the `ProducerExtension` resource to get. Must be in the
-        #   format `projects/`project`/locations/`location`/producerExtensions/`
+        #   Required. The name of the `ProducerExtension` resource to get. It must be in
+        #   this format: `projects/`project`/locations/`location`/producerExtensions/`
         #   producer_extension``.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
@@ -3351,13 +3546,13 @@ module Google
         # Lists `ProducerExtension` resources in a given project and location.
         # @param [String] parent
         #   Required. The project and location from which the `ProducerExtension`
-        #   resources should be listed, specified in the format `projects/`project`/
+        #   resources should be listed, specified in this format: `projects/`project`/
         #   locations/`location``.
         # @param [Fixnum] page_size
         #   Optional. Maximum number of `ProducerExtension` resources to return per call.
         # @param [String] page_token
-        #   Optional. The value returned by the last `ListProducerExtensionsResponse`
-        #   Indicates that this is a continuation of a prior `ListProducerExtensions` call,
+        #   Optional. The value returned by the last `ListProducerExtensionsResponse`. It
+        #   indicates that this is a continuation of a prior `ListProducerExtensions` call,
         #   and that the system should return the next page of data.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
@@ -4416,8 +4611,8 @@ module Google
         #   Required. A name of the `WasmPlugin` resource to get. Must be in the format `
         #   projects/`project`/locations/global/wasmPlugins/`wasm_plugin``.
         # @param [String] view
-        #   Determines how much data must be returned in the response. See [AIP-157](https:
-        #   //google.aip.dev/157).
+        #   Optional. Determines how much data must be returned in the response. See [AIP-
+        #   157](https://google.aip.dev/157).
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -4452,13 +4647,13 @@ module Google
         #   listed, specified in the following format: `projects/`project`/locations/
         #   global`.
         # @param [Fixnum] page_size
-        #   Maximum number of `WasmPlugin` resources to return per call. If not specified,
-        #   at most 50 `WasmPlugin` resources are returned. The maximum value is 1000;
-        #   values above 1000 are coerced to 1000.
+        #   Optional. Maximum number of `WasmPlugin` resources to return per call. If not
+        #   specified, at most 50 `WasmPlugin` resources are returned. The maximum value
+        #   is 1000; values above 1000 are coerced to 1000.
         # @param [String] page_token
-        #   The value returned by the last `ListWasmPluginsResponse` call. Indicates that
-        #   this is a continuation of a prior `ListWasmPlugins` call, and that the next
-        #   page of data is to be returned.
+        #   Optional. The value returned by the last `ListWasmPluginsResponse` call.
+        #   Indicates that this is a continuation of a prior `ListWasmPlugins` call, and
+        #   that the next page of data is to be returned.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -4638,13 +4833,13 @@ module Google
         #   specified in the following format: `projects/`project`/locations/global/
         #   wasmPlugins/`wasm_plugin``.
         # @param [Fixnum] page_size
-        #   Maximum number of `WasmPluginVersion` resources to return per call. If not
-        #   specified, at most 50 `WasmPluginVersion` resources are returned. The maximum
-        #   value is 1000; values above 1000 are coerced to 1000.
+        #   Optional. Maximum number of `WasmPluginVersion` resources to return per call.
+        #   If not specified, at most 50 `WasmPluginVersion` resources are returned. The
+        #   maximum value is 1000; values above 1000 are coerced to 1000.
         # @param [String] page_token
-        #   The value returned by the last `ListWasmPluginVersionsResponse` call.
-        #   Indicates that this is a continuation of a prior `ListWasmPluginVersions` call,
-        #   and that the next page of data is to be returned.
+        #   Optional. The value returned by the last `ListWasmPluginVersionsResponse` call.
+        #   Indicates that this is a continuation of a prior `ListWasmPluginVersions`
+        #   call, and that the next page of data is to be returned.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
