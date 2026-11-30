@@ -1,5 +1,9 @@
 # Release history for google-apis-datastore_v1beta3
 
+### v0.38.0 (2026-11-29)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.37.0 (2026-06-14)
 
 * Regenerated from discovery document revision 20260323

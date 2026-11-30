@@ -1673,7 +1673,10 @@ module Google
         attr_accessor :info_module_data
       
         # Required. The issuer name. Recommended maximum length is 20 characters to
-        # ensure full string is displayed on smaller screens.
+        # ensure full string is displayed on smaller screens. Ignored if `
+        # localizedIssuerName` is set, including when a patch request sets only this
+        # field. To change the issuer name of a class that has `localizedIssuerName`,
+        # update `localizedIssuerName` instead.
         # Corresponds to the JSON property `issuerName`
         # @return [String]
         attr_accessor :issuer_name
@@ -1691,7 +1694,8 @@ module Google
         attr_accessor :links_module_data
       
         # Translated strings for the issuer_name. Recommended maximum length is 20
-        # characters to ensure full string is displayed on smaller screens.
+        # characters to ensure full string is displayed on smaller screens. If set, this
+        # field takes precedence over `issuerName`.
         # Corresponds to the JSON property `localizedIssuerName`
         # @return [Google::Apis::WalletobjectsV1::LocalizedString]
         attr_accessor :localized_issuer_name
@@ -2575,7 +2579,10 @@ module Google
         attr_accessor :info_module_data
       
         # Required. The issuer name. Recommended maximum length is 20 characters to
-        # ensure full string is displayed on smaller screens.
+        # ensure full string is displayed on smaller screens. Ignored if `
+        # localizedIssuerName` is set, including when a patch request sets only this
+        # field. To change the issuer name of a class that has `localizedIssuerName`,
+        # update `localizedIssuerName` instead.
         # Corresponds to the JSON property `issuerName`
         # @return [String]
         attr_accessor :issuer_name
@@ -2673,7 +2680,8 @@ module Google
         attr_accessor :local_scheduled_departure_date_time
       
         # Translated strings for the issuer_name. Recommended maximum length is 20
-        # characters to ensure full string is displayed on smaller screens.
+        # characters to ensure full string is displayed on smaller screens. If set, this
+        # field takes precedence over `issuerName`.
         # Corresponds to the JSON property `localizedIssuerName`
         # @return [Google::Apis::WalletobjectsV1::LocalizedString]
         attr_accessor :localized_issuer_name
@@ -3837,7 +3845,10 @@ module Google
         attr_accessor :info_module_data
       
         # Required. The issuer name. Recommended maximum length is 20 characters to
-        # ensure full string is displayed on smaller screens.
+        # ensure full string is displayed on smaller screens. Ignored if `
+        # localizedIssuerName` is set, including when a patch request sets only this
+        # field. To change the issuer name of a class that has `localizedIssuerName`,
+        # update `localizedIssuerName` instead.
         # Corresponds to the JSON property `issuerName`
         # @return [String]
         attr_accessor :issuer_name
@@ -3865,7 +3876,8 @@ module Google
         attr_accessor :localized_event_number_label
       
         # Translated strings for the issuer_name. Recommended maximum length is 20
-        # characters to ensure full string is displayed on smaller screens.
+        # characters to ensure full string is displayed on smaller screens. If set, this
+        # field takes precedence over `issuerName`.
         # Corresponds to the JSON property `localizedIssuerName`
         # @return [Google::Apis::WalletobjectsV1::LocalizedString]
         attr_accessor :localized_issuer_name
@@ -5101,7 +5113,10 @@ module Google
         attr_accessor :info_module_data
       
         # Required. The issuer name. Recommended maximum length is 20 characters to
-        # ensure full string is displayed on smaller screens.
+        # ensure full string is displayed on smaller screens. Ignored if `
+        # localizedIssuerName` is set, including when a patch request sets only this
+        # field. To change the issuer name of a class that has `localizedIssuerName`,
+        # update `localizedIssuerName` instead.
         # Corresponds to the JSON property `issuerName`
         # @return [String]
         attr_accessor :issuer_name
@@ -5131,7 +5146,8 @@ module Google
         attr_accessor :localized_account_name_label
       
         # Translated strings for the issuer_name. Recommended maximum length is 20
-        # characters to ensure full string is displayed on smaller screens.
+        # characters to ensure full string is displayed on smaller screens. If set, this
+        # field takes precedence over `issuerName`.
         # Corresponds to the JSON property `localizedIssuerName`
         # @return [Google::Apis::WalletobjectsV1::LocalizedString]
         attr_accessor :localized_issuer_name
@@ -6496,7 +6512,10 @@ module Google
         attr_accessor :info_module_data
       
         # Required. The issuer name. Recommended maximum length is 20 characters to
-        # ensure full string is displayed on smaller screens.
+        # ensure full string is displayed on smaller screens. Ignored if `
+        # localizedIssuerName` is set, including when a patch request sets only this
+        # field. To change the issuer name of a class that has `localizedIssuerName`,
+        # update `localizedIssuerName` instead.
         # Corresponds to the JSON property `issuerName`
         # @return [String]
         attr_accessor :issuer_name
@@ -6524,7 +6543,8 @@ module Google
         attr_accessor :localized_fine_print
       
         # Translated strings for the issuer_name. Recommended maximum length is 20
-        # characters to ensure full string is displayed on smaller screens.
+        # characters to ensure full string is displayed on smaller screens. If set, this
+        # field takes precedence over `issuerName`.
         # Corresponds to the JSON property `localizedIssuerName`
         # @return [Google::Apis::WalletobjectsV1::LocalizedString]
         attr_accessor :localized_issuer_name
@@ -8324,7 +8344,10 @@ module Google
         attr_accessor :info_module_data
       
         # Required. The issuer name. Recommended maximum length is 20 characters to
-        # ensure full string is displayed on smaller screens.
+        # ensure full string is displayed on smaller screens. Ignored if `
+        # localizedIssuerName` is set, including when a patch request sets only this
+        # field. To change the issuer name of a class that has `localizedIssuerName`,
+        # update `localizedIssuerName` instead.
         # Corresponds to the JSON property `issuerName`
         # @return [String]
         attr_accessor :issuer_name
@@ -8343,7 +8366,8 @@ module Google
         attr_accessor :links_module_data
       
         # Translated strings for the issuer_name. Recommended maximum length is 20
-        # characters to ensure full string is displayed on smaller screens.
+        # characters to ensure full string is displayed on smaller screens. If set, this
+        # field takes precedence over `issuerName`.
         # Corresponds to the JSON property `localizedIssuerName`
         # @return [Google::Apis::WalletobjectsV1::LocalizedString]
         attr_accessor :localized_issuer_name

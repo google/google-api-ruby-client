@@ -22,6 +22,12 @@ module Google
   module Apis
     module DeploymentmanagerV2beta
       
+      class AgentConversationsSendMessageOperationMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class AsyncOptions
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -190,6 +196,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GetVersionOperationMetadataHbomInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GetVersionOperationMetadataHbomInfoComponentValues
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GetVersionOperationMetadataSbomInfo
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -251,6 +269,18 @@ module Google
       end
       
       class ManifestsListResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class MicroVmsExportOperationMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class MicroVmsImportOperationMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -508,6 +538,14 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class AgentConversationsSendMessageOperationMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :console_uri, as: 'consoleUri'
+          property :conversation, as: 'conversation'
+        end
+      end
+      
       class AsyncOptions
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -570,6 +608,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :created_vm_count, as: 'createdVmCount'
           property :deleted_vm_count, as: 'deletedVmCount'
+          property :estimated_availability_time, as: 'estimatedAvailabilityTime'
           property :failed_to_create_vm_count, as: 'failedToCreateVmCount'
           property :status, as: 'status'
           property :target_vm_count, as: 'targetVmCount'
@@ -773,8 +812,25 @@ module Google
       class GetVersionOperationMetadata
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :inline_hbom_info, as: 'inlineHbomInfo', class: Google::Apis::DeploymentmanagerV2beta::GetVersionOperationMetadataHbomInfo, decorator: Google::Apis::DeploymentmanagerV2beta::GetVersionOperationMetadataHbomInfo::Representation
+      
           property :inline_sbom_info, as: 'inlineSbomInfo', class: Google::Apis::DeploymentmanagerV2beta::GetVersionOperationMetadataSbomInfo, decorator: Google::Apis::DeploymentmanagerV2beta::GetVersionOperationMetadataSbomInfo::Representation
       
+        end
+      end
+      
+      class GetVersionOperationMetadataHbomInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          hash :hardware_component_info, as: 'hardwareComponentInfo', class: Google::Apis::DeploymentmanagerV2beta::GetVersionOperationMetadataHbomInfoComponentValues, decorator: Google::Apis::DeploymentmanagerV2beta::GetVersionOperationMetadataHbomInfoComponentValues::Representation
+      
+        end
+      end
+      
+      class GetVersionOperationMetadataHbomInfoComponentValues
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :values, as: 'values'
         end
       end
       
@@ -883,9 +939,35 @@ module Google
         end
       end
       
+      class MicroVmsExportOperationMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :archive_sha256, as: 'archiveSha256'
+          property :bucket_name, as: 'bucketName'
+          property :bytes_transferred, :numeric_string => true, as: 'bytesTransferred'
+          property :files_transferred, :numeric_string => true, as: 'filesTransferred'
+          property :object_name, as: 'objectName'
+        end
+      end
+      
+      class MicroVmsImportOperationMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :archive_sha256, as: 'archiveSha256'
+          property :bucket_name, as: 'bucketName'
+          property :bytes_transferred, :numeric_string => true, as: 'bytesTransferred'
+          property :files_transferred, :numeric_string => true, as: 'filesTransferred'
+          property :object_name, as: 'objectName'
+          property :phase, as: 'phase'
+          property :total_bytes, :numeric_string => true, as: 'totalBytes'
+        end
+      end
+      
       class Operation
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :agent_conversations_send_message_operation_metadata, as: 'agentConversationsSendMessageOperationMetadata', class: Google::Apis::DeploymentmanagerV2beta::AgentConversationsSendMessageOperationMetadata, decorator: Google::Apis::DeploymentmanagerV2beta::AgentConversationsSendMessageOperationMetadata::Representation
+      
           property :client_operation_id, as: 'clientOperationId'
           property :creation_timestamp, as: 'creationTimestamp'
           property :description, as: 'description'
@@ -909,6 +991,10 @@ module Google
           property :instances_troubleshoot_operation_metadata, as: 'instancesTroubleshootOperationMetadata', class: Google::Apis::DeploymentmanagerV2beta::InstancesTroubleshootOperationMetadata, decorator: Google::Apis::DeploymentmanagerV2beta::InstancesTroubleshootOperationMetadata::Representation
       
           property :kind, as: 'kind'
+          property :micro_vms_export_operation_metadata, as: 'microVmsExportOperationMetadata', class: Google::Apis::DeploymentmanagerV2beta::MicroVmsExportOperationMetadata, decorator: Google::Apis::DeploymentmanagerV2beta::MicroVmsExportOperationMetadata::Representation
+      
+          property :micro_vms_import_operation_metadata, as: 'microVmsImportOperationMetadata', class: Google::Apis::DeploymentmanagerV2beta::MicroVmsImportOperationMetadata, decorator: Google::Apis::DeploymentmanagerV2beta::MicroVmsImportOperationMetadata::Representation
+      
           property :name, as: 'name'
           property :operation_group_id, as: 'operationGroupId'
           property :operation_type, as: 'operationType'
