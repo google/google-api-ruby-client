@@ -80,6 +80,25 @@ module Google
         end
       end
       
+      # Response message for `CheckProgramAccess`.
+      class CheckProgramAccessResponse
+        include Google::Apis::Core::Hashable
+      
+        # The entitlement access status.
+        # Corresponds to the JSON property `status`
+        # @return [String]
+        attr_accessor :status
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @status = args[:status] if args.key?(:status)
+        end
+      end
+      
       # The content policy status of the publication, indicating any violations.
       class ContentPolicyStatus
         include Google::Apis::Core::Hashable
@@ -109,7 +128,9 @@ module Google
       class Cta
         include Google::Apis::Core::Hashable
       
-        # Required. The user-visible display name of the CTA.
+        # Optional. The user-visible display name of the CTA (up to 40 characters).
+        # Defaults to a server-specified name based on the CTA type when omitted on
+        # creation.
         # Corresponds to the JSON property `displayName`
         # @return [String]
         attr_accessor :display_name
@@ -189,7 +210,7 @@ module Google
         # @return [String]
         attr_accessor :category_label
       
-        # Optional. The question prompt displayed to readers (up to 140 characters).
+        # Required. The question prompt displayed to readers (up to 140 characters).
         # Corresponds to the JSON property `displayText`
         # @return [String]
         attr_accessor :display_text

@@ -1,5 +1,10 @@
 # Release history for google-apis-dataflow_v1b3
 
+### v0.86.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20261116
+* Regenerated using generator version 0.19.3
+
 ### v0.85.0 (2026-10-28)
 
 * Regenerated from discovery document revision 20261018
