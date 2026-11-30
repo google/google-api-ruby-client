@@ -3309,6 +3309,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :display_name, as: 'displayName'
+          property :exclusion_status, as: 'exclusionStatus'
           property :negative, as: 'negative'
           property :targeting_option_id, as: 'targetingOptionId'
         end
@@ -3318,6 +3319,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :display_name, as: 'displayName'
+          property :exclusion_status, as: 'exclusionStatus'
         end
       end
       

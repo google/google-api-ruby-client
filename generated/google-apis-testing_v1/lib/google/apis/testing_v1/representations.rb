@@ -596,6 +596,7 @@ module Google
           property :app_bundle, as: 'appBundle', class: Google::Apis::TestingV1::AppBundle, decorator: Google::Apis::TestingV1::AppBundle::Representation
       
           property :app_package_id, as: 'appPackageId'
+          property :instrument_in_private_compute_core, as: 'instrumentInPrivateComputeCore'
           property :orchestrator_option, as: 'orchestratorOption'
           property :sharding_option, as: 'shardingOption', class: Google::Apis::TestingV1::ShardingOption, decorator: Google::Apis::TestingV1::ShardingOption::Representation
       
