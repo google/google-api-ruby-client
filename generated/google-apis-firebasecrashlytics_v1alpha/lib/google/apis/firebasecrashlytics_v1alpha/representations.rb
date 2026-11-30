@@ -190,6 +190,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ProfilingManagerConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Report
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -341,6 +347,7 @@ module Google
           property :build_stamp, as: 'buildStamp'
           property :bundle_or_package, as: 'bundleOrPackage'
           property :crashlytics_sdk_version, as: 'crashlyticsSdkVersion'
+          property :crashlytics_session_id, as: 'crashlyticsSessionId'
           hash :custom_keys, as: 'customKeys'
           property :device, as: 'device', class: Google::Apis::FirebasecrashlyticsV1alpha::Device, decorator: Google::Apis::FirebasecrashlyticsV1alpha::Device::Representation
       
@@ -432,6 +439,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :alert_type, as: 'alertType'
+          property :channel_format, as: 'channelFormat'
           property :language, as: 'language'
         end
       end
@@ -569,6 +577,15 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :title, as: 'title'
           property :type, as: 'type'
+        end
+      end
+      
+      class ProfilingManagerConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :bucket, as: 'bucket'
+          property :heap_dump_collection_enabled, as: 'heapDumpCollectionEnabled'
+          property :name, as: 'name'
         end
       end
       
