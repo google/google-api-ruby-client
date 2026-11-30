@@ -184,6 +184,39 @@ module Google
         end
       end
       
+      # Defines a range of processing units supported by an instance configuration.
+      class AllowedProcessingUnits
+        include Google::Apis::Core::Hashable
+      
+        # The maximum value of processing units applicable to this interval, inclusive.
+        # If unset, there is no predefined limit to the supported number of processing
+        # units, although project quota limits still apply.
+        # Corresponds to the JSON property `maxProcessingUnits`
+        # @return [Fixnum]
+        attr_accessor :max_processing_units
+      
+        # The minimum value of processing units applicable to this interval, inclusive.
+        # Corresponds to the JSON property `minProcessingUnits`
+        # @return [Fixnum]
+        attr_accessor :min_processing_units
+      
+        # Allowed increments of processing units between “min” and “max”.
+        # Corresponds to the JSON property `processingUnitIncrement`
+        # @return [Fixnum]
+        attr_accessor :processing_unit_increment
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @max_processing_units = args[:max_processing_units] if args.key?(:max_processing_units)
+          @min_processing_units = args[:min_processing_units] if args.key?(:min_processing_units)
+          @processing_unit_increment = args[:processing_unit_increment] if args.key?(:processing_unit_increment)
+        end
+      end
+      
       # AsymmetricAutoscalingOption specifies the scaling of replicas identified by
       # the given selection.
       class AsymmetricAutoscalingOption
@@ -821,9 +854,15 @@ module Google
       class BatchWriteRequest
         include Google::Apis::Core::Hashable
       
-        # Optional. If you don't set the `exclude_txn_from_change_streams` option or if
-        # it's set to `false`, then any change streams monitoring columns modified by
-        # transactions will capture the updates made within that transaction.
+        # Optional. For change streams monitoring columns modified by transactions, when
+        # `exclude_txn_from_change_streams` is set to `true`, two scenarios are possible:
+        # * If the DDL option `allow_txn_exclusion` is set to `true`, then the updates
+        # made within all transactions in this batch write aren't recorded in the change
+        # stream. * If you don't set the DDL option `allow_txn_exclusion` or if it's set
+        # to `false`, then the updates made within this transaction are recorded in the
+        # change stream. If you don't set the `exclude_txn_from_change_streams` option
+        # or if it's set to `false`, then any change streams monitoring columns modified
+        # by transactions will capture the updates made within that transaction.
         # Corresponds to the JSON property `excludeTxnFromChangeStreams`
         # @return [Boolean]
         attr_accessor :exclude_txn_from_change_streams
@@ -2226,6 +2265,21 @@ module Google
         # @return [String]
         attr_accessor :default_leader
       
+        # Output only. The default read lock mode for transactions. If not configured
+        # via DDL, `READ_LOCK_MODE_UNSPECIFIED` will be returned. For transactions, if
+        # lock mode is unspecified, it defaults to `PESSIMISTIC` for `SERIALIZABLE`
+        # isolation and `OPTIMISTIC` for `REPEATABLE_READ` isolation.
+        # Corresponds to the JSON property `defaultReadLockMode`
+        # @return [String]
+        attr_accessor :default_read_lock_mode
+      
+        # Output only. The default isolation level for transactions in this database. If
+        # not configured via DDL, `ISOLATION_LEVEL_UNSPECIFIED` will be returned. For
+        # transactions, if isolation level is unspecified, it defaults to `SERIALIZABLE`.
+        # Corresponds to the JSON property `defaultTransactionIsolation`
+        # @return [String]
+        attr_accessor :default_transaction_isolation
+      
         # Output only. Earliest timestamp at which older versions of the data can be
         # read. This value is continuously updated by Cloud Spanner and becomes stale
         # the moment it is queried. If you are using this value to recover data, make
@@ -2306,6 +2360,8 @@ module Google
           @create_time = args[:create_time] if args.key?(:create_time)
           @database_dialect = args[:database_dialect] if args.key?(:database_dialect)
           @default_leader = args[:default_leader] if args.key?(:default_leader)
+          @default_read_lock_mode = args[:default_read_lock_mode] if args.key?(:default_read_lock_mode)
+          @default_transaction_isolation = args[:default_transaction_isolation] if args.key?(:default_transaction_isolation)
           @earliest_version_time = args[:earliest_version_time] if args.key?(:earliest_version_time)
           @enable_drop_protection = args[:enable_drop_protection] if args.key?(:enable_drop_protection)
           @encryption_config = args[:encryption_config] if args.key?(:encryption_config)
@@ -3445,6 +3501,21 @@ module Google
       class InstanceConfig
         include Google::Apis::Core::Hashable
       
+        # Output only. Defines the ranges of allowed processing units supported by this
+        # instance configuration. If multiple ranges are specified, an instance using
+        # this configuration may use a valid increment in any of the given ranges. For
+        # example, an allowed_processing_units specification of `[`min_processing_units:
+        # 100, max_processing_units:900, processing_unit_increment:100`, `
+        # min_processing_units:1000, processing_unit_increment:1000`]` specifies that
+        # the instance configuration supports instances with quantities of processing
+        # units in multiples of 100 processing units (100, 200, 300 and so on) up to and
+        # including 900 processing units and quantities that are at least 1000
+        # processing units and multiples of 1000 processing units (1000, 2000, 3000 and
+        # so on).
+        # Corresponds to the JSON property `allowedProcessingUnits`
+        # @return [Array<Google::Apis::SpannerV1::AllowedProcessingUnits>]
+        attr_accessor :allowed_processing_units
+      
         # Base configuration name, e.g. projects//instanceConfigs/nam3, based on which
         # this configuration is created. Only set for user-managed configurations. `
         # base_config` must refer to a configuration of type `GOOGLE_MANAGED` in the
@@ -3560,6 +3631,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @allowed_processing_units = args[:allowed_processing_units] if args.key?(:allowed_processing_units)
           @base_config = args[:base_config] if args.key?(:base_config)
           @config_type = args[:config_type] if args.key?(:config_type)
           @display_name = args[:display_name] if args.key?(:display_name)

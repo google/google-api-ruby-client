@@ -1584,7 +1584,7 @@ module Google
         # @param [String] filter_params_execution_id
         #   Execution id.
         # @param [String] filter_params_parameter_key
-        #   Param key. DEPRECATED. User parameter_pair_key instead.
+        #   Param key. DEPRECATED. Use parameter_pair_key instead.
         # @param [String] filter_params_parameter_pair_key
         #   Param key in the key value pair filter.
         # @param [String] filter_params_parameter_pair_value
@@ -1592,7 +1592,7 @@ module Google
         # @param [String] filter_params_parameter_type
         #   Param type.
         # @param [String] filter_params_parameter_value
-        #   Param value. DEPRECATED. User parameter_pair_value instead.
+        #   Param value. DEPRECATED. Use parameter_pair_value instead.
         # @param [Fixnum] filter_params_start_time
         #   Start timestamp.
         # @param [Array<String>, String] filter_params_task_statuses
@@ -3344,7 +3344,7 @@ module Google
         # @param [String] filter_params_execution_id
         #   Execution id.
         # @param [String] filter_params_parameter_key
-        #   Param key. DEPRECATED. User parameter_pair_key instead.
+        #   Param key. DEPRECATED. Use parameter_pair_key instead.
         # @param [String] filter_params_parameter_pair_key
         #   Param key in the key value pair filter.
         # @param [String] filter_params_parameter_pair_value
@@ -3352,7 +3352,7 @@ module Google
         # @param [String] filter_params_parameter_type
         #   Param type.
         # @param [String] filter_params_parameter_value
-        #   Param value. DEPRECATED. User parameter_pair_value instead.
+        #   Param value. DEPRECATED. Use parameter_pair_value instead.
         # @param [Fixnum] filter_params_start_time
         #   Start timestamp.
         # @param [Array<String>, String] filter_params_task_statuses
