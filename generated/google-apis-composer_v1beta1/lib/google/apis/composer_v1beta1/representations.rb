@@ -328,6 +328,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ScheduledHibernationConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class ScheduledSnapshotsConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -616,6 +622,8 @@ module Google
           property :recovery_config, as: 'recoveryConfig', class: Google::Apis::ComposerV1beta1::RecoveryConfig, decorator: Google::Apis::ComposerV1beta1::RecoveryConfig::Representation
       
           property :resilience_mode, as: 'resilienceMode'
+          property :scheduled_hibernation_config, as: 'scheduledHibernationConfig', class: Google::Apis::ComposerV1beta1::ScheduledHibernationConfig, decorator: Google::Apis::ComposerV1beta1::ScheduledHibernationConfig::Representation
+      
           property :software_config, as: 'softwareConfig', class: Google::Apis::ComposerV1beta1::SoftwareConfig, decorator: Google::Apis::ComposerV1beta1::SoftwareConfig::Representation
       
           property :web_server_config, as: 'webServerConfig', class: Google::Apis::ComposerV1beta1::WebServerConfig, decorator: Google::Apis::ComposerV1beta1::WebServerConfig::Representation
@@ -934,6 +942,16 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :snapshot_path, as: 'snapshotPath'
+        end
+      end
+      
+      class ScheduledHibernationConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :enabled, as: 'enabled'
+          collection :hibernation_schedules, as: 'hibernationSchedules'
+          collection :resumption_schedules, as: 'resumptionSchedules'
+          property :time_zone, as: 'timeZone'
         end
       end
       

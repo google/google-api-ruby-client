@@ -1600,6 +1600,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudSecuritycenterV2RuntimeInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudSecuritycenterV2Secret
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -2117,6 +2123,12 @@ module Google
       end
       
       class RunAssetDiscoveryRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class RuntimeInfo
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -5321,6 +5333,16 @@ module Google
         end
       end
       
+      class GoogleCloudSecuritycenterV2RuntimeInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :evidence, as: 'evidence'
+          property :first_observed_time, as: 'firstObservedTime'
+          property :impact, as: 'impact'
+          property :last_observed_time, as: 'lastObservedTime'
+        end
+      end
+      
       class GoogleCloudSecuritycenterV2Secret
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -5481,6 +5503,8 @@ module Google
       
           property :provider_risk_score, :numeric_string => true, as: 'providerRiskScore'
           property :reachable, as: 'reachable'
+          property :runtime_info, as: 'runtimeInfo', class: Google::Apis::SecuritycenterV1::GoogleCloudSecuritycenterV2RuntimeInfo, decorator: Google::Apis::SecuritycenterV1::GoogleCloudSecuritycenterV2RuntimeInfo::Representation
+      
           property :security_bulletin, as: 'securityBulletin', class: Google::Apis::SecuritycenterV1::GoogleCloudSecuritycenterV2SecurityBulletin, decorator: Google::Apis::SecuritycenterV1::GoogleCloudSecuritycenterV2SecurityBulletin::Representation
       
         end
@@ -6194,6 +6218,16 @@ module Google
         end
       end
       
+      class RuntimeInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :evidence, as: 'evidence'
+          property :first_observed_time, as: 'firstObservedTime'
+          property :impact, as: 'impact'
+          property :last_observed_time, as: 'lastObservedTime'
+        end
+      end
+      
       class Secret
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -6507,6 +6541,8 @@ module Google
       
           property :provider_risk_score, :numeric_string => true, as: 'providerRiskScore'
           property :reachable, as: 'reachable'
+          property :runtime_info, as: 'runtimeInfo', class: Google::Apis::SecuritycenterV1::RuntimeInfo, decorator: Google::Apis::SecuritycenterV1::RuntimeInfo::Representation
+      
           property :security_bulletin, as: 'securityBulletin', class: Google::Apis::SecuritycenterV1::SecurityBulletin, decorator: Google::Apis::SecuritycenterV1::SecurityBulletin::Representation
       
         end
