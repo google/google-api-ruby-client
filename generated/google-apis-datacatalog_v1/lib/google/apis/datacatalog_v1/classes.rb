@@ -1266,58 +1266,6 @@ module Google
         end
       end
       
-      # Entry group metadata. An `EntryGroup` resource represents a logical grouping
-      # of zero or more Data Catalog Entry resources.
-      class GoogleCloudDatacatalogV1EntryGroup
-        include Google::Apis::Core::Hashable
-      
-        # Timestamps associated with this resource in a particular system.
-        # Corresponds to the JSON property `dataCatalogTimestamps`
-        # @return [Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1SystemTimestamps]
-        attr_accessor :data_catalog_timestamps
-      
-        # Entry group description. Can consist of several sentences or paragraphs that
-        # describe the entry group contents. Default value is an empty string.
-        # Corresponds to the JSON property `description`
-        # @return [String]
-        attr_accessor :description
-      
-        # A short name to identify the entry group, for example, "analytics data - jan
-        # 2011". Default value is an empty string.
-        # Corresponds to the JSON property `displayName`
-        # @return [String]
-        attr_accessor :display_name
-      
-        # Identifier. The resource name of the entry group in URL format. Note: The
-        # entry group itself and its child resources might not be stored in the location
-        # specified in its name.
-        # Corresponds to the JSON property `name`
-        # @return [String]
-        attr_accessor :name
-      
-        # Optional. When set to [true], it means DataCatalog EntryGroup was transferred
-        # to Dataplex Universal Catalog. It makes EntryGroup and its Entries to be read-
-        # only in DataCatalog. However, new Tags on EntryGroup and its Entries can be
-        # created. After setting the flag to [true] it cannot be unset.
-        # Corresponds to the JSON property `transferredToDataplex`
-        # @return [Boolean]
-        attr_accessor :transferred_to_dataplex
-        alias_method :transferred_to_dataplex?, :transferred_to_dataplex
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-          @data_catalog_timestamps = args[:data_catalog_timestamps] if args.key?(:data_catalog_timestamps)
-          @description = args[:description] if args.key?(:description)
-          @display_name = args[:display_name] if args.key?(:display_name)
-          @name = args[:name] if args.key?(:name)
-          @transferred_to_dataplex = args[:transferred_to_dataplex] if args.key?(:transferred_to_dataplex)
-        end
-      end
-      
       # Entry overview fields for rich text descriptions of entries.
       class GoogleCloudDatacatalogV1EntryOverview
         include Google::Apis::Core::Hashable
@@ -1375,77 +1323,6 @@ module Google
         # Update properties of this object
         def update!(**args)
           @storage_type = args[:storage_type] if args.key?(:storage_type)
-        end
-      end
-      
-      # 
-      class GoogleCloudDatacatalogV1FieldType
-        include Google::Apis::Core::Hashable
-      
-        # An enum type.
-        # Corresponds to the JSON property `enumType`
-        # @return [Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1FieldTypeEnumType]
-        attr_accessor :enum_type
-      
-        # Primitive types, such as string, boolean, etc.
-        # Corresponds to the JSON property `primitiveType`
-        # @return [String]
-        attr_accessor :primitive_type
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-          @enum_type = args[:enum_type] if args.key?(:enum_type)
-          @primitive_type = args[:primitive_type] if args.key?(:primitive_type)
-        end
-      end
-      
-      # 
-      class GoogleCloudDatacatalogV1FieldTypeEnumType
-        include Google::Apis::Core::Hashable
-      
-        # The set of allowed values for this enum. This set must not be empty and can
-        # include up to 100 allowed values. The display names of the values in this set
-        # must not be empty and must be case-insensitively unique within this set. The
-        # order of items in this set is preserved. This field can be used to create,
-        # remove, and reorder enum values. To rename enum values, use the `
-        # RenameTagTemplateFieldEnumValue` method.
-        # Corresponds to the JSON property `allowedValues`
-        # @return [Array<Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1FieldTypeEnumTypeEnumValue>]
-        attr_accessor :allowed_values
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-          @allowed_values = args[:allowed_values] if args.key?(:allowed_values)
-        end
-      end
-      
-      # 
-      class GoogleCloudDatacatalogV1FieldTypeEnumTypeEnumValue
-        include Google::Apis::Core::Hashable
-      
-        # Required. The display name of the enum value. Must not be an empty string. The
-        # name must contain only Unicode letters, numbers (0-9), underscores (_), dashes
-        # (-), spaces ( ), and can't start or end with spaces. The maximum length is 200
-        # characters.
-        # Corresponds to the JSON property `displayName`
-        # @return [String]
-        attr_accessor :display_name
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-          @display_name = args[:display_name] if args.key?(:display_name)
         end
       end
       
@@ -1760,32 +1637,6 @@ module Google
         end
       end
       
-      # Request message for ImportEntries method.
-      class GoogleCloudDatacatalogV1ImportEntriesRequest
-        include Google::Apis::Core::Hashable
-      
-        # Path to a Cloud Storage bucket that contains a dump ready for ingestion.
-        # Corresponds to the JSON property `gcsBucketPath`
-        # @return [String]
-        attr_accessor :gcs_bucket_path
-      
-        # Optional. (Optional) Dataplex Universal Catalog task job id, if specified will
-        # be used as part of ImportEntries LRO ID
-        # Corresponds to the JSON property `jobId`
-        # @return [String]
-        attr_accessor :job_id
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-          @gcs_bucket_path = args[:gcs_bucket_path] if args.key?(:gcs_bucket_path)
-          @job_id = args[:job_id] if args.key?(:job_id)
-        end
-      end
-      
       # Response message for long-running operation returned by the ImportEntries.
       class GoogleCloudDatacatalogV1ImportEntriesResponse
         include Google::Apis::Core::Hashable
@@ -1876,58 +1727,6 @@ module Google
         end
       end
       
-      # Response message for ListEntries.
-      class GoogleCloudDatacatalogV1ListEntriesResponse
-        include Google::Apis::Core::Hashable
-      
-        # Entry details.
-        # Corresponds to the JSON property `entries`
-        # @return [Array<Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1Entry>]
-        attr_accessor :entries
-      
-        # Pagination token of the next results page. Empty if there are no more items in
-        # results.
-        # Corresponds to the JSON property `nextPageToken`
-        # @return [String]
-        attr_accessor :next_page_token
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-          @entries = args[:entries] if args.key?(:entries)
-          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
-        end
-      end
-      
-      # Response message for ListEntryGroups.
-      class GoogleCloudDatacatalogV1ListEntryGroupsResponse
-        include Google::Apis::Core::Hashable
-      
-        # Entry group details.
-        # Corresponds to the JSON property `entryGroups`
-        # @return [Array<Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1EntryGroup>]
-        attr_accessor :entry_groups
-      
-        # Pagination token to specify in the next call to retrieve the next page of
-        # results. Empty if there are no more items.
-        # Corresponds to the JSON property `nextPageToken`
-        # @return [String]
-        attr_accessor :next_page_token
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-          @entry_groups = args[:entry_groups] if args.key?(:entry_groups)
-          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
-        end
-      end
-      
       # Response message for ListPolicyTags.
       class GoogleCloudDatacatalogV1ListPolicyTagsResponse
         include Google::Apis::Core::Hashable
@@ -1951,32 +1750,6 @@ module Google
         def update!(**args)
           @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
           @policy_tags = args[:policy_tags] if args.key?(:policy_tags)
-        end
-      end
-      
-      # Response message for ListTags.
-      class GoogleCloudDatacatalogV1ListTagsResponse
-        include Google::Apis::Core::Hashable
-      
-        # Pagination token of the next results page. Empty if there are no more items in
-        # results.
-        # Corresponds to the JSON property `nextPageToken`
-        # @return [String]
-        attr_accessor :next_page_token
-      
-        # Tag details.
-        # Corresponds to the JSON property `tags`
-        # @return [Array<Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1Tag>]
-        attr_accessor :tags
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
-          @tags = args[:tags] if args.key?(:tags)
         end
       end
       
@@ -2108,44 +1881,6 @@ module Google
         # Update properties of this object
         def update!(**args)
           @vertex_model_spec = args[:vertex_model_spec] if args.key?(:vertex_model_spec)
-        end
-      end
-      
-      # Request message for ModifyEntryContacts.
-      class GoogleCloudDatacatalogV1ModifyEntryContactsRequest
-        include Google::Apis::Core::Hashable
-      
-        # Contact people for the entry.
-        # Corresponds to the JSON property `contacts`
-        # @return [Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1Contacts]
-        attr_accessor :contacts
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-          @contacts = args[:contacts] if args.key?(:contacts)
-        end
-      end
-      
-      # Request message for ModifyEntryOverview.
-      class GoogleCloudDatacatalogV1ModifyEntryOverviewRequest
-        include Google::Apis::Core::Hashable
-      
-        # Entry overview fields for rich text descriptions of entries.
-        # Corresponds to the JSON property `entryOverview`
-        # @return [Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1EntryOverview]
-        attr_accessor :entry_overview
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-          @entry_overview = args[:entry_overview] if args.key?(:entry_overview)
         end
       end
       
@@ -2425,40 +2160,6 @@ module Google
         end
       end
       
-      # Request message for ReconcileTags.
-      class GoogleCloudDatacatalogV1ReconcileTagsRequest
-        include Google::Apis::Core::Hashable
-      
-        # 
-        # Corresponds to the JSON property `forceDeleteMissing`
-        # @return [Boolean]
-        attr_accessor :force_delete_missing
-        alias_method :force_delete_missing?, :force_delete_missing
-      
-        # Required. The name of the tag template, which is used for reconciliation.
-        # Corresponds to the JSON property `tagTemplate`
-        # @return [String]
-        attr_accessor :tag_template
-      
-        # A list of tags to apply to an entry. A tag can specify a tag template, which
-        # must be the template specified in the `ReconcileTagsRequest`. The sole entry
-        # and each of its columns must be mentioned at most once.
-        # Corresponds to the JSON property `tags`
-        # @return [Array<Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1Tag>]
-        attr_accessor :tags
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-          @force_delete_missing = args[:force_delete_missing] if args.key?(:force_delete_missing)
-          @tag_template = args[:tag_template] if args.key?(:tag_template)
-          @tags = args[:tags] if args.key?(:tags)
-        end
-      end
-      
       # Long-running operation response message returned by ReconcileTags.
       class GoogleCloudDatacatalogV1ReconcileTagsResponse
         include Google::Apis::Core::Hashable
@@ -2487,45 +2188,6 @@ module Google
           @created_tags_count = args[:created_tags_count] if args.key?(:created_tags_count)
           @deleted_tags_count = args[:deleted_tags_count] if args.key?(:deleted_tags_count)
           @updated_tags_count = args[:updated_tags_count] if args.key?(:updated_tags_count)
-        end
-      end
-      
-      # Request message for RenameTagTemplateFieldEnumValue.
-      class GoogleCloudDatacatalogV1RenameTagTemplateFieldEnumValueRequest
-        include Google::Apis::Core::Hashable
-      
-        # Required. The new display name of the enum value. For example, `
-        # my_new_enum_value`.
-        # Corresponds to the JSON property `newEnumValueDisplayName`
-        # @return [String]
-        attr_accessor :new_enum_value_display_name
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-          @new_enum_value_display_name = args[:new_enum_value_display_name] if args.key?(:new_enum_value_display_name)
-        end
-      end
-      
-      # Request message for RenameTagTemplateField.
-      class GoogleCloudDatacatalogV1RenameTagTemplateFieldRequest
-        include Google::Apis::Core::Hashable
-      
-        # Required. The new ID of this tag template field. For example, `my_new_field`.
-        # Corresponds to the JSON property `newTagTemplateFieldId`
-        # @return [String]
-        attr_accessor :new_tag_template_field_id
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-          @new_tag_template_field_id = args[:new_tag_template_field_id] if args.key?(:new_tag_template_field_id)
         end
       end
       
@@ -3187,32 +2849,6 @@ module Google
         end
       end
       
-      # Request message for StarEntry.
-      class GoogleCloudDatacatalogV1StarEntryRequest
-        include Google::Apis::Core::Hashable
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-        end
-      end
-      
-      # Response message for StarEntry. Empty for now
-      class GoogleCloudDatacatalogV1StarEntryResponse
-        include Google::Apis::Core::Hashable
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-        end
-      end
-      
       # Details the properties of the underlying storage.
       class GoogleCloudDatacatalogV1StorageProperties
         include Google::Apis::Core::Hashable
@@ -3455,131 +3091,6 @@ module Google
         end
       end
       
-      # A tag template defines a tag that can have one or more typed fields. The
-      # template is used to create tags that are attached to Google Cloud resources. [
-      # Tag template roles] (https://cloud.google.com/iam/docs/roles-permissions/
-      # datacatalog) provide permissions to create, edit, and use the template. For
-      # example, see the [TagTemplate User] (https://cloud.google.com/data-catalog/
-      # docs/how-to/template-user) role that includes a permission to use the tag
-      # template to tag resources.
-      class GoogleCloudDatacatalogV1TagTemplate
-        include Google::Apis::Core::Hashable
-      
-        # Optional. Transfer status of the TagTemplate
-        # Corresponds to the JSON property `dataplexTransferStatus`
-        # @return [String]
-        attr_accessor :dataplex_transfer_status
-      
-        # Display name for this template. Defaults to an empty string. The name must
-        # contain only Unicode letters, numbers (0-9), underscores (_), dashes (-),
-        # spaces ( ), and can't start or end with spaces. The maximum length is 200
-        # characters.
-        # Corresponds to the JSON property `displayName`
-        # @return [String]
-        attr_accessor :display_name
-      
-        # Required. Map of tag template field IDs to the settings for the field. This
-        # map is an exhaustive list of the allowed fields. The map must contain at least
-        # one field and at most 500 fields. The keys to this map are tag template field
-        # IDs. The IDs have the following limitations: * Can contain uppercase and
-        # lowercase letters, numbers (0-9) and underscores (_). * Must be at least 1
-        # character and at most 64 characters long. * Must start with a letter or
-        # underscore.
-        # Corresponds to the JSON property `fields`
-        # @return [Hash<String,Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1TagTemplateField>]
-        attr_accessor :fields
-      
-        # Indicates whether tags created with this template are public. Public tags do
-        # not require tag template access to appear in ListTags API response.
-        # Additionally, you can search for a public tag by value with a simple search
-        # query in addition to using a ``tag:`` predicate.
-        # Corresponds to the JSON property `isPubliclyReadable`
-        # @return [Boolean]
-        attr_accessor :is_publicly_readable
-        alias_method :is_publicly_readable?, :is_publicly_readable
-      
-        # Identifier. The resource name of the tag template in URL format. Note: The tag
-        # template itself and its child resources might not be stored in the location
-        # specified in its name.
-        # Corresponds to the JSON property `name`
-        # @return [String]
-        attr_accessor :name
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-          @dataplex_transfer_status = args[:dataplex_transfer_status] if args.key?(:dataplex_transfer_status)
-          @display_name = args[:display_name] if args.key?(:display_name)
-          @fields = args[:fields] if args.key?(:fields)
-          @is_publicly_readable = args[:is_publicly_readable] if args.key?(:is_publicly_readable)
-          @name = args[:name] if args.key?(:name)
-        end
-      end
-      
-      # The template for an individual field within a tag template.
-      class GoogleCloudDatacatalogV1TagTemplateField
-        include Google::Apis::Core::Hashable
-      
-        # The description for this field. Defaults to an empty string.
-        # Corresponds to the JSON property `description`
-        # @return [String]
-        attr_accessor :description
-      
-        # The display name for this field. Defaults to an empty string. The name must
-        # contain only Unicode letters, numbers (0-9), underscores (_), dashes (-),
-        # spaces ( ), and can't start or end with spaces. The maximum length is 200
-        # characters.
-        # Corresponds to the JSON property `displayName`
-        # @return [String]
-        attr_accessor :display_name
-      
-        # If true, this field is required. Defaults to false.
-        # Corresponds to the JSON property `isRequired`
-        # @return [Boolean]
-        attr_accessor :is_required
-        alias_method :is_required?, :is_required
-      
-        # Identifier. The resource name of the tag template field in URL format. Example:
-        # `projects/`PROJECT_ID`/locations/`LOCATION`/tagTemplates/`TAG_TEMPLATE`/
-        # fields/`FIELD`` Note: The tag template field itself might not be stored in the
-        # location specified in its name. The name must contain only letters (a-z, A-Z),
-        # numbers (0-9), or underscores (_), and must start with a letter or underscore.
-        # The maximum length is 64 characters.
-        # Corresponds to the JSON property `name`
-        # @return [String]
-        attr_accessor :name
-      
-        # The order of this field with respect to other fields in this tag template. For
-        # example, a higher value can indicate a more important field. The value can be
-        # negative. Multiple fields can have the same order and field orders within a
-        # tag don't have to be sequential.
-        # Corresponds to the JSON property `order`
-        # @return [Fixnum]
-        attr_accessor :order
-      
-        # Required. The type of value this tag field can contain.
-        # Corresponds to the JSON property `type`
-        # @return [Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1FieldType]
-        attr_accessor :type
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-          @description = args[:description] if args.key?(:description)
-          @display_name = args[:display_name] if args.key?(:display_name)
-          @is_required = args[:is_required] if args.key?(:is_required)
-          @name = args[:name] if args.key?(:name)
-          @order = args[:order] if args.key?(:order)
-          @type = args[:type] if args.key?(:type)
-        end
-      end
-      
       # Wrapper containing Entry and information about Tags that should and should not
       # be attached to it.
       class GoogleCloudDatacatalogV1TaggedEntry
@@ -3707,32 +3218,6 @@ module Google
         def update!(**args)
           @identity = args[:identity] if args.key?(:identity)
           @name = args[:name] if args.key?(:name)
-        end
-      end
-      
-      # Request message for UnstarEntry.
-      class GoogleCloudDatacatalogV1UnstarEntryRequest
-        include Google::Apis::Core::Hashable
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-        end
-      end
-      
-      # Response message for UnstarEntry. Empty for now
-      class GoogleCloudDatacatalogV1UnstarEntryResponse
-        include Google::Apis::Core::Hashable
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
         end
       end
       

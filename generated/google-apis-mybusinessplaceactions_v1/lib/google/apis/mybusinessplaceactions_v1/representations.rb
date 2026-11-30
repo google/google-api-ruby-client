@@ -80,6 +80,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :create_time, as: 'createTime'
+          property :is_disabled, as: 'isDisabled'
           property :is_editable, as: 'isEditable'
           property :is_preferred, as: 'isPreferred'
           property :name, as: 'name'
