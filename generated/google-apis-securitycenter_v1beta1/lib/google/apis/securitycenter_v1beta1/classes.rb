@@ -9781,6 +9781,43 @@ module Google
       end
       
       # 
+      class GoogleCloudSecuritycenterV2RuntimeInfo
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `evidence`
+        # @return [String]
+        attr_accessor :evidence
+      
+        # 
+        # Corresponds to the JSON property `firstObservedTime`
+        # @return [String]
+        attr_accessor :first_observed_time
+      
+        # 
+        # Corresponds to the JSON property `impact`
+        # @return [String]
+        attr_accessor :impact
+      
+        # 
+        # Corresponds to the JSON property `lastObservedTime`
+        # @return [String]
+        attr_accessor :last_observed_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @evidence = args[:evidence] if args.key?(:evidence)
+          @first_observed_time = args[:first_observed_time] if args.key?(:first_observed_time)
+          @impact = args[:impact] if args.key?(:impact)
+          @last_observed_time = args[:last_observed_time] if args.key?(:last_observed_time)
+        end
+      end
+      
+      # 
       class GoogleCloudSecuritycenterV2Secret
         include Google::Apis::Core::Hashable
       
@@ -10295,6 +10332,11 @@ module Google
         alias_method :reachable?, :reachable
       
         # 
+        # Corresponds to the JSON property `runtimeInfo`
+        # @return [Google::Apis::SecuritycenterV1beta1::GoogleCloudSecuritycenterV2RuntimeInfo]
+        attr_accessor :runtime_info
+      
+        # 
         # Corresponds to the JSON property `securityBulletin`
         # @return [Google::Apis::SecuritycenterV1beta1::GoogleCloudSecuritycenterV2SecurityBulletin]
         attr_accessor :security_bulletin
@@ -10311,6 +10353,7 @@ module Google
           @offending_package = args[:offending_package] if args.key?(:offending_package)
           @provider_risk_score = args[:provider_risk_score] if args.key?(:provider_risk_score)
           @reachable = args[:reachable] if args.key?(:reachable)
+          @runtime_info = args[:runtime_info] if args.key?(:runtime_info)
           @security_bulletin = args[:security_bulletin] if args.key?(:security_bulletin)
         end
       end
@@ -11970,6 +12013,43 @@ module Google
       end
       
       # 
+      class RuntimeInfo
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `evidence`
+        # @return [String]
+        attr_accessor :evidence
+      
+        # 
+        # Corresponds to the JSON property `firstObservedTime`
+        # @return [String]
+        attr_accessor :first_observed_time
+      
+        # 
+        # Corresponds to the JSON property `impact`
+        # @return [String]
+        attr_accessor :impact
+      
+        # 
+        # Corresponds to the JSON property `lastObservedTime`
+        # @return [String]
+        attr_accessor :last_observed_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @evidence = args[:evidence] if args.key?(:evidence)
+          @first_observed_time = args[:first_observed_time] if args.key?(:first_observed_time)
+          @impact = args[:impact] if args.key?(:impact)
+          @last_observed_time = args[:last_observed_time] if args.key?(:last_observed_time)
+        end
+      end
+      
+      # 
       class Secret
         include Google::Apis::Core::Hashable
       
@@ -12652,6 +12732,11 @@ module Google
         alias_method :reachable?, :reachable
       
         # 
+        # Corresponds to the JSON property `runtimeInfo`
+        # @return [Google::Apis::SecuritycenterV1beta1::RuntimeInfo]
+        attr_accessor :runtime_info
+      
+        # 
         # Corresponds to the JSON property `securityBulletin`
         # @return [Google::Apis::SecuritycenterV1beta1::SecurityBulletin]
         attr_accessor :security_bulletin
@@ -12668,6 +12753,7 @@ module Google
           @offending_package = args[:offending_package] if args.key?(:offending_package)
           @provider_risk_score = args[:provider_risk_score] if args.key?(:provider_risk_score)
           @reachable = args[:reachable] if args.key?(:reachable)
+          @runtime_info = args[:runtime_info] if args.key?(:runtime_info)
           @security_bulletin = args[:security_bulletin] if args.key?(:security_bulletin)
         end
       end
