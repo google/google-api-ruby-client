@@ -805,6 +805,31 @@ module Google
         end
       end
       
+      # Response message for ListPhoneNumbers.
+      class ListPhoneNumbersResponse
+        include Google::Apis::Core::Hashable
+      
+        # Token identifying the next page of results.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # The list of phone numbers allocated to the ContactCenter.
+        # Corresponds to the JSON property `phoneNumbers`
+        # @return [Array<Google::Apis::ContactcenteraiplatformV1alpha1::PhoneNumber>]
+        attr_accessor :phone_numbers
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @phone_numbers = args[:phone_numbers] if args.key?(:phone_numbers)
+        end
+      end
+      
       # A resource that represents a Google Cloud location.
       class Location
         include Google::Apis::Core::Hashable
@@ -990,6 +1015,87 @@ module Google
           @status_message = args[:status_message] if args.key?(:status_message)
           @target = args[:target] if args.key?(:target)
           @verb = args[:verb] if args.key?(:verb)
+        end
+      end
+      
+      # Message describing a phone number allocated to a ContactCenter tenant.
+      class PhoneNumber
+        include Google::Apis::Core::Hashable
+      
+        # Output only. Current assignment and lifecycle state.
+        # Corresponds to the JSON property `assignmentState`
+        # @return [String]
+        attr_accessor :assignment_state
+      
+        # Output only. Underlying carrier hosting the number.
+        # Corresponds to the JSON property `carrier`
+        # @return [String]
+        attr_accessor :carrier
+      
+        # Output only. Regulatory compliance state.
+        # Corresponds to the JSON property `complianceState`
+        # @return [String]
+        attr_accessor :compliance_state
+      
+        # Output only. ISO 3166-1 alpha-2 country code (e.g., "US", "GB", "IT").
+        # Corresponds to the JSON property `countryCode`
+        # @return [String]
+        attr_accessor :country_code
+      
+        # Output only. Timestamp when the phone number was added to the tenant.
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # Output only. Tariff and routing classification.
+        # Corresponds to the JSON property `numberType`
+        # @return [String]
+        attr_accessor :number_type
+      
+        # Output only. E.164 formatted phone number (e.g., "+16502530000").
+        # Corresponds to the JSON property `phoneNumber`
+        # @return [String]
+        attr_accessor :phone_number
+      
+        # Output only. Reference ID for the country-specific regulatory bundle, or "
+        # LEGACY_VERIFIED".
+        # Corresponds to the JSON property `regulatoryBundleId`
+        # @return [String]
+        attr_accessor :regulatory_bundle_id
+      
+        # Output only. SMS capability state.
+        # Corresponds to the JSON property `smsState`
+        # @return [String]
+        attr_accessor :sms_state
+      
+        # Output only. Timestamp when the phone number record was last modified.
+        # Corresponds to the JSON property `updateTime`
+        # @return [String]
+        attr_accessor :update_time
+      
+        # Output only. Whether voice capabilities are enabled for this phone number.
+        # Corresponds to the JSON property `voiceEnabled`
+        # @return [Boolean]
+        attr_accessor :voice_enabled
+        alias_method :voice_enabled?, :voice_enabled
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @assignment_state = args[:assignment_state] if args.key?(:assignment_state)
+          @carrier = args[:carrier] if args.key?(:carrier)
+          @compliance_state = args[:compliance_state] if args.key?(:compliance_state)
+          @country_code = args[:country_code] if args.key?(:country_code)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @number_type = args[:number_type] if args.key?(:number_type)
+          @phone_number = args[:phone_number] if args.key?(:phone_number)
+          @regulatory_bundle_id = args[:regulatory_bundle_id] if args.key?(:regulatory_bundle_id)
+          @sms_state = args[:sms_state] if args.key?(:sms_state)
+          @update_time = args[:update_time] if args.key?(:update_time)
+          @voice_enabled = args[:voice_enabled] if args.key?(:voice_enabled)
         end
       end
       
