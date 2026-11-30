@@ -883,11 +883,6 @@ module Google
       class Finding
         include Google::Apis::Core::Hashable
       
-        # Optional. Category of the finding.
-        # Corresponds to the JSON property `category`
-        # @return [String]
-        attr_accessor :category
-      
         # Output only. Create time.
         # Corresponds to the JSON property `createTime`
         # @return [String]
@@ -940,7 +935,6 @@ module Google
       
         # Update properties of this object
         def update!(**args)
-          @category = args[:category] if args.key?(:category)
           @create_time = args[:create_time] if args.key?(:create_time)
           @detail = args[:detail] if args.key?(:detail)
           @files = args[:files] if args.key?(:files)
@@ -958,7 +952,7 @@ module Google
       class Frontmatter
         include Google::Apis::Core::Hashable
       
-        # Optional. Environmental dependencies or local sidecars.
+        # Optional. Environmental dependencies or companion services.
         # Corresponds to the JSON property `compatibility`
         # @return [String]
         attr_accessor :compatibility
@@ -2589,7 +2583,7 @@ module Google
         # @return [String]
         attr_accessor :description
       
-        # Required. Human-readable display name of the skill. Maximum length is 128
+        # Optional. Human-readable display name of the skill. Maximum length is 128
         # characters.
         # Corresponds to the JSON property `displayName`
         # @return [String]
@@ -2683,6 +2677,52 @@ module Google
           @target_state = args[:target_state] if args.key?(:target_state)
           @type = args[:type] if args.key?(:type)
           @uid = args[:uid] if args.key?(:uid)
+          @update_time = args[:update_time] if args.key?(:update_time)
+        end
+      end
+      
+      # Once the SkillEncryptionSpec is configured, new Skill payloads are protected
+      # using the provided customer-managed encryption key instead of a Google-managed
+      # encryption key. SkillEncryptionSpec cannot be set if any Skills have already
+      # been created in the project and location.
+      class SkillEncryptionSpec
+        include Google::Apis::Core::Hashable
+      
+        # Output only. Creation timestamp.
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # Required. The Cloud KMS CryptoKey resource name used to protect Skill payloads
+        # in this project and location. This field can be set or updated only when no
+        # Skills exist in the target project and location. Once any Skill exists in the
+        # location, updating this field is rejected with `FAILED_PRECONDITION`. Format: `
+        # projects/`project`/locations/`location`/keyRings/`keyRing`/cryptoKeys/`
+        # cryptoKey``
+        # Corresponds to the JSON property `cryptoKeyName`
+        # @return [String]
+        attr_accessor :crypto_key_name
+      
+        # Identifier. Resource name of the SkillEncryptionSpec. Format: `projects/`
+        # project`/locations/`location`/skillEncryptionSpec`
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Output only. Most recent update timestamp.
+        # Corresponds to the JSON property `updateTime`
+        # @return [String]
+        attr_accessor :update_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @crypto_key_name = args[:crypto_key_name] if args.key?(:crypto_key_name)
+          @name = args[:name] if args.key?(:name)
           @update_time = args[:update_time] if args.key?(:update_time)
         end
       end
@@ -2848,6 +2888,12 @@ module Google
       class Tool
         include Google::Apis::Core::Hashable
       
+        # Output only. Protocol-level tool metadata conforming to MCP _meta
+        # specification. Output only.
+        # Corresponds to the JSON property `_meta`
+        # @return [Hash<String,Object>]
+        attr_accessor :_meta
+      
         # Annotations describing the characteristics and behavior of a tool or operation.
         # Corresponds to the JSON property `annotations`
         # @return [Google::Apis::AgentregistryV1alpha::Annotations]
@@ -2869,6 +2915,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @_meta = args[:_meta] if args.key?(:_meta)
           @annotations = args[:annotations] if args.key?(:annotations)
           @description = args[:description] if args.key?(:description)
           @name = args[:name] if args.key?(:name)

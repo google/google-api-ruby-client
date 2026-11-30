@@ -2500,7 +2500,8 @@ module Google
       
         # Restrictions on which Wi-Fi SSIDs the device can connect to. Note that this
         # does not affect which networks can be configured on the device. Supported on
-        # company-owned devices running Android 13 and above.
+        # Android 13 (API level 33) and higher on fully managed devices and work
+        # profiles on company-owned devices.
         # Corresponds to the JSON property `wifiSsidPolicy`
         # @return [Google::Apis::AndroidmanagementV1::WifiSsidPolicy]
         attr_accessor :wifi_ssid_policy
@@ -2545,6 +2546,14 @@ module Google
         # @return [String]
         attr_accessor :minimum_wifi_security_level
       
+        # Optional. Controls whether NFC is disabled on the device and if the user can
+        # toggle NFC between enabled and disabled. This is for fully managed devices. To
+        # control NFC on work profiles on company-owned devices, use deviceWidePolicies.
+        # deviceRadioState.nfc instead.
+        # Corresponds to the JSON property `nfc`
+        # @return [String]
+        attr_accessor :nfc
+      
         # Optional. Controls the state of the ultra wideband setting and whether the
         # user can toggle it on or off.
         # Corresponds to the JSON property `ultraWidebandState`
@@ -2570,6 +2579,7 @@ module Google
           @airplane_mode_state = args[:airplane_mode_state] if args.key?(:airplane_mode_state)
           @cellular_two_g_state = args[:cellular_two_g_state] if args.key?(:cellular_two_g_state)
           @minimum_wifi_security_level = args[:minimum_wifi_security_level] if args.key?(:minimum_wifi_security_level)
+          @nfc = args[:nfc] if args.key?(:nfc)
           @ultra_wideband_state = args[:ultra_wideband_state] if args.key?(:ultra_wideband_state)
           @user_initiated_add_esim_settings = args[:user_initiated_add_esim_settings] if args.key?(:user_initiated_add_esim_settings)
           @wifi_state = args[:wifi_state] if args.key?(:wifi_state)
@@ -2636,6 +2646,47 @@ module Google
           @is_encrypted = args[:is_encrypted] if args.key?(:is_encrypted)
           @unknown_sources_enabled = args[:unknown_sources_enabled] if args.key?(:unknown_sources_enabled)
           @verify_apps_enabled = args[:verify_apps_enabled] if args.key?(:verify_apps_enabled)
+        end
+      end
+      
+      # Policies controlling the device on company-owned devices.
+      class DeviceWidePolicies
+        include Google::Apis::Core::Hashable
+      
+        # Controls for device radio settings.
+        # Corresponds to the JSON property `deviceRadioState`
+        # @return [Google::Apis::AndroidmanagementV1::DeviceWideRadioState]
+        attr_accessor :device_radio_state
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @device_radio_state = args[:device_radio_state] if args.key?(:device_radio_state)
+        end
+      end
+      
+      # Controls for device radio settings.
+      class DeviceWideRadioState
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Controls whether NFC is disabled on the device and if the user can
+        # toggle NFC between enabled and disabled. This is for work profiles on company-
+        # owned devices. To control NFC on fully managed devices, use deviceRadioState.
+        # nfc instead.
+        # Corresponds to the JSON property `nfc`
+        # @return [String]
+        attr_accessor :nfc
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @nfc = args[:nfc] if args.key?(:nfc)
         end
       end
       
@@ -4728,7 +4779,11 @@ module Google
       class NetworkInfo
         include Google::Apis::Core::Hashable
       
-        # IMEI number of the GSM device. For example, A1000031212.
+        # IMEI number of the GSM device. For example, A1000031212. This value
+        # corresponds to the result of TelephonyManager.getImei()(https://developer.
+        # android.com/reference/android/telephony/TelephonyManager#getImei()). On dual-
+        # SIM devices, reports the IMEI associated with the default active subscription,
+        # such as the IMEI of the eSIM slot when only an eSIM is active.
         # Corresponds to the JSON property `imei`
         # @return [String]
         attr_accessor :imei
@@ -5647,6 +5702,11 @@ module Google
         # @return [Google::Apis::AndroidmanagementV1::DeviceRadioState]
         attr_accessor :device_radio_state
       
+        # Policies controlling the device on company-owned devices.
+        # Corresponds to the JSON property `deviceWidePolicies`
+        # @return [Google::Apis::AndroidmanagementV1::DeviceWidePolicies]
+        attr_accessor :device_wide_policies
+      
         # Controls for the display settings.
         # Corresponds to the JSON property `displaySettings`
         # @return [Google::Apis::AndroidmanagementV1::DisplaySettings]
@@ -6151,6 +6211,7 @@ module Google
           @device_connectivity_management = args[:device_connectivity_management] if args.key?(:device_connectivity_management)
           @device_owner_lock_screen_info = args[:device_owner_lock_screen_info] if args.key?(:device_owner_lock_screen_info)
           @device_radio_state = args[:device_radio_state] if args.key?(:device_radio_state)
+          @device_wide_policies = args[:device_wide_policies] if args.key?(:device_wide_policies)
           @display_settings = args[:display_settings] if args.key?(:display_settings)
           @encryption_policy = args[:encryption_policy] if args.key?(:encryption_policy)
           @ensure_verify_apps_enabled = args[:ensure_verify_apps_enabled] if args.key?(:ensure_verify_apps_enabled)
@@ -7762,9 +7823,12 @@ module Google
         # refer to that target are evaluated in sequence. The first rule for which the
         # predicate evaluates to true is considered, and its outcome is used. If no rule
         # matches, the default update behavior applies. In other words, this behaves
-        # like a chained if-else statement.However, if an update has been available for
-        # more than a certain amount of time, any outcome of BLOCK is automatically
-        # changed to the default update behavior. At most 100 rules are allowed.
+        # like a chained if-else statement.However, each update can only be deferred for
+        # a limited time. After an update has been available for longer than its maximum
+        # deferral period, rules with an outcome of BLOCK or USER_PROMPT no longer delay
+        # it. The update then follows a matching rule with an outcome of FORCE or the
+        # default update behavior. The maximum deferral period depends on the target
+        # type and, for OS updates, the management mode.At most 100 rules are allowed.
         # Corresponds to the JSON property `rules`
         # @return [Array<Google::Apis::AndroidmanagementV1::Rule>]
         attr_accessor :rules
@@ -8311,7 +8375,8 @@ module Google
       
       # Restrictions on which Wi-Fi SSIDs the device can connect to. Note that this
       # does not affect which networks can be configured on the device. Supported on
-      # company-owned devices running Android 13 and above.
+      # Android 13 (API level 33) and higher on fully managed devices and work
+      # profiles on company-owned devices.
       class WifiSsidPolicy
         include Google::Apis::Core::Hashable
       
@@ -8321,11 +8386,7 @@ module Google
         attr_accessor :wifi_ssid_policy_type
       
         # Optional. List of Wi-Fi SSIDs that should be applied in the policy. This field
-        # must be non-empty when WifiSsidPolicyType is set to WIFI_SSID_ALLOWLIST. If
-        # this is set to a non-empty list, then a NonComplianceDetail detail with
-        # API_LEVEL is reported if the Android version is less than 13 and a
-        # NonComplianceDetail with MANAGEMENT_MODE is reported for non-company-owned
-        # devices.
+        # must be non-empty when wifiSsidPolicyType is set to WIFI_SSID_ALLOWLIST.
         # Corresponds to the JSON property `wifiSsids`
         # @return [Array<Google::Apis::AndroidmanagementV1::WifiSsid>]
         attr_accessor :wifi_ssids
