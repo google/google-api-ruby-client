@@ -40,7 +40,31 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudRunV2BuildConfiguration
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudRunV2BuildConfigurationBuildpacksBuild
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudRunV2BuildConfigurationDockerBuild
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudRunV2BuildInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudRunV2BuildStatus
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -53,6 +77,12 @@ module Google
       end
       
       class GoogleCloudRunV2CancelExecutionRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudRunV2CloudBuildWorkerConfiguration
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -95,6 +125,12 @@ module Google
       end
       
       class GoogleCloudRunV2ContainerStatus
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudRunV2CpuScaling
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -491,6 +527,12 @@ module Google
       end
       
       class GoogleCloudRunV2VpcAccess
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudRunV2WorkerConfiguration
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -942,11 +984,52 @@ module Google
         end
       end
       
+      class GoogleCloudRunV2BuildConfiguration
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :buildpacks_build, as: 'buildpacksBuild', class: Google::Apis::RunV2::GoogleCloudRunV2BuildConfigurationBuildpacksBuild, decorator: Google::Apis::RunV2::GoogleCloudRunV2BuildConfigurationBuildpacksBuild::Representation
+      
+          property :docker_build, as: 'dockerBuild', class: Google::Apis::RunV2::GoogleCloudRunV2BuildConfigurationDockerBuild, decorator: Google::Apis::RunV2::GoogleCloudRunV2BuildConfigurationDockerBuild::Representation
+      
+          collection :environment_variables, as: 'environmentVariables', class: Google::Apis::RunV2::GoogleCloudRunV2EnvVar, decorator: Google::Apis::RunV2::GoogleCloudRunV2EnvVar::Representation
+      
+          property :image_repository_uri, as: 'imageRepositoryUri'
+          property :service_account, as: 'serviceAccount'
+          collection :tags, as: 'tags'
+          property :worker_configuration, as: 'workerConfiguration', class: Google::Apis::RunV2::GoogleCloudRunV2WorkerConfiguration, decorator: Google::Apis::RunV2::GoogleCloudRunV2WorkerConfiguration::Representation
+      
+        end
+      end
+      
+      class GoogleCloudRunV2BuildConfigurationBuildpacksBuild
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :build_base_image_uri, as: 'buildBaseImageUri'
+          property :cache_image_uri, as: 'cacheImageUri'
+          hash :environment_variables, as: 'environmentVariables'
+        end
+      end
+      
+      class GoogleCloudRunV2BuildConfigurationDockerBuild
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
       class GoogleCloudRunV2BuildInfo
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :function_target, as: 'functionTarget'
           property :source_location, as: 'sourceLocation'
+        end
+      end
+      
+      class GoogleCloudRunV2BuildStatus
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :cloud_build_log_url, as: 'cloudBuildLogUrl'
+          property :message, as: 'message'
+          property :status, as: 'status'
         end
       end
       
@@ -968,6 +1051,14 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :etag, as: 'etag'
           property :validate_only, as: 'validateOnly'
+        end
+      end
+      
+      class GoogleCloudRunV2CloudBuildWorkerConfiguration
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :machine_type, as: 'machineType'
+          property :worker_pool, as: 'workerPool'
         end
       end
       
@@ -1007,6 +1098,8 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :args, as: 'args'
           property :base_image_uri, as: 'baseImageUri'
+          property :build_config, as: 'buildConfig', class: Google::Apis::RunV2::GoogleCloudRunV2BuildConfiguration, decorator: Google::Apis::RunV2::GoogleCloudRunV2BuildConfiguration::Representation
+      
           property :build_info, as: 'buildInfo', class: Google::Apis::RunV2::GoogleCloudRunV2BuildInfo, decorator: Google::Apis::RunV2::GoogleCloudRunV2BuildInfo::Representation
       
           collection :command, as: 'command'
@@ -1056,8 +1149,17 @@ module Google
       class GoogleCloudRunV2ContainerStatus
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :build_status, as: 'buildStatus', class: Google::Apis::RunV2::GoogleCloudRunV2BuildStatus, decorator: Google::Apis::RunV2::GoogleCloudRunV2BuildStatus::Representation
+      
           property :image_digest, as: 'imageDigest'
           property :name, as: 'name'
+        end
+      end
+      
+      class GoogleCloudRunV2CpuScaling
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :cpu_utilization, as: 'cpuUtilization'
         end
       end
       
@@ -1496,6 +1598,8 @@ module Google
           property :client, as: 'client'
           property :client_version, as: 'clientVersion'
           collection :conditions, as: 'conditions', class: Google::Apis::RunV2::GoogleCloudRunV2Condition, decorator: Google::Apis::RunV2::GoogleCloudRunV2Condition::Representation
+      
+          collection :container_statuses, as: 'containerStatuses', class: Google::Apis::RunV2::GoogleCloudRunV2ContainerStatus, decorator: Google::Apis::RunV2::GoogleCloudRunV2ContainerStatus::Representation
       
           collection :containers, as: 'containers', class: Google::Apis::RunV2::GoogleCloudRunV2Container, decorator: Google::Apis::RunV2::GoogleCloudRunV2Container::Representation
       
@@ -1965,6 +2069,14 @@ module Google
         end
       end
       
+      class GoogleCloudRunV2WorkerConfiguration
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :cloud_build_worker_configuration, as: 'cloudBuildWorkerConfiguration', class: Google::Apis::RunV2::GoogleCloudRunV2CloudBuildWorkerConfiguration, decorator: Google::Apis::RunV2::GoogleCloudRunV2CloudBuildWorkerConfiguration::Representation
+      
+        end
+      end
+      
       class GoogleCloudRunV2WorkerPool
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2039,7 +2151,12 @@ module Google
       class GoogleCloudRunV2WorkerPoolScaling
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :cpu_scaling, as: 'cpuScaling', class: Google::Apis::RunV2::GoogleCloudRunV2CpuScaling, decorator: Google::Apis::RunV2::GoogleCloudRunV2CpuScaling::Representation
+      
           property :manual_instance_count, as: 'manualInstanceCount'
+          property :max_instance_count, as: 'maxInstanceCount'
+          property :min_instance_count, as: 'minInstanceCount'
+          property :scaling_mode, as: 'scalingMode'
         end
       end
       
