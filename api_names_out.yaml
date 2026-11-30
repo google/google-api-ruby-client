@@ -81293,6 +81293,7 @@
 "/classroom:v1/AddOnAttachment/courseId": course_id
 "/classroom:v1/AddOnAttachment/dueDate": due_date
 "/classroom:v1/AddOnAttachment/dueTime": due_time
+"/classroom:v1/AddOnAttachment/gradeSyncEnabled": grade_sync_enabled
 "/classroom:v1/AddOnAttachment/id": id
 "/classroom:v1/AddOnAttachment/itemId": item_id
 "/classroom:v1/AddOnAttachment/maxPoints": max_points
