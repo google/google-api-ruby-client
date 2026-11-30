@@ -584,7 +584,8 @@ module Google
         # @return [String]
         attr_accessor :event_time
       
-        # Dynamic JSON event payload conforming to `json_trait_schema.md`.
+        # Represents a dynamic JSON event payload that conforms to `json_trait_schema.md`
+        # .
         # Corresponds to the JSON property `jsonTraitEvent`
         # @return [Google::Apis::HomegraphV1::JsonTraitEvent]
         attr_accessor :json_trait_event
@@ -698,23 +699,26 @@ module Google
         end
       end
       
-      # Dynamic JSON trait state payload conforming to `json_trait_schema.md`. Used
-      # for Category 2 (vendor Matter clusters) and Category 3 (non-Matter
-      # capabilities) traits across all wire and internal paths, and for Category 1
-      # traits on external JSON-only wire paths (e.g., `Query` with `JSON_TRAIT_ONLY`).
+      # Represents a dynamic JSON trait state payload that conforms to `
+      # json_trait_schema.md`. This message is used for Category 2 (vendor Matter
+      # clusters) and Category 3 (non-Matter capabilities) traits across all wire and
+      # internal paths, and for Category 1 traits on external JSON-only wire paths (
+      # for example, `Query` with `JSON_TRAIT_ONLY`).
       class JsonTrait
         include Google::Apis::Core::Hashable
       
-        # Optional. Trait attribute map conforming to the trait's registered JSON Schema.
+        # Optional. Holds the trait attributes, which conform to the trait's registered
+        # JSON Schema.
         # Corresponds to the JSON property `data`
         # @return [Hash<String,Object>]
         attr_accessor :data
       
-        # Required. Canonical symbolic trait ID per `json_trait_schema.md`: - Standard
-        # Matter (Cat 1): `matter.` (e.g., `matter.thermostat`) - Google / vendor Matter
-        # (Cat 1/2): `matter..` (e.g., `matter.google.`, `matter.eve.utility`) - Non-
-        # Matter (Cat 3, any provider incl. Google): `ghp..` (e.g., `ghp.acme.warranty`,
-        # `ghp.google.`)
+        # Required. Identifies the trait by its canonical four-segment capability ID, `
+        # capability...`: * Standard or Google Matter (Category 1): `capability.matter.
+        # standard.` or `capability.matter.google.`, for example `capability.matter.
+        # standard.Thermostat`. * Vendor Matter (Category 2): `capability.matter..`. *
+        # Non-Matter (Category 3, from any provider including Google): `capability.
+        # generic..`, for example `capability.generic.acme.Warranty`.
         # Corresponds to the JSON property `id`
         # @return [String]
         attr_accessor :id
@@ -730,18 +734,20 @@ module Google
         end
       end
       
-      # Dynamic JSON event payload conforming to `json_trait_schema.md`.
+      # Represents a dynamic JSON event payload that conforms to `json_trait_schema.md`
+      # .
       class JsonTraitEvent
         include Google::Apis::Core::Hashable
       
-        # Optional. Event payload fields conforming to the event's registered JSON
-        # Schema.
+        # Optional. Holds the event payload fields, which conform to the event's
+        # registered JSON Schema.
         # Corresponds to the JSON property `data`
         # @return [Hash<String,Object>]
         attr_accessor :data
       
-        # Required. Fully qualified event ID: `.` (e.g., `matter.doorLock.lockOperation`,
-        # `ghp.acme.warranty.claimUpdated`).
+        # Required. Identifies the event as `.`, where `` is the PascalCase key in the
+        # schema's `x-capability-info.events`, for example `capability.matter.standard.
+        # DoorLock.LockOperation` or `capability.generic.acme.Warranty.ClaimUpdated`.
         # Corresponds to the JSON property `id`
         # @return [String]
         attr_accessor :id
@@ -1413,10 +1419,11 @@ module Google
         # @return [String]
         attr_accessor :commit_time
       
-        # Dynamic JSON trait state payload conforming to `json_trait_schema.md`. Used
-        # for Category 2 (vendor Matter clusters) and Category 3 (non-Matter
-        # capabilities) traits across all wire and internal paths, and for Category 1
-        # traits on external JSON-only wire paths (e.g., `Query` with `JSON_TRAIT_ONLY`).
+        # Represents a dynamic JSON trait state payload that conforms to `
+        # json_trait_schema.md`. This message is used for Category 2 (vendor Matter
+        # clusters) and Category 3 (non-Matter capabilities) traits across all wire and
+        # internal paths, and for Category 1 traits on external JSON-only wire paths (
+        # for example, `Query` with `JSON_TRAIT_ONLY`).
         # Corresponds to the JSON property `jsonTrait`
         # @return [Google::Apis::HomegraphV1::JsonTrait]
         attr_accessor :json_trait

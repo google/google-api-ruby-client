@@ -285,13 +285,13 @@ module Google
         #   Required. Parent resource of the API, of the form: `projects/*/locations/
         #   global`
         # @param [String] filter
-        #   Filter.
+        #   Optional. Filter.
         # @param [String] order_by
-        #   Order by parameters.
+        #   Optional. Order by parameters.
         # @param [Fixnum] page_size
-        #   Page size.
+        #   Optional. Page size.
         # @param [String] page_token
-        #   Page token.
+        #   Optional. Page token.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -325,14 +325,14 @@ module Google
         
         # Updates the parameters of a single Api.
         # @param [String] name
-        #   Output only. Resource name of the API. Format: projects/`project`/locations/
+        #   Identifier. Resource name of the API. Format: projects/`project`/locations/
         #   global/apis/`api`
         # @param [Google::Apis::ApigatewayV1beta::ApigatewayApi] apigateway_api_object
         # @param [String] update_mask
-        #   Field mask is used to specify the fields to be overwritten in the Api resource
-        #   by the update. The fields specified in the update_mask are relative to the
-        #   resource, not the full request. A field will be overwritten if it is in the
-        #   mask. If the user does not provide a mask then all fields will be overwritten.
+        #   Optional. Field mask is used to specify the fields to be overwritten in the
+        #   Api resource by the update. The fields specified in the update_mask are
+        #   relative to the resource, not the full request. A field will be overwritten if
+        #   it is in the mask. The request fails if `update_mask` is missing or empty.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -513,8 +513,8 @@ module Google
         #   Required. Resource name of the form: `projects/*/locations/global/apis/*/
         #   configs/*`
         # @param [String] view
-        #   Specifies which fields of the API Config are returned in the response.
-        #   Defaults to `BASIC` view.
+        #   Optional. Specifies which fields of the API Config are returned in the
+        #   response. Defaults to `BASIC` view.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -593,13 +593,13 @@ module Google
         #   Required. Parent resource of the API Config, of the form: `projects/*/
         #   locations/global/apis/*`
         # @param [String] filter
-        #   Filter.
+        #   Optional. Filter.
         # @param [String] order_by
-        #   Order by parameters.
+        #   Optional. Order by parameters.
         # @param [Fixnum] page_size
-        #   Page size.
+        #   Optional. Page size.
         # @param [String] page_token
-        #   Page token.
+        #   Optional. Page token.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -633,15 +633,14 @@ module Google
         
         # Updates the parameters of a single ApiConfig.
         # @param [String] name
-        #   Output only. Resource name of the API Config. Format: projects/`project`/
+        #   Identifier. Resource name of the API Config. Format: projects/`project`/
         #   locations/global/apis/`api`/configs/`api_config`
         # @param [Google::Apis::ApigatewayV1beta::ApigatewayApiConfig] apigateway_api_config_object
         # @param [String] update_mask
-        #   Field mask is used to specify the fields to be overwritten in the ApiConfig
-        #   resource by the update. The fields specified in the update_mask are relative
-        #   to the resource, not the full request. A field will be overwritten if it is in
-        #   the mask. If the user does not provide a mask then all fields will be
-        #   overwritten.
+        #   Optional. Field mask is used to specify the fields to be overwritten in the
+        #   ApiConfig resource by the update. The fields specified in the update_mask are
+        #   relative to the resource, not the full request. A field will be overwritten if
+        #   it is in the mask. The request fails if `update_mask` is missing or empty.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -894,13 +893,13 @@ module Google
         # @param [String] parent
         #   Required. Parent resource of the Gateway, of the form: `projects/*/locations/*`
         # @param [String] filter
-        #   Filter.
+        #   Optional. Filter.
         # @param [String] order_by
-        #   Order by parameters.
+        #   Optional. Order by parameters.
         # @param [Fixnum] page_size
-        #   Page size.
+        #   Optional. Page size.
         # @param [String] page_token
-        #   Page token.
+        #   Optional. Page token.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -934,15 +933,14 @@ module Google
         
         # Updates the parameters of a single Gateway.
         # @param [String] name
-        #   Output only. Resource name of the Gateway. Format: projects/`project`/
-        #   locations/`location`/gateways/`gateway`
+        #   Identifier. Resource name of the Gateway. Format: projects/`project`/locations/
+        #   `location`/gateways/`gateway`
         # @param [Google::Apis::ApigatewayV1beta::ApigatewayGateway] apigateway_gateway_object
         # @param [String] update_mask
-        #   Field mask is used to specify the fields to be overwritten in the Gateway
-        #   resource by the update. The fields specified in the update_mask are relative
-        #   to the resource, not the full request. A field will be overwritten if it is in
-        #   the mask. If the user does not provide a mask then all fields will be
-        #   overwritten.
+        #   Optional. Field mask is used to specify the fields to be overwritten in the
+        #   Gateway resource by the update. The fields specified in the update_mask are
+        #   relative to the resource, not the full request. A field will be overwritten if
+        #   it is in the mask. The request fails if `update_mask` is missing or empty.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user

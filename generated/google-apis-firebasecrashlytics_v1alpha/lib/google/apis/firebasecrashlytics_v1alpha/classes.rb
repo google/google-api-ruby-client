@@ -366,6 +366,11 @@ module Google
         # @return [String]
         attr_accessor :crashlytics_sdk_version
       
+        # Output only. Mobile only. Unique identifier for the Crashlytics device session.
+        # Corresponds to the JSON property `crashlyticsSessionId`
+        # @return [String]
+        attr_accessor :crashlytics_session_id
+      
         # Custom keys set by the developer during the session.
         # Corresponds to the JSON property `customKeys`
         # @return [Hash<String,String>]
@@ -517,6 +522,7 @@ module Google
           @build_stamp = args[:build_stamp] if args.key?(:build_stamp)
           @bundle_or_package = args[:bundle_or_package] if args.key?(:bundle_or_package)
           @crashlytics_sdk_version = args[:crashlytics_sdk_version] if args.key?(:crashlytics_sdk_version)
+          @crashlytics_session_id = args[:crashlytics_session_id] if args.key?(:crashlytics_session_id)
           @custom_keys = args[:custom_keys] if args.key?(:custom_keys)
           @device = args[:device] if args.key?(:device)
           @device_orientation = args[:device_orientation] if args.key?(:device_orientation)
@@ -753,7 +759,20 @@ module Google
         # @return [String]
         attr_accessor :alert_type
       
-        # Optional. Language to use for the alert policy. Defaults to USER_PREFERENCE.
+        # Optional. Channel format to generate the alert policy for, which determines
+        # both the template format and language. `EMAIL` always uses the requester's
+        # language preference with a rich HTML template, and `INTEGRATION` always uses
+        # en-US with a concise Markdown template. Defaults to EMAIL behavior when
+        # unspecified.
+        # Corresponds to the JSON property `channelFormat`
+        # @return [String]
+        attr_accessor :channel_format
+      
+        # Optional. Deprecated: Prefer `channel_format`, which determines both the
+        # template format and language (`EMAIL` always uses the requester's language
+        # preference with a rich HTML template, and `INTEGRATION` always uses en-US with
+        # a concise Markdown template). Optional. Language to use for the alert policy.
+        # Defaults to USER_PREFERENCE.
         # Corresponds to the JSON property `language`
         # @return [String]
         attr_accessor :language
@@ -765,6 +784,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @alert_type = args[:alert_type] if args.key?(:alert_type)
+          @channel_format = args[:channel_format] if args.key?(:channel_format)
           @language = args[:language] if args.key?(:language)
         end
       end
@@ -1291,6 +1311,43 @@ module Google
         def update!(**args)
           @title = args[:title] if args.key?(:title)
           @type = args[:type] if args.key?(:type)
+        end
+      end
+      
+      # Represents the Android Profiling Manager configuration for a Firebase
+      # application, used to manage Crashlytics heap dump collection.
+      class ProfilingManagerConfig
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Resource name of the Google Cloud Storage bucket where enriched heap
+        # dumps are stored. Format: "projects/`project`/buckets/`bucket`" (use `_` as ``
+        # project`` for global buckets, for example "projects/_/buckets/my-global-bucket"
+        # ).
+        # Corresponds to the JSON property `bucket`
+        # @return [String]
+        attr_accessor :bucket
+      
+        # Optional. Whether Crashlytics heap dump collection is enabled for the app.
+        # Corresponds to the JSON property `heapDumpCollectionEnabled`
+        # @return [Boolean]
+        attr_accessor :heap_dump_collection_enabled
+        alias_method :heap_dump_collection_enabled?, :heap_dump_collection_enabled
+      
+        # Identifier. The resource name of the Profiling Manager configuration. Format: "
+        # projects/`project`/apps/`app`/profilingManagerConfig".
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @bucket = args[:bucket] if args.key?(:bucket)
+          @heap_dump_collection_enabled = args[:heap_dump_collection_enabled] if args.key?(:heap_dump_collection_enabled)
+          @name = args[:name] if args.key?(:name)
         end
       end
       

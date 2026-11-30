@@ -1,5 +1,10 @@
 # Release history for google-apis-devicerun_v1alpha
 
+### v0.5.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20261117
+* Regenerated using generator version 0.19.3
+
 ### v0.4.0 (2026-11-01)
 
 * Regenerated from discovery document revision 20261028
