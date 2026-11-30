@@ -232,6 +232,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class BackupSelectionConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class BackupVault
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -269,6 +275,12 @@ module Google
       end
       
       class CancelOperationRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class CleanupPhaseInfo
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -449,6 +461,12 @@ module Google
       end
       
       class Entry
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ExecutionSummary
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -712,6 +730,30 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ListRestoreTemplateExecutionsResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ListRestoreTemplatesResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ListRestoreVerificationPlanAssociationsResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ListRestoreVerificationPlansResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Location
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -820,6 +862,36 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class PostRestoreConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class PostRestorePhaseInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class PreRestoreConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class PreRestorePhaseInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class PreparePhaseInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class RegionDiskTargetEnvironment
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -856,7 +928,49 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class RestorePhaseInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class RestoreTemplate
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class RestoreTemplateExecution
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class RestoreVerificationCleanupRule
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class RestoreVerificationPlan
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class RestoreVerificationPlanAssociation
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class RuleConfigInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class RunRestoreTemplateRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -953,6 +1067,42 @@ module Google
       end
       
       class TriggerBackupRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class TriggerRestoreCleanupRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class TriggerRestoreVerificationRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class TriggerSummary
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class VerificationConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class VerificationPhaseInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class VerificationSummary
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1222,6 +1372,8 @@ module Google
       
           property :state, as: 'state'
           property :update_time, as: 'updateTime'
+          property :verification_summary, as: 'verificationSummary', class: Google::Apis::BackupdrV1::VerificationSummary, decorator: Google::Apis::BackupdrV1::VerificationSummary::Representation
+      
         end
       end
       
@@ -1431,6 +1583,13 @@ module Google
         end
       end
       
+      class BackupSelectionConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :data_source, as: 'dataSource'
+        end
+      end
+      
       class BackupVault
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1504,6 +1663,23 @@ module Google
       class CancelOperationRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
+      class CleanupPhaseInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :cleanup_duration, as: 'cleanupDuration'
+          property :cleanup_time, as: 'cleanupTime'
+          property :end_time, as: 'endTime'
+          property :error, as: 'error', class: Google::Apis::BackupdrV1::Status, decorator: Google::Apis::BackupdrV1::Status::Representation
+      
+          property :failure_cleanup_rule, as: 'failureCleanupRule', class: Google::Apis::BackupdrV1::RestoreVerificationCleanupRule, decorator: Google::Apis::BackupdrV1::RestoreVerificationCleanupRule::Representation
+      
+          property :phase_state, as: 'phaseState'
+          property :start_time, as: 'startTime'
+          property :success_cleanup_rule, as: 'successCleanupRule', class: Google::Apis::BackupdrV1::RestoreVerificationCleanupRule, decorator: Google::Apis::BackupdrV1::RestoreVerificationCleanupRule::Representation
+      
         end
       end
       
@@ -1901,6 +2077,14 @@ module Google
         end
       end
       
+      class ExecutionSummary
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :last_execution, as: 'lastExecution'
+          property :last_execution_state, as: 'lastExecutionState'
+        end
+      end
+      
       class Expr
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2100,6 +2284,7 @@ module Google
       
           property :request_id, as: 'requestId'
           property :resource_type, as: 'resourceType'
+          property :service_agent_only, as: 'serviceAgentOnly'
           property :validate_only, as: 'validateOnly'
         end
       end
@@ -2299,6 +2484,46 @@ module Google
         end
       end
       
+      class ListRestoreTemplateExecutionsResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :next_page_token, as: 'nextPageToken'
+          collection :restore_template_executions, as: 'restoreTemplateExecutions', class: Google::Apis::BackupdrV1::RestoreTemplateExecution, decorator: Google::Apis::BackupdrV1::RestoreTemplateExecution::Representation
+      
+          collection :unreachable, as: 'unreachable'
+        end
+      end
+      
+      class ListRestoreTemplatesResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :next_page_token, as: 'nextPageToken'
+          collection :restore_templates, as: 'restoreTemplates', class: Google::Apis::BackupdrV1::RestoreTemplate, decorator: Google::Apis::BackupdrV1::RestoreTemplate::Representation
+      
+          collection :unreachable, as: 'unreachable'
+        end
+      end
+      
+      class ListRestoreVerificationPlanAssociationsResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :next_page_token, as: 'nextPageToken'
+          collection :restore_verification_plan_associations, as: 'restoreVerificationPlanAssociations', class: Google::Apis::BackupdrV1::RestoreVerificationPlanAssociation, decorator: Google::Apis::BackupdrV1::RestoreVerificationPlanAssociation::Representation
+      
+          collection :unreachable, as: 'unreachable'
+        end
+      end
+      
+      class ListRestoreVerificationPlansResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :next_page_token, as: 'nextPageToken'
+          collection :restore_verification_plans, as: 'restoreVerificationPlans', class: Google::Apis::BackupdrV1::RestoreVerificationPlan, decorator: Google::Apis::BackupdrV1::RestoreVerificationPlan::Representation
+      
+          collection :unreachable, as: 'unreachable'
+        end
+      end
+      
       class Location
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2484,6 +2709,66 @@ module Google
         end
       end
       
+      class PostRestoreConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :cloud_run_job, as: 'cloudRunJob'
+          property :timeout, as: 'timeout'
+        end
+      end
+      
+      class PostRestorePhaseInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :cloud_run_execution, as: 'cloudRunExecution'
+          property :end_time, as: 'endTime'
+          property :error, as: 'error', class: Google::Apis::BackupdrV1::Status, decorator: Google::Apis::BackupdrV1::Status::Representation
+      
+          property :phase_state, as: 'phaseState'
+          property :post_restore_config, as: 'postRestoreConfig', class: Google::Apis::BackupdrV1::PostRestoreConfig, decorator: Google::Apis::BackupdrV1::PostRestoreConfig::Representation
+      
+          property :start_time, as: 'startTime'
+        end
+      end
+      
+      class PreRestoreConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :cloud_run_job, as: 'cloudRunJob'
+          property :timeout, as: 'timeout'
+        end
+      end
+      
+      class PreRestorePhaseInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :cloud_run_execution, as: 'cloudRunExecution'
+          property :end_time, as: 'endTime'
+          property :error, as: 'error', class: Google::Apis::BackupdrV1::Status, decorator: Google::Apis::BackupdrV1::Status::Representation
+      
+          property :phase_state, as: 'phaseState'
+          property :pre_restore_config, as: 'preRestoreConfig', class: Google::Apis::BackupdrV1::PreRestoreConfig, decorator: Google::Apis::BackupdrV1::PreRestoreConfig::Representation
+      
+          property :start_time, as: 'startTime'
+        end
+      end
+      
+      class PreparePhaseInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :backup, as: 'backup'
+          property :backup_selection_config, as: 'backupSelectionConfig', class: Google::Apis::BackupdrV1::BackupSelectionConfig, decorator: Google::Apis::BackupdrV1::BackupSelectionConfig::Representation
+      
+          property :end_time, as: 'endTime'
+          property :error, as: 'error', class: Google::Apis::BackupdrV1::Status, decorator: Google::Apis::BackupdrV1::Status::Representation
+      
+          property :is_backup_explicitly_passed, as: 'isBackupExplicitlyPassed'
+          property :phase_state, as: 'phaseState'
+          property :restore_verification_plan_association, as: 'restoreVerificationPlanAssociation'
+          property :start_time, as: 'startTime'
+        end
+      end
+      
       class RegionDiskTargetEnvironment
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2551,6 +2836,112 @@ module Google
         end
       end
       
+      class RestorePhaseInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :end_time, as: 'endTime'
+          property :error, as: 'error', class: Google::Apis::BackupdrV1::Status, decorator: Google::Apis::BackupdrV1::Status::Representation
+      
+          property :phase_state, as: 'phaseState'
+          property :restore_duration, as: 'restoreDuration'
+          hash :restore_properties, as: 'restoreProperties'
+          property :restore_resource, as: 'restoreResource'
+          property :start_time, as: 'startTime'
+        end
+      end
+      
+      class RestoreTemplate
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :backup_selection_config, as: 'backupSelectionConfig', class: Google::Apis::BackupdrV1::BackupSelectionConfig, decorator: Google::Apis::BackupdrV1::BackupSelectionConfig::Representation
+      
+          property :create_time, as: 'createTime'
+          property :description, as: 'description'
+          property :etag, as: 'etag'
+          property :execution_summary, as: 'executionSummary', class: Google::Apis::BackupdrV1::ExecutionSummary, decorator: Google::Apis::BackupdrV1::ExecutionSummary::Representation
+      
+          hash :labels, as: 'labels'
+          property :name, as: 'name'
+          property :post_restore_config, as: 'postRestoreConfig', class: Google::Apis::BackupdrV1::PostRestoreConfig, decorator: Google::Apis::BackupdrV1::PostRestoreConfig::Representation
+      
+          property :pre_restore_config, as: 'preRestoreConfig', class: Google::Apis::BackupdrV1::PreRestoreConfig, decorator: Google::Apis::BackupdrV1::PreRestoreConfig::Representation
+      
+          property :resource_type, as: 'resourceType'
+          hash :restore_properties, as: 'restoreProperties'
+          property :state, as: 'state'
+          property :update_time, as: 'updateTime'
+          property :verification_config, as: 'verificationConfig', class: Google::Apis::BackupdrV1::VerificationConfig, decorator: Google::Apis::BackupdrV1::VerificationConfig::Representation
+      
+        end
+      end
+      
+      class RestoreTemplateExecution
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :cleanup_phase_info, as: 'cleanupPhaseInfo', class: Google::Apis::BackupdrV1::CleanupPhaseInfo, decorator: Google::Apis::BackupdrV1::CleanupPhaseInfo::Representation
+      
+          property :create_time, as: 'createTime'
+          property :name, as: 'name'
+          property :phase, as: 'phase'
+          property :post_restore_phase_info, as: 'postRestorePhaseInfo', class: Google::Apis::BackupdrV1::PostRestorePhaseInfo, decorator: Google::Apis::BackupdrV1::PostRestorePhaseInfo::Representation
+      
+          property :pre_restore_phase_info, as: 'preRestorePhaseInfo', class: Google::Apis::BackupdrV1::PreRestorePhaseInfo, decorator: Google::Apis::BackupdrV1::PreRestorePhaseInfo::Representation
+      
+          property :prepare_phase_info, as: 'preparePhaseInfo', class: Google::Apis::BackupdrV1::PreparePhaseInfo, decorator: Google::Apis::BackupdrV1::PreparePhaseInfo::Representation
+      
+          property :resource_type, as: 'resourceType'
+          property :restore_phase_info, as: 'restorePhaseInfo', class: Google::Apis::BackupdrV1::RestorePhaseInfo, decorator: Google::Apis::BackupdrV1::RestorePhaseInfo::Representation
+      
+          property :state, as: 'state'
+          property :type, as: 'type'
+          property :update_time, as: 'updateTime'
+          property :verification_phase_info, as: 'verificationPhaseInfo', class: Google::Apis::BackupdrV1::VerificationPhaseInfo, decorator: Google::Apis::BackupdrV1::VerificationPhaseInfo::Representation
+      
+        end
+      end
+      
+      class RestoreVerificationCleanupRule
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :cleanup_delay, as: 'cleanupDelay'
+          property :skip_cleanup, as: 'skipCleanup'
+        end
+      end
+      
+      class RestoreVerificationPlan
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :create_time, as: 'createTime'
+          property :description, as: 'description'
+          property :failure_cleanup_rule, as: 'failureCleanupRule', class: Google::Apis::BackupdrV1::RestoreVerificationCleanupRule, decorator: Google::Apis::BackupdrV1::RestoreVerificationCleanupRule::Representation
+      
+          hash :labels, as: 'labels'
+          property :name, as: 'name'
+          property :schedule, as: 'schedule'
+          property :state, as: 'state'
+          property :success_cleanup_rule, as: 'successCleanupRule', class: Google::Apis::BackupdrV1::RestoreVerificationCleanupRule, decorator: Google::Apis::BackupdrV1::RestoreVerificationCleanupRule::Representation
+      
+          property :time_zone, as: 'timeZone'
+          property :update_time, as: 'updateTime'
+        end
+      end
+      
+      class RestoreVerificationPlanAssociation
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :create_time, as: 'createTime'
+          property :description, as: 'description'
+          hash :labels, as: 'labels'
+          property :name, as: 'name'
+          property :resource_type, as: 'resourceType'
+          property :restore_template, as: 'restoreTemplate'
+          property :state, as: 'state'
+          property :trigger_summary, as: 'triggerSummary', class: Google::Apis::BackupdrV1::TriggerSummary, decorator: Google::Apis::BackupdrV1::TriggerSummary::Representation
+      
+          property :update_time, as: 'updateTime'
+        end
+      end
+      
       class RuleConfigInfo
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2559,6 +2950,14 @@ module Google
           property :last_backup_state, as: 'lastBackupState'
           property :last_successful_backup_consistency_time, as: 'lastSuccessfulBackupConsistencyTime'
           property :rule_id, as: 'ruleId'
+        end
+      end
+      
+      class RunRestoreTemplateRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :backup, as: 'backup'
+          property :request_id, as: 'requestId'
         end
       end
       
@@ -2703,6 +3102,62 @@ module Google
           hash :labels, as: 'labels'
           property :request_id, as: 'requestId'
           property :rule_id, as: 'ruleId'
+        end
+      end
+      
+      class TriggerRestoreCleanupRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :request_id, as: 'requestId'
+        end
+      end
+      
+      class TriggerRestoreVerificationRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :request_id, as: 'requestId'
+        end
+      end
+      
+      class TriggerSummary
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :last_trigger_error, as: 'lastTriggerError', class: Google::Apis::BackupdrV1::Status, decorator: Google::Apis::BackupdrV1::Status::Representation
+      
+          property :last_trigger_time, as: 'lastTriggerTime'
+          property :last_verification_execution, as: 'lastVerificationExecution'
+          property :next_trigger_time, as: 'nextTriggerTime'
+        end
+      end
+      
+      class VerificationConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :cloud_run_job, as: 'cloudRunJob'
+          property :timeout, as: 'timeout'
+        end
+      end
+      
+      class VerificationPhaseInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :cloud_run_execution, as: 'cloudRunExecution'
+          property :end_time, as: 'endTime'
+          property :error, as: 'error', class: Google::Apis::BackupdrV1::Status, decorator: Google::Apis::BackupdrV1::Status::Representation
+      
+          property :phase_state, as: 'phaseState'
+          property :start_time, as: 'startTime'
+          property :verification_config, as: 'verificationConfig', class: Google::Apis::BackupdrV1::VerificationConfig, decorator: Google::Apis::BackupdrV1::VerificationConfig::Representation
+      
+        end
+      end
+      
+      class VerificationSummary
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :last_verification_execution, as: 'lastVerificationExecution'
+          property :last_verification_state, as: 'lastVerificationState'
+          property :last_verification_time, as: 'lastVerificationTime'
         end
       end
       
