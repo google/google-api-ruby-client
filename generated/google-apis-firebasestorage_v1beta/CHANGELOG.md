@@ -1,5 +1,9 @@
 # Release history for google-apis-firebasestorage_v1beta
 
+### v0.29.0 (2026-11-29)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.28.0 (2026-07-26)
 
 * Regenerated from discovery document revision 20260717
