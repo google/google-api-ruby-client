@@ -10268,6 +10268,14 @@ module Google
         # @return [Hash<String,Object>]
         attr_accessor :config_parameters
       
+        # Optional. If set, validates the integration version's configuration and
+        # returns without publishing it. The version's state, edit lock, and active
+        # version do not change.
+        # Corresponds to the JSON property `validateOnly`
+        # @return [Boolean]
+        attr_accessor :validate_only
+        alias_method :validate_only?, :validate_only
+      
         def initialize(**args)
            update!(**args)
         end
@@ -10275,6 +10283,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @config_parameters = args[:config_parameters] if args.key?(:config_parameters)
+          @validate_only = args[:validate_only] if args.key?(:validate_only)
         end
       end
       

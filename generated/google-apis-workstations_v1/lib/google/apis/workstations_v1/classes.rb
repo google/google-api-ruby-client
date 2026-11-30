@@ -241,6 +241,13 @@ module Google
         # @return [Fixnum]
         attr_accessor :boot_disk_size_gb
       
+        # Optional. Indicates if this boost config is eligible for automatic failover
+        # when the service cannot provision the default VM type. Defaults to `false`.
+        # Corresponds to the JSON property `enableAutomaticFailover`
+        # @return [Boolean]
+        attr_accessor :enable_automatic_failover
+        alias_method :enable_automatic_failover?, :enable_automatic_failover
+      
         # Optional. Whether to enable nested virtualization on boosted Cloud
         # Workstations VMs running using this boost configuration. Defaults to false.
         # Nested virtualization lets you run virtual machine (VM) instances inside your
@@ -292,6 +299,7 @@ module Google
         def update!(**args)
           @accelerators = args[:accelerators] if args.key?(:accelerators)
           @boot_disk_size_gb = args[:boot_disk_size_gb] if args.key?(:boot_disk_size_gb)
+          @enable_automatic_failover = args[:enable_automatic_failover] if args.key?(:enable_automatic_failover)
           @enable_nested_virtualization = args[:enable_nested_virtualization] if args.key?(:enable_nested_virtualization)
           @id = args[:id] if args.key?(:id)
           @machine_type = args[:machine_type] if args.key?(:machine_type)
@@ -571,6 +579,20 @@ module Google
         # @return [Fixnum]
         attr_accessor :max_size_gb
       
+        # Optional. Indicates how many IOPS to provision for the disk. This sets the
+        # number of I/O operations per second that the disk can handle. Values must be
+        # between 3,000 and 100,000.
+        # Corresponds to the JSON property `provisionedIops`
+        # @return [Fixnum]
+        attr_accessor :provisioned_iops
+      
+        # Optional. Indicates how much throughput to provision for the disk. This sets
+        # the number of throughput MB per second that the disk can handle. Values must
+        # be between 1 and 2,400.
+        # Corresponds to the JSON property `provisionedThroughput`
+        # @return [Fixnum]
+        attr_accessor :provisioned_throughput
+      
         # Optional. Whether the persistent disk should be deleted when the workstation
         # is deleted. Valid values are `DELETE` and `RETAIN`. Defaults to `DELETE`.
         # Corresponds to the JSON property `reclaimPolicy`
@@ -599,6 +621,8 @@ module Google
         def update!(**args)
           @archive_timeout = args[:archive_timeout] if args.key?(:archive_timeout)
           @max_size_gb = args[:max_size_gb] if args.key?(:max_size_gb)
+          @provisioned_iops = args[:provisioned_iops] if args.key?(:provisioned_iops)
+          @provisioned_throughput = args[:provisioned_throughput] if args.key?(:provisioned_throughput)
           @reclaim_policy = args[:reclaim_policy] if args.key?(:reclaim_policy)
           @size_gb = args[:size_gb] if args.key?(:size_gb)
           @source_snapshot = args[:source_snapshot] if args.key?(:source_snapshot)
@@ -2095,6 +2119,15 @@ module Google
         # @return [Array<Google::Apis::WorkstationsV1::Status>]
         attr_accessor :conditions
       
+        # Optional. Specifies a custom base URL for the Google Cloud Console. This field
+        # is intended to be user-configurable to support data residency for Cloud
+        # Workstations users. This will be used generally for user journeys where users
+        # need to go to the Cloud Console from Code OSS. When the Auth and Launch URLs
+        # are unset, this will be used as the base URL for those endpoints if set.
+        # Corresponds to the JSON property `consoleBaseUrl`
+        # @return [String]
+        attr_accessor :console_base_url
+      
         # Output only. The private IP address of the control plane for this workstation
         # cluster. Workstation VMs need access to this IP address to work with the
         # service, so make sure that your firewall rules allow egress from the
@@ -2226,6 +2259,7 @@ module Google
         def update!(**args)
           @annotations = args[:annotations] if args.key?(:annotations)
           @conditions = args[:conditions] if args.key?(:conditions)
+          @console_base_url = args[:console_base_url] if args.key?(:console_base_url)
           @control_plane_ip = args[:control_plane_ip] if args.key?(:control_plane_ip)
           @create_time = args[:create_time] if args.key?(:create_time)
           @degraded = args[:degraded] if args.key?(:degraded)
