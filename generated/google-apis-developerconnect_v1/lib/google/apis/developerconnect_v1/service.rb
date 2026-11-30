@@ -1208,7 +1208,8 @@ module Google
         
         # Diff commits for a GitRepositoryLink.
         # @param [String] name
-        #   Required. The resource name of the GitRepositoryLink.
+        #   Required. The resource name of the GitRepositoryLink in the format `projects/*/
+        #   locations/*/connections/*/gitRepositoryLinks/*`.
         # @param [String] base_sha
         #   Required. The base commit SHA or ref.
         # @param [String] head_sha
