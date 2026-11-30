@@ -1663,9 +1663,40 @@ module Google
         end
       end
       
+      # LayerAttribute represents a single attribute (such as a tag) that applies to a
+      # layer, along with the plugin that generated it.
+      class GrafeasV1LayerAttribute
+        include Google::Apis::Core::Hashable
+      
+        # The name of the plugin that generated this attribute.
+        # Corresponds to the JSON property `plugin`
+        # @return [String]
+        attr_accessor :plugin
+      
+        # The value of the attribute, with a meaning defined by the plugin.
+        # Corresponds to the JSON property `value`
+        # @return [String]
+        attr_accessor :value
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @plugin = args[:plugin] if args.key?(:plugin)
+          @value = args[:value] if args.key?(:value)
+        end
+      end
+      
       # Details about the layer a package was found in.
       class GrafeasV1LayerDetails
         include Google::Apis::Core::Hashable
+      
+        # Attributes that apply to the layer, such as buildpacks metadata.
+        # Corresponds to the JSON property `attributes`
+        # @return [Array<Google::Apis::OndemandscanningV1beta1::GrafeasV1LayerAttribute>]
+        attr_accessor :attributes
       
         # The base images the layer is found within.
         # Corresponds to the JSON property `baseImages`
@@ -1700,6 +1731,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @attributes = args[:attributes] if args.key?(:attributes)
           @base_images = args[:base_images] if args.key?(:base_images)
           @chain_id = args[:chain_id] if args.key?(:chain_id)
           @command = args[:command] if args.key?(:command)
