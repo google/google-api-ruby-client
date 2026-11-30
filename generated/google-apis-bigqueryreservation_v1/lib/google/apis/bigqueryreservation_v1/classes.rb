@@ -1425,6 +1425,72 @@ module Google
           @permissions = args[:permissions] if args.key?(:permissions)
         end
       end
+      
+      # The request for ReservationService.UpgradeEdition. You must specify at least
+      # one reservation or capacity commitment.
+      class UpgradeEditionRequest
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The resource names of the capacity commitments to upgrade, in the
+        # format `projects/`project`/locations/`location`/capacityCommitments/`
+        # capacity_commitment``. For example, `projects/myproject/locations/us-west1/
+        # capacityCommitments/123`. These capacity commitments must be in the `ACTIVE`
+        # state and must exist under the specified `parent`. The `commitment_start_time`
+        # and `commitment_end_time` fields don't change after the upgrade.
+        # Corresponds to the JSON property `capacityCommitments`
+        # @return [Array<String>]
+        attr_accessor :capacity_commitments
+      
+        # Optional. The resource names of the reservations to upgrade, in the format `
+        # projects/`project`/locations/`location`/reservations/`reservation``. For
+        # example, `projects/myproject/locations/us-west1/reservations/team1-prod`.
+        # These reservations must exist under the specified `parent`.
+        # Corresponds to the JSON property `reservations`
+        # @return [Array<String>]
+        attr_accessor :reservations
+      
+        # The edition to upgrade the capacity commitments and reservations to. Supported
+        # values are `ENTERPRISE` and `ENTERPRISE_PLUS`.
+        # Corresponds to the JSON property `targetEdition`
+        # @return [String]
+        attr_accessor :target_edition
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @capacity_commitments = args[:capacity_commitments] if args.key?(:capacity_commitments)
+          @reservations = args[:reservations] if args.key?(:reservations)
+          @target_edition = args[:target_edition] if args.key?(:target_edition)
+        end
+      end
+      
+      # The response for ReservationService.UpgradeEdition.
+      class UpgradeEditionResponse
+        include Google::Apis::Core::Hashable
+      
+        # The updated capacity commitments after the upgrade.
+        # Corresponds to the JSON property `capacityCommitments`
+        # @return [Array<Google::Apis::BigqueryreservationV1::CapacityCommitment>]
+        attr_accessor :capacity_commitments
+      
+        # The updated reservations after the upgrade.
+        # Corresponds to the JSON property `reservations`
+        # @return [Array<Google::Apis::BigqueryreservationV1::Reservation>]
+        attr_accessor :reservations
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @capacity_commitments = args[:capacity_commitments] if args.key?(:capacity_commitments)
+          @reservations = args[:reservations] if args.key?(:reservations)
+        end
+      end
     end
   end
 end
