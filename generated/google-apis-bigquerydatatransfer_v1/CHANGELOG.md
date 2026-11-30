@@ -1,5 +1,10 @@
 # Release history for google-apis-bigquerydatatransfer_v1
 
+### v0.56.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20261024
+* Regenerated using generator version 0.19.3
+
 ### v0.55.0 (2026-09-20)
 
 * Regenerated from discovery document revision 20260905

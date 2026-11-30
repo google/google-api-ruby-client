@@ -1,5 +1,10 @@
 # Release history for google-apis-clouddeploy_v1
 
+### v0.76.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20260722
+* Regenerated using generator version 0.19.3
+
 ### v0.75.0 (2026-06-14)
 
 * Regenerated from discovery document revision 20260525

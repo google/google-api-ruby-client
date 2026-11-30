@@ -86,11 +86,6 @@ module Google
       class ComponentMetrics
         include Google::Apis::Core::Hashable
       
-        # Type of the exported component.
-        # Corresponds to the JSON property `componentType`
-        # @return [String]
-        attr_accessor :component_type
-      
         # Duration of the component export.
         # Corresponds to the JSON property `duration`
         # @return [String]
@@ -116,18 +111,23 @@ module Google
         # @return [String]
         attr_accessor :start_time
       
+        # Type of the exported component.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
         def initialize(**args)
            update!(**args)
         end
       
         # Update properties of this object
         def update!(**args)
-          @component_type = args[:component_type] if args.key?(:component_type)
           @duration = args[:duration] if args.key?(:duration)
           @end_time = args[:end_time] if args.key?(:end_time)
           @retry_count = args[:retry_count] if args.key?(:retry_count)
           @size_gb = args[:size_gb] if args.key?(:size_gb)
           @start_time = args[:start_time] if args.key?(:start_time)
+          @type = args[:type] if args.key?(:type)
         end
       end
       
@@ -379,9 +379,11 @@ module Google
         include Google::Apis::Core::Hashable
       
         # Opaque capability token for O2C Elite System Activity (ESA) direct dataset
-        # migration. It is minted by the exporter together with the cloned source
-        # dataset and presented back to Looker Original when the import requests access
-        # to that dataset.
+        # migration, encrypted by the exporter with the export encryption key (base64-
+        # encoded Cloud KMS ciphertext). It is minted by the exporter together with the
+        # cloned source dataset; Looker Core CLH decrypts it with the import's service
+        # account and presents the plaintext to Looker Original when the import requests
+        # access to that dataset.
         # Corresponds to the JSON property `esaMigrationToken`
         # @return [String]
         attr_accessor :esa_migration_token
