@@ -29,6 +29,12 @@ module Google
       # This is NOT the gem version.
       VERSION = 'V1beta1'
 
+      # See, edit, configure, and delete your Google Cloud Assured Workloads data and see the email address for your Google Account
+      AUTH_ASSUREDWORKLOADS = 'https://www.googleapis.com/auth/assuredworkloads'
+
+      # See your Google Cloud Assured Workloads data and the email address of your Google Account
+      AUTH_ASSUREDWORKLOADS_READONLY = 'https://www.googleapis.com/auth/assuredworkloads.readonly'
+
       # See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.
       AUTH_CLOUD_PLATFORM = 'https://www.googleapis.com/auth/cloud-platform'
     end

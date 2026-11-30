@@ -58,6 +58,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class AllowedProcessingUnits
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class AsymmetricAutoscalingOption
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1151,6 +1157,15 @@ module Google
         end
       end
       
+      class AllowedProcessingUnits
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :max_processing_units, as: 'maxProcessingUnits'
+          property :min_processing_units, as: 'minProcessingUnits'
+          property :processing_unit_increment, as: 'processingUnitIncrement'
+        end
+      end
+      
       class AsymmetricAutoscalingOption
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1633,6 +1648,8 @@ module Google
           property :create_time, as: 'createTime'
           property :database_dialect, as: 'databaseDialect'
           property :default_leader, as: 'defaultLeader'
+          property :default_read_lock_mode, as: 'defaultReadLockMode'
+          property :default_transaction_isolation, as: 'defaultTransactionIsolation'
           property :earliest_version_time, as: 'earliestVersionTime'
           property :enable_drop_protection, as: 'enableDropProtection'
           property :encryption_config, as: 'encryptionConfig', class: Google::Apis::SpannerV1::EncryptionConfig, decorator: Google::Apis::SpannerV1::EncryptionConfig::Representation
@@ -1937,6 +1954,8 @@ module Google
       class InstanceConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          collection :allowed_processing_units, as: 'allowedProcessingUnits', class: Google::Apis::SpannerV1::AllowedProcessingUnits, decorator: Google::Apis::SpannerV1::AllowedProcessingUnits::Representation
+      
           property :base_config, as: 'baseConfig'
           property :config_type, as: 'configType'
           property :display_name, as: 'displayName'
