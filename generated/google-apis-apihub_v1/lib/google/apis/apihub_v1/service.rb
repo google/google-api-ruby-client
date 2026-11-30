@@ -3027,10 +3027,131 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
+        # Merges the per-day stored specs across the requested window and returns the
+        # merged OpenAPI document. Preview: this method is in Public Preview. Behavior
+        # and the API surface may change until the Spec Generation feature reaches
+        # General Availability.
+        # @param [String] name
+        #   Required. The resource name of the GeneratedSpecApi to generate from. Format: `
+        #   projects/`project`/locations/`location`/generatedSpecApis/`generated_spec_api``
+        # @param [Google::Apis::ApihubV1::GoogleCloudApihubV1GenerateSpecRequest] google_cloud_apihub_v1_generate_spec_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ApihubV1::GoogleCloudApihubV1GenerateSpecResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ApihubV1::GoogleCloudApihubV1GenerateSpecResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def generate_project_location_generated_spec_api_spec(name, google_cloud_apihub_v1_generate_spec_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+name}:generateSpec', options)
+          command.request_representation = Google::Apis::ApihubV1::GoogleCloudApihubV1GenerateSpecRequest::Representation
+          command.request_object = google_cloud_apihub_v1_generate_spec_request_object
+          command.response_representation = Google::Apis::ApihubV1::GoogleCloudApihubV1GenerateSpecResponse::Representation
+          command.response_class = Google::Apis::ApihubV1::GoogleCloudApihubV1GenerateSpecResponse
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Gets a single GeneratedSpecApi by resource name. Preview: this method is in
+        # Public Preview. Behavior and the API surface may change until the Spec
+        # Generation feature reaches General Availability.
+        # @param [String] name
+        #   Required. The resource name of the GeneratedSpecApi to retrieve. Format: `
+        #   projects/`project`/locations/`location`/generatedSpecApis/`generated_spec_api``
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ApihubV1::GoogleCloudApihubV1GeneratedSpecApi] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ApihubV1::GoogleCloudApihubV1GeneratedSpecApi]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def get_project_location_generated_spec_api(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::ApihubV1::GoogleCloudApihubV1GeneratedSpecApi::Representation
+          command.response_class = Google::Apis::ApihubV1::GoogleCloudApihubV1GeneratedSpecApi
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Lists the APIs the pipeline is tracking, ordered by `update_time desc`.
+        # Preview: this method is in Public Preview. Behavior and the API surface may
+        # change until the Spec Generation feature reaches General Availability.
+        # @param [String] parent
+        #   Required. The parent resource, which owns this collection of tracked APIs.
+        #   Format: `projects/`project`/locations/`location``
+        # @param [String] filter
+        #   Optional. An AIP-160 filter. This release supports the fields `state` and `
+        #   source.source_type`, the `=` comparison operator only, and `AND` conjunction
+        #   only. Examples: - `state = "SPEC_GENERATED"` - `state = "SPEC_ASSOCIATED" AND
+        #   source.source_type = APIGEE_X`
+        # @param [Fixnum] page_size
+        #   Optional. The maximum number of results to return. The service may return
+        #   fewer. If unspecified, at most 50 will be returned. The maximum value is 1000;
+        #   values above 1000 will be coerced to 1000.
+        # @param [String] page_token
+        #   Optional. A page token, received from a previous `ListGeneratedSpecApis` call.
+        #   Provide this to retrieve the subsequent page. When paginating, all other
+        #   parameters (except `page_size`) provided to `ListGeneratedSpecApis` must match
+        #   the call that provided the page token.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ApihubV1::GoogleCloudApihubV1ListGeneratedSpecApisResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ApihubV1::GoogleCloudApihubV1ListGeneratedSpecApisResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_project_location_generated_spec_apis(parent, filter: nil, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/generatedSpecApis', options)
+          command.response_representation = Google::Apis::ApihubV1::GoogleCloudApihubV1ListGeneratedSpecApisResponse::Representation
+          command.response_class = Google::Apis::ApihubV1::GoogleCloudApihubV1ListGeneratedSpecApisResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['filter'] = filter unless filter.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Create a host project registration. A Google cloud project can be registered
         # as a host project if it is not attached as a runtime project to another host
-        # project. A project can be registered as a host project only once. Subsequent
-        # register calls for the same project will fail.
+        # project. A project can have only one host project registration at a time.
+        # Subsequent register calls for the same project will fail until the existing
+        # registration is deleted.
         # @param [String] parent
         #   Required. The parent resource for the host project. Format: `projects/`project`
         #   /locations/`location``

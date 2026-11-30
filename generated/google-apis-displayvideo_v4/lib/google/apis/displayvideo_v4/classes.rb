@@ -4501,6 +4501,11 @@ module Google
         # @return [String]
         attr_accessor :display_name
       
+        # Output only. The exclusion status of the category.
+        # Corresponds to the JSON property `exclusionStatus`
+        # @return [String]
+        attr_accessor :exclusion_status
+      
         # Indicates if this option is being negatively targeted.
         # Corresponds to the JSON property `negative`
         # @return [Boolean]
@@ -4520,6 +4525,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @display_name = args[:display_name] if args.key?(:display_name)
+          @exclusion_status = args[:exclusion_status] if args.key?(:exclusion_status)
           @negative = args[:negative] if args.key?(:negative)
           @targeting_option_id = args[:targeting_option_id] if args.key?(:targeting_option_id)
         end
@@ -4536,6 +4542,11 @@ module Google
         # @return [String]
         attr_accessor :display_name
       
+        # Output only. The exclusion status of the category.
+        # Corresponds to the JSON property `exclusionStatus`
+        # @return [String]
+        attr_accessor :exclusion_status
+      
         def initialize(**args)
            update!(**args)
         end
@@ -4543,6 +4554,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @display_name = args[:display_name] if args.key?(:display_name)
+          @exclusion_status = args[:exclusion_status] if args.key?(:exclusion_status)
         end
       end
       
@@ -15298,9 +15310,9 @@ module Google
         # @return [Array<String>]
         attr_accessor :action_button_labels
       
-        # Optional. The business name shown on the ad. This setting is required unless a
-        # default value is set at the advertiser level. If left unset, the default value
-        # will be applied.
+        # Optional. The business name shown on the ad. This setting is required unless
+        # defaultBusinessName is set for the parent advertiser. If this field is unset,
+        # the advertiser's default business name is used.
         # Corresponds to the JSON property `businessName`
         # @return [String]
         attr_accessor :business_name

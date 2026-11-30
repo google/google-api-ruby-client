@@ -1,5 +1,9 @@
 # Release history for google-apis-chromepolicy_v1
 
+### v0.55.0 (2026-11-29)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.54.0 (2026-08-02)
 
 * Regenerated from discovery document revision 20260726

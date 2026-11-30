@@ -8337,6 +8337,7 @@ module Google
           property :opt_out_conformer_model_migration, as: 'optOutConformerModelMigration'
           collection :phrase_hints, as: 'phraseHints'
           collection :phrase_sets, as: 'phraseSets'
+          property :profanity_filter, as: 'profanityFilter'
           property :sample_rate_hertz, as: 'sampleRateHertz'
           property :single_utterance, as: 'singleUtterance'
           collection :speech_contexts, as: 'speechContexts', class: Google::Apis::DialogflowV2::GoogleCloudDialogflowV2SpeechContext, decorator: Google::Apis::DialogflowV2::GoogleCloudDialogflowV2SpeechContext::Representation
@@ -9690,6 +9691,7 @@ module Google
           property :language_code, as: 'languageCode'
           property :model, as: 'model'
           collection :phrase_sets, as: 'phraseSets'
+          property :profanity_filter, as: 'profanityFilter'
           property :sample_rate_hertz, as: 'sampleRateHertz'
           property :speech_model_variant, as: 'speechModelVariant'
           property :use_gemini_asr, as: 'useGeminiAsr'
