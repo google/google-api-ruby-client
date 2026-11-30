@@ -207,9 +207,9 @@ module Google
         # @param [Google::Apis::MybusinessplaceactionsV1::PlaceActionLink] place_action_link_object
         # @param [String] update_mask
         #   Required. The specific fields to update. The only editable fields are `uri`, `
-        #   place_action_type` and `is_preferred`. If the updated link already exists at
-        #   the same location with the same `place_action_type` and `uri`, fails with an `
-        #   ALREADY_EXISTS` error.
+        #   place_action_type`, `is_preferred` and `is_disabled`. If the updated link
+        #   already exists at the same location with the same `place_action_type` and `uri`
+        #   , fails with an `ALREADY_EXISTS` error.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
