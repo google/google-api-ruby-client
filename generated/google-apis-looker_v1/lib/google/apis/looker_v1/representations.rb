@@ -280,12 +280,12 @@ module Google
       class ComponentMetrics
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
-          property :component_type, as: 'componentType'
           property :duration, as: 'duration'
           property :end_time, as: 'endTime'
           property :retry_count, as: 'retryCount'
           property :size_gb, as: 'sizeGb'
           property :start_time, as: 'startTime'
+          property :type, as: 'type'
         end
       end
       

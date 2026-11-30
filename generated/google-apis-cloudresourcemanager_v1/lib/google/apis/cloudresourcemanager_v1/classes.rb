@@ -1775,6 +1775,12 @@ module Google
         # @return [String]
         attr_accessor :lifecycle_state
       
+        # Output only. The type of Management Project. This field is only populated if `
+        # is_management_project` is `true`.
+        # Corresponds to the JSON property `managementType`
+        # @return [String]
+        attr_accessor :management_type
+      
         # The optional user-assigned display name of the Project. When present it must
         # be between 4 to 30 characters. Allowed characters are: lowercase and uppercase
         # letters, numbers, hyphen, single-quote, double-quote, space, and exclamation
@@ -1822,6 +1828,7 @@ module Google
           @is_management_project = args[:is_management_project] if args.key?(:is_management_project)
           @labels = args[:labels] if args.key?(:labels)
           @lifecycle_state = args[:lifecycle_state] if args.key?(:lifecycle_state)
+          @management_type = args[:management_type] if args.key?(:management_type)
           @name = args[:name] if args.key?(:name)
           @parent = args[:parent] if args.key?(:parent)
           @project_id = args[:project_id] if args.key?(:project_id)
