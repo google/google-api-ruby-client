@@ -365070,6 +365070,7 @@
 "/networkmanagement:v1/Endpoint/cloudRunJob": cloud_run_job
 "/networkmanagement:v1/Endpoint/cloudRunRevision": cloud_run_revision
 "/networkmanagement:v1/Endpoint/cloudSqlInstance": cloud_sql_instance
+"/networkmanagement:v1/Endpoint/datastreamPrivateConnection": datastream_private_connection
 "/networkmanagement:v1/Endpoint/dmsPrivateConnection": dms_private_connection
 "/networkmanagement:v1/Endpoint/forwardingRule": forwarding_rule
 "/networkmanagement:v1/Endpoint/forwardingRuleTarget": forwarding_rule_target
