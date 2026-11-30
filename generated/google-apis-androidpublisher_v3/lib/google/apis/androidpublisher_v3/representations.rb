@@ -46,6 +46,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ActivateOfferTargetingRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ActivateOfferTargetingResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class ActivateOneTimeProductOfferRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -460,6 +472,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class CancelPlanTransitionRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class CancelPlanTransitionResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class CancelSubscriptionPurchaseRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -622,6 +646,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class DeactivateOfferTargetingRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class DeactivateOfferTargetingResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class DeactivateOneTimeProductOfferRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -665,6 +701,12 @@ module Google
       end
       
       class DeferredItemReplacement
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class DefiniteTransition
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -725,6 +767,12 @@ module Google
       end
       
       class DeveloperInitiatedCancellation
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class DeveloperTargetedOffer
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1504,6 +1552,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class PlanTransitionDetails
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class PointsDetails
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1810,6 +1864,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class RetentionPerUserTargetingRule
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class RetentionTargetingRule
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Review
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1901,6 +1967,18 @@ module Google
       end
       
       class SafetyLabelsUpdateResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class SchedulePlanTransitionRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class SchedulePlanTransitionResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -2122,6 +2200,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class TentativeTransition
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class TestPurchase
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -2195,6 +2279,18 @@ module Google
       end
       
       class TracksListResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class TransitionInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class TransitionTargetConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -2424,6 +2520,19 @@ module Google
           property :latency_tolerance, as: 'latencyTolerance'
           property :package_name, as: 'packageName'
           property :product_id, as: 'productId'
+        end
+      end
+      
+      class ActivateOfferTargetingRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :offer_id, as: 'offerId'
+        end
+      end
+      
+      class ActivateOfferTargetingResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
         end
       end
       
@@ -2731,6 +2840,8 @@ module Google
           property :auto_renew_enabled, as: 'autoRenewEnabled'
           property :installment_details, as: 'installmentDetails', class: Google::Apis::AndroidpublisherV3::InstallmentPlan, decorator: Google::Apis::AndroidpublisherV3::InstallmentPlan::Representation
       
+          property :plan_transition_details, as: 'planTransitionDetails', class: Google::Apis::AndroidpublisherV3::PlanTransitionDetails, decorator: Google::Apis::AndroidpublisherV3::PlanTransitionDetails::Representation
+      
           property :price_change_details, as: 'priceChangeDetails', class: Google::Apis::AndroidpublisherV3::SubscriptionItemPriceChangeDetails, decorator: Google::Apis::AndroidpublisherV3::SubscriptionItemPriceChangeDetails::Representation
       
           property :price_step_up_consent_details, as: 'priceStepUpConsentDetails', class: Google::Apis::AndroidpublisherV3::PriceStepUpConsentDetails, decorator: Google::Apis::AndroidpublisherV3::PriceStepUpConsentDetails::Representation
@@ -2763,6 +2874,8 @@ module Google
           collection :regional_configs, as: 'regionalConfigs', class: Google::Apis::AndroidpublisherV3::RegionalBasePlanConfig, decorator: Google::Apis::AndroidpublisherV3::RegionalBasePlanConfig::Representation
       
           property :state, as: 'state'
+          property :transition_target_config, as: 'transitionTargetConfig', class: Google::Apis::AndroidpublisherV3::TransitionTargetConfig, decorator: Google::Apis::AndroidpublisherV3::TransitionTargetConfig::Representation
+      
         end
       end
       
@@ -3046,6 +3159,20 @@ module Google
         end
       end
       
+      class CancelPlanTransitionRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :etag, as: 'etag'
+          property :product_id, as: 'productId'
+        end
+      end
+      
+      class CancelPlanTransitionResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
       class CancelSubscriptionPurchaseRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -3086,6 +3213,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :cancellation_type, as: 'cancellationType'
+          property :etag, as: 'etag'
         end
       end
       
@@ -3321,6 +3449,19 @@ module Google
         end
       end
       
+      class DeactivateOfferTargetingRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :offer_id, as: 'offerId'
+        end
+      end
+      
+      class DeactivateOfferTargetingResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
       class DeactivateOneTimeProductOfferRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -3388,6 +3529,12 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :product_id, as: 'productId'
+        end
+      end
+      
+      class DefiniteTransition
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
         end
       end
       
@@ -3472,6 +3619,14 @@ module Google
       class DeveloperInitiatedCancellation
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
+      class DeveloperTargetedOffer
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :activate_time, as: 'activateTime'
+          property :offer_id, as: 'offerId'
         end
       end
       
@@ -4817,6 +4972,17 @@ module Google
         end
       end
       
+      class PlanTransitionDetails
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :base_plan_id, as: 'basePlanId'
+          property :offer_id, as: 'offerId'
+          property :product_id, as: 'productId'
+          property :transition_info, as: 'transitionInfo', class: Google::Apis::AndroidpublisherV3::TransitionInfo, decorator: Google::Apis::AndroidpublisherV3::TransitionInfo::Representation
+      
+        end
+      end
+      
       class PointsDetails
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -5280,6 +5446,23 @@ module Google
         end
       end
       
+      class RetentionPerUserTargetingRule
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
+      class RetentionTargetingRule
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :allow_multiple_claims, as: 'allowMultipleClaims'
+          property :min_duration, as: 'minDuration'
+          property :min_offer_cooldown_duration, as: 'minOfferCooldownDuration'
+          property :scope, as: 'scope', class: Google::Apis::AndroidpublisherV3::TargetingRuleScope, decorator: Google::Apis::AndroidpublisherV3::TargetingRuleScope::Representation
+      
+        end
+      end
+      
       class Review
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -5329,6 +5512,7 @@ module Google
       class RevocationContext
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :etag, as: 'etag'
           property :full_refund, as: 'fullRefund', class: Google::Apis::AndroidpublisherV3::RevocationContextFullRefund, decorator: Google::Apis::AndroidpublisherV3::RevocationContextFullRefund::Representation
       
           property :item_based_refund, as: 'itemBasedRefund', class: Google::Apis::AndroidpublisherV3::RevocationContextItemBasedRefund, decorator: Google::Apis::AndroidpublisherV3::RevocationContextItemBasedRefund::Representation
@@ -5407,6 +5591,27 @@ module Google
       class SafetyLabelsUpdateResponse
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
+      class SchedulePlanTransitionRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :definite_transition, as: 'definiteTransition', class: Google::Apis::AndroidpublisherV3::DefiniteTransition, decorator: Google::Apis::AndroidpublisherV3::DefiniteTransition::Representation
+      
+          property :earliest_transition_effective_time, as: 'earliestTransitionEffectiveTime'
+          property :etag, as: 'etag'
+          property :product_id, as: 'productId'
+          property :tentative_transition, as: 'tentativeTransition', class: Google::Apis::AndroidpublisherV3::TentativeTransition, decorator: Google::Apis::AndroidpublisherV3::TentativeTransition::Representation
+      
+        end
+      end
+      
+      class SchedulePlanTransitionResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :plan_transition_details, as: 'planTransitionDetails', class: Google::Apis::AndroidpublisherV3::PlanTransitionDetails, decorator: Google::Apis::AndroidpublisherV3::PlanTransitionDetails::Representation
+      
         end
       end
       
@@ -5571,6 +5776,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :base_plan_id, as: 'basePlanId'
+          property :end_time, as: 'endTime'
           property :offer_id, as: 'offerId'
           collection :offer_tags, as: 'offerTags', class: Google::Apis::AndroidpublisherV3::OfferTag, decorator: Google::Apis::AndroidpublisherV3::OfferTag::Representation
       
@@ -5582,6 +5788,7 @@ module Google
           property :product_id, as: 'productId'
           collection :regional_configs, as: 'regionalConfigs', class: Google::Apis::AndroidpublisherV3::RegionalSubscriptionOfferConfig, decorator: Google::Apis::AndroidpublisherV3::RegionalSubscriptionOfferConfig::Representation
       
+          property :start_time, as: 'startTime'
           property :state, as: 'state'
           property :targeting, as: 'targeting', class: Google::Apis::AndroidpublisherV3::SubscriptionOfferTargeting, decorator: Google::Apis::AndroidpublisherV3::SubscriptionOfferTargeting::Representation
       
@@ -5605,6 +5812,10 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :acquisition_rule, as: 'acquisitionRule', class: Google::Apis::AndroidpublisherV3::AcquisitionTargetingRule, decorator: Google::Apis::AndroidpublisherV3::AcquisitionTargetingRule::Representation
       
+          property :retention_per_user_rule, as: 'retentionPerUserRule', class: Google::Apis::AndroidpublisherV3::RetentionPerUserTargetingRule, decorator: Google::Apis::AndroidpublisherV3::RetentionPerUserTargetingRule::Representation
+      
+          property :retention_rule, as: 'retentionRule', class: Google::Apis::AndroidpublisherV3::RetentionTargetingRule, decorator: Google::Apis::AndroidpublisherV3::RetentionTargetingRule::Representation
+      
           property :upgrade_rule, as: 'upgradeRule', class: Google::Apis::AndroidpublisherV3::UpgradeTargetingRule, decorator: Google::Apis::AndroidpublisherV3::UpgradeTargetingRule::Representation
       
         end
@@ -5618,6 +5829,8 @@ module Google
           property :deferred_item_removal, as: 'deferredItemRemoval', class: Google::Apis::AndroidpublisherV3::DeferredItemRemoval, decorator: Google::Apis::AndroidpublisherV3::DeferredItemRemoval::Representation
       
           property :deferred_item_replacement, as: 'deferredItemReplacement', class: Google::Apis::AndroidpublisherV3::DeferredItemReplacement, decorator: Google::Apis::AndroidpublisherV3::DeferredItemReplacement::Representation
+      
+          collection :developer_targeted_offers, as: 'developerTargetedOffers', class: Google::Apis::AndroidpublisherV3::DeveloperTargetedOffer, decorator: Google::Apis::AndroidpublisherV3::DeveloperTargetedOffer::Representation
       
           property :expiry_time, as: 'expiryTime'
           property :item_replacement, as: 'itemReplacement', class: Google::Apis::AndroidpublisherV3::ItemReplacement, decorator: Google::Apis::AndroidpublisherV3::ItemReplacement::Representation
@@ -5803,6 +6016,12 @@ module Google
         end
       end
       
+      class TentativeTransition
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
       class TestPurchase
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -5912,6 +6131,24 @@ module Google
           property :kind, as: 'kind'
           collection :tracks, as: 'tracks', class: Google::Apis::AndroidpublisherV3::Track, decorator: Google::Apis::AndroidpublisherV3::Track::Representation
       
+        end
+      end
+      
+      class TransitionInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :expected_transition_time, as: 'expectedTransitionTime'
+          property :price, as: 'price', class: Google::Apis::AndroidpublisherV3::Money, decorator: Google::Apis::AndroidpublisherV3::Money::Representation
+      
+          property :transition_state, as: 'transitionState'
+        end
+      end
+      
+      class TransitionTargetConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :base_plan_id, as: 'basePlanId'
+          property :product_id, as: 'productId'
         end
       end
       
