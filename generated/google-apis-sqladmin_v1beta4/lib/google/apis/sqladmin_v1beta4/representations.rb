@@ -886,30 +886,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class SqlWorkloadCapturesStartReplayRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class SqlWorkloadCapturesStartRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class SqlWorkloadCapturesStopReplayRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class SqlWorkloadCapturesStopRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class SslCert
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1055,6 +1031,30 @@ module Google
       end
       
       class WorkloadCapturesListResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class WorkloadCapturesStartReplayRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class WorkloadCapturesStartRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class WorkloadCapturesStopReplayRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class WorkloadCapturesStopRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -2774,38 +2774,6 @@ module Google
         end
       end
       
-      class SqlWorkloadCapturesStartReplayRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :start_workload_replay_context, as: 'startWorkloadReplayContext', class: Google::Apis::SqladminV1beta4::StartWorkloadReplayContext, decorator: Google::Apis::SqladminV1beta4::StartWorkloadReplayContext::Representation
-      
-        end
-      end
-      
-      class SqlWorkloadCapturesStartRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :start_workload_capture_context, as: 'startWorkloadCaptureContext', class: Google::Apis::SqladminV1beta4::StartWorkloadCaptureContext, decorator: Google::Apis::SqladminV1beta4::StartWorkloadCaptureContext::Representation
-      
-        end
-      end
-      
-      class SqlWorkloadCapturesStopReplayRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :stop_workload_replay_context, as: 'stopWorkloadReplayContext', class: Google::Apis::SqladminV1beta4::StopWorkloadReplayContext, decorator: Google::Apis::SqladminV1beta4::StopWorkloadReplayContext::Representation
-      
-        end
-      end
-      
-      class SqlWorkloadCapturesStopRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :stop_workload_capture_context, as: 'stopWorkloadCaptureContext', class: Google::Apis::SqladminV1beta4::StopWorkloadCaptureContext, decorator: Google::Apis::SqladminV1beta4::StopWorkloadCaptureContext::Representation
-      
-        end
-      end
-      
       class SslCert
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -3042,6 +3010,38 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :kind, as: 'kind'
           collection :workload_captures, as: 'workloadCaptures', class: Google::Apis::SqladminV1beta4::WorkloadCapture, decorator: Google::Apis::SqladminV1beta4::WorkloadCapture::Representation
+      
+        end
+      end
+      
+      class WorkloadCapturesStartReplayRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :start_workload_replay_context, as: 'startWorkloadReplayContext', class: Google::Apis::SqladminV1beta4::StartWorkloadReplayContext, decorator: Google::Apis::SqladminV1beta4::StartWorkloadReplayContext::Representation
+      
+        end
+      end
+      
+      class WorkloadCapturesStartRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :start_workload_capture_context, as: 'startWorkloadCaptureContext', class: Google::Apis::SqladminV1beta4::StartWorkloadCaptureContext, decorator: Google::Apis::SqladminV1beta4::StartWorkloadCaptureContext::Representation
+      
+        end
+      end
+      
+      class WorkloadCapturesStopReplayRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :stop_workload_replay_context, as: 'stopWorkloadReplayContext', class: Google::Apis::SqladminV1beta4::StopWorkloadReplayContext, decorator: Google::Apis::SqladminV1beta4::StopWorkloadReplayContext::Representation
+      
+        end
+      end
+      
+      class WorkloadCapturesStopRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :stop_workload_capture_context, as: 'stopWorkloadCaptureContext', class: Google::Apis::SqladminV1beta4::StopWorkloadCaptureContext, decorator: Google::Apis::SqladminV1beta4::StopWorkloadCaptureContext::Representation
       
         end
       end
