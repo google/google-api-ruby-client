@@ -1102,6 +1102,10 @@ module Google
           collection :exclude_import_ranges, as: 'excludeImportRanges'
           collection :include_export_ranges, as: 'includeExportRanges'
           collection :include_import_ranges, as: 'includeImportRanges'
+          collection :proposed_exclude_export_ranges, as: 'proposedExcludeExportRanges'
+          collection :proposed_exclude_import_ranges, as: 'proposedExcludeImportRanges'
+          collection :proposed_include_export_ranges, as: 'proposedIncludeExportRanges'
+          collection :proposed_include_import_ranges, as: 'proposedIncludeImportRanges'
           property :site_to_site_data_transfer, as: 'siteToSiteDataTransfer'
           collection :uris, as: 'uris'
           property :vpc_network, as: 'vpcNetwork'
@@ -1131,6 +1135,10 @@ module Google
           collection :include_import_ranges, as: 'includeImportRanges'
           collection :instances, as: 'instances', class: Google::Apis::NetworkconnectivityV1::RouterApplianceInstance, decorator: Google::Apis::NetworkconnectivityV1::RouterApplianceInstance::Representation
       
+          collection :proposed_exclude_export_ranges, as: 'proposedExcludeExportRanges'
+          collection :proposed_exclude_import_ranges, as: 'proposedExcludeImportRanges'
+          collection :proposed_include_export_ranges, as: 'proposedIncludeExportRanges'
+          collection :proposed_include_import_ranges, as: 'proposedIncludeImportRanges'
           property :site_to_site_data_transfer, as: 'siteToSiteDataTransfer'
           property :vpc_network, as: 'vpcNetwork'
         end
@@ -1155,6 +1163,10 @@ module Google
           collection :exclude_import_ranges, as: 'excludeImportRanges'
           collection :include_export_ranges, as: 'includeExportRanges'
           collection :include_import_ranges, as: 'includeImportRanges'
+          collection :proposed_exclude_export_ranges, as: 'proposedExcludeExportRanges'
+          collection :proposed_exclude_import_ranges, as: 'proposedExcludeImportRanges'
+          collection :proposed_include_export_ranges, as: 'proposedIncludeExportRanges'
+          collection :proposed_include_import_ranges, as: 'proposedIncludeImportRanges'
           property :site_to_site_data_transfer, as: 'siteToSiteDataTransfer'
           collection :uris, as: 'uris'
           property :vpc_network, as: 'vpcNetwork'

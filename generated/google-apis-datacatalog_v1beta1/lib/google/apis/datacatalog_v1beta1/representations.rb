@@ -484,67 +484,7 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleCloudDatacatalogV1beta1BigQueryDateShardedSpec
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1BigQueryTableSpec
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1ColumnSchema
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1Entry
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1EntryGroup
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleCloudDatacatalogV1beta1ExportTaxonomiesResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1FieldType
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1FieldTypeEnumType
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1FieldTypeEnumTypeEnumValue
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1GcsFileSpec
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1GcsFilesetSpec
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -568,25 +508,7 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleCloudDatacatalogV1beta1ListEntriesResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1ListEntryGroupsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleCloudDatacatalogV1beta1ListPolicyTagsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1ListTagsResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -599,24 +521,6 @@ module Google
       end
       
       class GoogleCloudDatacatalogV1beta1PolicyTag
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1RenameTagTemplateFieldEnumValueRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1RenameTagTemplateFieldRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1Schema
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -664,42 +568,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleCloudDatacatalogV1beta1TableSpec
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1Tag
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1TagField
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1TagFieldEnumValue
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1TagTemplate
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1TagTemplateField
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleCloudDatacatalogV1beta1Taxonomy
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -707,24 +575,6 @@ module Google
       end
       
       class GoogleCloudDatacatalogV1beta1TaxonomyService
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1UsageSignal
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1UsageStats
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1ViewSpec
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1523,122 +1373,10 @@ module Google
         end
       end
       
-      class GoogleCloudDatacatalogV1beta1BigQueryDateShardedSpec
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :dataset, as: 'dataset'
-          property :shard_count, :numeric_string => true, as: 'shardCount'
-          property :table_prefix, as: 'tablePrefix'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1BigQueryTableSpec
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :table_source_type, as: 'tableSourceType'
-          property :table_spec, as: 'tableSpec', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1TableSpec, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1TableSpec::Representation
-      
-          property :view_spec, as: 'viewSpec', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1ViewSpec, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1ViewSpec::Representation
-      
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1ColumnSchema
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :column, as: 'column'
-          property :description, as: 'description'
-          property :mode, as: 'mode'
-          collection :subcolumns, as: 'subcolumns', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1ColumnSchema, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1ColumnSchema::Representation
-      
-          property :type, as: 'type'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1Entry
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :bigquery_date_sharded_spec, as: 'bigqueryDateShardedSpec', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1BigQueryDateShardedSpec, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1BigQueryDateShardedSpec::Representation
-      
-          property :bigquery_table_spec, as: 'bigqueryTableSpec', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1BigQueryTableSpec, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1BigQueryTableSpec::Representation
-      
-          property :description, as: 'description'
-          property :display_name, as: 'displayName'
-          property :gcs_fileset_spec, as: 'gcsFilesetSpec', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1GcsFilesetSpec, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1GcsFilesetSpec::Representation
-      
-          property :integrated_system, as: 'integratedSystem'
-          property :linked_resource, as: 'linkedResource'
-          property :name, as: 'name'
-          property :schema, as: 'schema', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1Schema, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1Schema::Representation
-      
-          property :source_system_timestamps, as: 'sourceSystemTimestamps', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1SystemTimestamps, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1SystemTimestamps::Representation
-      
-          property :type, as: 'type'
-          property :usage_signal, as: 'usageSignal', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1UsageSignal, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1UsageSignal::Representation
-      
-          property :user_specified_system, as: 'userSpecifiedSystem'
-          property :user_specified_type, as: 'userSpecifiedType'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1EntryGroup
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :data_catalog_timestamps, as: 'dataCatalogTimestamps', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1SystemTimestamps, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1SystemTimestamps::Representation
-      
-          property :description, as: 'description'
-          property :display_name, as: 'displayName'
-          property :name, as: 'name'
-        end
-      end
-      
       class GoogleCloudDatacatalogV1beta1ExportTaxonomiesResponse
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :taxonomies, as: 'taxonomies', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1SerializedTaxonomy, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1SerializedTaxonomy::Representation
-      
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1FieldType
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :enum_type, as: 'enumType', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1FieldTypeEnumType, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1FieldTypeEnumType::Representation
-      
-          property :primitive_type, as: 'primitiveType'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1FieldTypeEnumType
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :allowed_values, as: 'allowedValues', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1FieldTypeEnumTypeEnumValue, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1FieldTypeEnumTypeEnumValue::Representation
-      
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1FieldTypeEnumTypeEnumValue
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :display_name, as: 'displayName'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1GcsFileSpec
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :file_path, as: 'filePath'
-          property :gcs_timestamps, as: 'gcsTimestamps', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1SystemTimestamps, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1SystemTimestamps::Representation
-      
-          property :size_bytes, :numeric_string => true, as: 'sizeBytes'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1GcsFilesetSpec
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :file_patterns, as: 'filePatterns'
-          collection :sample_gcs_file_specs, as: 'sampleGcsFileSpecs', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1GcsFileSpec, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1GcsFileSpec::Representation
       
         end
       end
@@ -1667,38 +1405,11 @@ module Google
         end
       end
       
-      class GoogleCloudDatacatalogV1beta1ListEntriesResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :entries, as: 'entries', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1Entry, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1Entry::Representation
-      
-          property :next_page_token, as: 'nextPageToken'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1ListEntryGroupsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :entry_groups, as: 'entryGroups', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1EntryGroup, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1EntryGroup::Representation
-      
-          property :next_page_token, as: 'nextPageToken'
-        end
-      end
-      
       class GoogleCloudDatacatalogV1beta1ListPolicyTagsResponse
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :next_page_token, as: 'nextPageToken'
           collection :policy_tags, as: 'policyTags', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1PolicyTag, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1PolicyTag::Representation
-      
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1ListTagsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :next_page_token, as: 'nextPageToken'
-          collection :tags, as: 'tags', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1Tag, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1Tag::Representation
       
         end
       end
@@ -1720,28 +1431,6 @@ module Google
           property :display_name, as: 'displayName'
           property :name, as: 'name'
           property :parent_policy_tag, as: 'parentPolicyTag'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1RenameTagTemplateFieldEnumValueRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :new_enum_value_display_name, as: 'newEnumValueDisplayName'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1RenameTagTemplateFieldRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :new_tag_template_field_id, as: 'newTagTemplateFieldId'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1Schema
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :columns, as: 'columns', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1ColumnSchema, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1ColumnSchema::Representation
-      
         end
       end
       
@@ -1820,70 +1509,6 @@ module Google
         end
       end
       
-      class GoogleCloudDatacatalogV1beta1TableSpec
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :grouped_entry, as: 'groupedEntry'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1Tag
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :column, as: 'column'
-          hash :fields, as: 'fields', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1TagField, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1TagField::Representation
-      
-          property :name, as: 'name'
-          property :template, as: 'template'
-          property :template_display_name, as: 'templateDisplayName'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1TagField
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :bool_value, as: 'boolValue'
-          property :display_name, as: 'displayName'
-          property :double_value, as: 'doubleValue'
-          property :enum_value, as: 'enumValue', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1TagFieldEnumValue, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1TagFieldEnumValue::Representation
-      
-          property :order, as: 'order'
-          property :string_value, as: 'stringValue'
-          property :timestamp_value, as: 'timestampValue'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1TagFieldEnumValue
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :display_name, as: 'displayName'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1TagTemplate
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :dataplex_transfer_status, as: 'dataplexTransferStatus'
-          property :display_name, as: 'displayName'
-          hash :fields, as: 'fields', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1TagTemplateField, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1TagTemplateField::Representation
-      
-          property :name, as: 'name'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1TagTemplateField
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :description, as: 'description'
-          property :display_name, as: 'displayName'
-          property :is_required, as: 'isRequired'
-          property :name, as: 'name'
-          property :order, as: 'order'
-          property :type, as: 'type', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1FieldType, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1FieldType::Representation
-      
-        end
-      end
-      
       class GoogleCloudDatacatalogV1beta1Taxonomy
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1904,32 +1529,6 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :identity, as: 'identity'
           property :name, as: 'name'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1UsageSignal
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :update_time, as: 'updateTime'
-          hash :usage_within_time_range, as: 'usageWithinTimeRange', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1UsageStats, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1UsageStats::Representation
-      
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1UsageStats
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :total_cancellations, as: 'totalCancellations'
-          property :total_completions, as: 'totalCompletions'
-          property :total_execution_time_for_completions_millis, as: 'totalExecutionTimeForCompletionsMillis'
-          property :total_failures, as: 'totalFailures'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1ViewSpec
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :view_query, as: 'viewQuery'
         end
       end
       

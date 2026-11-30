@@ -1700,6 +1700,31 @@ module Google
         end
       end
       
+      # Service account email and scopes
+      class ServiceAccount
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Service account email
+        # Corresponds to the JSON property `email`
+        # @return [String]
+        attr_accessor :email
+      
+        # Optional. Service account scopes
+        # Corresponds to the JSON property `scopes`
+        # @return [Array<String>]
+        attr_accessor :scopes
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @email = args[:email] if args.key?(:email)
+          @scopes = args[:scopes] if args.key?(:scopes)
+        end
+      end
+      
       # Configuration for Slurm [login nodes](https://slurm.schedmd.com/
       # quickstart_admin.html#login) in the cluster. Login nodes are Compute Engine VM
       # instances that allow users to access the cluster over SSH.
@@ -1750,6 +1775,11 @@ module Google
         # @return [String]
         attr_accessor :machine_type
       
+        # Service account email and scopes
+        # Corresponds to the JSON property `serviceAccount`
+        # @return [Google::Apis::HypercomputeclusterV1::ServiceAccount]
+        attr_accessor :service_account
+      
         # Optional. [Startup script](https://cloud.google.com/compute/docs/instances/
         # startup-scripts/linux) to be run on each login node instance. Max 256KB. The
         # script must complete within the system-defined default timeout of 5 minutes.
@@ -1784,6 +1814,7 @@ module Google
           @instances = args[:instances] if args.key?(:instances)
           @labels = args[:labels] if args.key?(:labels)
           @machine_type = args[:machine_type] if args.key?(:machine_type)
+          @service_account = args[:service_account] if args.key?(:service_account)
           @startup_script = args[:startup_script] if args.key?(:startup_script)
           @storage_configs = args[:storage_configs] if args.key?(:storage_configs)
           @zone = args[:zone] if args.key?(:zone)
@@ -1825,6 +1856,11 @@ module Google
         # @return [Fixnum]
         attr_accessor :max_dynamic_node_count
       
+        # Service account email and scopes
+        # Corresponds to the JSON property `serviceAccount`
+        # @return [Google::Apis::HypercomputeclusterV1::ServiceAccount]
+        attr_accessor :service_account
+      
         # Optional. Number of nodes to be statically created for this nodeset. The
         # cluster will attempt to ensure that at least this many nodes exist at all
         # times.
@@ -1847,6 +1883,7 @@ module Google
           @compute_instance = args[:compute_instance] if args.key?(:compute_instance)
           @id = args[:id] if args.key?(:id)
           @max_dynamic_node_count = args[:max_dynamic_node_count] if args.key?(:max_dynamic_node_count)
+          @service_account = args[:service_account] if args.key?(:service_account)
           @static_node_count = args[:static_node_count] if args.key?(:static_node_count)
           @storage_configs = args[:storage_configs] if args.key?(:storage_configs)
         end
