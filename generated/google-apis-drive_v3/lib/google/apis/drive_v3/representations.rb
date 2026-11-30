@@ -615,6 +615,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :approval_id, as: 'approvalId'
+          property :approved_revision_id, as: 'approvedRevisionId'
           property :complete_time, as: 'completeTime'
           property :create_time, as: 'createTime'
           property :due_time, as: 'dueTime'
