@@ -1630,6 +1630,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :attribute_condition, as: 'attributeCondition'
           hash :attribute_mapping, as: 'attributeMapping'
+          property :attribute_sync_interval, as: 'attributeSyncInterval'
           property :description, as: 'description'
           property :detailed_audit_logging, as: 'detailedAuditLogging'
           property :disabled, as: 'disabled'

@@ -1324,11 +1324,11 @@ module Google
         
         # Deletes the specified `ExtensionBinding` resource.
         # @param [String] name
-        #   Required. A name of the `ExtensionBinding` resource to delete. Must be in the
-        #   format `projects/`project`/locations/`location`/extensionBindings/`
+        #   Required. The name of the `ExtensionBinding` resource to delete. Must be in
+        #   the format `projects/`project`/locations/`location`/extensionBindings/`
         #   extension_binding``.
         # @param [String] etag
-        #   Optional. The etag of the ExtensionBinding to delete.
+        #   Optional. The ETag of the `ExtensionBinding` to delete.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -1359,7 +1359,7 @@ module Google
         
         # Gets details of the specified `ExtensionBinding` resource.
         # @param [String] name
-        #   Required. A name of the `ExtensionBinding` resource to get. Must be in the
+        #   Required. The name of the `ExtensionBinding` resource to get. Must be in the
         #   format `projects/`project`/locations/`location`/extensionBindings/`
         #   extension_binding``.
         # @param [String] fields
@@ -1397,7 +1397,7 @@ module Google
         # @param [Fixnum] page_size
         #   Optional. Maximum number of `ExtensionBinding` resources to return per call.
         # @param [String] page_token
-        #   Optional. The value returned by the last `ListExtensionBindingsResponse`
+        #   Optional. The value returned by the last `ListExtensionBindingsResponse`.
         #   Indicates that this is a continuation of a prior `ListExtensionBindings` call,
         #   and that the system should return the next page of data.
         # @param [String] fields
@@ -1436,10 +1436,10 @@ module Google
         # @param [Google::Apis::NetworkservicesV1::ExtensionBinding] extension_binding_object
         # @param [String] update_mask
         #   Optional. Field mask is used to specify the fields to be overwritten in the `
-        #   ExtensionBinding` resource by the update. The fields specified in the
-        #   update_mask are relative to the resource, not the full request. A field will
-        #   be overwritten if it is in the mask. If the user does not provide a mask then
-        #   all fields will be overwritten.
+        #   ExtensionBinding` resource by the update. The fields specified in the `
+        #   update_mask` are relative to the resource, not the full request. A field is
+        #   overwritten if it is in the mask. If the user does not provide a mask then all
+        #   fields are overwritten.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3634,7 +3634,7 @@ module Google
         #   the format `projects/`project`/locations/`location``.
         # @param [Google::Apis::NetworkservicesV1::ProducerExtension] producer_extension_object
         # @param [String] producer_extension_id
-        #   Required. Short name of the `ProducerExtension` resource to be created.
+        #   Required. The short name of the `ProducerExtension` resource to be created.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3667,11 +3667,11 @@ module Google
         
         # Deletes the specified `ProducerExtension` resource.
         # @param [String] name
-        #   Required. A name of the `ProducerExtension` resource to delete. Must be in the
-        #   format `projects/`project`/locations/`location`/producerExtensions/`
+        #   Required. The name of the `ProducerExtension` resource to delete. It must be
+        #   in this format: `projects/`project`/locations/`location`/producerExtensions/`
         #   producer_extension``.
         # @param [String] etag
-        #   Optional. The etag of the ProducerExtension to delete.
+        #   Optional. The ETag of the `ProducerExtension` to delete.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3702,8 +3702,8 @@ module Google
         
         # Gets details of the specified `ProducerExtension` resource.
         # @param [String] name
-        #   Required. A name of the `ProducerExtension` resource to get. Must be in the
-        #   format `projects/`project`/locations/`location`/producerExtensions/`
+        #   Required. The name of the `ProducerExtension` resource to get. It must be in
+        #   this format: `projects/`project`/locations/`location`/producerExtensions/`
         #   producer_extension``.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
@@ -3735,13 +3735,13 @@ module Google
         # Lists `ProducerExtension` resources in a given project and location.
         # @param [String] parent
         #   Required. The project and location from which the `ProducerExtension`
-        #   resources should be listed, specified in the format `projects/`project`/
+        #   resources should be listed, specified in this format: `projects/`project`/
         #   locations/`location``.
         # @param [Fixnum] page_size
         #   Optional. Maximum number of `ProducerExtension` resources to return per call.
         # @param [String] page_token
-        #   Optional. The value returned by the last `ListProducerExtensionsResponse`
-        #   Indicates that this is a continuation of a prior `ListProducerExtensions` call,
+        #   Optional. The value returned by the last `ListProducerExtensionsResponse`. It
+        #   indicates that this is a continuation of a prior `ListProducerExtensions` call,
         #   and that the system should return the next page of data.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
@@ -4606,8 +4606,8 @@ module Google
         #   Required. A name of the `WasmPlugin` resource to get. Must be in the format `
         #   projects/`project`/locations/global/wasmPlugins/`wasm_plugin``.
         # @param [String] view
-        #   Determines how much data must be returned in the response. See [AIP-157](https:
-        #   //google.aip.dev/157).
+        #   Optional. Determines how much data must be returned in the response. See [AIP-
+        #   157](https://google.aip.dev/157).
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -4642,13 +4642,13 @@ module Google
         #   listed, specified in the following format: `projects/`project`/locations/
         #   global`.
         # @param [Fixnum] page_size
-        #   Maximum number of `WasmPlugin` resources to return per call. If not specified,
-        #   at most 50 `WasmPlugin` resources are returned. The maximum value is 1000;
-        #   values above 1000 are coerced to 1000.
+        #   Optional. Maximum number of `WasmPlugin` resources to return per call. If not
+        #   specified, at most 50 `WasmPlugin` resources are returned. The maximum value
+        #   is 1000; values above 1000 are coerced to 1000.
         # @param [String] page_token
-        #   The value returned by the last `ListWasmPluginsResponse` call. Indicates that
-        #   this is a continuation of a prior `ListWasmPlugins` call, and that the next
-        #   page of data is to be returned.
+        #   Optional. The value returned by the last `ListWasmPluginsResponse` call.
+        #   Indicates that this is a continuation of a prior `ListWasmPlugins` call, and
+        #   that the next page of data is to be returned.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -4828,13 +4828,13 @@ module Google
         #   specified in the following format: `projects/`project`/locations/global/
         #   wasmPlugins/`wasm_plugin``.
         # @param [Fixnum] page_size
-        #   Maximum number of `WasmPluginVersion` resources to return per call. If not
-        #   specified, at most 50 `WasmPluginVersion` resources are returned. The maximum
-        #   value is 1000; values above 1000 are coerced to 1000.
+        #   Optional. Maximum number of `WasmPluginVersion` resources to return per call.
+        #   If not specified, at most 50 `WasmPluginVersion` resources are returned. The
+        #   maximum value is 1000; values above 1000 are coerced to 1000.
         # @param [String] page_token
-        #   The value returned by the last `ListWasmPluginVersionsResponse` call.
-        #   Indicates that this is a continuation of a prior `ListWasmPluginVersions` call,
-        #   and that the next page of data is to be returned.
+        #   Optional. The value returned by the last `ListWasmPluginVersionsResponse` call.
+        #   Indicates that this is a continuation of a prior `ListWasmPluginVersions`
+        #   call, and that the next page of data is to be returned.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
