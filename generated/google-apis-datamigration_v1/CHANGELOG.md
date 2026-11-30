@@ -1,5 +1,10 @@
 # Release history for google-apis-datamigration_v1
 
+### v0.96.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20261103
+* Regenerated using generator version 0.19.3
+
 ### v0.95.0 (2026-10-21)
 
 * Regenerated from discovery document revision 20261015
