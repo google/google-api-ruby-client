@@ -1,5 +1,10 @@
 # Release history for google-apis-workloadmanager_v1
 
+### v0.56.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20260916
+* Regenerated using generator version 0.19.3
+
 ### v0.55.0 (2026-07-19)
 
 * Regenerated from discovery document revision 20260708

@@ -377,8 +377,7 @@ module Google
       class CheckPrewarmedArtifactResponse
         include Google::Apis::Core::Hashable
       
-        # PrewarmedArtifact represents a streamed artifact. This is not a request
-        # message, so field_behavior annotations are not required.
+        # PrewarmedArtifact represents a streamed artifact.
         # Corresponds to the JSON property `prewarmedArtifact`
         # @return [Google::Apis::ArtifactregistryV1::PrewarmedArtifact]
         attr_accessor :prewarmed_artifact
@@ -2612,8 +2611,7 @@ module Google
       class PrewarmArtifactResponse
         include Google::Apis::Core::Hashable
       
-        # PrewarmedArtifact represents a streamed artifact. This is not a request
-        # message, so field_behavior annotations are not required.
+        # PrewarmedArtifact represents a streamed artifact.
         # Corresponds to the JSON property `prewarmedArtifact`
         # @return [Google::Apis::ArtifactregistryV1::PrewarmedArtifact]
         attr_accessor :prewarmed_artifact
@@ -2654,10 +2652,19 @@ module Google
         end
       end
       
-      # PrewarmedArtifact represents a streamed artifact. This is not a request
-      # message, so field_behavior annotations are not required.
+      # PrewarmedArtifact represents a streamed artifact.
       class PrewarmedArtifact
         include Google::Apis::Core::Hashable
+      
+        # Output only. The time the artifact was first prewarmed.
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # Output only. The error message if the state is `FAILED`.
+        # Corresponds to the JSON property `errorMessage`
+        # @return [String]
+        attr_accessor :error_message
       
         # The expiration time of the prewarmed artifact.
         # Corresponds to the JSON property `expirationTime`
@@ -2668,6 +2675,17 @@ module Google
         # Corresponds to the JSON property `location`
         # @return [String]
         attr_accessor :location
+      
+        # Output only. The compressed size of the prewarmed artifact in bytes. This is
+        # the size counted against the prewarm storage quota.
+        # Corresponds to the JSON property `sizeBytes`
+        # @return [Fixnum]
+        attr_accessor :size_bytes
+      
+        # Output only. The caching state of the prewarmed artifact.
+        # Corresponds to the JSON property `state`
+        # @return [String]
+        attr_accessor :state
       
         # URL to access the image. Example: us-west4-docker.pkg.dev/test-project/test-
         # repo/nginx@sha256:
@@ -2682,8 +2700,12 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @error_message = args[:error_message] if args.key?(:error_message)
           @expiration_time = args[:expiration_time] if args.key?(:expiration_time)
           @location = args[:location] if args.key?(:location)
+          @size_bytes = args[:size_bytes] if args.key?(:size_bytes)
+          @state = args[:state] if args.key?(:state)
           @uri = args[:uri] if args.key?(:uri)
         end
       end
@@ -2948,8 +2970,7 @@ module Google
       class RemovePrewarmedArtifactResponse
         include Google::Apis::Core::Hashable
       
-        # PrewarmedArtifact represents a streamed artifact. This is not a request
-        # message, so field_behavior annotations are not required.
+        # PrewarmedArtifact represents a streamed artifact.
         # Corresponds to the JSON property `prewarmedArtifact`
         # @return [Google::Apis::ArtifactregistryV1::PrewarmedArtifact]
         attr_accessor :prewarmed_artifact

@@ -42,6 +42,18 @@ module Google
       
       class Calendar
         class Representation < Google::Apis::Core::JsonRepresentation; end
+        
+        class WorkingHours
+          class Representation < Google::Apis::Core::JsonRepresentation; end
+          
+          class AvailableTime
+            class Representation < Google::Apis::Core::JsonRepresentation; end
+          
+            include Google::Apis::Core::JsonObjectSupport
+          end
+        
+          include Google::Apis::Core::JsonObjectSupport
+        end
       
         include Google::Apis::Core::JsonObjectSupport
       end
@@ -364,6 +376,26 @@ module Google
           property :location, as: 'location'
           property :summary, as: 'summary'
           property :time_zone, as: 'timeZone'
+          property :working_hours, as: 'workingHours', class: Google::Apis::CalendarV3::Calendar::WorkingHours, decorator: Google::Apis::CalendarV3::Calendar::WorkingHours::Representation
+      
+        end
+        
+        class WorkingHours
+          # @private
+          class Representation < Google::Apis::Core::JsonRepresentation
+            collection :available_times, as: 'availableTimes', class: Google::Apis::CalendarV3::Calendar::WorkingHours::AvailableTime, decorator: Google::Apis::CalendarV3::Calendar::WorkingHours::AvailableTime::Representation
+        
+            property :working_hours_enabled, as: 'workingHoursEnabled'
+          end
+          
+          class AvailableTime
+            # @private
+            class Representation < Google::Apis::Core::JsonRepresentation
+              property :day_of_week, as: 'dayOfWeek'
+              property :period_end, as: 'periodEnd'
+              property :period_start, as: 'periodStart'
+            end
+          end
         end
       end
       
