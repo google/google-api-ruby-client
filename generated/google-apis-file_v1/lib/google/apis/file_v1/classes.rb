@@ -162,6 +162,54 @@ module Google
         end
       end
       
+      # Request for creating a volume from an existing data source (such as a backup).
+      class CreateFromSourceRequest
+        include Google::Apis::Core::Hashable
+      
+        # The resource name of the backup to create from. Format: projects/`project`/
+        # locations/`location`/backups/`backup`
+        # Corresponds to the JSON property `backup`
+        # @return [String]
+        attr_accessor :backup
+      
+        # Optional. IP ACLs defining permissions/ACLs to apply to the newly created
+        # volume.
+        # Corresponds to the JSON property `ipAcls`
+        # @return [Array<Google::Apis::FileV1::NfsExportOptions>]
+        attr_accessor :ip_acls
+      
+        # Optional. The limit for how much data can be written to this volume, in MiB.
+        # Corresponds to the JSON property `quota`
+        # @return [Fixnum]
+        attr_accessor :quota
+      
+        # Optional. A unique ID used to identify the request, so retries are idempotent.
+        # Must be a valid UUID4; the zero UUID (`00000000-0000-0000-0000-000000000000`)
+        # is not supported.
+        # Corresponds to the JSON property `requestId`
+        # @return [String]
+        attr_accessor :request_id
+      
+        # Required. Unique identifier for the volume which also appears in the volumes
+        # resource name.
+        # Corresponds to the JSON property `volumeId`
+        # @return [String]
+        attr_accessor :volume_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @backup = args[:backup] if args.key?(:backup)
+          @ip_acls = args[:ip_acls] if args.key?(:ip_acls)
+          @quota = args[:quota] if args.key?(:quota)
+          @request_id = args[:request_id] if args.key?(:request_id)
+          @volume_id = args[:volume_id] if args.key?(:volume_id)
+        end
+      end
+      
       # Time window specified for daily operations.
       class DailyCycle
         include Google::Apis::Core::Hashable
@@ -1250,6 +1298,71 @@ module Google
         end
       end
       
+      # ListVolumePoolsResponse is the result of ListVolumePoolsRequest.
+      class ListVolumePoolsResponse
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The token you can use to retrieve the next page of results. Not
+        # returned if there are no more results in the list.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # Unordered list. Locations that could not be reached.
+        # Corresponds to the JSON property `unreachable`
+        # @return [Array<String>]
+        attr_accessor :unreachable
+      
+        # Unordered list. A list of volume pools in the project for the specified
+        # location.
+        # Corresponds to the JSON property `volumePools`
+        # @return [Array<Google::Apis::FileV1::VolumePool>]
+        attr_accessor :volume_pools
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @unreachable = args[:unreachable] if args.key?(:unreachable)
+          @volume_pools = args[:volume_pools] if args.key?(:volume_pools)
+        end
+      end
+      
+      # ListVolumesResponse is the result of ListVolumesRequest.
+      class ListVolumesResponse
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The token you can use to retrieve the next page of results. Not
+        # returned if there are no more results in the list.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # Unordered list. Locations that could not be reached.
+        # Corresponds to the JSON property `unreachable`
+        # @return [Array<String>]
+        attr_accessor :unreachable
+      
+        # Unordered list. A list of volumes in the project for the specified volume pool.
+        # Corresponds to the JSON property `volumes`
+        # @return [Array<Google::Apis::FileV1::Volume>]
+        attr_accessor :volumes
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @unreachable = args[:unreachable] if args.key?(:unreachable)
+          @volumes = args[:volumes] if args.key?(:volumes)
+        end
+      end
+      
       # A resource that represents a Google Cloud location.
       class Location
         include Google::Apis::Core::Hashable
@@ -1381,6 +1494,33 @@ module Google
         def update!(**args)
           @daily_cycle = args[:daily_cycle] if args.key?(:daily_cycle)
           @weekly_cycle = args[:weekly_cycle] if args.key?(:weekly_cycle)
+        end
+      end
+      
+      # Mount details for a volume.
+      class MountPoint
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The IP address of the physical Filestore instance hosting the
+        # volume.
+        # Corresponds to the JSON property `ipAddress`
+        # @return [String]
+        attr_accessor :ip_address
+      
+        # Output only. The mount name of the volume. Must be 63 characters or less and
+        # consist of uppercase or lowercase letters, numbers, and underscores.
+        # Corresponds to the JSON property `mountName`
+        # @return [String]
+        attr_accessor :mount_name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @ip_address = args[:ip_address] if args.key?(:ip_address)
+          @mount_name = args[:mount_name] if args.key?(:mount_name)
         end
       end
       
@@ -2093,6 +2233,39 @@ module Google
         end
       end
       
+      # Request for unfreezing a volume.
+      class UnfreezeVolumeRequest
+        include Google::Apis::Core::Hashable
+      
+        # Optional. IP ACLs defining permissions/ACLs to apply to the unfrozen volume
+        # Corresponds to the JSON property `ipAcls`
+        # @return [Array<Google::Apis::FileV1::NfsExportOptions>]
+        attr_accessor :ip_acls
+      
+        # Optional. The limit for how much data can be written to this volume, in MiB.
+        # Corresponds to the JSON property `quota`
+        # @return [Fixnum]
+        attr_accessor :quota
+      
+        # Optional. A unique ID used to identify the request, so retries are idempotent.
+        # Must be a valid UUID4; the zero UUID (`00000000-0000-0000-0000-000000000000`)
+        # is not supported.
+        # Corresponds to the JSON property `requestId`
+        # @return [String]
+        attr_accessor :request_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @ip_acls = args[:ip_acls] if args.key?(:ip_acls)
+          @quota = args[:quota] if args.key?(:quota)
+          @request_id = args[:request_id] if args.key?(:request_id)
+        end
+      end
+      
       # Maintenance policy applicable to instance updates.
       class UpdatePolicy
         include Google::Apis::Core::Hashable
@@ -2123,6 +2296,158 @@ module Google
           @channel = args[:channel] if args.key?(:channel)
           @deny_maintenance_periods = args[:deny_maintenance_periods] if args.key?(:deny_maintenance_periods)
           @window = args[:window] if args.key?(:window)
+        end
+      end
+      
+      # Volume representation of a Cloud Filestore volume.
+      class Volume
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The time when the volume was created.
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # Optional. A description of the volume with 2048 characters or less. Requests
+        # with longer descriptions will be rejected.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Optional. User-defined permissions protecting mount points.
+        # Corresponds to the JSON property `ipAcls`
+        # @return [Array<Google::Apis::FileV1::NfsExportOptions>]
+        attr_accessor :ip_acls
+      
+        # Optional. Resource labels to represent user provided metadata.
+        # Corresponds to the JSON property `labels`
+        # @return [Hash<String,String>]
+        attr_accessor :labels
+      
+        # Mount details for a volume.
+        # Corresponds to the JSON property `mountPoint`
+        # @return [Google::Apis::FileV1::MountPoint]
+        attr_accessor :mount_point
+      
+        # Identifier. The resource name of the volume, in the format `projects/`project`/
+        # locations/`location`/volumePools/`volume_pool`/volumes/`volume``.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Optional. The maximum size of the volume in mebibytes (MiB).
+        # Corresponds to the JSON property `quotaMib`
+        # @return [Fixnum]
+        attr_accessor :quota_mib
+      
+        # Optional. The state of the volume. This field is caller-settable via `
+        # UpdateVolume` to transition a volume from `HOT` to `COLD` (freezing the volume)
+        # . In `CreateVolume`, this field is output-only: the volume is created as `HOT`
+        # when `ip_acls` is non-empty. When `ip_acls` is empty, the volume may be
+        # created `WARM` with no `mount_point` until `ip_acls` are set with `
+        # UpdateVolume`.
+        # Corresponds to the JSON property `state`
+        # @return [String]
+        attr_accessor :state
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @description = args[:description] if args.key?(:description)
+          @ip_acls = args[:ip_acls] if args.key?(:ip_acls)
+          @labels = args[:labels] if args.key?(:labels)
+          @mount_point = args[:mount_point] if args.key?(:mount_point)
+          @name = args[:name] if args.key?(:name)
+          @quota_mib = args[:quota_mib] if args.key?(:quota_mib)
+          @state = args[:state] if args.key?(:state)
+        end
+      end
+      
+      # VolumePool representation of a Cloud Filestore volume pool.
+      class VolumePool
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The number of active volumes. Default: 100.
+        # Corresponds to the JSON property `activeVolumeCount`
+        # @return [Fixnum]
+        attr_accessor :active_volume_count
+      
+        # Optional. The number of IOPs provisioned per active volume.
+        # Corresponds to the JSON property `activeVolumeIops`
+        # @return [Fixnum]
+        attr_accessor :active_volume_iops
+      
+        # Optional. How long a volume stays `WARM` after it is deactivated before it is
+        # automatically frozen (moved to `COLD`). Must be positive if set. Default: 7
+        # days.
+        # Corresponds to the JSON property `autoFreezeDelay`
+        # @return [String]
+        attr_accessor :auto_freeze_delay
+      
+        # Output only. The time when the volume pool was created.
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # Optional. The default quota per volume in MiB. Must be between 100 MiB and
+        # 102400 MiB (100 GiB). Default: 1024 MiB.
+        # Corresponds to the JSON property `defaultVolumeQuotaMib`
+        # @return [Fixnum]
+        attr_accessor :default_volume_quota_mib
+      
+        # Optional. A description of the volume pool with 2048 characters or less.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Optional. Resource labels to represent user provided metadata.
+        # Corresponds to the JSON property `labels`
+        # @return [Hash<String,String>]
+        attr_accessor :labels
+      
+        # Identifier. The resource name of the volume pool, in the format `projects/`
+        # project`/locations/`location`/volumePools/`volume_pool``.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Required. The VPC network to which the VolumePool should be attached. Only
+        # Private Service Connect (PSC) is supported.
+        # Corresponds to the JSON property `network`
+        # @return [String]
+        attr_accessor :network
+      
+        # Output only. The state of the volume pool.
+        # Corresponds to the JSON property `state`
+        # @return [String]
+        attr_accessor :state
+      
+        # Output only. System-assigned unique identifier for the volume pool.
+        # Corresponds to the JSON property `uid`
+        # @return [String]
+        attr_accessor :uid
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @active_volume_count = args[:active_volume_count] if args.key?(:active_volume_count)
+          @active_volume_iops = args[:active_volume_iops] if args.key?(:active_volume_iops)
+          @auto_freeze_delay = args[:auto_freeze_delay] if args.key?(:auto_freeze_delay)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @default_volume_quota_mib = args[:default_volume_quota_mib] if args.key?(:default_volume_quota_mib)
+          @description = args[:description] if args.key?(:description)
+          @labels = args[:labels] if args.key?(:labels)
+          @name = args[:name] if args.key?(:name)
+          @network = args[:network] if args.key?(:network)
+          @state = args[:state] if args.key?(:state)
+          @uid = args[:uid] if args.key?(:uid)
         end
       end
       
