@@ -160,6 +160,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ComputePerformance
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class ConfigureExascaleCloudExadataInfrastructureRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -268,6 +274,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class DbSystemComputePerformance
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class DbSystemInitialStorageSize
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -322,7 +334,31 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class DisableCloudVmClusterIdentityConnectorRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class DisableExadbVmClusterIdentityConnectorRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Empty
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class EnableCloudVmClusterIdentityConnectorRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class EnableExadbVmClusterIdentityConnectorRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -407,6 +443,18 @@ module Google
       end
       
       class FailoverAutonomousDatabaseRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class FlexComponent
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class FlexComponentProperties
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -820,6 +868,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ListDbSystemComputePerformancesResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class ListDbSystemInitialStorageSizesResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -857,6 +911,12 @@ module Google
       end
       
       class ListExascaleDbStorageVaultsResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ListFlexComponentsResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1555,6 +1615,7 @@ module Google
           property :gcp_oracle_zone, as: 'gcpOracleZone'
           property :identity_connector, as: 'identityConnector', class: Google::Apis::OracledatabaseV1::IdentityConnector, decorator: Google::Apis::OracledatabaseV1::IdentityConnector::Representation
       
+          property :identity_connector_disabled, as: 'identityConnectorDisabled'
           hash :labels, as: 'labels'
           property :name, as: 'name'
           property :network, as: 'network'
@@ -1615,6 +1676,16 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :name, as: 'name'
           property :type, as: 'type'
+        end
+      end
+      
+      class ComputePerformance
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :compute_count, as: 'computeCount'
+          property :compute_model, as: 'computeModel'
+          property :cpu_core_count, as: 'cpuCoreCount'
+          property :memory_in_gbs, as: 'memoryInGbs'
         end
       end
       
@@ -1839,6 +1910,16 @@ module Google
         end
       end
       
+      class DbSystemComputePerformance
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :compute_performances, as: 'computePerformances', class: Google::Apis::OracledatabaseV1::ComputePerformance, decorator: Google::Apis::OracledatabaseV1::ComputePerformance::Representation
+      
+          property :name, as: 'name'
+          property :shape, as: 'shape'
+        end
+      end
+      
       class DbSystemInitialStorageSize
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1958,7 +2039,31 @@ module Google
         end
       end
       
+      class DisableCloudVmClusterIdentityConnectorRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
+      class DisableExadbVmClusterIdentityConnectorRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
       class Empty
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
+      class EnableCloudVmClusterIdentityConnectorRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
+      class EnableExadbVmClusterIdentityConnectorRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
         end
@@ -2002,6 +2107,7 @@ module Google
           property :gcp_oracle_zone, as: 'gcpOracleZone'
           property :identity_connector, as: 'identityConnector', class: Google::Apis::OracledatabaseV1::IdentityConnector, decorator: Google::Apis::OracledatabaseV1::IdentityConnector::Representation
       
+          property :identity_connector_disabled, as: 'identityConnectorDisabled'
           hash :labels, as: 'labels'
           property :name, as: 'name'
           property :odb_network, as: 'odbNetwork'
@@ -2131,6 +2237,32 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :peer_autonomous_database, as: 'peerAutonomousDatabase'
+        end
+      end
+      
+      class FlexComponent
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :name, as: 'name'
+          property :properties, as: 'properties', class: Google::Apis::OracledatabaseV1::FlexComponentProperties, decorator: Google::Apis::OracledatabaseV1::FlexComponentProperties::Representation
+      
+        end
+      end
+      
+      class FlexComponentProperties
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :available_core_count, as: 'availableCoreCount'
+          property :available_db_node_storage_per_node_gb, as: 'availableDbNodeStoragePerNodeGb'
+          property :available_local_storage_gb, as: 'availableLocalStorageGb'
+          property :available_memory_gb, as: 'availableMemoryGb'
+          property :compute_model, as: 'computeModel'
+          property :description_summary, as: 'descriptionSummary'
+          property :hardware_type, as: 'hardwareType'
+          property :minimum_core_count, as: 'minimumCoreCount'
+          property :name, as: 'name'
+          property :runtime_minimum_core_count, as: 'runtimeMinimumCoreCount'
+          property :shape, as: 'shape'
         end
       end
       
@@ -2961,7 +3093,10 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :connection_state, as: 'connectionState'
+          property :identity_connector_id, as: 'identityConnectorId'
+          property :lifecycle_state_details, as: 'lifecycleStateDetails'
           property :service_agent_email, as: 'serviceAgentEmail'
+          property :workload_identity_pool, as: 'workloadIdentityPool'
         end
       end
       
@@ -3084,6 +3219,16 @@ module Google
         end
       end
       
+      class ListDbSystemComputePerformancesResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :db_system_compute_performances, as: 'dbSystemComputePerformances', class: Google::Apis::OracledatabaseV1::DbSystemComputePerformance, decorator: Google::Apis::OracledatabaseV1::DbSystemComputePerformance::Representation
+      
+          property :next_page_token, as: 'nextPageToken'
+          collection :unreachable, as: 'unreachable'
+        end
+      end
+      
       class ListDbSystemInitialStorageSizesResponse
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -3144,6 +3289,16 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :exascale_db_storage_vaults, as: 'exascaleDbStorageVaults', class: Google::Apis::OracledatabaseV1::ExascaleDbStorageVault, decorator: Google::Apis::OracledatabaseV1::ExascaleDbStorageVault::Representation
+      
+          property :next_page_token, as: 'nextPageToken'
+          collection :unreachable, as: 'unreachable'
+        end
+      end
+      
+      class ListFlexComponentsResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :flex_components, as: 'flexComponents', class: Google::Apis::OracledatabaseV1::FlexComponent, decorator: Google::Apis::OracledatabaseV1::FlexComponent::Representation
       
           property :next_page_token, as: 'nextPageToken'
           collection :unreachable, as: 'unreachable'
