@@ -1982,6 +1982,11 @@ module Google
       class InvocationConfig
         include Google::Apis::Core::Hashable
       
+        # Optional. Maximum number of actions that can be executed concurrently.
+        # Corresponds to the JSON property `concurrentActionsLimit`
+        # @return [Fixnum]
+        attr_accessor :concurrent_actions_limit
+      
         # Includes configuration options for end user authentication.
         # Corresponds to the JSON property `endUserAuthConfig`
         # @return [Google::Apis::DataformV1::EndUserAuthenticationConfig]
@@ -2040,6 +2045,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @concurrent_actions_limit = args[:concurrent_actions_limit] if args.key?(:concurrent_actions_limit)
           @end_user_auth_config = args[:end_user_auth_config] if args.key?(:end_user_auth_config)
           @execution_mode = args[:execution_mode] if args.key?(:execution_mode)
           @fully_refresh_incremental_tables_enabled = args[:fully_refresh_incremental_tables_enabled] if args.key?(:fully_refresh_incremental_tables_enabled)
