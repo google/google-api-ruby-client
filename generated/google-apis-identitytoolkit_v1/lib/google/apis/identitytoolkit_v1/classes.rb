@@ -714,7 +714,10 @@ module Google
         # @return [Array<String>]
         attr_accessor :email
       
-        # 
+        # The federated user identifier of one or more accounts to fetch. Should only be
+        # specified by authenticated requests bearing a Google OAuth 2.0 credential with
+        # proper [permissions](https://cloud.google.com/identity-platform/docs/access-
+        # control).
         # Corresponds to the JSON property `federatedUserId`
         # @return [Array<Google::Apis::IdentitytoolkitV1::GoogleCloudIdentitytoolkitV1FederatedUserIdentifier>]
         attr_accessor :federated_user_id
@@ -1546,7 +1549,8 @@ module Google
       class GoogleCloudIdentitytoolkitV1QueryUserInfoRequest
         include Google::Apis::Core::Hashable
       
-        # 
+        # Query conditions used to filter results. If more than one is passed, only the
+        # first SqlExpression is evaluated.
         # Corresponds to the JSON property `expression`
         # @return [Array<Google::Apis::IdentitytoolkitV1::GoogleCloudIdentitytoolkitV1SqlExpression>]
         attr_accessor :expression
@@ -1563,7 +1567,8 @@ module Google
         # @return [Fixnum]
         attr_accessor :offset
       
-        # 
+        # The order for sorting query result. Defaults to __ascending__ order. Only
+        # valid when `return_user_info` is set to `true`.
         # Corresponds to the JSON property `order`
         # @return [String]
         attr_accessor :order
@@ -1576,7 +1581,9 @@ module Google
         attr_accessor :return_user_info
         alias_method :return_user_info?, :return_user_info
       
-        # 
+        # The field to use for sorting user accounts. Defaults to `USER_ID`. Note: when `
+        # phone_number` is specified in `expression`, the result ignores the sorting.
+        # Only valid when `return_user_info` is set to `true`.
         # Corresponds to the JSON property `sortBy`
         # @return [String]
         attr_accessor :sort_by
@@ -1885,7 +1892,7 @@ module Google
         # @return [Fixnum]
         attr_accessor :delegated_project_number
       
-        # 
+        # The account's attributes to be deleted.
         # Corresponds to the JSON property `deleteAttribute`
         # @return [Array<String>]
         attr_accessor :delete_attribute
@@ -3578,7 +3585,7 @@ module Google
         # @return [Fixnum]
         attr_accessor :parallelization
       
-        # 
+        # Password and salt order when verify password.
         # Corresponds to the JSON property `passwordHashOrder`
         # @return [String]
         attr_accessor :password_hash_order

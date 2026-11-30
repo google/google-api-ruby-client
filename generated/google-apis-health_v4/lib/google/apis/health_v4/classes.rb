@@ -4119,6 +4119,11 @@ module Google
         # @return [Google::Apis::HealthV4::ObservationSampleTime]
         attr_accessor :sample_time
       
+        # Optional. The type of ovulation test.
+        # Corresponds to the JSON property `testType`
+        # @return [String]
+        attr_accessor :test_type
+      
         def initialize(**args)
            update!(**args)
         end
@@ -4127,6 +4132,7 @@ module Google
         def update!(**args)
           @result = args[:result] if args.key?(:result)
           @sample_time = args[:sample_time] if args.key?(:sample_time)
+          @test_type = args[:test_type] if args.key?(:test_type)
         end
       end
       
