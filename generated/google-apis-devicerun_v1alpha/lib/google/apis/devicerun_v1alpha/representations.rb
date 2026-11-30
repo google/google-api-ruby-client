@@ -220,6 +220,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ClientInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Date
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -792,6 +798,14 @@ module Google
         end
       end
       
+      class ClientInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :client, as: 'client'
+          property :version, as: 'version'
+        end
+      end
+      
       class Date
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1183,6 +1197,8 @@ module Google
       class SessionConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :client_info, as: 'clientInfo', class: Google::Apis::DevicerunV1alpha::ClientInfo, decorator: Google::Apis::DevicerunV1alpha::ClientInfo::Representation
+      
           property :display_name, as: 'displayName'
           collection :job_configs, as: 'jobConfigs', class: Google::Apis::DevicerunV1alpha::JobConfig, decorator: Google::Apis::DevicerunV1alpha::JobConfig::Representation
       
