@@ -100,6 +100,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class CustomerProfileBrand
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class CustomerProfileCitation
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -723,6 +729,15 @@ module Google
         end
       end
       
+      class CustomerProfileBrand
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :brand, as: 'brand'
+          collection :citation_ids, as: 'citationIds'
+          property :id, as: 'id'
+        end
+      end
+      
       class CustomerProfileCitation
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -753,6 +768,8 @@ module Google
       class CustomerProfileConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          collection :brands, as: 'brands', class: Google::Apis::ThreatintelligenceV1beta::CustomerProfileBrand, decorator: Google::Apis::ThreatintelligenceV1beta::CustomerProfileBrand::Representation
+      
           collection :citations, as: 'citations', class: Google::Apis::ThreatintelligenceV1beta::CustomerProfileCitation, decorator: Google::Apis::ThreatintelligenceV1beta::CustomerProfileCitation::Representation
       
           collection :contact_info, as: 'contactInfo', class: Google::Apis::ThreatintelligenceV1beta::CustomerProfileContactInfo, decorator: Google::Apis::ThreatintelligenceV1beta::CustomerProfileContactInfo::Representation
