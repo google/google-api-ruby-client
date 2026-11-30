@@ -1,5 +1,10 @@
 # Release history for google-apis-cloudsearch_v1
 
+### v0.72.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20261106
+* Regenerated using generator version 0.19.3
+
 ### v0.71.0 (2026-08-09)
 
 * Regenerated from discovery document revision 20260729

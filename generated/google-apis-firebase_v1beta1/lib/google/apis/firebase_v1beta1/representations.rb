@@ -643,6 +643,7 @@ module Google
           property :display_name, as: 'displayName'
           property :etag, as: 'etag'
           property :expire_time, as: 'expireTime'
+          hash :labels, as: 'labels'
           property :name, as: 'name'
           property :project_id, as: 'projectId'
           property :state, as: 'state'
