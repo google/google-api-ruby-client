@@ -266,6 +266,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :iam_role_id, as: 'iamRoleId'
           property :identity, as: 'identity'
+          property :service_account_id, as: 'serviceAccountId'
         end
       end
       
@@ -276,6 +277,7 @@ module Google
       
           property :cross_cloud_cache_options, as: 'crossCloudCacheOptions', class: Google::Apis::BigqueryconnectionV1::CrossCloudCacheOptions, decorator: Google::Apis::BigqueryconnectionV1::CrossCloudCacheOptions::Representation
       
+          property :service_directory_service, as: 'serviceDirectoryService'
         end
       end
       
@@ -291,6 +293,8 @@ module Google
           property :identity, as: 'identity'
           property :object_id_prop, as: 'objectId'
           property :redirect_uri, as: 'redirectUri'
+          property :service_account_id, as: 'serviceAccountId'
+          property :service_directory_service, as: 'serviceDirectoryService'
         end
       end
       

@@ -101,6 +101,16 @@ module Google
         # @return [String]
         attr_accessor :create_time
       
+        # Optional. Whether the merchant disabled this link. Defaults to `false`, which
+        # means the link is enabled. If `provider_type` is `AGGREGATOR_3P`, the merchant
+        # can disable or enable this link through `UpdatePlaceActionLink`. If `
+        # provider_type` is `MERCHANT`, this field is always `false` and `
+        # UpdatePlaceActionLink` rejects updates to it.
+        # Corresponds to the JSON property `isDisabled`
+        # @return [Boolean]
+        attr_accessor :is_disabled
+        alias_method :is_disabled?, :is_disabled
+      
         # Output only. Indicates whether this link can be edited by the client.
         # Corresponds to the JSON property `isEditable`
         # @return [Boolean]
@@ -156,6 +166,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @create_time = args[:create_time] if args.key?(:create_time)
+          @is_disabled = args[:is_disabled] if args.key?(:is_disabled)
           @is_editable = args[:is_editable] if args.key?(:is_editable)
           @is_preferred = args[:is_preferred] if args.key?(:is_preferred)
           @name = args[:name] if args.key?(:name)
