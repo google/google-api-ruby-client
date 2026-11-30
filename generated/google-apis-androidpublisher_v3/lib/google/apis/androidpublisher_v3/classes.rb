@@ -125,6 +125,38 @@ module Google
         end
       end
       
+      # Request to activate targeting for a specific offer.
+      class ActivateOfferTargetingRequest
+        include Google::Apis::Core::Hashable
+      
+        # Required. The specific discounted offer ID to target for base item. Required.
+        # Corresponds to the JSON property `offerId`
+        # @return [String]
+        attr_accessor :offer_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @offer_id = args[:offer_id] if args.key?(:offer_id)
+        end
+      end
+      
+      # Response for ActivateOfferTargeting.
+      class ActivateOfferTargetingResponse
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
       # Request message for ActivateOneTimeProductOffer.
       class ActivateOneTimeProductOfferRequest
         include Google::Apis::Core::Hashable
@@ -1132,6 +1164,11 @@ module Google
         # @return [Google::Apis::AndroidpublisherV3::InstallmentPlan]
         attr_accessor :installment_details
       
+        # Information related to a plan transition.
+        # Corresponds to the JSON property `planTransitionDetails`
+        # @return [Google::Apis::AndroidpublisherV3::PlanTransitionDetails]
+        attr_accessor :plan_transition_details
+      
         # Price change related information of a subscription item.
         # Corresponds to the JSON property `priceChangeDetails`
         # @return [Google::Apis::AndroidpublisherV3::SubscriptionItemPriceChangeDetails]
@@ -1155,6 +1192,7 @@ module Google
         def update!(**args)
           @auto_renew_enabled = args[:auto_renew_enabled] if args.key?(:auto_renew_enabled)
           @installment_details = args[:installment_details] if args.key?(:installment_details)
+          @plan_transition_details = args[:plan_transition_details] if args.key?(:plan_transition_details)
           @price_change_details = args[:price_change_details] if args.key?(:price_change_details)
           @price_step_up_consent_details = args[:price_step_up_consent_details] if args.key?(:price_step_up_consent_details)
           @recurring_price = args[:recurring_price] if args.key?(:recurring_price)
@@ -1229,6 +1267,11 @@ module Google
         # @return [String]
         attr_accessor :state
       
+        # Configuration for a transition target base plan.
+        # Corresponds to the JSON property `transitionTargetConfig`
+        # @return [Google::Apis::AndroidpublisherV3::TransitionTargetConfig]
+        attr_accessor :transition_target_config
+      
         def initialize(**args)
            update!(**args)
         end
@@ -1243,6 +1286,7 @@ module Google
           @prepaid_base_plan_type = args[:prepaid_base_plan_type] if args.key?(:prepaid_base_plan_type)
           @regional_configs = args[:regional_configs] if args.key?(:regional_configs)
           @state = args[:state] if args.key?(:state)
+          @transition_target_config = args[:transition_target_config] if args.key?(:transition_target_config)
         end
       end
       
@@ -1971,6 +2015,48 @@ module Google
         end
       end
       
+      # Request for the purchases.subscriptionsv2.cancelplantransition API.
+      class CancelPlanTransitionRequest
+        include Google::Apis::Core::Hashable
+      
+        # If set, the API will fail if the etag does not match the latest etag for this
+        # subscription. The etag is retrieved from purchases.subscriptionsv2.get: https:/
+        # /developers.google.com/android-publisher/api-ref/rest/v3/purchases.
+        # subscriptionsv2/get
+        # Corresponds to the JSON property `etag`
+        # @return [String]
+        attr_accessor :etag
+      
+        # Required. The subscription product (for example, 'premium_plan') for which an
+        # in process plan transition should be canceled.
+        # Corresponds to the JSON property `productId`
+        # @return [String]
+        attr_accessor :product_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @etag = args[:etag] if args.key?(:etag)
+          @product_id = args[:product_id] if args.key?(:product_id)
+        end
+      end
+      
+      # Response for the purchases.subscriptionsv2.cancelplantransition API.
+      class CancelPlanTransitionResponse
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
       # Request for the purchases.subscriptionsv2.cancel API.
       class CancelSubscriptionPurchaseRequest
         include Google::Apis::Core::Hashable
@@ -2076,6 +2162,12 @@ module Google
         # @return [String]
         attr_accessor :cancellation_type
       
+        # Optional. The ETag representing the subscription state. If provided, the
+        # cancellation will only proceed if it matches the current server state.
+        # Corresponds to the JSON property `etag`
+        # @return [String]
+        attr_accessor :etag
+      
         def initialize(**args)
            update!(**args)
         end
@@ -2083,6 +2175,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @cancellation_type = args[:cancellation_type] if args.key?(:cancellation_type)
+          @etag = args[:etag] if args.key?(:etag)
         end
       end
       
@@ -2885,6 +2978,38 @@ module Google
         end
       end
       
+      # Request to deactivate targeting for a specific offer.
+      class DeactivateOfferTargetingRequest
+        include Google::Apis::Core::Hashable
+      
+        # Required. The specific discounted offer ID to target for base item. Required.
+        # Corresponds to the JSON property `offerId`
+        # @return [String]
+        attr_accessor :offer_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @offer_id = args[:offer_id] if args.key?(:offer_id)
+        end
+      end
+      
+      # Response for DeactivateOfferTargeting.
+      class DeactivateOfferTargetingResponse
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
       # Request message for DeactivateOneTimeProductOffer.
       class DeactivateOneTimeProductOfferRequest
         include Google::Apis::Core::Hashable
@@ -3115,6 +3240,19 @@ module Google
         # Update properties of this object
         def update!(**args)
           @product_id = args[:product_id] if args.key?(:product_id)
+        end
+      end
+      
+      # Used to indicate that the plan transition is definite.
+      class DefiniteTransition
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
         end
       end
       
@@ -3387,6 +3525,31 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+        end
+      end
+      
+      # Information about a developer-targeted offer for a subscription line item.
+      class DeveloperTargetedOffer
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Time at which the offer targeting was activated.
+        # Corresponds to the JSON property `activateTime`
+        # @return [String]
+        attr_accessor :activate_time
+      
+        # Optional. The developer-created offer ID targeted for the subscription.
+        # Corresponds to the JSON property `offerId`
+        # @return [String]
+        attr_accessor :offer_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @activate_time = args[:activate_time] if args.key?(:activate_time)
+          @offer_id = args[:offer_id] if args.key?(:offer_id)
         end
       end
       
@@ -5080,7 +5243,7 @@ module Google
         attr_accessor :package_name
       
         # Prices per buyer region. None of these can be zero, as in-app products are
-        # never free. Map key is region code, as defined by ISO 3166-2.
+        # never free. Map key is region code, as defined by ISO 3166-1 alpha-2.
         # Corresponds to the JSON property `prices`
         # @return [Hash<String,Google::Apis::AndroidpublisherV3::Price>]
         attr_accessor :prices
@@ -6985,8 +7148,8 @@ module Google
         # @return [Google::Apis::AndroidpublisherV3::OneTimeProductOfferNoPriceOverrideOptions]
         attr_accessor :no_override
       
-        # Required. Region code this configuration applies to, as defined by ISO 3166-2,
-        # e.g., "US".
+        # Required. Region code this configuration applies to, as defined by ISO 3166-1
+        # alpha-2, e.g., "US".
         # Corresponds to the JSON property `regionCode`
         # @return [String]
         attr_accessor :region_code
@@ -7171,8 +7334,8 @@ module Google
         # @return [Google::Apis::AndroidpublisherV3::Money]
         attr_accessor :price
       
-        # Required. Region code this configuration applies to, as defined by ISO 3166-2,
-        # e.g., "US".
+        # Required. Region code this configuration applies to, as defined by ISO 3166-1
+        # alpha-2, e.g., "US".
         # Corresponds to the JSON property `regionCode`
         # @return [String]
         attr_accessor :region_code
@@ -7854,6 +8017,45 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+        end
+      end
+      
+      # Information related to a plan transition.
+      class PlanTransitionDetails
+        include Google::Apis::Core::Hashable
+      
+        # [Required] The base plan ID to which this plan would be transitioned.
+        # Corresponds to the JSON property `basePlanId`
+        # @return [String]
+        attr_accessor :base_plan_id
+      
+        # The offer ID. Only present for discounted offers. This is only set if the
+        # target plan is not a base plan.
+        # Corresponds to the JSON property `offerId`
+        # @return [String]
+        attr_accessor :offer_id
+      
+        # [Required] The product ID to which this plan would be transitioned, (for
+        # example, 'monthly001').
+        # Corresponds to the JSON property `productId`
+        # @return [String]
+        attr_accessor :product_id
+      
+        # Information related to a scheduled plan transition.
+        # Corresponds to the JSON property `transitionInfo`
+        # @return [Google::Apis::AndroidpublisherV3::TransitionInfo]
+        attr_accessor :transition_info
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @base_plan_id = args[:base_plan_id] if args.key?(:base_plan_id)
+          @offer_id = args[:offer_id] if args.key?(:offer_id)
+          @product_id = args[:product_id] if args.key?(:product_id)
+          @transition_info = args[:transition_info] if args.key?(:transition_info)
         end
       end
       
@@ -8918,8 +9120,8 @@ module Google
         # @return [Google::Apis::AndroidpublisherV3::Money]
         attr_accessor :price
       
-        # Required. Region code this configuration applies to, as defined by ISO 3166-2,
-        # e.g. "US".
+        # Required. Region code this configuration applies to, as defined by ISO 3166-1
+        # alpha-2, e.g. "US".
         # Corresponds to the JSON property `regionCode`
         # @return [String]
         attr_accessor :region_code
@@ -8955,8 +9157,8 @@ module Google
         # @return [String]
         attr_accessor :price_increase_type
       
-        # Required. Region code this configuration applies to, as defined by ISO 3166-2,
-        # e.g. "US".
+        # Required. Region code this configuration applies to, as defined by ISO 3166-1
+        # alpha-2, e.g. "US".
         # Corresponds to the JSON property `regionCode`
         # @return [String]
         attr_accessor :region_code
@@ -8982,7 +9184,8 @@ module Google
         # @return [String]
         attr_accessor :product_age_rating_tier
       
-        # Region code this configuration applies to, as defined by ISO 3166-2, e.g. "US".
+        # Region code this configuration applies to, as defined by ISO 3166-1 alpha-2, e.
+        # g. "US".
         # Corresponds to the JSON property `regionCode`
         # @return [String]
         attr_accessor :region_code
@@ -9011,7 +9214,7 @@ module Google
         alias_method :new_subscriber_availability?, :new_subscriber_availability
       
         # Required. Immutable. Region code this configuration applies to, as defined by
-        # ISO 3166-2, e.g. "US".
+        # ISO 3166-1 alpha-2, e.g. "US".
         # Corresponds to the JSON property `regionCode`
         # @return [String]
         attr_accessor :region_code
@@ -9102,8 +9305,8 @@ module Google
         attr_accessor :eligible_for_streaming_service_tax_rate
         alias_method :eligible_for_streaming_service_tax_rate?, :eligible_for_streaming_service_tax_rate
       
-        # Required. Region code this configuration applies to, as defined by ISO 3166-2,
-        # e.g. "US".
+        # Required. Region code this configuration applies to, as defined by ISO 3166-1
+        # alpha-2, e.g. "US".
         # Corresponds to the JSON property `regionCode`
         # @return [String]
         attr_accessor :region_code
@@ -9397,7 +9600,7 @@ module Google
         include Google::Apis::Core::Hashable
       
         # Required. Region codes to impose payment restrictions on, as defined by ISO
-        # 3166-2, e.g. "US".
+        # 3166-1 alpha-2, e.g. "US".
         # Corresponds to the JSON property `regionCodes`
         # @return [Array<String>]
         attr_accessor :region_codes
@@ -9409,6 +9612,67 @@ module Google
         # Update properties of this object
         def update!(**args)
           @region_codes = args[:region_codes] if args.key?(:region_codes)
+        end
+      end
+      
+      # Represents a targeting rule for retaining existing users via Developer API.
+      class RetentionPerUserTargetingRule
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
+      # Represents a targeting rule for retaining existing users.
+      class RetentionTargetingRule
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Whether this offer can be claimed multiple times by a user. If set
+        # to false, a user who has ever subscribed to this offer will never be eligible
+        # for it again. If set to true, a user may become eligible again after the
+        # duration specified in `min_offer_cooldown_duration` has passed since the end
+        # of the previous retention offer's discount period. Defaults to false if not
+        # specified.
+        # Corresponds to the JSON property `allowMultipleClaims`
+        # @return [Boolean]
+        attr_accessor :allow_multiple_claims
+        alias_method :allow_multiple_claims?, :allow_multiple_claims
+      
+        # Optional. The minimum duration a user must have been a paid subscriber to be
+        # eligible, specified in ISO 8601 format. If not specified, no minimum
+        # subscription time is considered for this rule.
+        # Corresponds to the JSON property `minDuration`
+        # @return [String]
+        attr_accessor :min_duration
+      
+        # Optional. The minimum duration that must pass after the previous retention
+        # offer's discount period ends before the user is eligible again. Specified in
+        # ISO 8601 format. Applicable only if allow_multiple_claims is true.
+        # Corresponds to the JSON property `minOfferCooldownDuration`
+        # @return [String]
+        attr_accessor :min_offer_cooldown_duration
+      
+        # Defines the scope of subscriptions which a targeting rule can match to target
+        # offers to users based on past or current entitlement.
+        # Corresponds to the JSON property `scope`
+        # @return [Google::Apis::AndroidpublisherV3::TargetingRuleScope]
+        attr_accessor :scope
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @allow_multiple_claims = args[:allow_multiple_claims] if args.key?(:allow_multiple_claims)
+          @min_duration = args[:min_duration] if args.key?(:min_duration)
+          @min_offer_cooldown_duration = args[:min_offer_cooldown_duration] if args.key?(:min_offer_cooldown_duration)
+          @scope = args[:scope] if args.key?(:scope)
         end
       end
       
@@ -9554,6 +9818,12 @@ module Google
       class RevocationContext
         include Google::Apis::Core::Hashable
       
+        # Optional. The ETag representing the subscription state. If provided, the
+        # revocation will only proceed if it matches the current server state.
+        # Corresponds to the JSON property `etag`
+        # @return [String]
+        attr_accessor :etag
+      
         # Used to determine if the refund type in the RevocationContext is a full refund.
         # Corresponds to the JSON property `fullRefund`
         # @return [Google::Apis::AndroidpublisherV3::RevocationContextFullRefund]
@@ -9577,6 +9847,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @etag = args[:etag] if args.key?(:etag)
           @full_refund = args[:full_refund] if args.key?(:full_refund)
           @item_based_refund = args[:item_based_refund] if args.key?(:item_based_refund)
           @prorated_refund = args[:prorated_refund] if args.key?(:prorated_refund)
@@ -9770,6 +10041,73 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+        end
+      end
+      
+      # Request for the purchases.subscriptionsv2.schedulePlanTransition API.
+      class SchedulePlanTransitionRequest
+        include Google::Apis::Core::Hashable
+      
+        # Used to indicate that the plan transition is definite.
+        # Corresponds to the JSON property `definiteTransition`
+        # @return [Google::Apis::AndroidpublisherV3::DefiniteTransition]
+        attr_accessor :definite_transition
+      
+        # Required. The earliest time at which the plan transition may take effect. The
+        # actual transition will take place at the time of renewal on or after this time.
+        # Corresponds to the JSON property `earliestTransitionEffectiveTime`
+        # @return [String]
+        attr_accessor :earliest_transition_effective_time
+      
+        # If set, the API will fail if the etag does not match the latest etag for this
+        # subscription. The etag is retrieved from purchases.subscriptionsv2.get: https:/
+        # /developers.google.com/android-publisher/api-ref/rest/v3/purchases.
+        # subscriptionsv2/get
+        # Corresponds to the JSON property `etag`
+        # @return [String]
+        attr_accessor :etag
+      
+        # Required. The subscription product (for example, 'premium_plan') for which the
+        # transition must be scheduled.
+        # Corresponds to the JSON property `productId`
+        # @return [String]
+        attr_accessor :product_id
+      
+        # Used to indicate that the plan transition is tentative.
+        # Corresponds to the JSON property `tentativeTransition`
+        # @return [Google::Apis::AndroidpublisherV3::TentativeTransition]
+        attr_accessor :tentative_transition
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @definite_transition = args[:definite_transition] if args.key?(:definite_transition)
+          @earliest_transition_effective_time = args[:earliest_transition_effective_time] if args.key?(:earliest_transition_effective_time)
+          @etag = args[:etag] if args.key?(:etag)
+          @product_id = args[:product_id] if args.key?(:product_id)
+          @tentative_transition = args[:tentative_transition] if args.key?(:tentative_transition)
+        end
+      end
+      
+      # Response for the purchases.subscriptionsv2.schedulePlanTransition API.
+      class SchedulePlanTransitionResponse
+        include Google::Apis::Core::Hashable
+      
+        # Information related to a plan transition.
+        # Corresponds to the JSON property `planTransitionDetails`
+        # @return [Google::Apis::AndroidpublisherV3::PlanTransitionDetails]
+        attr_accessor :plan_transition_details
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @plan_transition_details = args[:plan_transition_details] if args.key?(:plan_transition_details)
         end
       end
       
@@ -10300,6 +10638,12 @@ module Google
         # @return [String]
         attr_accessor :base_plan_id
       
+        # Optional. The timestamp when this subscription offer ceases to be available
+        # regardless of the state of the offer. If unset, the offer has no end date.
+        # Corresponds to the JSON property `endTime`
+        # @return [String]
+        attr_accessor :end_time
+      
         # Required. Immutable. Unique ID of this subscription offer. Must be unique
         # within the base plan.
         # Corresponds to the JSON property `offerId`
@@ -10342,6 +10686,13 @@ module Google
         # @return [Array<Google::Apis::AndroidpublisherV3::RegionalSubscriptionOfferConfig>]
         attr_accessor :regional_configs
       
+        # Optional. The timestamp when this subscription offer becomes available to
+        # eligible users. Optional. If unset, it becomes active depending on the state
+        # of the offer.
+        # Corresponds to the JSON property `startTime`
+        # @return [String]
+        attr_accessor :start_time
+      
         # Output only. The current state of this offer. Can be changed using Activate
         # and Deactivate actions. NB: the base plan state supersedes this state, so an
         # active offer may not be available if the base plan is not active.
@@ -10361,6 +10712,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @base_plan_id = args[:base_plan_id] if args.key?(:base_plan_id)
+          @end_time = args[:end_time] if args.key?(:end_time)
           @offer_id = args[:offer_id] if args.key?(:offer_id)
           @offer_tags = args[:offer_tags] if args.key?(:offer_tags)
           @other_regions_config = args[:other_regions_config] if args.key?(:other_regions_config)
@@ -10368,6 +10720,7 @@ module Google
           @phases = args[:phases] if args.key?(:phases)
           @product_id = args[:product_id] if args.key?(:product_id)
           @regional_configs = args[:regional_configs] if args.key?(:regional_configs)
+          @start_time = args[:start_time] if args.key?(:start_time)
           @state = args[:state] if args.key?(:state)
           @targeting = args[:targeting] if args.key?(:targeting)
         end
@@ -10424,6 +10777,16 @@ module Google
         # @return [Google::Apis::AndroidpublisherV3::AcquisitionTargetingRule]
         attr_accessor :acquisition_rule
       
+        # Represents a targeting rule for retaining existing users via Developer API.
+        # Corresponds to the JSON property `retentionPerUserRule`
+        # @return [Google::Apis::AndroidpublisherV3::RetentionPerUserTargetingRule]
+        attr_accessor :retention_per_user_rule
+      
+        # Represents a targeting rule for retaining existing users.
+        # Corresponds to the JSON property `retentionRule`
+        # @return [Google::Apis::AndroidpublisherV3::RetentionTargetingRule]
+        attr_accessor :retention_rule
+      
         # Represents a targeting rule of the form: User currently has `scope` [with
         # billing period `billing_period`].
         # Corresponds to the JSON property `upgradeRule`
@@ -10437,6 +10800,8 @@ module Google
         # Update properties of this object
         def update!(**args)
           @acquisition_rule = args[:acquisition_rule] if args.key?(:acquisition_rule)
+          @retention_per_user_rule = args[:retention_per_user_rule] if args.key?(:retention_per_user_rule)
+          @retention_rule = args[:retention_rule] if args.key?(:retention_rule)
           @upgrade_rule = args[:upgrade_rule] if args.key?(:upgrade_rule)
         end
       end
@@ -10459,6 +10824,11 @@ module Google
         # Corresponds to the JSON property `deferredItemReplacement`
         # @return [Google::Apis::AndroidpublisherV3::DeferredItemReplacement]
         attr_accessor :deferred_item_replacement
+      
+        # Optional. Details of developer-targeted offers registered for this line item.
+        # Corresponds to the JSON property `developerTargetedOffers`
+        # @return [Array<Google::Apis::AndroidpublisherV3::DeveloperTargetedOffer>]
+        attr_accessor :developer_targeted_offers
       
         # Time at which the subscription expired or will expire unless the access is
         # extended (ex. renews).
@@ -10512,6 +10882,7 @@ module Google
           @auto_renewing_plan = args[:auto_renewing_plan] if args.key?(:auto_renewing_plan)
           @deferred_item_removal = args[:deferred_item_removal] if args.key?(:deferred_item_removal)
           @deferred_item_replacement = args[:deferred_item_replacement] if args.key?(:deferred_item_replacement)
+          @developer_targeted_offers = args[:developer_targeted_offers] if args.key?(:developer_targeted_offers)
           @expiry_time = args[:expiry_time] if args.key?(:expiry_time)
           @item_replacement = args[:item_replacement] if args.key?(:item_replacement)
           @latest_successful_order_id = args[:latest_successful_order_id] if args.key?(:latest_successful_order_id)
@@ -11046,6 +11417,19 @@ module Google
         end
       end
       
+      # Used to indicate that the plan transition is tentative.
+      class TentativeTransition
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
       # Whether this subscription purchase is a test purchase.
       class TestPurchase
         include Google::Apis::Core::Hashable
@@ -11415,6 +11799,65 @@ module Google
         def update!(**args)
           @kind = args[:kind] if args.key?(:kind)
           @tracks = args[:tracks] if args.key?(:tracks)
+        end
+      end
+      
+      # Information related to a scheduled plan transition.
+      class TransitionInfo
+        include Google::Apis::Core::Hashable
+      
+        # The current expected time at which the plan may be transitioned. This is
+        # subject to change (to a future time) due to cases where the renewal time
+        # shifts like pause and account hold.
+        # Corresponds to the JSON property `expectedTransitionTime`
+        # @return [String]
+        attr_accessor :expected_transition_time
+      
+        # Represents an amount of money with its currency type.
+        # Corresponds to the JSON property `price`
+        # @return [Google::Apis::AndroidpublisherV3::Money]
+        attr_accessor :price
+      
+        # Output only. [Required] The current state of the transition.
+        # Corresponds to the JSON property `transitionState`
+        # @return [String]
+        attr_accessor :transition_state
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @expected_transition_time = args[:expected_transition_time] if args.key?(:expected_transition_time)
+          @price = args[:price] if args.key?(:price)
+          @transition_state = args[:transition_state] if args.key?(:transition_state)
+        end
+      end
+      
+      # Configuration for a transition target base plan.
+      class TransitionTargetConfig
+        include Google::Apis::Core::Hashable
+      
+        # Required. The ID of the transition target base plan.
+        # Corresponds to the JSON property `basePlanId`
+        # @return [String]
+        attr_accessor :base_plan_id
+      
+        # Required. The ID of the parent subscription this transition target base plan
+        # belongs to.
+        # Corresponds to the JSON property `productId`
+        # @return [String]
+        attr_accessor :product_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @base_plan_id = args[:base_plan_id] if args.key?(:base_plan_id)
+          @product_id = args[:product_id] if args.key?(:product_id)
         end
       end
       

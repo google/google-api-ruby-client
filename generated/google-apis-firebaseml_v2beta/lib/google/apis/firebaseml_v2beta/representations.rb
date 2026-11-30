@@ -40,6 +40,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudAiplatformV1beta1AudioMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudAiplatformV1beta1AudioResponseFormat
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -160,6 +166,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudAiplatformV1beta1DocumentMediaMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudAiplatformV1beta1DynamicRetrievalConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -238,7 +250,19 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudAiplatformV1beta1FunctionResponseMediaResolution
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudAiplatformV1beta1FunctionResponsePart
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudAiplatformV1beta1FunctionResponseVideoMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -472,6 +496,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudAiplatformV1beta1PartToolCall
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudAiplatformV1beta1PartToolResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudAiplatformV1beta1PartialArg
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -605,6 +641,12 @@ module Google
       end
       
       class GoogleCloudAiplatformV1beta1SpeechMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudAiplatformV1beta1SpreadsheetMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -779,6 +821,14 @@ module Google
         end
       end
       
+      class GoogleCloudAiplatformV1beta1AudioMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :end_offset, as: 'endOffset'
+          property :start_offset, as: 'startOffset'
+        end
+      end
+      
       class GoogleCloudAiplatformV1beta1AudioResponseFormat
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -811,6 +861,7 @@ module Google
           property :language_hints, as: 'languageHints', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1AudioTranscriptionConfigLanguageHints, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1AudioTranscriptionConfigLanguageHints::Representation
       
           property :mode, as: 'mode'
+          property :source_text, as: 'sourceText'
           property :word_timestamp, as: 'wordTimestamp'
         end
       end
@@ -991,6 +1042,15 @@ module Google
         end
       end
       
+      class GoogleCloudAiplatformV1beta1DocumentMediaMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :content_layers, as: 'contentLayers'
+          property :end_page, as: 'endPage'
+          property :start_page, as: 'startPage'
+        end
+      end
+      
       class GoogleCloudAiplatformV1beta1DynamicRetrievalConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1122,13 +1182,41 @@ module Google
         end
       end
       
+      class GoogleCloudAiplatformV1beta1FunctionResponseMediaResolution
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :level, as: 'level'
+        end
+      end
+      
       class GoogleCloudAiplatformV1beta1FunctionResponsePart
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :audio_metadata, as: 'audioMetadata', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1AudioMetadata, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1AudioMetadata::Representation
+      
+          property :document_metadata, as: 'documentMetadata', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1DocumentMediaMetadata, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1DocumentMediaMetadata::Representation
+      
           property :file_data, as: 'fileData', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1FunctionResponseFileData, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1FunctionResponseFileData::Representation
       
           property :inline_data, as: 'inlineData', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1FunctionResponseBlob, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1FunctionResponseBlob::Representation
       
+          property :media_processing, as: 'mediaProcessing'
+          property :media_resolution, as: 'mediaResolution', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1FunctionResponseMediaResolution, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1FunctionResponseMediaResolution::Representation
+      
+          property :spreadsheet_metadata, as: 'spreadsheetMetadata', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1SpreadsheetMetadata, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1SpreadsheetMetadata::Representation
+      
+          property :video_metadata, as: 'videoMetadata', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1FunctionResponseVideoMetadata, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1FunctionResponseVideoMetadata::Representation
+      
+        end
+      end
+      
+      class GoogleCloudAiplatformV1beta1FunctionResponseVideoMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :content_layers, as: 'contentLayers'
+          property :end_offset, as: 'endOffset'
+          property :fps, as: 'fps'
+          property :start_offset, as: 'startOffset'
         end
       end
       
@@ -1538,9 +1626,13 @@ module Google
       class GoogleCloudAiplatformV1beta1Part
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :audio_metadata, as: 'audioMetadata', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1AudioMetadata, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1AudioMetadata::Representation
+      
           property :audio_transcription, as: 'audioTranscription', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1AudioTranscription, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1AudioTranscription::Representation
       
           property :code_execution_result, as: 'codeExecutionResult', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1CodeExecutionResult, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1CodeExecutionResult::Representation
+      
+          property :document_metadata, as: 'documentMetadata', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1DocumentMediaMetadata, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1DocumentMediaMetadata::Representation
       
           property :executable_code, as: 'executableCode', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1ExecutableCode, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1ExecutableCode::Representation
       
@@ -1557,9 +1649,15 @@ module Google
       
           property :speech_metadata, as: 'speechMetadata', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1SpeechMetadata, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1SpeechMetadata::Representation
       
+          property :spreadsheet_metadata, as: 'spreadsheetMetadata', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1SpreadsheetMetadata, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1SpreadsheetMetadata::Representation
+      
           property :text, as: 'text'
           property :thought, as: 'thought'
           property :thought_signature, :base64 => true, as: 'thoughtSignature'
+          property :tool_call, as: 'toolCall', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1PartToolCall, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1PartToolCall::Representation
+      
+          property :tool_response, as: 'toolResponse', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1PartToolResponse, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1PartToolResponse::Representation
+      
           property :video_metadata, as: 'videoMetadata', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1VideoMetadata, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1VideoMetadata::Representation
       
         end
@@ -1569,6 +1667,24 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :level, as: 'level'
+        end
+      end
+      
+      class GoogleCloudAiplatformV1beta1PartToolCall
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          hash :args, as: 'args'
+          property :id, as: 'id'
+          property :tool_type, as: 'toolType'
+        end
+      end
+      
+      class GoogleCloudAiplatformV1beta1PartToolResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :id, as: 'id'
+          hash :response, as: 'response'
+          property :tool_type, as: 'toolType'
         end
       end
       
@@ -1804,6 +1920,7 @@ module Google
           property :language_code, as: 'languageCode'
           property :multi_speaker_voice_config, as: 'multiSpeakerVoiceConfig', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1MultiSpeakerVoiceConfig, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1MultiSpeakerVoiceConfig::Representation
       
+          property :text_normalization, as: 'textNormalization'
           property :voice_config, as: 'voiceConfig', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1VoiceConfig, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1VoiceConfig::Representation
       
         end
@@ -1814,6 +1931,15 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :speaker, as: 'speaker'
           property :style, as: 'style'
+        end
+      end
+      
+      class GoogleCloudAiplatformV1beta1SpreadsheetMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :content_layers, as: 'contentLayers'
+          property :sheet_index, as: 'sheetIndex'
+          property :visible_cells, as: 'visibleCells'
         end
       end
       
@@ -1874,6 +2000,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :function_calling_config, as: 'functionCallingConfig', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1FunctionCallingConfig, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1FunctionCallingConfig::Representation
       
+          property :include_server_side_tool_invocations, as: 'includeServerSideToolInvocations'
           property :retrieval_config, as: 'retrievalConfig', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1RetrievalConfig, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1RetrievalConfig::Representation
       
         end
@@ -2004,6 +2131,7 @@ module Google
       class GoogleCloudAiplatformV1beta1VideoMetadata
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          collection :content_layers, as: 'contentLayers'
           property :end_offset, as: 'endOffset'
           property :fps, as: 'fps'
           property :start_offset, as: 'startOffset'
