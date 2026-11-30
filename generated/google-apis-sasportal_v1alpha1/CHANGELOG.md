@@ -1,5 +1,9 @@
 # Release history for google-apis-sasportal_v1alpha1
 
+### v0.45.0 (2026-11-29)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.44.0 (2026-06-14)
 
 * Regenerated using generator version 0.19.0

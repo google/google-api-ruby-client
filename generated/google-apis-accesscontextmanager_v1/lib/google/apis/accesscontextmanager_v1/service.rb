@@ -1123,11 +1123,10 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Looks up the configured service perimeter for a given resource. Format: `['
-        # projects/`projectNumber`', 'folders/`folderNumber`']`.
+        # Looks up the configured ServicePerimeter for a given resource.
         # @param [String] resource
-        #   Required. The resource to resolve (for example, `projects/123` or `folders/456`
-        #   ).
+        #   Required. The resource name. Format: `projects/`project_number`` or `folders/`
+        #   folder_number`` (for example, `projects/123` or `folders/456`)
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -1547,11 +1546,10 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Looks up the configured service perimeter for a given resource. Format: `['
-        # projects/`projectNumber`', 'folders/`folderNumber`']`.
+        # Looks up the configured ServicePerimeter for a given resource.
         # @param [String] resource
-        #   Required. The resource to resolve (for example, `projects/123` or `folders/456`
-        #   ).
+        #   Required. The resource name. Format: `projects/`project_number`` or `folders/`
+        #   folder_number`` (for example, `projects/123` or `folders/456`)
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user

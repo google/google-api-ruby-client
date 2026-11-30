@@ -384,7 +384,8 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Creates an ad group ad.
+        # Creates an ad group ad. This method is only supported for Demand Gen and video
+        # performance ads.
         # @param [Fixnum] advertiser_id
         #   Output only. The unique ID of the advertiser the ad belongs to.
         # @param [Google::Apis::DisplayvideoV3::AdGroupAd] ad_group_ad_object
@@ -417,7 +418,8 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Deletes an ad group ad.
+        # Deletes an ad group ad. This method is only supported for Demand Gen and video
+        # performance ads.
         # @param [Fixnum] advertiser_id
         #   Required. The ID of the advertiser the ad belongs to.
         # @param [Fixnum] ad_group_ad_id
@@ -545,7 +547,8 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Updates an ad group ad.
+        # Updates an ad group ad. This method is only supported for Demand Gen and video
+        # performance ads.
         # @param [Fixnum] advertiser_id
         #   Output only. The unique ID of the advertiser the ad belongs to.
         # @param [Fixnum] ad_group_ad_id
