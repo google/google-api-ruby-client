@@ -7168,33 +7168,6 @@ module Google
         end
       end
       
-      # The response of listing charts.
-      class GoogleCloudContactcenterinsightsV1ListChartsResponse
-        include Google::Apis::Core::Hashable
-      
-        # The charts under the parent.
-        # Corresponds to the JSON property `charts`
-        # @return [Array<Google::Apis::ContactcenterinsightsV1::GoogleCloudContactcenterinsightsV1Chart>]
-        attr_accessor :charts
-      
-        # The value returned by the last `ListChartsResponse`. This value indicates that
-        # this is a continuation of a prior `ListCharts` call and that the system should
-        # return the next page of data.
-        # Corresponds to the JSON property `nextPageToken`
-        # @return [String]
-        attr_accessor :next_page_token
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-          @charts = args[:charts] if args.key?(:charts)
-          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
-        end
-      end
-      
       # The response of listing conversations.
       class GoogleCloudContactcenterinsightsV1ListConversationsResponse
         include Google::Apis::Core::Hashable

@@ -386,7 +386,7 @@ module Google
         # Checks if a user is eligible for free article access.
         # @param [String] name
         #   Required. The resource name of the publication. Format: publications/`
-        #   publication_id`
+        #   publication`
         # @param [String] http_referrer
         #   Required. The HTTP referrer.
         # @param [String] uri
@@ -415,6 +415,49 @@ module Google
           command.params['name'] = name unless name.nil?
           command.query['httpReferrer'] = http_referrer unless http_referrer.nil?
           command.query['uri'] = uri unless uri.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Checks if a reader has active program access.
+        # @param [String] name
+        #   Required. The resource name of the publication. Format: publications/`
+        #   publication`
+        # @param [String] canonical_url
+        #   Required. The canonical `https://` URL of the article being accessed, matching
+        #   the `` element on the rendered page. When calling the REST `GET` endpoint
+        #   directly without a client library, callers must percent-encode the `
+        #   canonicalUrl` query parameter; the service URL-decodes it automatically.
+        # @param [String] product_id
+        #   Required. The specific product ID being accessed.
+        # @param [String] swg_user_token
+        #   Required. The encrypted site token string received from the Chrome HTTP header.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::WebcontentpublisherV1::CheckProgramAccessResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::WebcontentpublisherV1::CheckProgramAccessResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def check_publication_program_access(name, canonical_url: nil, product_id: nil, swg_user_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+name}:checkProgramAccess', options)
+          command.response_representation = Google::Apis::WebcontentpublisherV1::CheckProgramAccessResponse::Representation
+          command.response_class = Google::Apis::WebcontentpublisherV1::CheckProgramAccessResponse
+          command.params['name'] = name unless name.nil?
+          command.query['canonicalUrl'] = canonical_url unless canonical_url.nil?
+          command.query['productId'] = product_id unless product_id.nil?
+          command.query['swgUserToken'] = swg_user_token unless swg_user_token.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)
