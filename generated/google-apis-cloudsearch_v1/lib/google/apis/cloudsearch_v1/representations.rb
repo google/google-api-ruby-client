@@ -3190,6 +3190,7 @@ module Google
           property :debug_options, as: 'debugOptions', class: Google::Apis::CloudsearchV1::DebugOptions, decorator: Google::Apis::CloudsearchV1::DebugOptions::Representation
       
           property :language_code, as: 'languageCode'
+          property :query_language_code, as: 'queryLanguageCode'
           property :search_application_id, as: 'searchApplicationId'
           property :time_zone, as: 'timeZone'
         end

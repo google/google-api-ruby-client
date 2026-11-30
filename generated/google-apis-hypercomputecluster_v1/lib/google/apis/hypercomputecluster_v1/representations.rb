@@ -364,6 +364,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ServiceAccount
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class SlurmLoginNodes
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -954,6 +960,14 @@ module Google
         end
       end
       
+      class ServiceAccount
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :email, as: 'email'
+          collection :scopes, as: 'scopes'
+        end
+      end
+      
       class SlurmLoginNodes
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -966,6 +980,8 @@ module Google
       
           hash :labels, as: 'labels'
           property :machine_type, as: 'machineType'
+          property :service_account, as: 'serviceAccount', class: Google::Apis::HypercomputeclusterV1::ServiceAccount, decorator: Google::Apis::HypercomputeclusterV1::ServiceAccount::Representation
+      
           property :startup_script, as: 'startupScript'
           collection :storage_configs, as: 'storageConfigs', class: Google::Apis::HypercomputeclusterV1::StorageConfig, decorator: Google::Apis::HypercomputeclusterV1::StorageConfig::Representation
       
@@ -981,6 +997,8 @@ module Google
       
           property :id, as: 'id'
           property :max_dynamic_node_count, :numeric_string => true, as: 'maxDynamicNodeCount'
+          property :service_account, as: 'serviceAccount', class: Google::Apis::HypercomputeclusterV1::ServiceAccount, decorator: Google::Apis::HypercomputeclusterV1::ServiceAccount::Representation
+      
           property :static_node_count, :numeric_string => true, as: 'staticNodeCount'
           collection :storage_configs, as: 'storageConfigs', class: Google::Apis::HypercomputeclusterV1::StorageConfig, decorator: Google::Apis::HypercomputeclusterV1::StorageConfig::Representation
       

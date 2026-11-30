@@ -1,5 +1,10 @@
 # Release history for google-apis-apphub_v1alpha
 
+### v0.20.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20261111
+* Regenerated using generator version 0.19.3
+
 ### v0.19.0 (2026-10-28)
 
 * Regenerated from discovery document revision 20261019
