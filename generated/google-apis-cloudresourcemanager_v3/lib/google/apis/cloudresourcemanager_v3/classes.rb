@@ -1910,6 +1910,12 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :labels
       
+        # Output only. The type of Management Project. This field is only populated if `
+        # is_management_project` is `true`.
+        # Corresponds to the JSON property `managementType`
+        # @return [String]
+        attr_accessor :management_type
+      
         # Output only. The unique resource name of the project. It is an int64 generated
         # number prefixed by "projects/". Example: `projects/415104041262`
         # Corresponds to the JSON property `name`
@@ -1960,6 +1966,7 @@ module Google
           @etag = args[:etag] if args.key?(:etag)
           @is_management_project = args[:is_management_project] if args.key?(:is_management_project)
           @labels = args[:labels] if args.key?(:labels)
+          @management_type = args[:management_type] if args.key?(:management_type)
           @name = args[:name] if args.key?(:name)
           @parent = args[:parent] if args.key?(:parent)
           @project_id = args[:project_id] if args.key?(:project_id)
@@ -2230,10 +2237,10 @@ module Google
         # @return [String]
         attr_accessor :tag_value
       
-        # The namespaced name for the TagValue of the TagBinding. Must be in the format `
-        # `parent_id`/`tag_key_short_name`/`short_name``. For methods that support
-        # TagValue namespaced name, only one of tag_value_namespaced_name or tag_value
-        # may be filled. Requests with both fields will be rejected.
+        # Optional. The namespaced name for the TagValue of the TagBinding. Must be in
+        # the format ``parent_id`/`tag_key_short_name`/`short_name``. For methods that
+        # support TagValue namespaced name, only one of tag_value_namespaced_name or
+        # tag_value may be filled. Requests with both fields will be rejected.
         # Corresponds to the JSON property `tagValueNamespacedName`
         # @return [String]
         attr_accessor :tag_value_namespaced_name
