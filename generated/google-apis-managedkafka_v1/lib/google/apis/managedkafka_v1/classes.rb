@@ -417,8 +417,9 @@ module Google
         # @return [Google::Apis::ManagedkafkaV1::GcpConfig]
         attr_accessor :gcp_config
       
-        # Optional. The Apache Kafka version of the cluster (for example, `3.7.x`, `4.3.
-        # x`). If not specified during cluster creation, defaults to `3.7.x`.
+        # Optional. The Apache Kafka version of the cluster. Specifically, this value is
+        # the finalized metadata version. If not specified during cluster creation,
+        # defaults to `3.7.x`. Supported values: `3.7.x`.
         # Corresponds to the JSON property `kafkaVersion`
         # @return [String]
         attr_accessor :kafka_version
@@ -1635,7 +1636,9 @@ module Google
         include Google::Apis::Core::Hashable
       
         # Optional. The rebalance behavior for the cluster. When not specified, defaults
-        # to `NO_REBALANCE`.
+        # to `AUTO_REBALANCE_ON_SCALE_UP`. Clusters created before July 2026 defaulted
+        # to `NO_REBALANCE` if created without a gcloud, Terraform, or Cloud Console
+        # client.
         # Corresponds to the JSON property `mode`
         # @return [String]
         attr_accessor :mode

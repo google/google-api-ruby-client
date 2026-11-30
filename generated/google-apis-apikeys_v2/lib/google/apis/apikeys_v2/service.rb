@@ -115,8 +115,10 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Creates a new API key. NOTE: Key is a global resource; hence the only
-        # supported value for location is `global`.
+        # Creates a new API key. The key string of the API key is included in the
+        # response and can afterward only be retrieved through the `GetKeyString` method.
+        # NOTE: Key is a global resource; hence the only supported value for location
+        # is `global`.
         # @param [String] parent
         #   Required. The project in which the API key is created. The parent field must
         #   be in format of "projects//locations/global".
@@ -159,8 +161,10 @@ module Google
         end
         
         # Deletes an API key. Deleted key can be retrieved within 30 days of deletion.
-        # Afterward, key will be purged from the project. NOTE: Key is a global resource;
-        # hence the only supported value for location is `global`.
+        # Afterward, key will be purged from the project. The key string of the API key
+        # isn't included in the response and can only be retrieved through the `
+        # GetKeyString` method. NOTE: Key is a global resource; hence the only supported
+        # value for location is `global`.
         # @param [String] name
         #   Required. The resource name of the API key to be deleted.
         # @param [String] check_existing_usage
@@ -304,8 +308,9 @@ module Google
         end
         
         # Patches the modifiable fields of an API key. The key string of the API key isn'
-        # t included in the response. NOTE: Key is a global resource; hence the only
-        # supported value for location is `global`.
+        # t included in the response and can only be retrieved through the `GetKeyString`
+        # method. NOTE: Key is a global resource; hence the only supported value for
+        # location is `global`.
         # @param [String] name
         #   Identifier. The resource name of the key. The `name` has the form: `projects//
         #   locations/global/keys/`. For example: `projects/123456867718/locations/global/
@@ -352,8 +357,10 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Undeletes an API key which was deleted within 30 days. NOTE: Key is a global
-        # resource; hence the only supported value for location is `global`.
+        # Undeletes an API key which was deleted within 30 days. The key string of the
+        # API key isn't included in the response and can only be retrieved through the `
+        # GetKeyString` method. NOTE: Key is a global resource; hence the only supported
+        # value for location is `global`.
         # @param [String] name
         #   Required. The resource name of the API key to be undeleted.
         # @param [Google::Apis::ApikeysV2::V2UndeleteKeyRequest] v2_undelete_key_request_object
