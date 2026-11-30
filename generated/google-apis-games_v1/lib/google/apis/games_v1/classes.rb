@@ -611,7 +611,7 @@ module Google
         end
       end
       
-      # Request message for PlayerGameEvents.BatchRecordEvents Next ID: 7
+      # Request message for PlayerGameEvents.BatchRecordEvents Next ID: 8
       class BatchRecordEventsRequest
         include Google::Apis::Core::Hashable
       
@@ -626,6 +626,12 @@ module Google
         # Corresponds to the JSON property `events`
         # @return [Array<Google::Apis::GamesV1::PlayerGameEvent>]
         attr_accessor :events
+      
+        # Optional. Developer-provided fraud or integrity verdicts passed as a request
+        # parameter. Maximum of 10 integrity verdicts per batch request.
+        # Corresponds to the JSON property `integrityVerdicts`
+        # @return [Array<Google::Apis::GamesV1::DeveloperIntegrityVerdict>]
+        attr_accessor :integrity_verdicts
       
         # Required. Application package name (e.g., "com.example.game").
         # Corresponds to the JSON property `packageName`
@@ -652,6 +658,7 @@ module Google
         def update!(**args)
           @droid_guard_blob = args[:droid_guard_blob] if args.key?(:droid_guard_blob)
           @events = args[:events] if args.key?(:events)
+          @integrity_verdicts = args[:integrity_verdicts] if args.key?(:integrity_verdicts)
           @package_name = args[:package_name] if args.key?(:package_name)
           @request_time = args[:request_time] if args.key?(:request_time)
           @salt = args[:salt] if args.key?(:salt)
@@ -739,6 +746,38 @@ module Google
           @items = args[:items] if args.key?(:items)
           @kind = args[:kind] if args.key?(:kind)
           @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+        end
+      end
+      
+      # Represents a developer-provided fraud or integrity verdict.
+      class DeveloperIntegrityVerdict
+        include Google::Apis::Core::Hashable
+      
+        # Required. The standardized verdict category.
+        # Corresponds to the JSON property `category`
+        # @return [String]
+        attr_accessor :category
+      
+        # Optional. Free-form diagnostic description or internal error code. Maximum
+        # length: 128 characters. Stored for console debugging; never shown to players.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Required. The source that issued the verdict.
+        # Corresponds to the JSON property `source`
+        # @return [String]
+        attr_accessor :source
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @category = args[:category] if args.key?(:category)
+          @description = args[:description] if args.key?(:description)
+          @source = args[:source] if args.key?(:source)
         end
       end
       
