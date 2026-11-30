@@ -1,5 +1,9 @@
 # Release history for google-apis-fcmdata_v1beta1
 
+### v0.22.0 (2026-11-29)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.21.0 (2026-08-02)
 
 * Regenerated from discovery document revision 20260726

@@ -260,7 +260,7 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Create a Lien which applies to the resource denoted by the `parent` field.
+        # Creates a Lien which applies to the resource denoted by the `parent` field.
         # Callers of this method will require permission on the `parent` resource. For
         # example, applying to `projects/1234` requires permission `resourcemanager.
         # projects.updateLiens`. NOTE: Some resources may limit the number of Liens
@@ -294,8 +294,8 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Delete a Lien by `name`. Callers of this method will require permission on the
-        # `parent` resource. For example, a Lien with a `parent` of `projects/1234`
+        # Deletes a Lien by `name`. Callers of this method will require permission on
+        # the `parent` resource. For example, a Lien with a `parent` of `projects/1234`
         # requires permission `resourcemanager.projects.updateLiens`.
         # @param [String] name
         #   Required. The name/identifier of the Lien to delete.
@@ -326,7 +326,7 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Retrieve a Lien by `name`. Callers of this method will require permission on
+        # Retrieves a Lien by `name`. Callers of this method will require permission on
         # the `parent` resource. For example, a Lien with a `parent` of `projects/1234`
         # requires permission `resourcemanager.projects.get`
         # @param [String] name
@@ -358,7 +358,7 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # List all Liens applied to the `parent` resource. Callers of this method will
+        # Lists all Liens applied to the `parent` resource. Callers of this method will
         # require permission on the `parent` resource. For example, a Lien with a `
         # parent` of `projects/1234` requires permission `resourcemanager.projects.get`.
         # @param [Fixnum] page_size
