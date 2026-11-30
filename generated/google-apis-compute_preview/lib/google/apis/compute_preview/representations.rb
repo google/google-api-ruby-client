@@ -1258,6 +1258,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ConfidentialParavisorConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class ConnectionDraining
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1782,6 +1788,24 @@ module Google
       
       class FlexibleTimeRange
         class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class FolderRolloutsListResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+        
+        class Warning
+          class Representation < Google::Apis::Core::JsonRepresentation; end
+          
+          class Datum
+            class Representation < Google::Apis::Core::JsonRepresentation; end
+          
+            include Google::Apis::Core::JsonObjectSupport
+          end
+        
+          include Google::Apis::Core::JsonObjectSupport
+        end
       
         include Google::Apis::Core::JsonObjectSupport
       end
@@ -3048,6 +3072,12 @@ module Google
       
       class InstanceFlexibilityPolicyInstanceSelection
         class Representation < Google::Apis::Core::JsonRepresentation; end
+        
+        class MetadataOverride
+          class Representation < Google::Apis::Core::JsonRepresentation; end
+        
+          include Google::Apis::Core::JsonObjectSupport
+        end
       
         include Google::Apis::Core::JsonObjectSupport
       end
@@ -5160,6 +5190,42 @@ module Google
         
           include Google::Apis::Core::JsonObjectSupport
         end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class NetworkLocationBinding
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class NetworkLocationBindingList
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+        
+        class Warning
+          class Representation < Google::Apis::Core::JsonRepresentation; end
+          
+          class Datum
+            class Representation < Google::Apis::Core::JsonRepresentation; end
+          
+            include Google::Apis::Core::JsonObjectSupport
+          end
+        
+          include Google::Apis::Core::JsonObjectSupport
+        end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class NetworkLocationBindingStatus
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class NetworkLocationBindingZonalBinding
+        class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
       end
@@ -10867,6 +10933,7 @@ module Google
           hash :metadatas, as: 'metadatas'
           property :name, as: 'name'
           property :network, as: 'network'
+          property :network_attachment, as: 'networkAttachment'
           property :network_pass_through_lb_traffic_policy, as: 'networkPassThroughLbTrafficPolicy', class: Google::Apis::ComputePreview::BackendServiceNetworkPassThroughLbTrafficPolicy, decorator: Google::Apis::ComputePreview::BackendServiceNetworkPassThroughLbTrafficPolicy::Representation
       
           property :orchestration_info, as: 'orchestrationInfo', class: Google::Apis::ComputePreview::BackendServiceOrchestrationInfo, decorator: Google::Apis::ComputePreview::BackendServiceOrchestrationInfo::Representation
@@ -10884,6 +10951,7 @@ module Google
       
           property :self_link, as: 'selfLink'
           collection :service_bindings, as: 'serviceBindings'
+          property :service_class_id, as: 'serviceClassId'
           property :service_lb_policy, as: 'serviceLbPolicy'
           property :session_affinity, as: 'sessionAffinity'
           property :strong_session_affinity_cookie, as: 'strongSessionAffinityCookie', class: Google::Apis::ComputePreview::BackendServiceHttpCookie, decorator: Google::Apis::ComputePreview::BackendServiceHttpCookie::Representation
@@ -11981,7 +12049,17 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :confidential_instance_type, as: 'confidentialInstanceType'
+          property :confidential_paravisor_config, as: 'confidentialParavisorConfig', class: Google::Apis::ComputePreview::ConfidentialParavisorConfig, decorator: Google::Apis::ComputePreview::ConfidentialParavisorConfig::Representation
+      
           property :enable_confidential_compute, as: 'enableConfidentialCompute'
+        end
+      end
+      
+      class ConfidentialParavisorConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :confidential_tpm_type, as: 'confidentialTpmType'
+          property :sev_snp_irq_mode, as: 'sevSnpIrqMode'
         end
       end
       
@@ -12969,6 +13047,39 @@ module Google
         end
       end
       
+      class FolderRolloutsListResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :etag, as: 'etag'
+          property :id, as: 'id'
+          collection :items, as: 'items', class: Google::Apis::ComputePreview::Rollout, decorator: Google::Apis::ComputePreview::Rollout::Representation
+      
+          property :next_page_token, as: 'nextPageToken'
+          property :self_link, as: 'selfLink'
+          collection :unreachables, as: 'unreachables'
+          property :warning, as: 'warning', class: Google::Apis::ComputePreview::FolderRolloutsListResponse::Warning, decorator: Google::Apis::ComputePreview::FolderRolloutsListResponse::Warning::Representation
+      
+        end
+        
+        class Warning
+          # @private
+          class Representation < Google::Apis::Core::JsonRepresentation
+            property :code, as: 'code'
+            collection :data, as: 'data', class: Google::Apis::ComputePreview::FolderRolloutsListResponse::Warning::Datum, decorator: Google::Apis::ComputePreview::FolderRolloutsListResponse::Warning::Datum::Representation
+        
+            property :message, as: 'message'
+          end
+          
+          class Datum
+            # @private
+            class Representation < Google::Apis::Core::JsonRepresentation
+              property :key, as: 'key'
+              property :value, as: 'value'
+            end
+          end
+        end
+      end
+      
       class FolderVmExtensionPolicyAggregatedListResponse
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -13032,6 +13143,7 @@ module Google
       
           property :name, as: 'name'
           property :network, as: 'network'
+          property :network_attachment, as: 'networkAttachment'
           property :network_tier, as: 'networkTier'
           property :no_automate_dns_zone, as: 'noAutomateDnsZone'
           property :port_range, as: 'portRange'
@@ -13041,6 +13153,7 @@ module Google
           property :region, as: 'region'
           property :self_link, as: 'selfLink'
           property :self_link_with_id, as: 'selfLinkWithId'
+          property :service_class_id, as: 'serviceClassId'
           collection :service_directory_registrations, as: 'serviceDirectoryRegistrations', class: Google::Apis::ComputePreview::ForwardingRuleServiceDirectoryRegistration, decorator: Google::Apis::ComputePreview::ForwardingRuleServiceDirectoryRegistration::Representation
       
           property :service_label, as: 'serviceLabel'
@@ -15425,8 +15538,18 @@ module Google
           collection :disks, as: 'disks', class: Google::Apis::ComputePreview::AttachedDisk, decorator: Google::Apis::ComputePreview::AttachedDisk::Representation
       
           collection :machine_types, as: 'machineTypes'
+          collection :metadata_overrides, as: 'metadataOverrides', class: Google::Apis::ComputePreview::InstanceFlexibilityPolicyInstanceSelection::MetadataOverride, decorator: Google::Apis::ComputePreview::InstanceFlexibilityPolicyInstanceSelection::MetadataOverride::Representation
+      
           property :min_cpu_platform, as: 'minCpuPlatform'
           property :rank, :numeric_string => true, as: 'rank'
+        end
+        
+        class MetadataOverride
+          # @private
+          class Representation < Google::Apis::Core::JsonRepresentation
+            property :key, as: 'key'
+            property :value, as: 'value'
+          end
         end
       end
       
@@ -16042,6 +16165,7 @@ module Google
       class InstanceGroupManagerUpdatePolicy
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          collection :allowed_actions, as: 'allowedActions'
           property :instance_redistribution_type, as: 'instanceRedistributionType'
           property :max_surge, as: 'maxSurge', class: Google::Apis::ComputePreview::FixedOrPercent, decorator: Google::Apis::ComputePreview::FixedOrPercent::Representation
       
@@ -16075,6 +16199,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :all_instances, as: 'allInstances'
+          collection :allowed_actions, as: 'allowedActions'
           collection :instances, as: 'instances'
           property :minimal_action, as: 'minimalAction'
           property :most_disruptive_allowed_action, as: 'mostDisruptiveAllowedAction'
@@ -16457,6 +16582,7 @@ module Google
           property :can_ip_forward, as: 'canIpForward'
           property :confidential_instance_config, as: 'confidentialInstanceConfig', class: Google::Apis::ComputePreview::ConfidentialInstanceConfig, decorator: Google::Apis::ComputePreview::ConfidentialInstanceConfig::Representation
       
+          property :deletion_protection, as: 'deletionProtection'
           property :description, as: 'description'
           collection :disks, as: 'disks', class: Google::Apis::ComputePreview::AttachedDisk, decorator: Google::Apis::ComputePreview::AttachedDisk::Representation
       
@@ -18752,6 +18878,7 @@ module Google
           property :mtu, as: 'mtu'
           property :name, as: 'name'
           property :network_firewall_policy_enforcement_order, as: 'networkFirewallPolicyEnforcementOrder'
+          collection :network_location_bindings, as: 'networkLocationBindings'
           property :network_profile, as: 'networkProfile'
           property :params, as: 'params', class: Google::Apis::ComputePreview::NetworkParams, decorator: Google::Apis::ComputePreview::NetworkParams::Representation
       
@@ -19311,6 +19438,74 @@ module Google
               property :value, as: 'value'
             end
           end
+        end
+      end
+      
+      class NetworkLocationBinding
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :creation_timestamp, as: 'creationTimestamp'
+          property :description, as: 'description'
+          property :id, :numeric_string => true, as: 'id'
+          property :kind, as: 'kind'
+          property :name, as: 'name'
+          property :network, as: 'network'
+          property :region, as: 'region'
+          property :self_link, as: 'selfLink'
+          property :self_link_with_id, as: 'selfLinkWithId'
+          property :state, as: 'state'
+          property :status, as: 'status', class: Google::Apis::ComputePreview::NetworkLocationBindingStatus, decorator: Google::Apis::ComputePreview::NetworkLocationBindingStatus::Representation
+      
+        end
+      end
+      
+      class NetworkLocationBindingList
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :etag, as: 'etag'
+          property :id, as: 'id'
+          collection :items, as: 'items', class: Google::Apis::ComputePreview::NetworkLocationBinding, decorator: Google::Apis::ComputePreview::NetworkLocationBinding::Representation
+      
+          property :kind, as: 'kind'
+          property :next_page_token, as: 'nextPageToken'
+          property :self_link, as: 'selfLink'
+          collection :unreachables, as: 'unreachables'
+          property :warning, as: 'warning', class: Google::Apis::ComputePreview::NetworkLocationBindingList::Warning, decorator: Google::Apis::ComputePreview::NetworkLocationBindingList::Warning::Representation
+      
+        end
+        
+        class Warning
+          # @private
+          class Representation < Google::Apis::Core::JsonRepresentation
+            property :code, as: 'code'
+            collection :data, as: 'data', class: Google::Apis::ComputePreview::NetworkLocationBindingList::Warning::Datum, decorator: Google::Apis::ComputePreview::NetworkLocationBindingList::Warning::Datum::Representation
+        
+            property :message, as: 'message'
+          end
+          
+          class Datum
+            # @private
+            class Representation < Google::Apis::Core::JsonRepresentation
+              property :key, as: 'key'
+              property :value, as: 'value'
+            end
+          end
+        end
+      end
+      
+      class NetworkLocationBindingStatus
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :binding_type, as: 'bindingType'
+          hash :zonal_bindings, as: 'zonalBindings', class: Google::Apis::ComputePreview::NetworkLocationBindingZonalBinding, decorator: Google::Apis::ComputePreview::NetworkLocationBindingZonalBinding::Representation
+      
+        end
+      end
+      
+      class NetworkLocationBindingZonalBinding
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :prod_clusters, as: 'prodClusters'
         end
       end
       
@@ -21480,6 +21675,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :all_instances, as: 'allInstances'
+          collection :allowed_actions, as: 'allowedActions'
           collection :instances, as: 'instances'
           property :minimal_action, as: 'minimalAction'
           property :most_disruptive_allowed_action, as: 'mostDisruptiveAllowedAction'
@@ -24211,6 +24407,7 @@ module Google
           property :id, :numeric_string => true, as: 'id'
           property :kind, as: 'kind'
           hash :metadata, as: 'metadata'
+          property :mode, as: 'mode'
           property :name, as: 'name'
           property :nat_ips_per_endpoint, as: 'natIpsPerEndpoint'
           collection :nat_subnets, as: 'natSubnets'
