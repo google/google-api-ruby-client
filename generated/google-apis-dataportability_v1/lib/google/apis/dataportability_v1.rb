@@ -134,9 +134,6 @@ module Google
       # Copy your Nest user information
       AUTH_DATAPORTABILITY_NEST_USER = 'https://www.googleapis.com/auth/dataportability.nest.user'
 
-      # Move a copy of your food purchase and reservation activity
-      AUTH_DATAPORTABILITY_ORDER_RESERVE_PURCHASES_RESERVATIONS = 'https://www.googleapis.com/auth/dataportability.order_reserve.purchases_reservations'
-
       # Usage and diagnostic data from your Pixel devices.
       AUTH_DATAPORTABILITY_PIXEL_DEVICE_DATA = 'https://www.googleapis.com/auth/dataportability.pixel.device_data'
 

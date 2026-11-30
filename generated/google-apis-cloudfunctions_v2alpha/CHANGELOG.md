@@ -1,5 +1,10 @@
 # Release history for google-apis-cloudfunctions_v2alpha
 
+### v0.64.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20261029
+* Regenerated using generator version 0.19.3
+
 ### v0.63.0 (2026-06-14)
 
 * Regenerated using generator version 0.19.0

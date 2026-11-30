@@ -1032,6 +1032,26 @@ module Google
         end
       end
       
+      # Connections count policy for the autoscaler.
+      class ConnectionsCount
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The target number of connections for the autoscaler to scale the
+        # instance to.
+        # Corresponds to the JSON property `targetCount`
+        # @return [Fixnum]
+        attr_accessor :target_count
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @target_count = args[:target_count] if args.key?(:target_count)
+        end
+      end
+      
       # ContinuousBackupConfig describes the continuous backups recovery
       # configurations of a cluster.
       class ContinuousBackupConfig
@@ -2868,6 +2888,11 @@ module Google
       class Policy
         include Google::Apis::Core::Hashable
       
+        # Connections count policy for the autoscaler.
+        # Corresponds to the JSON property `connectionsCount`
+        # @return [Google::Apis::AlloydbV1::ConnectionsCount]
+        attr_accessor :connections_count
+      
         # The period of time in seconds after a new node is created before the
         # autoscaler will incorporate its resource usage (e.g. CPU utilization) into the
         # autoscaling recommendation algorithm.
@@ -2898,6 +2923,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @connections_count = args[:connections_count] if args.key?(:connections_count)
           @cool_down_period_sec = args[:cool_down_period_sec] if args.key?(:cool_down_period_sec)
           @cpu_utilization = args[:cpu_utilization] if args.key?(:cpu_utilization)
           @enabled = args[:enabled] if args.key?(:enabled)

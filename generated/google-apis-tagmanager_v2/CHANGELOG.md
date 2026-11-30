@@ -1,5 +1,10 @@
 # Release history for google-apis-tagmanager_v2
 
+### v0.41.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20260826
+* Regenerated using generator version 0.19.3
+
 ### v0.40.0 (2026-07-12)
 
 * Regenerated from discovery document revision 20260706
