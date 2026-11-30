@@ -42,9 +42,9 @@ module Google
         # @return [Array<String>]
         attr_accessor :projects_missing_permission
       
-        # URI of the resource that caused the abort. Format: * `projects/`project_id`/
-        # global/networks/`network_id`` (VPC network) * `projects/`project_id`/zones/`
-        # zone`/instances/`instance_id`` (VM instance)
+        # URI of the resource that caused the abort. Format: * `projects/`project`/
+        # global/networks/`network`` (VPC network) * `projects/`project`/zones/`zone`/
+        # instances/`instance`` (VM instance)
         # Corresponds to the JSON property `resourceUri`
         # @return [String]
         attr_accessor :resource_uri
@@ -102,8 +102,8 @@ module Google
         # @return [String]
         attr_accessor :runtime
       
-        # URI of the App Engine version. Format: `apps/`app_id`/services/`service_id`/
-        # versions/`version_id``
+        # URI of the App Engine version. Format: `apps/`app`/services/`service`/versions/
+        # `version``
         # Corresponds to the JSON property `uri`
         # @return [String]
         attr_accessor :uri
@@ -339,8 +339,8 @@ module Google
         # @return [String]
         attr_accessor :location
       
-        # URI of the Cloud Function. Format: `projects/`project_id`/locations/`location`/
-        # functions/`function_id``
+        # URI of the Cloud Function. Format: `projects/`project`/locations/`location`/
+        # functions/`function``
         # Corresponds to the JSON property `uri`
         # @return [String]
         attr_accessor :uri
@@ -377,8 +377,8 @@ module Google
         # @return [String]
         attr_accessor :location
       
-        # URI of the Cloud Run job. Format: `projects/`project_id`/locations/`location`/
-        # jobs/`job_id``
+        # URI of the Cloud Run job. Format: `projects/`project`/locations/`location`/
+        # jobs/`job``
         # Corresponds to the JSON property `uri`
         # @return [String]
         attr_accessor :uri
@@ -445,22 +445,22 @@ module Google
         # @return [String]
         attr_accessor :location
       
-        # URI of Cloud Run service this revision belongs to. Format: `projects/`
-        # project_id`/locations/`location`/services/`service_id`` Mutually exclusive
-        # with `worker_pool_uri`.
+        # URI of Cloud Run service this revision belongs to. Format: `projects/`project`/
+        # locations/`location`/services/`service`` Mutually exclusive with `
+        # worker_pool_uri`.
         # Corresponds to the JSON property `serviceUri`
         # @return [String]
         attr_accessor :service_uri
       
-        # URI of the Cloud Run revision. Format: `projects/`project_id`/locations/`
-        # location`/revisions/`revision_id``
+        # URI of the Cloud Run revision. Format: `projects/`project`/locations/`location`
+        # /revisions/`revision``
         # Corresponds to the JSON property `uri`
         # @return [String]
         attr_accessor :uri
       
         # URI of Cloud Run worker pool this revision belongs to. Format: `projects/`
-        # project_id`/locations/`location`/workerPools/`worker_pool_id`` Mutually
-        # exclusive with `service_uri`.
+        # project`/locations/`location`/workerPools/`worker_pool`` Mutually exclusive
+        # with `service_uri`.
         # Corresponds to the JSON property `workerPoolUri`
         # @return [String]
         attr_accessor :worker_pool_uri
@@ -695,8 +695,8 @@ module Google
       class DirectVpcEgressConnectionInfo
         include Google::Apis::Core::Hashable
       
-        # URI of the VPC network for direct egress. Format: `projects/`project_id`/
-        # global/networks/`network_id``
+        # URI of the VPC network for direct egress. Format: `projects/`project`/global/
+        # networks/`network``
         # Corresponds to the JSON property `networkUri`
         # @return [String]
         attr_accessor :network_uri
@@ -716,8 +716,8 @@ module Google
         # @return [String]
         attr_accessor :selected_ip_range
       
-        # URI of the subnetwork for direct egress. Format: `projects/`project_id`/
-        # regions/`region`/subnetworks/`subnetwork_id``
+        # URI of the subnetwork for direct egress. Format: `projects/`project`/regions/`
+        # region`/subnetworks/`subnetwork``
         # Corresponds to the JSON property `subnetworkUri`
         # @return [String]
         attr_accessor :subnetwork_uri
@@ -760,9 +760,10 @@ module Google
         # @return [String]
         attr_accessor :region
       
-        # URI of the resource that caused the drop. Format: * `projects/`project_id`/
-        # global/firewalls/`firewall_id`` (firewall rule) * `projects/`project_id`/
-        # global/routes/`route_id`` (route)
+        # URI of the resource that caused the drop. Format: * `projects/`project`/global/
+        # firewalls/`firewall`` (firewall rule) * `projects/`project`/global/routes/`
+        # route`` (subnet, static or peering subnet route) * `projects/`project`/
+        # locations/`location`/policyBasedRoutes/`route`` (policy-based route)
         # Corresponds to the JSON property `resourceUri`
         # @return [String]
         attr_accessor :resource_uri
@@ -978,6 +979,13 @@ module Google
         # @return [String]
         attr_accessor :cloud_sql_instance
       
+        # A [Datastream Private Connection](https://docs.cloud.google.com/datastream/
+        # docs/reference/rest/v1/projects.locations.privateConnections) name format:
+        # projects/`project`/locations/`location`/privateConnections/`privateConnection`.
+        # Corresponds to the JSON property `datastreamPrivateConnection`
+        # @return [String]
+        attr_accessor :datastream_private_connection
+      
         # A [DMS Private Connection](https://docs.cloud.google.com/database-migration/
         # docs/reference/rest/v1/projects.locations.privateConnections) name format:
         # projects/`project`/locations/`location`/privateConnections/`privateConnection`.
@@ -1088,6 +1096,7 @@ module Google
           @cloud_run_job = args[:cloud_run_job] if args.key?(:cloud_run_job)
           @cloud_run_revision = args[:cloud_run_revision] if args.key?(:cloud_run_revision)
           @cloud_sql_instance = args[:cloud_sql_instance] if args.key?(:cloud_sql_instance)
+          @datastream_private_connection = args[:datastream_private_connection] if args.key?(:datastream_private_connection)
           @dms_private_connection = args[:dms_private_connection] if args.key?(:dms_private_connection)
           @forwarding_rule = args[:forwarding_rule] if args.key?(:forwarding_rule)
           @forwarding_rule_target = args[:forwarding_rule_target] if args.key?(:forwarding_rule_target)
@@ -1118,8 +1127,8 @@ module Google
         # @return [String]
         attr_accessor :destination_ip
       
-        # URI of the network where this packet is sent to. Format: `projects/`project_id`
-        # /global/networks/`network_id``
+        # URI of the network where this packet is sent to. Format: `projects/`project`/
+        # global/networks/`network``
         # Corresponds to the JSON property `destinationNetworkUri`
         # @return [String]
         attr_accessor :destination_network_uri
@@ -1145,7 +1154,7 @@ module Google
         attr_accessor :source_ip
       
         # URI of the network where this packet originates from. Format: `projects/`
-        # project_id`/global/networks/`network_id``
+        # project`/global/networks/`network``
         # Corresponds to the JSON property `sourceNetworkUri`
         # @return [String]
         attr_accessor :source_network_uri
@@ -1273,10 +1282,10 @@ module Google
       
         # The URI of the firewall policy that this rule is associated with. This field
         # is not applicable to VPC firewall rules and implied VPC firewall rules. Format:
-        # * `locations/global/firewallPolicies/`policy_id`` (hierarchical policy) * `
-        # projects/`project_id`/global/firewallPolicies/`policy_id`` (global network
-        # firewall policy) * `projects/`project_id`/regions/`region`/firewallPolicies/`
-        # policy_id`` (regional network firewall policy)
+        # * `locations/global/firewallPolicies/`policy`` (hierarchical policy) * `
+        # projects/`project`/global/firewallPolicies/`policy`` (global network firewall
+        # policy) * `projects/`project`/regions/`region`/firewallPolicies/`policy`` (
+        # regional network firewall policy)
         # Corresponds to the JSON property `policyUri`
         # @return [String]
         attr_accessor :policy_uri
@@ -1302,8 +1311,13 @@ module Google
         # @return [String]
         attr_accessor :target_type
       
-        # The URI of the firewall rule in format "projects/`project`/global/firewalls/`
-        # firewall`". This field is not applicable to implied VPC firewall rules.
+        # The URI of the firewall rule in format * `locations/global/firewallPolicies/`
+        # policy`/priority/`priority`` (hierarchical policy) * `projects/`project`/
+        # global/firewallPolicies/`policy`/priority/`priority`` (global network firewall
+        # policy) * `projects/`project`/regions/`region`/firewallPolicies/`policy`/
+        # priority/`priority`` (regional network firewall policy) * `projects/`project`/
+        # global/firewalls/`firewall`` (VPC firewall rule). This field is not applicable
+        # to implied VPC firewall rules.
         # Corresponds to the JSON property `uri`
         # @return [String]
         attr_accessor :uri
@@ -1340,8 +1354,8 @@ module Google
         attr_accessor :ip_address
       
         # URI of the resource that the packet is forwarded to. Format: * `projects/`
-        # project_id`/global/networks/`network_id`` (VPC peering network) * `projects/`
-        # project_id`/regions/`region`/vpnGateways/`vpn_gateway_id`` (VPN gateway)
+        # project`/global/networks/`network`` (VPC peering network) * `projects/`project`
+        # /regions/`region`/vpnGateways/`vpn_gateway`` (VPN gateway)
         # Corresponds to the JSON property `resourceUri`
         # @return [String]
         attr_accessor :resource_uri
@@ -1463,15 +1477,15 @@ module Google
       class GkeMasterInfo
         include Google::Apis::Core::Hashable
       
-        # URI of the GKE cluster network. Format: `projects/`project_id`/global/networks/
-        # `network_id``
+        # URI of the GKE cluster network. Format: `projects/`project`/global/networks/`
+        # network``
         # Corresponds to the JSON property `clusterNetworkUri`
         # @return [String]
         attr_accessor :cluster_network_uri
       
-        # URI of the GKE cluster. Format: * `projects/`project_id`/locations/`location`/
-        # clusters/`cluster_id`` (regional cluster) * `projects/`project_id`/zones/`zone`
-        # /clusters/`cluster_id`` (zonal cluster)
+        # URI of the GKE cluster. Format: * `projects/`project`/locations/`location`/
+        # clusters/`cluster`` (regional cluster) * `projects/`project`/zones/`zone`/
+        # clusters/`cluster`` (zonal cluster)
         # Corresponds to the JSON property `clusterUri`
         # @return [String]
         attr_accessor :cluster_uri
@@ -1641,8 +1655,8 @@ module Google
         # @return [String]
         attr_accessor :ip_address
       
-        # URI of the network containing the GKE Pod. Format: `projects/`project_id`/
-        # global/networks/`network_id``
+        # URI of the network containing the GKE Pod. Format: `projects/`project`/global/
+        # networks/`network``
         # Corresponds to the JSON property `networkUri`
         # @return [String]
         attr_accessor :network_uri
@@ -1813,8 +1827,8 @@ module Google
         # @return [String]
         attr_accessor :region
       
-        # URI of the hybrid subnet. Format: `projects/`project_id`/regions/`region`/
-        # subnetworks/`subnetwork_id``
+        # URI of the hybrid subnet. Format: `projects/`project`/regions/`region`/
+        # subnetworks/`subnetwork``
         # Corresponds to the JSON property `uri`
         # @return [String]
         attr_accessor :uri
@@ -1921,7 +1935,7 @@ module Google
         include Google::Apis::Core::Hashable
       
         # URI of the Cloud Router to be used for dynamic routing. Format: `projects/`
-        # project_id`/regions/`region`/routers/`router_id``
+        # project`/regions/`region`/routers/`router``
         # Corresponds to the JSON property `cloudRouterUri`
         # @return [String]
         attr_accessor :cloud_router_uri
@@ -1931,8 +1945,8 @@ module Google
         # @return [String]
         attr_accessor :display_name
       
-        # URI of the Interconnect. Format: `projects/`project_id`/global/interconnects/`
-        # interconnect_id``
+        # URI of the Interconnect. Format: `projects/`project`/global/interconnects/`
+        # interconnect``
         # Corresponds to the JSON property `interconnectUri`
         # @return [String]
         attr_accessor :interconnect_uri
@@ -1952,8 +1966,8 @@ module Google
         # @return [String]
         attr_accessor :type
       
-        # URI of the Interconnect attachment. Format: `projects/`project_id`/regions/`
-        # region`/interconnectAttachments/`attachment_id``
+        # URI of the Interconnect attachment. Format: `projects/`project`/regions/`
+        # region`/interconnectAttachments/`attachment``
         # Corresponds to the JSON property `uri`
         # @return [String]
         attr_accessor :uri
@@ -2292,12 +2306,11 @@ module Google
         # @return [String]
         attr_accessor :health_check_firewall_state
       
-        # URI of the backend instance or network endpoint. Format: * `projects/`
-        # project_id`/zones/`zone`/instances/`instance_id`` (instance) * `projects/`
-        # project_id`/zones/`zone`/networkEndpointGroups/`neg_id`` (zonal NEG) * `
-        # projects/`project_id`/regions/`region`/networkEndpointGroups/`neg_id`` (
-        # regional NEG) * `projects/`project_id`/global/networkEndpointGroups/`neg_id`` (
-        # global NEG)
+        # URI of the backend instance or network endpoint. Format: * `projects/`project`/
+        # zones/`zone`/instances/`instance`` (instance) * `projects/`project`/zones/`
+        # zone`/networkEndpointGroups/`neg`` (zonal NEG) * `projects/`project`/regions/`
+        # region`/networkEndpointGroups/`neg`` (regional NEG) * `projects/`project`/
+        # global/networkEndpointGroups/`neg`` (global NEG)
         # Corresponds to the JSON property `uri`
         # @return [String]
         attr_accessor :uri
@@ -2345,9 +2358,9 @@ module Google
         attr_accessor :health_check_firewalls_config_state
       
         # URI of the health check attached to this backend (if applicable). Format: * `
-        # projects/`project_id`/global/healthChecks/`health_check_id`` * `projects/`
-        # project_id`/regions/`region`/healthChecks/`health_check_id`` * `projects/`
-        # project_id`/global/httpHealthChecks/`health_check_id`` (legacy)
+        # projects/`project`/global/healthChecks/`health_check`` * `projects/`project`/
+        # regions/`region`/healthChecks/`health_check`` * `projects/`project`/global/
+        # httpHealthChecks/`health_check`` (legacy)
         # Corresponds to the JSON property `healthCheckUri`
         # @return [String]
         attr_accessor :health_check_uri
@@ -2373,10 +2386,10 @@ module Google
         attr_accessor :name
       
         # URI of the network endpoint group this backend belongs to (if applicable)
-        # Format: * `projects/`project_id`/zones/`zone`/networkEndpointGroups/`neg_id`` (
-        # zonal NEG) * `projects/`project_id`/regions/`region`/networkEndpointGroups/`
-        # neg_id`` (regional NEG) * `projects/`project_id`/global/networkEndpointGroups/`
-        # neg_id`` (global NEG)
+        # Format: * `projects/`project`/zones/`zone`/networkEndpointGroups/`neg`` (zonal
+        # NEG) * `projects/`project`/regions/`region`/networkEndpointGroups/`neg`` (
+        # regional NEG) * `projects/`project`/global/networkEndpointGroups/`neg`` (
+        # global NEG)
         # Corresponds to the JSON property `networkEndpointGroupUri`
         # @return [String]
         attr_accessor :network_endpoint_group_uri
@@ -2422,10 +2435,10 @@ module Google
         attr_accessor :backend_type
       
         # URI of the backend associated with the load balancer. Format: * `projects/`
-        # project_id`/regions/`region`/backendServices/`backend_service_id`` * `projects/
-        # `project_id`/global/backendServices/`backend_service_id`` * `projects/`
-        # project_id`/regions/`region`/targetPools/`target_pool_id`` * `projects/`
-        # project_id`/zones/`zone`/targetInstances/`target_instance_id``
+        # project`/regions/`region`/backendServices/`backend_service`` * `projects/`
+        # project`/global/backendServices/`backend_service`` * `projects/`project`/
+        # regions/`region`/targetPools/`target_pool`` * `projects/`project`/zones/`zone`/
+        # targetInstances/`target_instance``
         # Corresponds to the JSON property `backendUri`
         # @return [String]
         attr_accessor :backend_uri
@@ -2655,7 +2668,7 @@ module Google
         attr_accessor :nat_gateway_name
       
         # URI of the VPC network where NAT translation takes place. Format: `projects/`
-        # project_id`/global/networks/`network_id``
+        # project`/global/networks/`network``
         # Corresponds to the JSON property `networkUri`
         # @return [String]
         attr_accessor :network_uri
@@ -2707,7 +2720,7 @@ module Google
         attr_accessor :protocol
       
         # URI of the Cloud Router. Only valid when type is CLOUD_NAT. Format: `projects/`
-        # project_id`/regions/`region`/routers/`router_id``
+        # project`/regions/`region`/routers/`router``
         # Corresponds to the JSON property `routerUri`
         # @return [String]
         attr_accessor :router_uri
@@ -3029,8 +3042,8 @@ module Google
         include Google::Apis::Core::Hashable
       
         # URI of the security profile group associated with this firewall packet
-        # inspection. Format: `organizations/`organization_id`/locations/global/
-        # securityProfileGroups/`security_profile_group_id``
+        # inspection. Format: `organizations/`organization`/locations/global/
+        # securityProfileGroups/`security_profile_group``
         # Corresponds to the JSON property `securityProfileGroupUri`
         # @return [String]
         attr_accessor :security_profile_group_uri
@@ -3263,8 +3276,8 @@ module Google
       class PrivateConnectionInfo
         include Google::Apis::Core::Hashable
       
-        # URI of the Private Connection in format "projects/`project_id`/locations/`
-        # location`/privateConnections/`private_connection_id`"
+        # URI of the Private Connection in format "projects/`project`/locations/`
+        # location`/privateConnections/`private_connection`"
         # Corresponds to the JSON property `uri`
         # @return [String]
         attr_accessor :uri
@@ -3402,8 +3415,8 @@ module Google
       class ProxyConnectionInfo
         include Google::Apis::Core::Hashable
       
-        # URI of the VPC network where connection is proxied. Format: `projects/`
-        # project_id`/global/networks/`network_id``
+        # URI of the VPC network where connection is proxied. Format: `projects/`project`
+        # /global/networks/`network``
         # Corresponds to the JSON property `networkUri`
         # @return [String]
         attr_accessor :network_uri
@@ -3454,8 +3467,8 @@ module Google
         # @return [String]
         attr_accessor :protocol
       
-        # URI of the proxy subnet. Format: `projects/`project_id`/regions/`region`/
-        # subnetworks/`subnetwork_id``
+        # URI of the proxy subnet. Format: `projects/`project`/regions/`region`/
+        # subnetworks/`subnetwork``
         # Corresponds to the JSON property `subnetUri`
         # @return [String]
         attr_accessor :subnet_uri
@@ -3576,7 +3589,7 @@ module Google
         attr_accessor :location
       
         # URI of the network containing the Redis Cluster endpoints in format "projects/`
-        # project_id`/global/networks/`network_id`".
+        # project`/global/networks/`network`".
         # Corresponds to the JSON property `networkUri`
         # @return [String]
         attr_accessor :network_uri
@@ -3586,8 +3599,8 @@ module Google
         # @return [String]
         attr_accessor :secondary_endpoint_ip_address
       
-        # URI of a Redis Cluster in format "projects/`project_id`/locations/`location`/
-        # clusters/`cluster_id`"
+        # URI of a Redis Cluster in format "projects/`project`/locations/`location`/
+        # clusters/`cluster`"
         # Corresponds to the JSON property `uri`
         # @return [String]
         attr_accessor :uri
@@ -3712,8 +3725,8 @@ module Google
       
         # For PEERING_SUBNET and PEERING_DYNAMIC routes that are advertised by NCC Hub,
         # the URI of the corresponding route in NCC Hub's routing table. Format: `
-        # projects/`project_id`/locations/global/hubs/`hub_id`/routeTables/`
-        # route_table_id`/routes/`route_id``
+        # projects/`project`/locations/global/hubs/`hub`/routeTables/`route_table`/
+        # routes/`route``
         # Corresponds to the JSON property `nccHubRouteUri`
         # @return [String]
         attr_accessor :ncc_hub_route_uri
@@ -3769,7 +3782,7 @@ module Google
         attr_accessor :originating_route_display_name
       
         # For PEERING_SUBNET and PEERING_STATIC routes, the URI of the originating
-        # SUBNET/STATIC route. Format: `projects/`project_id`/global/routes/`route_id``
+        # SUBNET/STATIC route. Format: `projects/`project`/global/routes/`route``
         # Corresponds to the JSON property `originatingRouteUri`
         # @return [String]
         attr_accessor :originating_route_uri
@@ -3814,8 +3827,10 @@ module Google
         # @return [Array<String>]
         attr_accessor :src_port_ranges
       
-        # URI of a route in format "projects/`project`/global/routes/`route`". SUBNET,
-        # STATIC, PEERING_SUBNET (only for peering network) and POLICY_BASED routes only.
+        # For SUBNET, STATIC and PEERING_SUBNET (only for peering network) URI of a
+        # route in format "projects/`project`/global/routes/`route`". For POLICY_BASED
+        # routes URI of a route in format "projects/`project`/locations/`location`/
+        # policyBasedRoutes/`route`". Not set for other route types.
         # Corresponds to the JSON property `uri`
         # @return [String]
         attr_accessor :uri
@@ -4498,8 +4513,8 @@ module Google
         # @return [String]
         attr_accessor :location
       
-        # URI of a VPC connector. Format: `projects/`project_id`/locations/`location`/
-        # connectors/`connector_id``
+        # URI of a VPC connector. Format: `projects/`project`/locations/`location`/
+        # connectors/`connector``
         # Corresponds to the JSON property `uri`
         # @return [String]
         attr_accessor :uri
@@ -4672,7 +4687,7 @@ module Google
         attr_accessor :ip_address
       
         # URI of the VPC network where the VPN gateway is configured. Format: `projects/`
-        # project_id`/global/networks/`network_id``
+        # project`/global/networks/`network``
         # Corresponds to the JSON property `networkUri`
         # @return [String]
         attr_accessor :network_uri
@@ -4682,18 +4697,17 @@ module Google
         # @return [String]
         attr_accessor :region
       
-        # URI of the VPN gateway. Format: * `projects/`project_id`/regions/`region`/
-        # vpnGateways/`vpn_gateway_id`` (HA VPN gateway) * `projects/`project_id`/
-        # regions/`region`/targetVpnGateways/`target_vpn_gateway_id`` (Classic VPN
-        # gateway)
+        # URI of the VPN gateway. Format: * `projects/`project`/regions/`region`/
+        # vpnGateways/`vpn_gateway`` (HA VPN gateway) * `projects/`project`/regions/`
+        # region`/targetVpnGateways/`target_vpn_gateway`` (Classic VPN gateway)
         # Corresponds to the JSON property `uri`
         # @return [String]
         attr_accessor :uri
       
         # URI of the VPN tunnel associated with the VPN gateway. There may be multiple
         # VPN tunnels configured on a VPN gateway, and only the one relevant to the test
-        # is displayed. Format: `projects/`project_id`/regions/`region`/vpnTunnels/`
-        # vpn_tunnel_id``
+        # is displayed. Format: `projects/`project`/regions/`region`/vpnTunnels/`
+        # vpn_tunnel``
         # Corresponds to the JSON property `vpnTunnelUri`
         # @return [String]
         attr_accessor :vpn_tunnel_uri
@@ -4723,7 +4737,7 @@ module Google
         attr_accessor :display_name
       
         # URI of the VPC network where the VPN tunnel is configured. Format: `projects/`
-        # project_id`/global/networks/`network_id``
+        # project`/global/networks/`network``
         # Corresponds to the JSON property `networkUri`
         # @return [String]
         attr_accessor :network_uri
@@ -4733,10 +4747,9 @@ module Google
         # @return [String]
         attr_accessor :region
       
-        # URI of a VPN gateway at remote end of the tunnel. Format: * `projects/`
-        # project_id`/regions/`region`/vpnGateways/`vpn_gateway_id`` (GCP HA VPN gateway)
-        # * `projects/`project_id`/global/peerVpnGateways/`peer_vpn_gateway_id`` (GCP
-        # peer VPN gateway)
+        # URI of a VPN gateway at remote end of the tunnel. Format: * `projects/`project`
+        # /regions/`region`/vpnGateways/`vpn_gateway`` (GCP HA VPN gateway) * `projects/`
+        # project`/global/peerVpnGateways/`peer_vpn_gateway`` (GCP peer VPN gateway)
         # Corresponds to the JSON property `remoteGateway`
         # @return [String]
         attr_accessor :remote_gateway
@@ -4752,9 +4765,9 @@ module Google
         attr_accessor :routing_type
       
         # URI of the VPN gateway at local end of the tunnel. Format: * `projects/`
-        # project_id`/regions/`region`/vpnGateways/`vpn_gateway_id`` (HA VPN gateway) * `
-        # projects/`project_id`/regions/`region`/targetVpnGateways/`
-        # target_vpn_gateway_id`` (Classic VPN gateway)
+        # project`/regions/`region`/vpnGateways/`vpn_gateway`` (HA VPN gateway) * `
+        # projects/`project`/regions/`region`/targetVpnGateways/`target_vpn_gateway`` (
+        # Classic VPN gateway)
         # Corresponds to the JSON property `sourceGateway`
         # @return [String]
         attr_accessor :source_gateway
@@ -4764,8 +4777,8 @@ module Google
         # @return [String]
         attr_accessor :source_gateway_ip
       
-        # URI of the VPN tunnel. Format: `projects/`project_id`/regions/`region`/
-        # vpnTunnels/`vpn_tunnel_id``
+        # URI of the VPN tunnel. Format: `projects/`project`/regions/`region`/vpnTunnels/
+        # `vpn_tunnel``
         # Corresponds to the JSON property `uri`
         # @return [String]
         attr_accessor :uri
