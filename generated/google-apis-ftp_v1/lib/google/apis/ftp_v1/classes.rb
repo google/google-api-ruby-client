@@ -340,6 +340,34 @@ module Google
         end
       end
       
+      # Configuration for Cloud Logging on the Server.
+      class LoggingConfig
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Whether platform logging (`ftp.googleapis.com/ftp_events`) is
+        # enabled for this server. Defaults to `false`.
+        # Corresponds to the JSON property `enabled`
+        # @return [Boolean]
+        attr_accessor :enabled
+        alias_method :enabled?, :enabled
+      
+        # Optional. The verbosity level of logs emitted when `enabled` is `true`.
+        # Defaults to `ALL_EVENTS` if unspecified when `enabled` is `true`.
+        # Corresponds to the JSON property `verbosity`
+        # @return [String]
+        attr_accessor :verbosity
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @enabled = args[:enabled] if args.key?(:enabled)
+          @verbosity = args[:verbosity] if args.key?(:verbosity)
+        end
+      end
+      
       # This resource represents a long-running operation that is the result of a
       # network API call.
       class Operation
@@ -533,6 +561,11 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :labels
       
+        # Configuration for Cloud Logging on the Server.
+        # Corresponds to the JSON property `loggingConfig`
+        # @return [Google::Apis::FtpV1::LoggingConfig]
+        attr_accessor :logging_config
+      
         # Identifier. name of resource
         # Corresponds to the JSON property `name`
         # @return [String]
@@ -578,6 +611,7 @@ module Google
           @google_managed_server_credential = args[:google_managed_server_credential] if args.key?(:google_managed_server_credential)
           @internal_config = args[:internal_config] if args.key?(:internal_config)
           @labels = args[:labels] if args.key?(:labels)
+          @logging_config = args[:logging_config] if args.key?(:logging_config)
           @name = args[:name] if args.key?(:name)
           @satisfies_pzi = args[:satisfies_pzi] if args.key?(:satisfies_pzi)
           @satisfies_pzs = args[:satisfies_pzs] if args.key?(:satisfies_pzs)
