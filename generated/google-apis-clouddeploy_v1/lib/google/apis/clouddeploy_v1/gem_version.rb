@@ -16,13 +16,13 @@ module Google
   module Apis
     module ClouddeployV1
       # Version of the google-apis-clouddeploy_v1 gem
-      GEM_VERSION = "0.75.0"
+      GEM_VERSION = "0.76.0"
 
       # Version of the code generator used to generate this client
-      GENERATOR_VERSION = "0.19.0"
+      GENERATOR_VERSION = "0.19.3"
 
       # Revision of the discovery document this client was generated from
-      REVISION = "20260525"
+      REVISION = "20260722"
     end
   end
 end

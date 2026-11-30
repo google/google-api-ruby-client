@@ -34,6 +34,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class CheckProgramAccessResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class ContentPolicyStatus
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -168,6 +174,13 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :is_allowed, as: 'isAllowed'
+        end
+      end
+      
+      class CheckProgramAccessResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :status, as: 'status'
         end
       end
       
