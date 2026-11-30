@@ -3243,7 +3243,7 @@ module Google
         #   Required. Project ID of the project that contains the instance.
         # @param [String] instance
         #   Required. Cloud SQL instance ID. This does not include the project ID.
-        # @param [Google::Apis::SqladminV1beta4::SqlWorkloadCapturesStartRequest] sql_workload_captures_start_request_object
+        # @param [Google::Apis::SqladminV1beta4::WorkloadCapturesStartRequest] workload_captures_start_request_object
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3261,10 +3261,10 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def start_workload_capture(project, instance, sql_workload_captures_start_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+        def start_workload_capture(project, instance, workload_captures_start_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:post, 'sql/v1beta4/projects/{project}/instances/{instance}/workloadCaptures:start', options)
-          command.request_representation = Google::Apis::SqladminV1beta4::SqlWorkloadCapturesStartRequest::Representation
-          command.request_object = sql_workload_captures_start_request_object
+          command.request_representation = Google::Apis::SqladminV1beta4::WorkloadCapturesStartRequest::Representation
+          command.request_object = workload_captures_start_request_object
           command.response_representation = Google::Apis::SqladminV1beta4::Operation::Representation
           command.response_class = Google::Apis::SqladminV1beta4::Operation
           command.params['project'] = project unless project.nil?
@@ -3283,7 +3283,7 @@ module Google
         #   Required. Cloud SQL instance ID. This does not include the project ID.
         # @param [String] workload_id
         #   Required. The ID of the workload to replay.
-        # @param [Google::Apis::SqladminV1beta4::SqlWorkloadCapturesStartReplayRequest] sql_workload_captures_start_replay_request_object
+        # @param [Google::Apis::SqladminV1beta4::WorkloadCapturesStartReplayRequest] workload_captures_start_replay_request_object
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3301,10 +3301,10 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def start_workload_capture_replay(project, instance, workload_id, sql_workload_captures_start_replay_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+        def start_workload_capture_replay(project, instance, workload_id, workload_captures_start_replay_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:post, 'sql/v1beta4/projects/{project}/instances/{instance}/workloadCaptures/{workloadId}:startReplay', options)
-          command.request_representation = Google::Apis::SqladminV1beta4::SqlWorkloadCapturesStartReplayRequest::Representation
-          command.request_object = sql_workload_captures_start_replay_request_object
+          command.request_representation = Google::Apis::SqladminV1beta4::WorkloadCapturesStartReplayRequest::Representation
+          command.request_object = workload_captures_start_replay_request_object
           command.response_representation = Google::Apis::SqladminV1beta4::Operation::Representation
           command.response_class = Google::Apis::SqladminV1beta4::Operation
           command.params['project'] = project unless project.nil?
@@ -3321,7 +3321,7 @@ module Google
         #   Required. Project ID of the project that contains the instance.
         # @param [String] instance
         #   Required. Cloud SQL instance ID. This does not include the project ID.
-        # @param [Google::Apis::SqladminV1beta4::SqlWorkloadCapturesStopRequest] sql_workload_captures_stop_request_object
+        # @param [Google::Apis::SqladminV1beta4::WorkloadCapturesStopRequest] workload_captures_stop_request_object
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3339,10 +3339,10 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def stop_workload_capture(project, instance, sql_workload_captures_stop_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+        def stop_workload_capture(project, instance, workload_captures_stop_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:post, 'sql/v1beta4/projects/{project}/instances/{instance}/workloadCaptures:stop', options)
-          command.request_representation = Google::Apis::SqladminV1beta4::SqlWorkloadCapturesStopRequest::Representation
-          command.request_object = sql_workload_captures_stop_request_object
+          command.request_representation = Google::Apis::SqladminV1beta4::WorkloadCapturesStopRequest::Representation
+          command.request_object = workload_captures_stop_request_object
           command.response_representation = Google::Apis::SqladminV1beta4::Operation::Representation
           command.response_class = Google::Apis::SqladminV1beta4::Operation
           command.params['project'] = project unless project.nil?
@@ -3358,7 +3358,7 @@ module Google
         # @param [String] instance
         #   Required. Cloud SQL instance ID of the target replay instance. This does not
         #   include the project ID.
-        # @param [Google::Apis::SqladminV1beta4::SqlWorkloadCapturesStopReplayRequest] sql_workload_captures_stop_replay_request_object
+        # @param [Google::Apis::SqladminV1beta4::WorkloadCapturesStopReplayRequest] workload_captures_stop_replay_request_object
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3376,10 +3376,10 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def stop_workload_capture_replay(project, instance, sql_workload_captures_stop_replay_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+        def stop_workload_capture_replay(project, instance, workload_captures_stop_replay_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:post, 'sql/v1beta4/projects/{project}/instances/{instance}/workloadCaptures:stopReplay', options)
-          command.request_representation = Google::Apis::SqladminV1beta4::SqlWorkloadCapturesStopReplayRequest::Representation
-          command.request_object = sql_workload_captures_stop_replay_request_object
+          command.request_representation = Google::Apis::SqladminV1beta4::WorkloadCapturesStopReplayRequest::Representation
+          command.request_object = workload_captures_stop_replay_request_object
           command.response_representation = Google::Apis::SqladminV1beta4::Operation::Representation
           command.response_class = Google::Apis::SqladminV1beta4::Operation
           command.params['project'] = project unless project.nil?

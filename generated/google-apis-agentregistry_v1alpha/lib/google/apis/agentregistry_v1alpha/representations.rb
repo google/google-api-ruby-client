@@ -418,6 +418,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class SkillEncryptionSpec
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class SkillRevision
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -688,7 +694,6 @@ module Google
       class Finding
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
-          property :category, as: 'category'
           property :create_time, as: 'createTime'
           property :detail, as: 'detail'
           collection :files, as: 'files', class: Google::Apis::AgentregistryV1alpha::File, decorator: Google::Apis::AgentregistryV1alpha::File::Representation
@@ -1129,6 +1134,16 @@ module Google
         end
       end
       
+      class SkillEncryptionSpec
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :create_time, as: 'createTime'
+          property :crypto_key_name, as: 'cryptoKeyName'
+          property :name, as: 'name'
+          property :update_time, as: 'updateTime'
+        end
+      end
+      
       class SkillRevision
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1175,6 +1190,7 @@ module Google
       class Tool
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          hash :_meta, as: '_meta'
           property :annotations, as: 'annotations', class: Google::Apis::AgentregistryV1alpha::Annotations, decorator: Google::Apis::AgentregistryV1alpha::Annotations::Representation
       
           property :description, as: 'description'
