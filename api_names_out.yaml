@@ -332380,6 +332380,7 @@
 "/iam:v1/WorkforcePoolProvider/attributeCondition": attribute_condition
 "/iam:v1/WorkforcePoolProvider/attributeMapping": attribute_mapping
 "/iam:v1/WorkforcePoolProvider/attributeMapping/attribute_mapping": attribute_mapping
+"/iam:v1/WorkforcePoolProvider/attributeSyncInterval": attribute_sync_interval
 "/iam:v1/WorkforcePoolProvider/description": description
 "/iam:v1/WorkforcePoolProvider/detailedAuditLogging": detailed_audit_logging
 "/iam:v1/WorkforcePoolProvider/disabled": disabled
