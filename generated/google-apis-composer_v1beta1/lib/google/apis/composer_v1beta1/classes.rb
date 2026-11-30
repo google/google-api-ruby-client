@@ -706,6 +706,12 @@ module Google
         # @return [String]
         attr_accessor :resilience_mode
       
+        # The configuration for hibernating and resuming the environment on a schedule.
+        # Supported for environments in the development mode.
+        # Corresponds to the JSON property `scheduledHibernationConfig`
+        # @return [Google::Apis::ComposerV1beta1::ScheduledHibernationConfig]
+        attr_accessor :scheduled_hibernation_config
+      
         # Specifies the selection and configuration of software inside the environment.
         # Corresponds to the JSON property `softwareConfig`
         # @return [Google::Apis::ComposerV1beta1::SoftwareConfig]
@@ -751,6 +757,7 @@ module Google
           @private_environment_config = args[:private_environment_config] if args.key?(:private_environment_config)
           @recovery_config = args[:recovery_config] if args.key?(:recovery_config)
           @resilience_mode = args[:resilience_mode] if args.key?(:resilience_mode)
+          @scheduled_hibernation_config = args[:scheduled_hibernation_config] if args.key?(:scheduled_hibernation_config)
           @software_config = args[:software_config] if args.key?(:software_config)
           @web_server_config = args[:web_server_config] if args.key?(:web_server_config)
           @web_server_network_access_control = args[:web_server_network_access_control] if args.key?(:web_server_network_access_control)
@@ -2000,6 +2007,49 @@ module Google
         # Update properties of this object
         def update!(**args)
           @snapshot_path = args[:snapshot_path] if args.key?(:snapshot_path)
+        end
+      end
+      
+      # The configuration for hibernating and resuming the environment on a schedule.
+      # Supported for environments in the development mode.
+      class ScheduledHibernationConfig
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Whether hibernating and resuming the environment on a schedule is
+        # enabled.
+        # Corresponds to the JSON property `enabled`
+        # @return [Boolean]
+        attr_accessor :enabled
+        alias_method :enabled?, :enabled
+      
+        # Optional. The cron expressions representing the times when the environment
+        # will automatically hibernate, entering the HIBERNATED state.
+        # Corresponds to the JSON property `hibernationSchedules`
+        # @return [Array<String>]
+        attr_accessor :hibernation_schedules
+      
+        # Optional. The cron expressions representing the times when the environment
+        # will automatically resume, entering the RUNNING state.
+        # Corresponds to the JSON property `resumptionSchedules`
+        # @return [Array<String>]
+        attr_accessor :resumption_schedules
+      
+        # Optional. Time zone that sets the context to interpret the schedule
+        # expressions. Expected format is "UTC+05", "UTC-03", etc.
+        # Corresponds to the JSON property `timeZone`
+        # @return [String]
+        attr_accessor :time_zone
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @enabled = args[:enabled] if args.key?(:enabled)
+          @hibernation_schedules = args[:hibernation_schedules] if args.key?(:hibernation_schedules)
+          @resumption_schedules = args[:resumption_schedules] if args.key?(:resumption_schedules)
+          @time_zone = args[:time_zone] if args.key?(:time_zone)
         end
       end
       

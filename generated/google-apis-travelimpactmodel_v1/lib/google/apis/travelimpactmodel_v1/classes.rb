@@ -643,6 +643,12 @@ module Google
         # @return [Google::Apis::TravelimpactmodelV1::EmissionsMetadata]
         attr_accessor :emissions_metadata
       
+        # Output only. Errors detailing why detailed emission estimates could not be
+        # returned for the flight. Empty when emission estimates are present.
+        # Corresponds to the JSON property `errors`
+        # @return [Array<Google::Apis::TravelimpactmodelV1::Status>]
+        attr_accessor :errors
+      
         # All details related to a single request item for a direct flight emission
         # estimates.
         # Corresponds to the JSON property `flight`
@@ -661,6 +667,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @emissions_metadata = args[:emissions_metadata] if args.key?(:emissions_metadata)
+          @errors = args[:errors] if args.key?(:errors)
           @flight = args[:flight] if args.key?(:flight)
           @flight_emissions_details = args[:flight_emissions_details] if args.key?(:flight_emissions_details)
         end
@@ -686,6 +693,12 @@ module Google
         # @return [Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax]
         attr_accessor :emissions_grams_per_pax
       
+        # Output only. Errors detailing why emission estimates could not be returned for
+        # the flight. Empty when emission estimates are present.
+        # Corresponds to the JSON property `errors`
+        # @return [Array<Google::Apis::TravelimpactmodelV1::Status>]
+        attr_accessor :errors
+      
         # All details related to a single request item for a direct flight emission
         # estimates.
         # Corresponds to the JSON property `flight`
@@ -706,6 +719,7 @@ module Google
           @contrails_impact_bucket = args[:contrails_impact_bucket] if args.key?(:contrails_impact_bucket)
           @easa_label_metadata = args[:easa_label_metadata] if args.key?(:easa_label_metadata)
           @emissions_grams_per_pax = args[:emissions_grams_per_pax] if args.key?(:emissions_grams_per_pax)
+          @errors = args[:errors] if args.key?(:errors)
           @flight = args[:flight] if args.key?(:flight)
           @source = args[:source] if args.key?(:source)
         end
@@ -920,6 +934,49 @@ module Google
         end
       end
       
+      # Represents an error encountered while processing an individual flight or
+      # market in a request. When emission estimates cannot be computed for a
+      # requested item, the `errors` field contains one or more `Status` objects
+      # describing why: * `INVALID_ARGUMENT` (`code` `3`): Reports input errors on the
+      # requested item, such as missing or invalid airport codes, operating carrier
+      # codes, flight numbers, or departure dates. Multiple `Status` entries may be
+      # returned if multiple input fields are invalid. * `NOT_FOUND` (`code` `5`):
+      # Indicates that no emission estimates matched the requested flight or market
+      # inputs.
+      class Status
+        include Google::Apis::Core::Hashable
+      
+        # The numeric status code corresponding to a `google.rpc.Code` enum value: * `3`
+        # (`INVALID_ARGUMENT`): Input error (for example, a missing or invalid airport
+        # or carrier code). * `5` (`NOT_FOUND`): No emission estimates matched the
+        # requested inputs.
+        # Corresponds to the JSON property `code`
+        # @return [Fixnum]
+        attr_accessor :code
+      
+        # Additional structured error details, when available.
+        # Corresponds to the JSON property `details`
+        # @return [Array<Hash<String,Object>>]
+        attr_accessor :details
+      
+        # A human-readable error message in English describing why emission estimates
+        # could not be returned for the requested item.
+        # Corresponds to the JSON property `message`
+        # @return [String]
+        attr_accessor :message
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @code = args[:code] if args.key?(:code)
+          @details = args[:details] if args.key?(:details)
+          @message = args[:message] if args.key?(:message)
+        end
+      end
+      
       # Typical flight emission estimates for a certain market
       class TypicalFlightEmissions
         include Google::Apis::Core::Hashable
@@ -928,6 +985,12 @@ module Google
         # Corresponds to the JSON property `emissionsGramsPerPax`
         # @return [Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax]
         attr_accessor :emissions_grams_per_pax
+      
+        # Output only. Errors detailing why typical flight emission estimates could not
+        # be returned for the market. Empty when emission estimates are present.
+        # Corresponds to the JSON property `errors`
+        # @return [Array<Google::Apis::TravelimpactmodelV1::Status>]
+        attr_accessor :errors
       
         # A pair of airports.
         # Corresponds to the JSON property `market`
@@ -941,6 +1004,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @emissions_grams_per_pax = args[:emissions_grams_per_pax] if args.key?(:emissions_grams_per_pax)
+          @errors = args[:errors] if args.key?(:errors)
           @market = args[:market] if args.key?(:market)
         end
       end

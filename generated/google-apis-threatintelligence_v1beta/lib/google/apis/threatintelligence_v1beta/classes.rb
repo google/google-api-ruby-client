@@ -694,6 +694,37 @@ module Google
         end
       end
       
+      # Brand information for the customer profile.
+      class CustomerProfileBrand
+        include Google::Apis::Core::Hashable
+      
+        # Required. The name of the brand.
+        # Corresponds to the JSON property `brand`
+        # @return [String]
+        attr_accessor :brand
+      
+        # Optional. The citation ids for the brand.
+        # Corresponds to the JSON property `citationIds`
+        # @return [Array<String>]
+        attr_accessor :citation_ids
+      
+        # Optional. The unique identifier for the brand.
+        # Corresponds to the JSON property `id`
+        # @return [String]
+        attr_accessor :id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @brand = args[:brand] if args.key?(:brand)
+          @citation_ids = args[:citation_ids] if args.key?(:citation_ids)
+          @id = args[:id] if args.key?(:id)
+        end
+      end
+      
       # Citation information for the customer profile.
       class CustomerProfileCitation
         include Google::Apis::Core::Hashable
@@ -792,6 +823,11 @@ module Google
       class CustomerProfileConfig
         include Google::Apis::Core::Hashable
       
+        # Optional. Brands associated with the organization.
+        # Corresponds to the JSON property `brands`
+        # @return [Array<Google::Apis::ThreatintelligenceV1beta::CustomerProfileBrand>]
+        attr_accessor :brands
+      
         # Optional. Citations for the organization profile.
         # Corresponds to the JSON property `citations`
         # @return [Array<Google::Apis::ThreatintelligenceV1beta::CustomerProfileCitation>]
@@ -868,6 +904,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @brands = args[:brands] if args.key?(:brands)
           @citations = args[:citations] if args.key?(:citations)
           @contact_info = args[:contact_info] if args.key?(:contact_info)
           @executives = args[:executives] if args.key?(:executives)

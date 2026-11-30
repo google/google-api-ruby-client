@@ -1010,6 +1010,8 @@ module Google
         #   the known user language. When specified, the documents in search results are
         #   biased towards the specified language. The Suggest API uses this field as a
         #   hint to make better third-party autocomplete predictions.
+        # @param [String] request_options_query_language_code
+        #   Optional. The BCP-47 language code representing the language of the query.
         # @param [String] request_options_search_application_id
         #   The ID generated when you create a search application using the [admin console]
         #   (https://support.google.com/a/answer/9043922).
@@ -1037,7 +1039,7 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def list_query_sources(page_token: nil, request_options_client_display_language_code: nil, request_options_country_code: nil, request_options_debug_options_enable_debugging: nil, request_options_language_code: nil, request_options_search_application_id: nil, request_options_time_zone: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def list_query_sources(page_token: nil, request_options_client_display_language_code: nil, request_options_country_code: nil, request_options_debug_options_enable_debugging: nil, request_options_language_code: nil, request_options_query_language_code: nil, request_options_search_application_id: nil, request_options_time_zone: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:get, 'v1/query/sources', options)
           command.response_representation = Google::Apis::CloudsearchV1::ListQuerySourcesResponse::Representation
           command.response_class = Google::Apis::CloudsearchV1::ListQuerySourcesResponse
@@ -1046,6 +1048,7 @@ module Google
           command.query['requestOptions.countryCode'] = request_options_country_code unless request_options_country_code.nil?
           command.query['requestOptions.debugOptions.enableDebugging'] = request_options_debug_options_enable_debugging unless request_options_debug_options_enable_debugging.nil?
           command.query['requestOptions.languageCode'] = request_options_language_code unless request_options_language_code.nil?
+          command.query['requestOptions.queryLanguageCode'] = request_options_query_language_code unless request_options_query_language_code.nil?
           command.query['requestOptions.searchApplicationId'] = request_options_search_application_id unless request_options_search_application_id.nil?
           command.query['requestOptions.timeZone'] = request_options_time_zone unless request_options_time_zone.nil?
           command.query['fields'] = fields unless fields.nil?
