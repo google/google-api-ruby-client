@@ -204390,6 +204390,7 @@
 "/dataproc:v1/ClusterConfig/masterConfig": master_config
 "/dataproc:v1/ClusterConfig/masterFlexibleConfig": master_flexible_config
 "/dataproc:v1/ClusterConfig/metastoreConfig": metastore_config
+"/dataproc:v1/ClusterConfig/schedulingConfig": scheduling_config
 "/dataproc:v1/ClusterConfig/secondaryWorkerConfig": secondary_worker_config
 "/dataproc:v1/ClusterConfig/secondaryWorkerFlexibleConfig": secondary_worker_flexible_config
 "/dataproc:v1/ClusterConfig/securityConfig": security_config
@@ -205272,6 +205273,9 @@
 "/dataproc:v1/RuntimeInfo/endpoints/endpoint": endpoint
 "/dataproc:v1/RuntimeInfo/outputUri": output_uri
 "/dataproc:v1/RuntimeInfo/propertiesInfo": properties_info
+"/dataproc:v1/SchedulingConfig": scheduling_config
+"/dataproc:v1/SchedulingConfig/requestedRunDuration": requested_run_duration
+"/dataproc:v1/SchedulingConfig/schedulingTimeout": scheduling_timeout
 "/dataproc:v1/SearchSessionSparkApplicationExecutorStageSummaryResponse": search_session_spark_application_executor_stage_summary_response
 "/dataproc:v1/SearchSessionSparkApplicationExecutorStageSummaryResponse/nextPageToken": next_page_token
 "/dataproc:v1/SearchSessionSparkApplicationExecutorStageSummaryResponse/sparkApplicationStageExecutors": spark_application_stage_executors
