@@ -546,7 +546,9 @@ module Google
         # @return [Array<Google::Apis::AiplatformV1::CloudAiLargeModelsVisionGenerateVideoExperimentsPerfEstimationConfigCharacterReference>]
         attr_accessor :target_character_references
       
-        # Optional.
+        # Optional. How much to temporally smooth the 3D fitting optimization (the
+        # fitting server's `temporal_weight`). Must be finite and >= 0. Defaults to the
+        # fitting server's default (10) if unset.
         # Corresponds to the JSON property `temporalSmoothness`
         # @return [Float]
         attr_accessor :temporal_smoothness
@@ -1863,6 +1865,11 @@ module Google
       class GenaiVertexV1CodeExecutionResultStep
         include Google::Apis::Core::Hashable
       
+        # A list of Content.
+        # Corresponds to the JSON property `content`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1ContentList]
+        attr_accessor :content
+      
         # Whether the code execution resulted in an error.
         # Corresponds to the JSON property `isError`
         # @return [Boolean]
@@ -1880,6 +1887,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @content = args[:content] if args.key?(:content)
           @is_error = args[:is_error] if args.key?(:is_error)
           @result = args[:result] if args.key?(:result)
         end
@@ -3423,6 +3431,14 @@ module Google
         # @return [Google::Apis::AiplatformV1::GenaiVertexV1Content]
         attr_accessor :content
       
+        # Opaque token to resume a long decode. Output: set when status is
+        # REQUIRES_CONTINUATION and decoding can be resumed. Input: pass the latest
+        # token back unchanged in CreateInteraction to continue decoding.
+        # Corresponds to the JSON property `continuationToken`
+        # NOTE: Values are automatically base64 encoded/decoded in the client library.
+        # @return [String]
+        attr_accessor :continuation_token
+      
         # Required. Output only. The time at which the response was created in ISO 8601
         # format (YYYY-MM-DDThh:mm:ssZ).
         # Corresponds to the JSON property `created`
@@ -3541,6 +3557,7 @@ module Google
         def update!(**args)
           @agent_interaction = args[:agent_interaction] if args.key?(:agent_interaction)
           @content = args[:content] if args.key?(:content)
+          @continuation_token = args[:continuation_token] if args.key?(:continuation_token)
           @created = args[:created] if args.key?(:created)
           @env_id = args[:env_id] if args.key?(:env_id)
           @environment_id = args[:environment_id] if args.key?(:environment_id)
@@ -3608,6 +3625,13 @@ module Google
       class GenaiVertexV1InteractionStatusUpdate
         include Google::Apis::Core::Hashable
       
+        # An optional opaque continuation token used to resume decoding from the latest
+        # checkpoint after a disconnected stream.
+        # Corresponds to the JSON property `continuationToken`
+        # NOTE: Values are automatically base64 encoded/decoded in the client library.
+        # @return [String]
+        attr_accessor :continuation_token
+      
         # 
         # Corresponds to the JSON property `interactionId`
         # @return [String]
@@ -3629,6 +3653,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @continuation_token = args[:continuation_token] if args.key?(:continuation_token)
           @interaction_id = args[:interaction_id] if args.key?(:interaction_id)
           @status = args[:status] if args.key?(:status)
           @usage = args[:usage] if args.key?(:usage)
@@ -3716,6 +3741,11 @@ module Google
         # @return [Array<Google::Apis::AiplatformV1::GenaiVertexV1InteractionUsageGroundingToolCount>]
         attr_accessor :grounding_tool_count
       
+        # Number of input tokens used in the first turn of this interaction.
+        # Corresponds to the JSON property `initialInputTokens`
+        # @return [Fixnum]
+        attr_accessor :initial_input_tokens
+      
         # A breakdown of input token usage by modality.
         # Corresponds to the JSON property `inputTokensByModality`
         # @return [Array<Google::Apis::AiplatformV1::GenaiVertexV1InteractionUsageModalityTokens>]
@@ -3770,6 +3800,7 @@ module Google
         def update!(**args)
           @cached_tokens_by_modality = args[:cached_tokens_by_modality] if args.key?(:cached_tokens_by_modality)
           @grounding_tool_count = args[:grounding_tool_count] if args.key?(:grounding_tool_count)
+          @initial_input_tokens = args[:initial_input_tokens] if args.key?(:initial_input_tokens)
           @input_tokens_by_modality = args[:input_tokens_by_modality] if args.key?(:input_tokens_by_modality)
           @output_tokens_by_modality = args[:output_tokens_by_modality] if args.key?(:output_tokens_by_modality)
           @tool_use_tokens_by_modality = args[:tool_use_tokens_by_modality] if args.key?(:tool_use_tokens_by_modality)
@@ -4649,6 +4680,27 @@ module Google
         end
       end
       
+      # Configuration for smart transcription mode.
+      class GenaiVertexV1SmartTranscriptionMode
+        include Google::Apis::Core::Hashable
+      
+        # The source text to be edited or rewritten via voice instructions. When
+        # provided, the model performs voice-driven editing and outputs the finalized
+        # replacement text.
+        # Corresponds to the JSON property `sourceText`
+        # @return [String]
+        attr_accessor :source_text
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @source_text = args[:source_text] if args.key?(:source_text)
+        end
+      end
+      
       # Configuration for multi-speaker and speech generation.
       class GenaiVertexV1SpeakerConfig
         include Google::Apis::Core::Hashable
@@ -5447,6 +5499,16 @@ module Google
         # @return [Array<String>]
         attr_accessor :language_codes
       
+        # Configuration for transcription mode.
+        # Corresponds to the JSON property `modeConfig`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1TranscriptionMode]
+        attr_accessor :mode_config
+      
+        # 
+        # Corresponds to the JSON property `modeEnum`
+        # @return [String]
+        attr_accessor :mode_enum
+      
         # Optional. The granularity of timestamps to include in the transcription output.
         # Supported values: "word". If empty, no timestamps are generated.
         # Corresponds to the JSON property `timestampGranularities`
@@ -5463,7 +5525,34 @@ module Google
           @custom_vocabulary = args[:custom_vocabulary] if args.key?(:custom_vocabulary)
           @diarization_mode = args[:diarization_mode] if args.key?(:diarization_mode)
           @language_codes = args[:language_codes] if args.key?(:language_codes)
+          @mode_config = args[:mode_config] if args.key?(:mode_config)
+          @mode_enum = args[:mode_enum] if args.key?(:mode_enum)
           @timestamp_granularities = args[:timestamp_granularities] if args.key?(:timestamp_granularities)
+        end
+      end
+      
+      # Configuration for transcription mode.
+      class GenaiVertexV1TranscriptionMode
+        include Google::Apis::Core::Hashable
+      
+        # Configuration for smart transcription mode.
+        # Corresponds to the JSON property `smart`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1SmartTranscriptionMode]
+        attr_accessor :smart
+      
+        # Configuration for verbatim transcription mode.
+        # Corresponds to the JSON property `verbatim`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1VerbatimTranscriptionMode]
+        attr_accessor :verbatim
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @smart = args[:smart] if args.key?(:smart)
+          @verbatim = args[:verbatim] if args.key?(:verbatim)
         end
       end
       
@@ -5765,6 +5854,32 @@ module Google
           @number_value = args[:number_value] if args.key?(:number_value)
           @string_value = args[:string_value] if args.key?(:string_value)
           @struct_value = args[:struct_value] if args.key?(:struct_value)
+        end
+      end
+      
+      # Configuration for verbatim transcription mode.
+      class GenaiVertexV1VerbatimTranscriptionMode
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Configures speaker diarization. Supported values: "speaker".
+        # Corresponds to the JSON property `diarizationMode`
+        # @return [String]
+        attr_accessor :diarization_mode
+      
+        # Optional. The granularity of timestamps to include in the transcription output.
+        # Supported values: "word". If empty, no timestamps are generated.
+        # Corresponds to the JSON property `timestampGranularities`
+        # @return [Array<String>]
+        attr_accessor :timestamp_granularities
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @diarization_mode = args[:diarization_mode] if args.key?(:diarization_mode)
+          @timestamp_granularities = args[:timestamp_granularities] if args.key?(:timestamp_granularities)
         end
       end
       
@@ -6302,12 +6417,25 @@ module Google
       class GoogleCloudAiplatformV1Agent
         include Google::Apis::Core::Hashable
       
+        # Identity configuration for an agent.
+        # Corresponds to the JSON property `agentIdentity`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AgentIdentity]
+        attr_accessor :agent_identity
+      
         # Output only. The resource name of the AI Application provisioned for this
         # agent. Format: `projects/`project`/locations/`location`/aiApplications/`
         # ai_application``.
         # Corresponds to the JSON property `aiApplication`
         # @return [String]
         attr_accessor :ai_application
+      
+        # The set of identities an agent is allowed to contact outbound -- who the agent
+        # may talk to, not who may talk to the agent (that is IAM's job). The membership
+        # is stored on the agent, so the Agents API is authoritative for what this field
+        # reports.
+        # Corresponds to the JSON property `allowedTeammates`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AllowedTeammates]
+        attr_accessor :allowed_teammates
       
         # Required. Immutable. The base agent for the agent. Supported values: * `
         # antigravity-preview-05-2026` Immutable: `UpdateAgent` rejects a change,
@@ -6341,6 +6469,12 @@ module Google
         # @return [String]
         attr_accessor :effective_identity
       
+        # Represents a customer-managed encryption key specification that can be applied
+        # to a Vertex AI resource.
+        # Corresponds to the JSON property `encryptionSpec`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1EncryptionSpec]
+        attr_accessor :encryption_spec
+      
         # Immutable. The user-specified ID for the agent. This ID becomes the final
         # component of the agent resource name. If not provided, Vertex AI will generate
         # a value for this ID. The ID can be up to 63 characters and must match the
@@ -6348,6 +6482,14 @@ module Google
         # Corresponds to the JSON property `id`
         # @return [String]
         attr_accessor :id
+      
+        # Agent-level memory settings. These apply across every task the agent runs and
+        # every user of the agent: this is an agent-wide control, not a per-user one. To
+        # turn memory off for a single end user of a shared agent, the calling surface
+        # sets `TaskSpec.scope.memory_config.disable_memory` on that user's tasks.
+        # Corresponds to the JSON property `memoryConfig`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AgentMemoryConfig]
+        attr_accessor :memory_config
       
         # Optional. The metadata for the agent.
         # Corresponds to the JSON property `metadata`
@@ -6376,6 +6518,21 @@ module Google
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ObservabilityConfig]
         attr_accessor :observability_config
       
+        # Represents an identity principal (user or service).
+        # Corresponds to the JSON property `owner`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Principal]
+        attr_accessor :owner
+      
+        # The persona (presentation) of an agent.
+        # Corresponds to the JSON property `persona`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Persona]
+        attr_accessor :persona
+      
+        # Operational state of the agent.
+        # Corresponds to the JSON property `status`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AgentStatus]
+        attr_accessor :status
+      
         # Optional. The instructions for the agent to follow. These instructions are
         # passed to the LLM as a system instruction.
         # Corresponds to the JSON property `system_instruction`
@@ -6398,21 +6555,97 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @agent_identity = args[:agent_identity] if args.key?(:agent_identity)
           @ai_application = args[:ai_application] if args.key?(:ai_application)
+          @allowed_teammates = args[:allowed_teammates] if args.key?(:allowed_teammates)
           @base_agent = args[:base_agent] if args.key?(:base_agent)
           @base_environment = args[:base_environment] if args.key?(:base_environment)
           @created = args[:created] if args.key?(:created)
           @description = args[:description] if args.key?(:description)
           @effective_identity = args[:effective_identity] if args.key?(:effective_identity)
+          @encryption_spec = args[:encryption_spec] if args.key?(:encryption_spec)
           @id = args[:id] if args.key?(:id)
+          @memory_config = args[:memory_config] if args.key?(:memory_config)
           @metadata = args[:metadata] if args.key?(:metadata)
           @model_config = args[:model_config] if args.key?(:model_config)
           @name = args[:name] if args.key?(:name)
           @object = args[:object] if args.key?(:object)
           @observability_config = args[:observability_config] if args.key?(:observability_config)
+          @owner = args[:owner] if args.key?(:owner)
+          @persona = args[:persona] if args.key?(:persona)
+          @status = args[:status] if args.key?(:status)
           @system_instruction = args[:system_instruction] if args.key?(:system_instruction)
           @tools = args[:tools] if args.key?(:tools)
           @updated = args[:updated] if args.key?(:updated)
+        end
+      end
+      
+      # Represents an Agent Anomaly Detection Scope.
+      class GoogleCloudAiplatformV1AgentAnomalyDetectionScope
+        include Google::Apis::Core::Hashable
+      
+        # Optional. When `true`, newly discovered agents that share log and
+        # observability buckets with this scope are automatically enrolled as `ACTIVE`
+        # MonitoredAgents, up to the project's monitored agent quota. When `false`,
+        # newly discovered agents are added as `DISABLED` MonitoredAgents, and you must
+        # enable them explicitly through MonitoredAgent operations.
+        # Corresponds to the JSON property `autoEnroll`
+        # @return [Boolean]
+        attr_accessor :auto_enroll
+        alias_method :auto_enroll?, :auto_enroll
+      
+        # Optional. User-provided display name of the AgentAnomalyDetectionScope.
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        # Represents a customer-managed encryption key specification that can be applied
+        # to a Vertex AI resource.
+        # Corresponds to the JSON property `encryptionSpec`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1EncryptionSpec]
+        attr_accessor :encryption_spec
+      
+        # Required. Customer-owned Cloud Logging bucket resource names attached to this
+        # scope. Specify exactly one bucket, in the same project as this scope. Format: `
+        # projects/`project`/locations/`location`/buckets/`bucket``.
+        # Corresponds to the JSON property `logBuckets`
+        # @return [Array<String>]
+        attr_accessor :log_buckets
+      
+        # Identifier. The resource name of the AgentAnomalyDetectionScope. Format: `
+        # projects/`project`/locations/`location`/agentAnomalyDetectionScopes/`
+        # agent_anomaly_detection_scope``
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Required. Customer-owned Cloud Observability datasets attached to this scope.
+        # Each value is the resource name of a dataset in an Observability bucket, such
+        # as the `Spans` dataset in the `_Trace` bucket. Specify exactly one dataset, in
+        # the same project as this scope. Format: `projects/`project`/locations/`
+        # location`/buckets/`bucket`/datasets/`dataset``.
+        # Corresponds to the JSON property `observabilityBuckets`
+        # @return [Array<String>]
+        attr_accessor :observability_buckets
+      
+        # Output only. The lifecycle state of the scope.
+        # Corresponds to the JSON property `state`
+        # @return [String]
+        attr_accessor :state
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @auto_enroll = args[:auto_enroll] if args.key?(:auto_enroll)
+          @display_name = args[:display_name] if args.key?(:display_name)
+          @encryption_spec = args[:encryption_spec] if args.key?(:encryption_spec)
+          @log_buckets = args[:log_buckets] if args.key?(:log_buckets)
+          @name = args[:name] if args.key?(:name)
+          @observability_buckets = args[:observability_buckets] if args.key?(:observability_buckets)
+          @state = args[:state] if args.key?(:state)
         end
       end
       
@@ -6550,6 +6783,77 @@ module Google
         end
       end
       
+      # Identity configuration for an agent.
+      class GoogleCloudAiplatformV1AgentIdentity
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The email address representing the agent's principal identity. For
+        # Google Workspace agents, the email should be on a verified customer domain.
+        # Corresponds to the JSON property `email`
+        # @return [String]
+        attr_accessor :email
+      
+        # Output only. The agent's own obfuscated Gaia id. Set only for an A2 (CoWorker)
+        # agent, which is the only kind that has a first-class Gaia account of its own.
+        # An A1 (Personal) agent has no `AgentIdentity` at all: it acts on behalf of its
+        # owner, so the identity it runs as is `Agent.owner`, and there is no separate
+        # Gaia account to name. Populated asynchronously once the agent identity is
+        # provisioned, so it may be absent from the `CreateAgent` LRO response and
+        # present on `GetAgent`/`ListAgents`.
+        # Corresponds to the JSON property `gaiaId`
+        # @return [String]
+        attr_accessor :gaia_id
+      
+        # Represents an enterprise tenant.
+        # Corresponds to the JSON property `tenant`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Tenant]
+        attr_accessor :tenant
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @email = args[:email] if args.key?(:email)
+          @gaia_id = args[:gaia_id] if args.key?(:gaia_id)
+          @tenant = args[:tenant] if args.key?(:tenant)
+        end
+      end
+      
+      # Agent-level memory settings. These apply across every task the agent runs and
+      # every user of the agent: this is an agent-wide control, not a per-user one. To
+      # turn memory off for a single end user of a shared agent, the calling surface
+      # sets `TaskSpec.scope.memory_config.disable_memory` on that user's tasks.
+      class GoogleCloudAiplatformV1AgentMemoryConfig
+        include Google::Apis::Core::Hashable
+      
+        # Optional. If true, memory is disabled for the agent as a whole: across every
+        # task it runs, the agent neither reads existing memories into the prompt nor
+        # forms new ones. Memory is on by default, and this is the setting that wins. A
+        # task may turn memory off for itself alone with `TaskSpec.scope.memory_config.
+        # disable_memory`, but cannot turn it back on while this is true; the two are OR'
+        # ed. This level wins because it is the mutable one. Turning it on has to cover
+        # the tasks that already exist, whose stored specs still say whatever they were
+        # created with, so the agent's current value is re-applied every time a session
+        # opens, including on a resume. Memories already stored are retained and stay
+        # readable by the agent's users; this governs only whether the agent can access
+        # and modify them.
+        # Corresponds to the JSON property `disableMemory`
+        # @return [Boolean]
+        attr_accessor :disable_memory
+        alias_method :disable_memory?, :disable_memory
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @disable_memory = args[:disable_memory] if args.key?(:disable_memory)
+        end
+      end
+      
       # Selects the model configuration for an agent. Starts with just the model id/
       # alias; extensible with further model parameters without a breaking change.
       class GoogleCloudAiplatformV1AgentModelConfig
@@ -6580,6 +6884,70 @@ module Google
         end
       end
       
+      # Defines the identity of an agent being monitored.
+      class GoogleCloudAiplatformV1AgentResource
+        include Google::Apis::Core::Hashable
+      
+        # Required. The resource name or identifier of the agent to monitor. The format
+        # depends on `agent_type`: * `REASONING_ENGINE`: `//aiplatform.googleapis.com/
+        # projects/`project`/locations/`location`/reasoningEngines/`reasoning_engine`` *
+        # `CLOUD_RUN_SERVICE`: the full resource name of the Cloud Run service, `//run.
+        # googleapis.com/projects/`project`/locations/`location`/services/`service`` * `
+        # GKE_WORKLOAD`: the full resource name of the Google Kubernetes Engine cluster
+        # followed by the agent's OpenTelemetry `service.name`, `//container.googleapis.
+        # com/projects/`project`/locations/`location`/clusters/`cluster`/`service``. For
+        # a zonal cluster, `zones/`zone`` replaces `locations/`location``. Some names
+        # end in `k8s/namespaces/`namespace`/apps/deployments/`deployment`` instead of ``
+        # service``. * `GCE_INSTANCE`: the full resource name of the Compute Engine
+        # instance followed by the agent's OpenTelemetry `service.name`, `//compute.
+        # googleapis.com/projects/`project`/zones/`zone`/instances/`instance`/`service``,
+        # where ``instance`` is the numeric instance ID. * `AWS` and `AZURE`: an
+        # identifier built from the agent's OpenTelemetry resource attributes, usually ``
+        # platform`:`account`:`region`:`name``. ``platform`` is the `cloud.platform`
+        # value. ``account`` is `cloud.account.id`, or the ID of the Google Cloud
+        # project that receives the telemetry if `cloud.account.id` isn't set. ``region``
+        # is `cloud.region`. ``name`` is `faas.name`, or the Kubernetes cluster name
+        # followed by `/k8s/namespaces/`namespace`/apps/deployments/`deployment`` or `/`
+        # service``. For example, `aws_lambda:123456789012:us-east-2:inventory-agent`. *
+        # `AGENT_TYPE_OTHER`: a stable identifier for the agent, such as the full
+        # resource name of its runtime or its OpenTelemetry `service.name`. * `
+        # CODING_HARNESS`: the agent name its capture plugin reports, such as `
+        # claude_code`.
+        # Corresponds to the JSON property `agent`
+        # @return [String]
+        attr_accessor :agent
+      
+        # Optional. The framework used to build the agent, orthogonal to the runtime `
+        # agent_type`.
+        # Corresponds to the JSON property `agentFramework`
+        # @return [String]
+        attr_accessor :agent_framework
+      
+        # Required. The runtime type of the agent.
+        # Corresponds to the JSON property `agentType`
+        # @return [String]
+        attr_accessor :agent_type
+      
+        # Output only. The region of the agent resource: a Google Cloud location (for
+        # example, `us-central1`), or for an `AWS` or `AZURE` agent, the region in that
+        # cloud (for example, `us-east-2`).
+        # Corresponds to the JSON property `location`
+        # @return [String]
+        attr_accessor :location
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @agent = args[:agent] if args.key?(:agent)
+          @agent_framework = args[:agent_framework] if args.key?(:agent_framework)
+          @agent_type = args[:agent_type] if args.key?(:agent_type)
+          @location = args[:location] if args.key?(:location)
+        end
+      end
+      
       # Customizes the agent's response to the end user when a `
       # SemanticGovernancePolicy` is evaluated (for example, with a custom message
       # shown on denial).
@@ -6603,6 +6971,64 @@ module Google
         end
       end
       
+      # Operational state of the agent.
+      class GoogleCloudAiplatformV1AgentStatus
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The time at which the agent was soft-deleted.
+        # Corresponds to the JSON property `deleteTime`
+        # @return [String]
+        attr_accessor :delete_time
+      
+        # Optional. The current state of the agent.
+        # Corresponds to the JSON property `state`
+        # @return [String]
+        attr_accessor :state
+      
+        # Details about the active suspension. This message is only populated if the
+        # state is SUSPENDED.
+        # Corresponds to the JSON property `suspensionReason`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AgentStatusSuspensionReason]
+        attr_accessor :suspension_reason
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @delete_time = args[:delete_time] if args.key?(:delete_time)
+          @state = args[:state] if args.key?(:state)
+          @suspension_reason = args[:suspension_reason] if args.key?(:suspension_reason)
+        end
+      end
+      
+      # Details about the active suspension. This message is only populated if the
+      # state is SUSPENDED.
+      class GoogleCloudAiplatformV1AgentStatusSuspensionReason
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The reason for the current suspension.
+        # Corresponds to the JSON property `reason`
+        # @return [String]
+        attr_accessor :reason
+      
+        # Output only. The time when the current suspension was applied.
+        # Corresponds to the JSON property `suspensionTime`
+        # @return [String]
+        attr_accessor :suspension_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @reason = args[:reason] if args.key?(:reason)
+          @suspension_time = args[:suspension_time] if args.key?(:suspension_time)
+        end
+      end
+      
       # A tool provides a list of actions available to the Agent during the process of
       # executing a task. Example JSON for an MCP server tool: ` "type": "mcp_server",
       # "name": "my-mcp-server", "url": "https://api.example.com/mcp", "headers": ` "
@@ -6610,8 +7036,7 @@ module Google
       class GoogleCloudAiplatformV1AgentTool
         include Google::Apis::Core::Hashable
       
-        # Optional. The headers for the MCP server, such as for authentication. Only
-        # applicable when `type` is `mcp_server`.
+        # Optional. Not used; the tool is resolved from `name` via Agent Registry.
         # Corresponds to the JSON property `headers`
         # @return [Hash<String,String>]
         attr_accessor :headers
@@ -6625,17 +7050,15 @@ module Google
         # @return [String]
         attr_accessor :name
       
-        # Required. The type of the tool. Supported types: * `code_execution` * `
-        # endpoint` * `filesystem` * `google_search` * `mcp_server` * `url_context`
+        # Required. The type of the tool. Supported types: * `audio_generation` * `
+        # endpoint` * `google_search` * `image_generation` * `mcp_server` * `
+        # speech_generation` * `url_context` * `video_generation`
         # Corresponds to the JSON property `type`
         # @return [String]
         attr_accessor :type
       
-        # Optional. Fallback for the tool's runtime reference, consumed by `CreateAgent`
-        # to create the downstream AI App. Applicable when `type` is `mcp_server` or `
-        # endpoint`, and optional: the Agent service derives the runtime reference from `
-        # name` via Agent Registry (`GetMcpServer` / `GetEndpoint`), and reads this only
-        # when that lookup yields none.
+        # Optional. The runtime reference is resolved from `name` via Agent Registry (`
+        # GetMcpServer` / `GetEndpoint`), so this is not required.
         # Corresponds to the JSON property `url`
         # @return [String]
         attr_accessor :url
@@ -6650,6 +7073,125 @@ module Google
           @name = args[:name] if args.key?(:name)
           @type = args[:type] if args.key?(:type)
           @url = args[:url] if args.key?(:url)
+        end
+      end
+      
+      # Contains aggregated AnalyzedSession statistics, grouped by MonitoredAgent.
+      class GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponse
+        include Google::Apis::Core::Hashable
+      
+        # Aggregated statistics — exactly one entry per unique MonitoredAgent matched by
+        # the request.
+        # Corresponds to the JSON property `agentAggregates`
+        # @return [Array<Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponseAgentAggregate>]
+        attr_accessor :agent_aggregates
+      
+        # A token, which can be sent as `page_token` to retrieve the next page. If this
+        # field is omitted, there are no subsequent pages.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # The view summary.
+        # Corresponds to the JSON property `summary`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListAnalyzedSessionsResponseViewSummary]
+        attr_accessor :summary
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @agent_aggregates = args[:agent_aggregates] if args.key?(:agent_aggregates)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @summary = args[:summary] if args.key?(:summary)
+        end
+      end
+      
+      # Contains aggregated statistics for one MonitoredAgent.
+      class GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponseAgentAggregate
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The human-readable display name of the MonitoredAgent.
+        # Corresponds to the JSON property `agentDisplayName`
+        # @return [String]
+        attr_accessor :agent_display_name
+      
+        # The resource name or identifier of the agent. Matches `AgentResource.agent` on
+        # the corresponding `MonitoredAgent`, so the format depends on that agent's `
+        # AgentResource.agent_type`. For the format of each agent type, see
+        # AgentResource.agent.
+        # Corresponds to the JSON property `agentResourceName`
+        # @return [String]
+        attr_accessor :agent_resource_name
+      
+        # Output only. The enablement state of the MonitoredAgent (for example, ACTIVE,
+        # DISABLED, or ENABLING).
+        # Corresponds to the JSON property `agentStatus`
+        # @return [String]
+        attr_accessor :agent_status
+      
+        # Output only. The runtime the agent is hosted on (for example, `
+        # CLOUD_RUN_SERVICE`). `AGENT_TYPE_UNSPECIFIED` means the runtime is unknown to
+        # this service, which is distinct from `AGENT_TYPE_OTHER` (known, and not one of
+        # the other enumerated runtimes).
+        # Corresponds to the JSON property `agentType`
+        # @return [String]
+        attr_accessor :agent_type
+      
+        # The number of anomalous (SESSION_STATE_FLAGGED) sessions for this agent.
+        # Corresponds to the JSON property `anomalousSessionsCount`
+        # @return [Fixnum]
+        attr_accessor :anomalous_sessions_count
+      
+        # The latest session update_time observed for this agent.
+        # Corresponds to the JSON property `latestSessionTime`
+        # @return [String]
+        attr_accessor :latest_session_time
+      
+        # Output only. The region of the agent, in the same form as `AgentResource.
+        # location` (for example, `us-central1`). Empty when the agent is not enrolled
+        # or its location is unknown.
+        # Corresponds to the JSON property `location`
+        # @return [String]
+        attr_accessor :location
+      
+        # The MonitoredAgent resource name. Format: `projects/`project`/locations/`
+        # location`/monitoredAgents/`monitored_agent``
+        # Corresponds to the JSON property `monitoredAgent`
+        # @return [String]
+        attr_accessor :monitored_agent
+      
+        # Map of severity level (string representation of Severity) to detector
+        # summaries aggregated across all sessions for this agent. The key is the string
+        # representation of Severity enum: "SEVERITY_UNSPECIFIED", "SEVERITY_CRITICAL", "
+        # SEVERITY_HIGH", "SEVERITY_MEDIUM", "SEVERITY_LOW".
+        # Corresponds to the JSON property `severities`
+        # @return [Hash<String,Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AnalyzedSessionSeveritySummary>]
+        attr_accessor :severities
+      
+        # The number of analyzed sessions for this agent matched by the request.
+        # Corresponds to the JSON property `totalSessionsCount`
+        # @return [Fixnum]
+        attr_accessor :total_sessions_count
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @agent_display_name = args[:agent_display_name] if args.key?(:agent_display_name)
+          @agent_resource_name = args[:agent_resource_name] if args.key?(:agent_resource_name)
+          @agent_status = args[:agent_status] if args.key?(:agent_status)
+          @agent_type = args[:agent_type] if args.key?(:agent_type)
+          @anomalous_sessions_count = args[:anomalous_sessions_count] if args.key?(:anomalous_sessions_count)
+          @latest_session_time = args[:latest_session_time] if args.key?(:latest_session_time)
+          @location = args[:location] if args.key?(:location)
+          @monitored_agent = args[:monitored_agent] if args.key?(:monitored_agent)
+          @severities = args[:severities] if args.key?(:severities)
+          @total_sessions_count = args[:total_sessions_count] if args.key?(:total_sessions_count)
         end
       end
       
@@ -6730,6 +7272,217 @@ module Google
           @pairwise_metric_result = args[:pairwise_metric_result] if args.key?(:pairwise_metric_result)
           @pointwise_metric_result = args[:pointwise_metric_result] if args.key?(:pointwise_metric_result)
           @rouge_metric_value = args[:rouge_metric_value] if args.key?(:rouge_metric_value)
+        end
+      end
+      
+      # The set of identities an agent is allowed to contact outbound -- who the agent
+      # may talk to, not who may talk to the agent (that is IAM's job). The membership
+      # is stored on the agent, so the Agents API is authoritative for what this field
+      # reports.
+      class GoogleCloudAiplatformV1AllowedTeammates
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The teammates the agent is permitted to contact. At most 500. OUTPUT:
+        # always returned. An empty list means the agent has no teammates, not that the
+        # field went unread. INPUT: the complete desired set, not a delta -- teammates
+        # absent from it are removed. The backing roster is updated asynchronously and
+        # best-effort after the write returns, so it may briefly lag what `GetAgent`
+        # reports. What the agent is actually able to reach follows the roster, not this
+        # field, until the two converge.
+        # Corresponds to the JSON property `teammates`
+        # @return [Array<Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Teammate>]
+        attr_accessor :teammates
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @teammates = args[:teammates] if args.key?(:teammates)
+        end
+      end
+      
+      # Represents an analyzed invocation for a monitored agent's session.
+      class GoogleCloudAiplatformV1AnalyzedInvocation
+        include Google::Apis::Core::Hashable
+      
+        # Contains the detailed assessment for an analyzed session.
+        # Corresponds to the JSON property `assessment`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Assessment]
+        attr_accessor :assessment
+      
+        # Output only. The invocation ID.
+        # Corresponds to the JSON property `invocationId`
+        # @return [String]
+        attr_accessor :invocation_id
+      
+        # Output only. The state of the invocation.
+        # Corresponds to the JSON property `invocationState`
+        # @return [String]
+        attr_accessor :invocation_state
+      
+        # Identifier. The resource name of the AnalyzedInvocation.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @assessment = args[:assessment] if args.key?(:assessment)
+          @invocation_id = args[:invocation_id] if args.key?(:invocation_id)
+          @invocation_state = args[:invocation_state] if args.key?(:invocation_state)
+          @name = args[:name] if args.key?(:name)
+        end
+      end
+      
+      # Represents an analyzed session for a monitored agent.
+      class GoogleCloudAiplatformV1AnalyzedSession
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The human-readable display name of the MonitoredAgent that owns
+        # this session. May be empty when the session's agent is not enrolled as a
+        # MonitoredAgent; the `agent_resource_name` is always present and can be used as
+        # a fallback identifier.
+        # Corresponds to the JSON property `agentDisplayName`
+        # @return [String]
+        attr_accessor :agent_display_name
+      
+        # Output only. The resource name or identifier of the agent that ran this
+        # session. Matches `AgentResource.agent` on the corresponding `MonitoredAgent`,
+        # so the format depends on that agent's `AgentResource.agent_type`. For the
+        # format of each agent type, see AgentResource.agent.
+        # Corresponds to the JSON property `agentResourceName`
+        # @return [String]
+        attr_accessor :agent_resource_name
+      
+        # Output only. The current enablement state of the MonitoredAgent that owns this
+        # session (for example, ACTIVE, DISABLED, or ENABLING). Defaults to
+        # ENABLEMENT_STATE_UNSPECIFIED when the agent is not enrolled or its state is
+        # unknown.
+        # Corresponds to the JSON property `agentState`
+        # @return [String]
+        attr_accessor :agent_state
+      
+        # Output only. The runtime that the agent which ran this session is hosted on (
+        # for example, `CLOUD_RUN_SERVICE`). `AGENT_TYPE_UNSPECIFIED` means the runtime
+        # is unknown to this service -- the agent is not enrolled as a `MonitoredAgent`,
+        # or was enrolled before its runtime was recorded. That is distinct from `
+        # AGENT_TYPE_OTHER`, which means the runtime is known and is not one of the
+        # other enumerated runtimes.
+        # Corresponds to the JSON property `agentType`
+        # @return [String]
+        attr_accessor :agent_type
+      
+        # Contains the detailed assessment for an analyzed session.
+        # Corresponds to the JSON property `assessment`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Assessment]
+        attr_accessor :assessment
+      
+        # Output only. The creation time of the session.
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # Output only. The latest analyzed time of the session.
+        # Corresponds to the JSON property `latestAnalyzedTime`
+        # @return [String]
+        attr_accessor :latest_analyzed_time
+      
+        # Output only. The region of the agent that ran this session, in the same form
+        # as `AgentResource.location` (for example, `us-central1`). Empty when the agent
+        # is not enrolled or its location is unknown.
+        # Corresponds to the JSON property `location`
+        # @return [String]
+        attr_accessor :location
+      
+        # Identifier. The resource name of the AnalyzedSession.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Output only. The session ID.
+        # Corresponds to the JSON property `sessionId`
+        # @return [String]
+        attr_accessor :session_id
+      
+        # Output only. The state of the session.
+        # Corresponds to the JSON property `sessionState`
+        # @return [String]
+        attr_accessor :session_state
+      
+        # Output only. Map of the detectors that flagged this session, grouped by
+        # severity. The key is the string representation of `Severity`. Populated only
+        # for flagged sessions, in both views. In AgentAnomalyDetectionService.
+        # ListAnalyzedSessions responses, the map holds only the session's highest
+        # severity.
+        # Corresponds to the JSON property `severities`
+        # @return [Hash<String,Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AnalyzedSessionSeveritySummary>]
+        attr_accessor :severities
+      
+        # Output only. The user ID.
+        # Corresponds to the JSON property `userId`
+        # @return [String]
+        attr_accessor :user_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @agent_display_name = args[:agent_display_name] if args.key?(:agent_display_name)
+          @agent_resource_name = args[:agent_resource_name] if args.key?(:agent_resource_name)
+          @agent_state = args[:agent_state] if args.key?(:agent_state)
+          @agent_type = args[:agent_type] if args.key?(:agent_type)
+          @assessment = args[:assessment] if args.key?(:assessment)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @latest_analyzed_time = args[:latest_analyzed_time] if args.key?(:latest_analyzed_time)
+          @location = args[:location] if args.key?(:location)
+          @name = args[:name] if args.key?(:name)
+          @session_id = args[:session_id] if args.key?(:session_id)
+          @session_state = args[:session_state] if args.key?(:session_state)
+          @severities = args[:severities] if args.key?(:severities)
+          @user_id = args[:user_id] if args.key?(:user_id)
+        end
+      end
+      
+      # Breaks down anomalies by severity.
+      class GoogleCloudAiplatformV1AnalyzedSessionSeveritySummary
+        include Google::Apis::Core::Hashable
+      
+        # The list of detectors summaries for this severity level.
+        # Corresponds to the JSON property `detectorIds`
+        # @return [Array<String>]
+        attr_accessor :detector_ids
+      
+        # Output only. The number of distinct sessions whose maximum severity equals `
+        # severity_level`. Each session is counted in exactly one bucket (its highest
+        # severity). Scope depends on where this appears: a global count on `
+        # AggregateAnalyzedSessionsResponse.summary`, per-agent on `agent_aggregates`
+        # entries, and page-scoped on `ListAnalyzedSessionsResponse`.
+        # Corresponds to the JSON property `sessionsCount`
+        # @return [Fixnum]
+        attr_accessor :sessions_count
+      
+        # The severity level of the detector.
+        # Corresponds to the JSON property `severityLevel`
+        # @return [String]
+        attr_accessor :severity_level
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @detector_ids = args[:detector_ids] if args.key?(:detector_ids)
+          @sessions_count = args[:sessions_count] if args.key?(:sessions_count)
+          @severity_level = args[:severity_level] if args.key?(:severity_level)
         end
       end
       
@@ -7070,6 +7823,74 @@ module Google
         end
       end
       
+      # Contains the detailed assessment for an analyzed session.
+      class GoogleCloudAiplatformV1Assessment
+        include Google::Apis::Core::Hashable
+      
+        # The list of detector findings.
+        # Corresponds to the JSON property `detectorFindings`
+        # @return [Array<Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AssessmentDetectorFinding>]
+        attr_accessor :detector_findings
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @detector_findings = args[:detector_findings] if args.key?(:detector_findings)
+        end
+      end
+      
+      # The details of a detector's assessment within an analyzed session.
+      class GoogleCloudAiplatformV1AssessmentDetectorFinding
+        include Google::Apis::Core::Hashable
+      
+        # The detector ID.
+        # Corresponds to the JSON property `detectorId`
+        # @return [String]
+        attr_accessor :detector_id
+      
+        # The detector display name.
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        # The explanation of the finding.
+        # Corresponds to the JSON property `explanation`
+        # @return [String]
+        attr_accessor :explanation
+      
+        # The probability that this finding is an anomaly, in the range [0.0, 1.0].
+        # Corresponds to the JSON property `probability`
+        # @return [Float]
+        attr_accessor :probability
+      
+        # The list of recommendations for this detector finding.
+        # Corresponds to the JSON property `recommendations`
+        # @return [Array<String>]
+        attr_accessor :recommendations
+      
+        # The severity of the finding.
+        # Corresponds to the JSON property `severity`
+        # @return [String]
+        attr_accessor :severity
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @detector_id = args[:detector_id] if args.key?(:detector_id)
+          @display_name = args[:display_name] if args.key?(:display_name)
+          @explanation = args[:explanation] if args.key?(:explanation)
+          @probability = args[:probability] if args.key?(:probability)
+          @recommendations = args[:recommendations] if args.key?(:recommendations)
+          @severity = args[:severity] if args.key?(:severity)
+        end
+      end
+      
       # Metadata information for NotebookService.AssignNotebookRuntime.
       class GoogleCloudAiplatformV1AssignNotebookRuntimeOperationMetadata
         include Google::Apis::Core::Hashable
@@ -7402,6 +8223,14 @@ module Google
         # @return [String]
         attr_accessor :mode
       
+        # Optional. The source text to be edited or rewritten via voice instructions.
+        # When provided in `SMART` mode, the model evaluates the audio input against
+        # this text and emits the complete replacement text in the candidate response
+        # rather than appending to it.
+        # Corresponds to the JSON property `sourceText`
+        # @return [String]
+        attr_accessor :source_text
+      
         # Optional. Configures word-level timestamp generation.
         # Corresponds to the JSON property `wordTimestamp`
         # @return [Boolean]
@@ -7421,6 +8250,7 @@ module Google
           @language_codes = args[:language_codes] if args.key?(:language_codes)
           @language_hints = args[:language_hints] if args.key?(:language_hints)
           @mode = args[:mode] if args.key?(:mode)
+          @source_text = args[:source_text] if args.key?(:source_text)
           @word_timestamp = args[:word_timestamp] if args.key?(:word_timestamp)
         end
       end
@@ -10208,6 +11038,19 @@ module Google
         end
       end
       
+      # Request message for AgentAnomalyDetectionService.ClearTrainingData.
+      class GoogleCloudAiplatformV1ClearTrainingDataRequest
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
       # Configurations (e.g. inference timeout) that are applied on your endpoints.
       class GoogleCloudAiplatformV1ClientConnectionConfig
         include Google::Apis::Core::Hashable
@@ -12422,6 +13265,27 @@ module Google
         end
       end
       
+      # Config for scraping a Gemini Data Analytics data agent.
+      class GoogleCloudAiplatformV1DataAgentConfig
+        include Google::Apis::Core::Hashable
+      
+        # Required. The resource name of the Gemini Data Analytics data agent. Format: `
+        # projects/`project`/locations/`location`/dataAgents/`data_agent``. For example:
+        # `projects/123/locations/us-central1/dataAgents/my-agent`.
+        # Corresponds to the JSON property `dataAgent`
+        # @return [String]
+        attr_accessor :data_agent
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @data_agent = args[:data_agent] if args.key?(:data_agent)
+        end
+      end
+      
       # A piece of data in a Dataset. Could be an image, a video, a document or plain
       # text.
       class GoogleCloudAiplatformV1DataItem
@@ -14541,6 +15405,19 @@ module Google
         end
       end
       
+      # Request message for AgentAnomalyDetectionService.DisableMonitoredAgent.
+      class GoogleCloudAiplatformV1DisableMonitoredAgentRequest
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
       # Represents the spec of disk options.
       class GoogleCloudAiplatformV1DiskSpec
         include Google::Apis::Core::Hashable
@@ -14834,6 +15711,19 @@ module Google
         # Update properties of this object
         def update!(**args)
           @values = args[:values] if args.key?(:values)
+        end
+      end
+      
+      # Request message for AgentAnomalyDetectionService.EnableMonitoredAgent.
+      class GoogleCloudAiplatformV1EnableMonitoredAgentRequest
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
         end
       end
       
@@ -15409,6 +16299,22 @@ module Google
       class GoogleCloudAiplatformV1EvaluateInstancesRequest
         include Google::Apis::Core::Hashable
       
+        # Optional. Allows judge model calls to be made in a region other than the
+        # request location. The service picks the region for each judge model call as
+        # follows: 1. If this flag is true and the model is a fully-qualified publisher
+        # model name (`projects/`project`/locations/`location`/publishers/`publisher`/
+        # models/`model``), the call is made in ``location``. 2. If this flag is true
+        # and the model is given by ID only, or is chosen by the service (for example,
+        # for predefined metrics), the call is made in the model family's default
+        # location: `global` for Gemini models, or a fixed regional endpoint for
+        # supported partner models. 3. Otherwise, the call is made in the request
+        # location. Without this flag, the location in a fully-qualified model name is
+        # ignored.
+        # Corresponds to the JSON property `allowCrossRegionModel`
+        # @return [Boolean]
+        attr_accessor :allow_cross_region_model
+        alias_method :allow_cross_region_model?, :allow_cross_region_model
+      
         # The configs for autorater. This is applicable to both EvaluateInstances and
         # EvaluateDataset.
         # Corresponds to the JSON property `autoraterConfig`
@@ -15608,6 +16514,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @allow_cross_region_model = args[:allow_cross_region_model] if args.key?(:allow_cross_region_model)
           @autorater_config = args[:autorater_config] if args.key?(:autorater_config)
           @bleu_input = args[:bleu_input] if args.key?(:bleu_input)
           @coherence_input = args[:coherence_input] if args.key?(:coherence_input)
@@ -17012,6 +17919,19 @@ module Google
         # @return [String]
         attr_accessor :name
       
+        # Optional. The service account to run the evaluation run as. If set, the run
+        # uses this service account to access Google Cloud resources. Access is limited
+        # to the IAM permissions that you grant to the service account. Must be provided
+        # if an inference config sets `harbor_run_config`, `data_agent_config`. If no
+        # inference config requires this field, setting it returns an error. The caller
+        # must have the `iam.serviceAccounts.actAs` permission on this service account,
+        # and the project's [Vertex AI Service Agent](https://cloud.google.com/vertex-ai/
+        # docs/general/access-control#service-agents) must have the `roles/iam.
+        # serviceAccountTokenCreator` role on it.
+        # Corresponds to the JSON property `serviceAccount`
+        # @return [String]
+        attr_accessor :service_account
+      
         # Output only. The state of the evaluation run.
         # Corresponds to the JSON property `state`
         # @return [String]
@@ -17036,6 +17956,7 @@ module Google
           @labels = args[:labels] if args.key?(:labels)
           @metadata = args[:metadata] if args.key?(:metadata)
           @name = args[:name] if args.key?(:name)
+          @service_account = args[:service_account] if args.key?(:service_account)
           @state = args[:state] if args.key?(:state)
         end
       end
@@ -17070,12 +17991,16 @@ module Google
       class GoogleCloudAiplatformV1EvaluationRunEvaluationConfig
         include Google::Apis::Core::Hashable
       
-        # Optional. Allows the evaluation run to use cross region models. When this flag
-        # is set, the service may route traffic to other regions if a model is
-        # unavailable in the current region (e.g., to a `global` endpoint). If a fully-
-        # qualified model endpoint resource name with a different region than the run
-        # location is provided elsewhere in the run config, this flag must be set to
-        # true or the request will fail.
+        # Optional. Allows judge model calls to be made in a region other than the run
+        # location. The service picks the region for each judge model call as follows: 1.
+        # If this flag is true and the model is a fully-qualified publisher model name (
+        # `projects/`project`/locations/`location`/publishers/`publisher`/models/`model``
+        # ), the call is made in ``location``. 2. If this flag is true and the model is
+        # given by ID only, or is chosen by the service (for example, for predefined
+        # metrics), the call is made in the model family's default location: `global`
+        # for Gemini models, or a fixed regional endpoint for supported partner models.
+        # 3. Otherwise, the call is made in the run location. Without this flag, the
+        # location in a fully-qualified model name is ignored.
         # Corresponds to the JSON property `allowCrossRegionModel`
         # @return [Boolean]
         attr_accessor :allow_cross_region_model
@@ -17314,6 +18239,11 @@ module Google
         # @return [String]
         attr_accessor :agent_engine
       
+        # Config for scraping a Gemini Data Analytics data agent.
+        # Corresponds to the JSON property `dataAgentConfig`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DataAgentConfig]
+        attr_accessor :data_agent_config
+      
         # Config for scraping a Gemini Agent (a Vertex AI Agent resource scraped via the
         # Vertex Interactions API).
         # Corresponds to the JSON property `geminiAgentConfig`
@@ -17338,6 +18268,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @agent_engine = args[:agent_engine] if args.key?(:agent_engine)
+          @data_agent_config = args[:data_agent_config] if args.key?(:data_agent_config)
           @gemini_agent_config = args[:gemini_agent_config] if args.key?(:gemini_agent_config)
           @session_input = args[:session_input] if args.key?(:session_input)
           @user_simulator_config = args[:user_simulator_config] if args.key?(:user_simulator_config)
@@ -17720,6 +18651,17 @@ module Google
         # @return [Array<String>]
         attr_accessor :evaluation_items
       
+        # Optional. The labels with user-defined metadata to organize your
+        # EvaluationSets. An EvaluationSet can have at most 64 labels. Label keys must
+        # be 1 to 63 characters (Unicode code points) long and must start with a
+        # lowercase letter. Label values can be empty and can be at most 63 characters
+        # long. Keys and values can each be at most 128 bytes when encoded in UTF-8, and
+        # can only contain lowercase letters, numeric characters, underscores and dashes.
+        # International characters are allowed.
+        # Corresponds to the JSON property `labels`
+        # @return [Hash<String,String>]
+        attr_accessor :labels
+      
         # Optional. Metadata for the EvaluationSet.
         # Corresponds to the JSON property `metadata`
         # @return [Object]
@@ -17747,6 +18689,7 @@ module Google
           @display_name = args[:display_name] if args.key?(:display_name)
           @encryption_spec = args[:encryption_spec] if args.key?(:encryption_spec)
           @evaluation_items = args[:evaluation_items] if args.key?(:evaluation_items)
+          @labels = args[:labels] if args.key?(:labels)
           @metadata = args[:metadata] if args.key?(:metadata)
           @name = args[:name] if args.key?(:name)
           @update_time = args[:update_time] if args.key?(:update_time)
@@ -22481,9 +23424,8 @@ module Google
         attr_accessor :data
       
         # Optional. Display name of the blob. Used to provide a label or filename to
-        # distinguish blobs. This field is only returned in PromptMessage for prompt
-        # management. It is currently used in the Gemini GenerateContent calls only when
-        # server side tools (code_execution, google_search, and url_context) are enabled.
+        # distinguish blobs, and to reference the blob from `FunctionResponse.response` (
+        # for example, via ``"$ref": ""``).
         # Corresponds to the JSON property `displayName`
         # @return [String]
         attr_accessor :display_name
@@ -22509,11 +23451,9 @@ module Google
       class GoogleCloudAiplatformV1FunctionResponseFileData
         include Google::Apis::Core::Hashable
       
-        # Optional. Display name of the file data. Used to provide a label or filename
-        # to distinguish file datas. This field is only returned in PromptMessage for
-        # prompt management. It is currently used in the Gemini GenerateContent calls
-        # only when server side tools (code_execution, google_search, and url_context)
-        # are enabled.
+        # Optional. Display name of the file. Used to provide a label or filename to
+        # distinguish file data, and to reference the file from `FunctionResponse.
+        # response` (for example, via ``"$ref": ""``).
         # Corresponds to the JSON property `displayName`
         # @return [String]
         attr_accessor :display_name
@@ -24221,6 +25161,8 @@ module Google
         attr_accessor :places
       
         # Grounding with Google Maps Routing APIs (ComputeRoutes and SearchAlongRoute).
+        # Also enabled by default for Gemini 4 and later models when no grounding type
+        # is specified.
         # Corresponds to the JSON property `routing`
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1GoogleMapsRouting]
         attr_accessor :routing
@@ -24251,6 +25193,8 @@ module Google
       end
       
       # Grounding with Google Maps Routing APIs (ComputeRoutes and SearchAlongRoute).
+      # Also enabled by default for Gemini 4 and later models when no grounding type
+      # is specified.
       class GoogleCloudAiplatformV1GoogleMapsRouting
         include Google::Apis::Core::Hashable
       
@@ -27017,6 +27961,34 @@ module Google
         end
       end
       
+      # Response message for AgentAnomalyDetectionService.
+      # ListAgentAnomalyDetectionScopes.
+      class GoogleCloudAiplatformV1ListAgentAnomalyDetectionScopesResponse
+        include Google::Apis::Core::Hashable
+      
+        # A list of AgentAnomalyDetectionScopes that matches the specified filter in the
+        # request.
+        # Corresponds to the JSON property `agentAnomalyDetectionScopes`
+        # @return [Array<Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AgentAnomalyDetectionScope>]
+        attr_accessor :agent_anomaly_detection_scopes
+      
+        # A token, which can be sent as `page_token` to retrieve the next page. If this
+        # field is omitted, there are no subsequent pages.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @agent_anomaly_detection_scopes = args[:agent_anomaly_detection_scopes] if args.key?(:agent_anomaly_detection_scopes)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+        end
+      end
+      
       # Response message for AgentService.ListAgents.
       class GoogleCloudAiplatformV1ListAgentsResponse
         include Google::Apis::Core::Hashable
@@ -27040,6 +28012,111 @@ module Google
         def update!(**args)
           @agents = args[:agents] if args.key?(:agents)
           @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+        end
+      end
+      
+      # Response to list analyzed invocations.
+      class GoogleCloudAiplatformV1ListAnalyzedInvocationsResponse
+        include Google::Apis::Core::Hashable
+      
+        # The list of analyzed invocations.
+        # Corresponds to the JSON property `analyzedInvocations`
+        # @return [Array<Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AnalyzedInvocation>]
+        attr_accessor :analyzed_invocations
+      
+        # A token to retrieve the next page of results.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @analyzed_invocations = args[:analyzed_invocations] if args.key?(:analyzed_invocations)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+        end
+      end
+      
+      # Response to list analyzed sessions.
+      class GoogleCloudAiplatformV1ListAnalyzedSessionsResponse
+        include Google::Apis::Core::Hashable
+      
+        # The list of analyzed sessions.
+        # Corresponds to the JSON property `analyzedSessions`
+        # @return [Array<Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AnalyzedSession>]
+        attr_accessor :analyzed_sessions
+      
+        # A token to retrieve the next page of results.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # The view summary.
+        # Corresponds to the JSON property `summary`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListAnalyzedSessionsResponseViewSummary]
+        attr_accessor :summary
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @analyzed_sessions = args[:analyzed_sessions] if args.key?(:analyzed_sessions)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @summary = args[:summary] if args.key?(:summary)
+        end
+      end
+      
+      # The view summary.
+      class GoogleCloudAiplatformV1ListAnalyzedSessionsResponseViewSummary
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The number of distinct agents in the request scope with at least
+        # one anomalous session in the time window. On `
+        # AggregateAnalyzedSessionsResponse.summary` this is a global count; it is not
+        # populated on `ListAnalyzedSessionsResponse.summary`.
+        # Corresponds to the JSON property `anomalousAgentsCount`
+        # @return [Fixnum]
+        attr_accessor :anomalous_agents_count
+      
+        # Number of anomalous sessions.
+        # Corresponds to the JSON property `anomalousSessionsCount`
+        # @return [Fixnum]
+        attr_accessor :anomalous_sessions_count
+      
+        # Output only. The number of distinct sessions in the time window that were
+        # scanned by the LLM judge.
+        # Corresponds to the JSON property `llmScannedSessionsCount`
+        # @return [Fixnum]
+        attr_accessor :llm_scanned_sessions_count
+      
+        # The list of severity summaries for the analyzed sessions. The key is the
+        # string representation of Severity enum: "SEVERITY_UNSPECIFIED", "
+        # SEVERITY_CRITICAL", "SEVERITY_HIGH", "SEVERITY_MEDIUM", "SEVERITY_LOW".
+        # Corresponds to the JSON property `severities`
+        # @return [Hash<String,Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AnalyzedSessionSeveritySummary>]
+        attr_accessor :severities
+      
+        # Total number of sessions.
+        # Corresponds to the JSON property `totalSessionsCount`
+        # @return [Fixnum]
+        attr_accessor :total_sessions_count
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @anomalous_agents_count = args[:anomalous_agents_count] if args.key?(:anomalous_agents_count)
+          @anomalous_sessions_count = args[:anomalous_sessions_count] if args.key?(:anomalous_sessions_count)
+          @llm_scanned_sessions_count = args[:llm_scanned_sessions_count] if args.key?(:llm_scanned_sessions_count)
+          @severities = args[:severities] if args.key?(:severities)
+          @total_sessions_count = args[:total_sessions_count] if args.key?(:total_sessions_count)
         end
       end
       
@@ -28051,6 +29128,39 @@ module Google
         def update!(**args)
           @models = args[:models] if args.key?(:models)
           @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+        end
+      end
+      
+      # Response message for AgentAnomalyDetectionService.ListMonitoredAgents.
+      class GoogleCloudAiplatformV1ListMonitoredAgentsResponse
+        include Google::Apis::Core::Hashable
+      
+        # A list of MonitoredAgents that matches the specified filter in the request.
+        # Corresponds to the JSON property `monitoredAgents`
+        # @return [Array<Google::Apis::AiplatformV1::GoogleCloudAiplatformV1MonitoredAgent>]
+        attr_accessor :monitored_agents
+      
+        # A token, which can be sent as `page_token` to retrieve the next page. If this
+        # field is omitted, there are no subsequent pages.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # The total number of MonitoredAgents matching the request, after any `filter`
+        # is applied.
+        # Corresponds to the JSON property `totalSize`
+        # @return [Fixnum]
+        attr_accessor :total_size
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @monitored_agents = args[:monitored_agents] if args.key?(:monitored_agents)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @total_size = args[:total_size] if args.key?(:total_size)
         end
       end
       
@@ -32622,12 +33732,67 @@ module Google
         end
       end
       
+      # Represents a monitored agent in a specific Location.
+      class GoogleCloudAiplatformV1MonitoredAgent
+        include Google::Apis::Core::Hashable
+      
+        # Defines the identity of an agent being monitored.
+        # Corresponds to the JSON property `agentResource`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AgentResource]
+        attr_accessor :agent_resource
+      
+        # Output only. The time the MonitoredAgent was created.
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # Optional. The display name of the MonitoredAgent.
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        # Identifier. The resource name of the MonitoredAgent.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Output only. The current state of the agent's enablement.
+        # Corresponds to the JSON property `state`
+        # @return [String]
+        attr_accessor :state
+      
+        # Output only. A brief message explaining the current state.
+        # Corresponds to the JSON property `statusMessage`
+        # @return [String]
+        attr_accessor :status_message
+      
+        # Output only. The time the MonitoredAgent was last updated.
+        # Corresponds to the JSON property `updateTime`
+        # @return [String]
+        attr_accessor :update_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @agent_resource = args[:agent_resource] if args.key?(:agent_resource)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @display_name = args[:display_name] if args.key?(:display_name)
+          @name = args[:name] if args.key?(:name)
+          @state = args[:state] if args.key?(:state)
+          @status_message = args[:status_message] if args.key?(:status_message)
+          @update_time = args[:update_time] if args.key?(:update_time)
+        end
+      end
+      
       # Configuration for a multi-speaker text-to-speech request.
       class GoogleCloudAiplatformV1MultiSpeakerVoiceConfig
         include Google::Apis::Core::Hashable
       
-        # Required. A list of configurations for the voices of the speakers. Exactly two
-        # speaker voice configurations must be provided.
+        # Required. A list of configurations for the voices of the speakers. Between two
+        # and ten speaker voice configurations must be provided.
         # Corresponds to the JSON property `speakerVoiceConfigs`
         # @return [Array<Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SpeakerVoiceConfig>]
         attr_accessor :speaker_voice_configs
@@ -34545,6 +35710,12 @@ module Google
       class GoogleCloudAiplatformV1ObservabilityConfig
         include Google::Apis::Core::Hashable
       
+        # Optional. Customer bucket (`gs://bucket`) the media of observed turns is
+        # written to; unset means media is not persisted.
+        # Corresponds to the JSON property `artifactGcsBucket`
+        # @return [String]
+        attr_accessor :artifact_gcs_bucket
+      
         # Optional. Enables observability for this agent's sessions: OpenTelemetry span
         # emission covering tool names, model names, token counts, latencies and status.
         # If `false`, the other fields here are ignored.
@@ -34572,6 +35743,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @artifact_gcs_bucket = args[:artifact_gcs_bucket] if args.key?(:artifact_gcs_bucket)
           @observability_enabled = args[:observability_enabled] if args.key?(:observability_enabled)
           @sensitive_logging_enabled = args[:sensitive_logging_enabled] if args.key?(:sensitive_logging_enabled)
         end
@@ -35606,6 +36778,23 @@ module Google
         # @return [String]
         attr_accessor :thought_signature
       
+        # A predicted server-side `ToolCall` returned from the model. This message
+        # contains information about a tool that the model wants to invoke. The client
+        # is NOT expected to execute this `ToolCall`. Instead, the client should pass
+        # this `ToolCall` back to the API in a subsequent turn within a `Content`
+        # message, along with the corresponding `ToolResponse`.
+        # Corresponds to the JSON property `toolCall`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1PartToolCall]
+        attr_accessor :tool_call
+      
+        # The output from a server-side `ToolCall` execution. This message contains the
+        # results of a tool invocation that was initiated by a `ToolCall` from the model.
+        # The client should pass this `ToolResponse` back to the API in a subsequent
+        # turn within a `Content` message, along with the corresponding `ToolCall`.
+        # Corresponds to the JSON property `toolResponse`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1PartToolResponse]
+        attr_accessor :tool_response
+      
         # Provides metadata for a video, including the start and end offsets for
         # clipping and the frame rate.
         # Corresponds to the JSON property `videoMetadata`
@@ -35630,6 +36819,8 @@ module Google
           @text = args[:text] if args.key?(:text)
           @thought = args[:thought] if args.key?(:thought)
           @thought_signature = args[:thought_signature] if args.key?(:thought_signature)
+          @tool_call = args[:tool_call] if args.key?(:tool_call)
+          @tool_response = args[:tool_response] if args.key?(:tool_response)
           @video_metadata = args[:video_metadata] if args.key?(:video_metadata)
         end
       end
@@ -35650,6 +36841,78 @@ module Google
         # Update properties of this object
         def update!(**args)
           @level = args[:level] if args.key?(:level)
+        end
+      end
+      
+      # A predicted server-side `ToolCall` returned from the model. This message
+      # contains information about a tool that the model wants to invoke. The client
+      # is NOT expected to execute this `ToolCall`. Instead, the client should pass
+      # this `ToolCall` back to the API in a subsequent turn within a `Content`
+      # message, along with the corresponding `ToolResponse`.
+      class GoogleCloudAiplatformV1PartToolCall
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The tool call arguments. Example: `"arg1" : "value1", "arg2" : "
+        # value2" , ...`
+        # Corresponds to the JSON property `args`
+        # @return [Hash<String,Object>]
+        attr_accessor :args
+      
+        # Optional. Unique identifier of the tool call. The server returns the tool
+        # response with the matching `id`.
+        # Corresponds to the JSON property `id`
+        # @return [String]
+        attr_accessor :id
+      
+        # Optional. The type of tool that was called.
+        # Corresponds to the JSON property `toolType`
+        # @return [String]
+        attr_accessor :tool_type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @args = args[:args] if args.key?(:args)
+          @id = args[:id] if args.key?(:id)
+          @tool_type = args[:tool_type] if args.key?(:tool_type)
+        end
+      end
+      
+      # The output from a server-side `ToolCall` execution. This message contains the
+      # results of a tool invocation that was initiated by a `ToolCall` from the model.
+      # The client should pass this `ToolResponse` back to the API in a subsequent
+      # turn within a `Content` message, along with the corresponding `ToolCall`.
+      class GoogleCloudAiplatformV1PartToolResponse
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The identifier of the tool call this response is for.
+        # Corresponds to the JSON property `id`
+        # @return [String]
+        attr_accessor :id
+      
+        # Optional. The tool response.
+        # Corresponds to the JSON property `response`
+        # @return [Hash<String,Object>]
+        attr_accessor :response
+      
+        # Optional. The type of tool that was called, matching the `tool_type` in the
+        # corresponding `ToolCall`.
+        # Corresponds to the JSON property `toolType`
+        # @return [String]
+        attr_accessor :tool_type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @id = args[:id] if args.key?(:id)
+          @response = args[:response] if args.key?(:response)
+          @tool_type = args[:tool_type] if args.key?(:tool_type)
         end
       end
       
@@ -35918,6 +37181,43 @@ module Google
           @start_time = args[:start_time] if args.key?(:start_time)
           @state = args[:state] if args.key?(:state)
           @update_time = args[:update_time] if args.key?(:update_time)
+        end
+      end
+      
+      # The persona (presentation) of an agent.
+      class GoogleCloudAiplatformV1Persona
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The URL of the agent's avatar.
+        # Corresponds to the JSON property `avatarUrl`
+        # @return [String]
+        attr_accessor :avatar_url
+      
+        # Required. The display name of the agent.
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        # Optional. The personality style or behavioral trait of the agent.
+        # Corresponds to the JSON property `personality`
+        # @return [String]
+        attr_accessor :personality
+      
+        # Optional. The role of the agent (e.g., "Financial Analyst").
+        # Corresponds to the JSON property `role`
+        # @return [String]
+        attr_accessor :role
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @avatar_url = args[:avatar_url] if args.key?(:avatar_url)
+          @display_name = args[:display_name] if args.key?(:display_name)
+          @personality = args[:personality] if args.key?(:personality)
+          @role = args[:role] if args.key?(:role)
         end
       end
       
@@ -37175,6 +38475,31 @@ module Google
         def update!(**args)
           @modality = args[:modality] if args.key?(:modality)
           @query = args[:query] if args.key?(:query)
+        end
+      end
+      
+      # Represents an identity principal (user or service).
+      class GoogleCloudAiplatformV1Principal
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The system unique identifier of the principal.
+        # Corresponds to the JSON property `id`
+        # @return [String]
+        attr_accessor :id
+      
+        # Optional. The type of the principal.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @id = args[:id] if args.key?(:id)
+          @type = args[:type] if args.key?(:type)
         end
       end
       
@@ -40837,11 +42162,11 @@ module Google
         include Google::Apis::Core::Hashable
       
         # Optional. The service account that Cloud Build uses to run the build. This
-        # field is only applicable when `worker_pool` is specified (i.e., for custom
-        # worker pools). If `worker_pool` is not specified, this field is ignored and
-        # the build runs using the Google-managed service agent. Format: `projects/`
-        # project`/serviceAccounts/`service_account`` or ``service_account`@`project`.
-        # iam.gserviceaccount.com`
+        # field is only applicable when `worker_pool` is specified (i.e., for private
+        # pools). If `worker_pool` is not specified, this field is ignored and the build
+        # runs using the Google-managed service agent. Format: `projects/`project`/
+        # serviceAccounts/`service_account`` or ``service_account`@`project`.iam.
+        # gserviceaccount.com`
         # Corresponds to the JSON property `serviceAccount`
         # @return [String]
         attr_accessor :service_account
@@ -41097,6 +42422,11 @@ module Google
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecDeveloperConnectSource]
         attr_accessor :developer_connect_source
       
+        # Specifies source code to be fetched from a public Git repository.
+        # Corresponds to the JSON property `gitSource`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecGitSource]
+        attr_accessor :git_source
+      
         # The image spec for building an image (within a single build step), based on
         # the config file (i.e. Dockerfile) in the source directory.
         # Corresponds to the JSON property `imageSpec`
@@ -41121,6 +42451,7 @@ module Google
         def update!(**args)
           @agent_config_source = args[:agent_config_source] if args.key?(:agent_config_source)
           @developer_connect_source = args[:developer_connect_source] if args.key?(:developer_connect_source)
+          @git_source = args[:git_source] if args.key?(:git_source)
           @image_spec = args[:image_spec] if args.key?(:image_spec)
           @inline_source = args[:inline_source] if args.key?(:inline_source)
           @python_spec = args[:python_spec] if args.key?(:python_spec)
@@ -41225,6 +42556,38 @@ module Google
         # Update properties of this object
         def update!(**args)
           @config = args[:config] if args.key?(:config)
+        end
+      end
+      
+      # Specifies source code to be fetched from a public Git repository.
+      class GoogleCloudAiplatformV1ReasoningEngineSpecSourceCodeSpecGitSource
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Directory, relative to the source root, in which to run the build.
+        # Corresponds to the JSON property `dir`
+        # @return [String]
+        attr_accessor :dir
+      
+        # Required. The revision to fetch from the Git repository: a branch, a tag, or a
+        # full commit SHA. Abbreviated commit SHAs are not supported.
+        # Corresponds to the JSON property `revision`
+        # @return [String]
+        attr_accessor :revision
+      
+        # Required. The HTTPS URL of the public Git repository to clone.
+        # Corresponds to the JSON property `url`
+        # @return [String]
+        attr_accessor :url
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @dir = args[:dir] if args.key?(:dir)
+          @revision = args[:revision] if args.key?(:revision)
+          @url = args[:url] if args.key?(:url)
         end
       end
       
@@ -46922,6 +48285,11 @@ module Google
         # @return [String]
         attr_accessor :model
       
+        # Configuration for persisting output assets to external storage.
+        # Corresponds to the JSON property `outputConfig`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SchemaPromptSpecPromptMessageOutputConfig]
+        attr_accessor :output_config
+      
         # Per request settings for blocking unsafe content. Enforced on
         # GenerateContentResponse.candidates.
         # Corresponds to the JSON property `safetySettings`
@@ -46957,10 +48325,31 @@ module Google
           @contents = args[:contents] if args.key?(:contents)
           @generation_config = args[:generation_config] if args.key?(:generation_config)
           @model = args[:model] if args.key?(:model)
+          @output_config = args[:output_config] if args.key?(:output_config)
           @safety_settings = args[:safety_settings] if args.key?(:safety_settings)
           @system_instruction = args[:system_instruction] if args.key?(:system_instruction)
           @tool_config = args[:tool_config] if args.key?(:tool_config)
           @tools = args[:tools] if args.key?(:tools)
+        end
+      end
+      
+      # Configuration for persisting output assets to external storage.
+      class GoogleCloudAiplatformV1SchemaPromptSpecPromptMessageOutputConfig
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The Cloud Storage URI prefix or directory where generated media
+        # assets should be written (e.g. `gs://my-bucket/prefix/`).
+        # Corresponds to the JSON property `outputUriPrefix`
+        # @return [String]
+        attr_accessor :output_uri_prefix
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @output_uri_prefix = args[:output_uri_prefix] if args.key?(:output_uri_prefix)
         end
       end
       
@@ -50780,6 +52169,31 @@ module Google
         end
       end
       
+      # Response message for AgentService.SearchAgents.
+      class GoogleCloudAiplatformV1SearchAgentsResponse
+        include Google::Apis::Core::Hashable
+      
+        # The agents matching the request.
+        # Corresponds to the JSON property `agents`
+        # @return [Array<Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Agent>]
+        attr_accessor :agents
+      
+        # A token to retrieve the next page of results.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @agents = args[:agents] if args.key?(:agents)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+        end
+      end
+      
       # Response message for DatasetService.SearchDataItems.
       class GoogleCloudAiplatformV1SearchDataItemsResponse
         include Google::Apis::Core::Hashable
@@ -51655,6 +53069,48 @@ module Google
         end
       end
       
+      # Request message for NotebookService.SetDefaultNotebookRuntimeTemplate.
+      class GoogleCloudAiplatformV1SetDefaultNotebookRuntimeTemplateRequest
+        include Google::Apis::Core::Hashable
+      
+        # Required. The resource name of the NotebookRuntimeTemplate to set as default.
+        # Format: `projects/`project`/locations/`location`/notebookRuntimeTemplates/`
+        # notebook_runtime_template``
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @name = args[:name] if args.key?(:name)
+        end
+      end
+      
+      # Response message for NotebookService.SetDefaultNotebookRuntimeTemplate.
+      class GoogleCloudAiplatformV1SetDefaultNotebookRuntimeTemplateResponse
+        include Google::Apis::Core::Hashable
+      
+        # A template that specifies runtime configurations such as machine type, runtime
+        # version, network configurations, etc. Multiple runtimes can be created from a
+        # runtime template.
+        # Corresponds to the JSON property `notebookRuntimeTemplate`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1NotebookRuntimeTemplate]
+        attr_accessor :notebook_runtime_template
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @notebook_runtime_template = args[:notebook_runtime_template] if args.key?(:notebook_runtime_template)
+        end
+      end
+      
       # The SharePointSources to pass to ImportRagFiles.
       class GoogleCloudAiplatformV1SharePointSources
         include Google::Apis::Core::Hashable
@@ -52063,6 +53519,11 @@ module Google
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1MultiSpeakerVoiceConfig]
         attr_accessor :multi_speaker_voice_config
       
+        # Optional. Controls text normalization before speech synthesis.
+        # Corresponds to the JSON property `textNormalization`
+        # @return [String]
+        attr_accessor :text_normalization
+      
         # Configuration for a voice.
         # Corresponds to the JSON property `voiceConfig`
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1VoiceConfig]
@@ -52076,6 +53537,7 @@ module Google
         def update!(**args)
           @language_code = args[:language_code] if args.key?(:language_code)
           @multi_speaker_voice_config = args[:multi_speaker_voice_config] if args.key?(:multi_speaker_voice_config)
+          @text_normalization = args[:text_normalization] if args.key?(:text_normalization)
           @voice_config = args[:voice_config] if args.key?(:voice_config)
         end
       end
@@ -54068,6 +55530,70 @@ module Google
         end
       end
       
+      # One identity an agent is allowed to contact. A message rather than a bare
+      # string so a teammate can carry more than an address -- a display name, a group
+      # rather than a person, a scope limiting which surfaces the agent may reach them
+      # on -- without a breaking change to `AllowedTeammates`. Every field is optional,
+      # but a teammate identifying nobody is meaningless: at least one identifier
+      # must be set, and `UpdateAgent` rejects a teammate with none.
+      class GoogleCloudAiplatformV1Teammate
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Email address of the teammate.
+        # Corresponds to the JSON property `email`
+        # @return [String]
+        attr_accessor :email
+      
+        # Optional. Expansion mode for group or space teammates.
+        # Corresponds to the JSON property `expansionMode`
+        # @return [String]
+        attr_accessor :expansion_mode
+      
+        # Optional. Obfuscated Gaia id of the teammate. OBFUSCATED, never a raw Gaia id -
+        # - the same form as `Principal.id` and every other Gaia id this API surfaces,
+        # so the two are comparable. A string rather than an int64 for that reason: the
+        # obfuscated form is not a number.
+        # Corresponds to the JSON property `gaiaId`
+        # @return [String]
+        attr_accessor :gaia_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @email = args[:email] if args.key?(:email)
+          @expansion_mode = args[:expansion_mode] if args.key?(:expansion_mode)
+          @gaia_id = args[:gaia_id] if args.key?(:gaia_id)
+        end
+      end
+      
+      # Represents an enterprise tenant.
+      class GoogleCloudAiplatformV1Tenant
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The unique raw ID of the tenant.
+        # Corresponds to the JSON property `id`
+        # @return [String]
+        attr_accessor :id
+      
+        # Optional. The type of the tenant.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @id = args[:id] if args.key?(:id)
+          @type = args[:type] if args.key?(:type)
+        end
+      end
+      
       # A tensor value type.
       class GoogleCloudAiplatformV1Tensor
         include Google::Apis::Core::Hashable
@@ -55096,6 +56622,14 @@ module Google
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1FunctionCallingConfig]
         attr_accessor :function_calling_config
       
+        # Optional. If true, the API response will include the server-side tool calls
+        # and responses within the `Content` message. This allows clients to observe the
+        # server's tool interactions.
+        # Corresponds to the JSON property `includeServerSideToolInvocations`
+        # @return [Boolean]
+        attr_accessor :include_server_side_tool_invocations
+        alias_method :include_server_side_tool_invocations?, :include_server_side_tool_invocations
+      
         # Retrieval config.
         # Corresponds to the JSON property `retrievalConfig`
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1RetrievalConfig]
@@ -55108,6 +56642,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @function_calling_config = args[:function_calling_config] if args.key?(:function_calling_config)
+          @include_server_side_tool_invocations = args[:include_server_side_tool_invocations] if args.key?(:include_server_side_tool_invocations)
           @retrieval_config = args[:retrieval_config] if args.key?(:retrieval_config)
         end
       end

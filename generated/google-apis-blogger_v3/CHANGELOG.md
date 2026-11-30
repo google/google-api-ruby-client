@@ -1,5 +1,9 @@
 # Release history for google-apis-blogger_v3
 
+### v0.24.0 (2026-11-29)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.23.0 (2026-07-12)
 
 * Regenerated from discovery document revision 20260707

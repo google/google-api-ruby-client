@@ -141,8 +141,9 @@ module Google
         # @return [Google::Apis::DeveloperconnectV1::PullRequestReviewComment]
         attr_accessor :comment
       
-        # Optional. The commit SHA to comment on. If not specified, defaults to the HEAD
-        # commit of the Pull Request.
+        # Optional. The SHA of a commit in the pull request to comment on. If not
+        # specified, defaults to the HEAD commit of the pull request. Set this only to
+        # comment on a specific, known commit in the pull request.
         # Corresponds to the JSON property `commitId`
         # @return [String]
         attr_accessor :commit_id
@@ -2834,7 +2835,8 @@ module Google
         # @return [String]
         attr_accessor :author
       
-        # Required. The target commit SHA of the base branch.
+        # Required. The name of the target (base) branch that the changes are merged
+        # into.
         # Corresponds to the JSON property `baseRef`
         # @return [String]
         attr_accessor :base_ref
@@ -2862,7 +2864,7 @@ module Google
         # @return [String]
         attr_accessor :decline_time
       
-        # Required. The source commit SHA of the head branch.
+        # Required. The name of the source (head) branch that contains the changes.
         # Corresponds to the JSON property `headRef`
         # @return [String]
         attr_accessor :head_ref
@@ -2872,7 +2874,8 @@ module Google
         # @return [String]
         attr_accessor :html_url
       
-        # Required. The ID of the PR.
+        # Optional. The ID of the PR, assigned by the SCM provider (for example, "45").
+        # Ignored by `OpenGitRepositoryLinkPullRequest`.
         # Corresponds to the JSON property `id`
         # @return [String]
         attr_accessor :id
@@ -2982,7 +2985,9 @@ module Google
         # @return [String]
         attr_accessor :body
       
-        # Output only. The commit SHA the comment was actually applied to.
+        # Output only. The commit SHA the comment was actually applied to. Ignored in
+        # requests; to choose the commit to comment on, set `
+        # AddGitRepositoryLinkPullRequestReviewCommentRequest.commit_id`.
         # Corresponds to the JSON property `commitId`
         # @return [String]
         attr_accessor :commit_id
