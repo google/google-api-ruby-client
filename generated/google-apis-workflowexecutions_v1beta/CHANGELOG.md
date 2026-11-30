@@ -1,5 +1,10 @@
 # Release history for google-apis-workflowexecutions_v1beta
 
+### v0.25.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20260825
+* Regenerated using generator version 0.19.3
+
 ### v0.24.0 (2026-06-14)
 
 * Regenerated using generator version 0.19.0
