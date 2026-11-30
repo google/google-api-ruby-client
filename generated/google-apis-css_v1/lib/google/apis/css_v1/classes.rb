@@ -220,7 +220,8 @@ module Google
         attr_accessor :description
       
         # The list of destinations to exclude for this target (corresponds to unchecked
-        # check boxes in Merchant Center).
+        # check boxes in Merchant Center). Supported values are: - `css_ads_experiences`
+        # - `css_organic_experiences`
         # Corresponds to the JSON property `excludedDestinations`
         # @return [Array<String>]
         attr_accessor :excluded_destinations
@@ -301,7 +302,8 @@ module Google
       
         # The list of destinations to include for this target (corresponds to checked
         # check boxes in Merchant Center). Default destinations are always included
-        # unless provided in `excludedDestinations`.
+        # unless provided in `excluded_destinations`. Supported values are: - `
+        # css_ads_experiences` - `css_organic_experiences`
         # Corresponds to the JSON property `includedDestinations`
         # @return [Array<String>]
         attr_accessor :included_destinations

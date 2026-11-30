@@ -22,6 +22,35 @@ module Google
   module Apis
     module DeploymentmanagerAlpha
       
+      # [Output Only] Operation metadata for agentConversations.sendMessage. It holds
+      # no message content, because anyone with compute.regionOperations.get on the
+      # project can read the operation; the reply stays in the owner-only conversation.
+      class AgentConversationsSendMessageOperationMetadata
+        include Google::Apis::Core::Hashable
+      
+        # Output only. [Output Only] Link that opens the conversation in the Google
+        # Cloud console.
+        # Corresponds to the JSON property `consoleUri`
+        # @return [String]
+        attr_accessor :console_uri
+      
+        # Output only. [Output Only] URL of the conversation. Pass it as
+        # agentConversation to later sendMessage calls to continue the conversation.
+        # Corresponds to the JSON property `conversation`
+        # @return [String]
+        attr_accessor :conversation
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @console_uri = args[:console_uri] if args.key?(:console_uri)
+          @conversation = args[:conversation] if args.key?(:conversation)
+        end
+      end
+      
       # Async options that determine when a resource should finish.
       class AsyncOptions
         include Google::Apis::Core::Hashable
@@ -298,6 +327,15 @@ module Google
         # @return [Fixnum]
         attr_accessor :deleted_vm_count
       
+        # Output only. [Output Only] The time when the scheduler expects capacity for
+        # this location. The field is set only while the status is PENDING. The value
+        # 9999-12-31T23:59:59.999999999Z means that the scheduler expects no capacity.
+        # The field is absent when the scheduler gives no estimate, and it is cleared
+        # when the status changes.
+        # Corresponds to the JSON property `estimatedAvailabilityTime`
+        # @return [String]
+        attr_accessor :estimated_availability_time
+      
         # [Output Only] Count of VMs that started creating but encountered an error.
         # Corresponds to the JSON property `failedToCreateVmCount`
         # @return [Fixnum]
@@ -322,6 +360,7 @@ module Google
         def update!(**args)
           @created_vm_count = args[:created_vm_count] if args.key?(:created_vm_count)
           @deleted_vm_count = args[:deleted_vm_count] if args.key?(:deleted_vm_count)
+          @estimated_availability_time = args[:estimated_availability_time] if args.key?(:estimated_availability_time)
           @failed_to_create_vm_count = args[:failed_to_create_vm_count] if args.key?(:failed_to_create_vm_count)
           @status = args[:status] if args.key?(:status)
           @target_vm_count = args[:target_vm_count] if args.key?(:target_vm_count)
@@ -1120,6 +1159,11 @@ module Google
         include Google::Apis::Core::Hashable
       
         # 
+        # Corresponds to the JSON property `inlineHbomInfo`
+        # @return [Google::Apis::DeploymentmanagerAlpha::GetVersionOperationMetadataHbomInfo]
+        attr_accessor :inline_hbom_info
+      
+        # 
         # Corresponds to the JSON property `inlineSbomInfo`
         # @return [Google::Apis::DeploymentmanagerAlpha::GetVersionOperationMetadataSbomInfo]
         attr_accessor :inline_sbom_info
@@ -1130,7 +1174,46 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @inline_hbom_info = args[:inline_hbom_info] if args.key?(:inline_hbom_info)
           @inline_sbom_info = args[:inline_sbom_info] if args.key?(:inline_sbom_info)
+        end
+      end
+      
+      # 
+      class GetVersionOperationMetadataHbomInfo
+        include Google::Apis::Core::Hashable
+      
+        # A mapping of hardware sub-component categories to their component values.
+        # Corresponds to the JSON property `hardwareComponentInfo`
+        # @return [Hash<String,Google::Apis::DeploymentmanagerAlpha::GetVersionOperationMetadataHbomInfoComponentValues>]
+        attr_accessor :hardware_component_info
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @hardware_component_info = args[:hardware_component_info] if args.key?(:hardware_component_info)
+        end
+      end
+      
+      # 
+      class GetVersionOperationMetadataHbomInfoComponentValues
+        include Google::Apis::Core::Hashable
+      
+        # List of obfuscated hardware component identifiers.
+        # Corresponds to the JSON property `values`
+        # @return [Array<String>]
+        attr_accessor :values
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @values = args[:values] if args.key?(:values)
         end
       end
       
@@ -1556,6 +1639,105 @@ module Google
         end
       end
       
+      # [Output Only] Operation metadata for microVms.export.
+      class MicroVmsExportOperationMetadata
+        include Google::Apis::Core::Hashable
+      
+        # Output only. [Output Only] SHA-256 hex digest of the exported archive.
+        # Corresponds to the JSON property `archiveSha256`
+        # @return [String]
+        attr_accessor :archive_sha256
+      
+        # Output only. [Output Only] Target Cloud Storage bucket name.
+        # Corresponds to the JSON property `bucketName`
+        # @return [String]
+        attr_accessor :bucket_name
+      
+        # Output only. [Output Only] Total bytes transferred to Cloud Storage.
+        # Corresponds to the JSON property `bytesTransferred`
+        # @return [Fixnum]
+        attr_accessor :bytes_transferred
+      
+        # Output only. [Output Only] Total files archived.
+        # Corresponds to the JSON property `filesTransferred`
+        # @return [Fixnum]
+        attr_accessor :files_transferred
+      
+        # Output only. [Output Only] Target Cloud Storage object name or prefix.
+        # Corresponds to the JSON property `objectName`
+        # @return [String]
+        attr_accessor :object_name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @archive_sha256 = args[:archive_sha256] if args.key?(:archive_sha256)
+          @bucket_name = args[:bucket_name] if args.key?(:bucket_name)
+          @bytes_transferred = args[:bytes_transferred] if args.key?(:bytes_transferred)
+          @files_transferred = args[:files_transferred] if args.key?(:files_transferred)
+          @object_name = args[:object_name] if args.key?(:object_name)
+        end
+      end
+      
+      # [Output Only] Operation metadata for microVms.import.
+      class MicroVmsImportOperationMetadata
+        include Google::Apis::Core::Hashable
+      
+        # Output only. [Output Only] SHA-256 hex digest of the imported archive.
+        # Corresponds to the JSON property `archiveSha256`
+        # @return [String]
+        attr_accessor :archive_sha256
+      
+        # Output only. [Output Only] Source Cloud Storage bucket name.
+        # Corresponds to the JSON property `bucketName`
+        # @return [String]
+        attr_accessor :bucket_name
+      
+        # Output only. [Output Only] Total bytes transferred from Cloud Storage.
+        # Corresponds to the JSON property `bytesTransferred`
+        # @return [Fixnum]
+        attr_accessor :bytes_transferred
+      
+        # Output only. [Output Only] Total files imported.
+        # Corresponds to the JSON property `filesTransferred`
+        # @return [Fixnum]
+        attr_accessor :files_transferred
+      
+        # Output only. [Output Only] Source Cloud Storage object name or prefix.
+        # Corresponds to the JSON property `objectName`
+        # @return [String]
+        attr_accessor :object_name
+      
+        # Output only. [Output Only] The current phase of the import operation.
+        # Corresponds to the JSON property `phase`
+        # @return [String]
+        attr_accessor :phase
+      
+        # Output only. [Output Only] Size of the source object in bytes. Unset for
+        # DIRECTORY_SYNC.
+        # Corresponds to the JSON property `totalBytes`
+        # @return [Fixnum]
+        attr_accessor :total_bytes
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @archive_sha256 = args[:archive_sha256] if args.key?(:archive_sha256)
+          @bucket_name = args[:bucket_name] if args.key?(:bucket_name)
+          @bytes_transferred = args[:bytes_transferred] if args.key?(:bytes_transferred)
+          @files_transferred = args[:files_transferred] if args.key?(:files_transferred)
+          @object_name = args[:object_name] if args.key?(:object_name)
+          @phase = args[:phase] if args.key?(:phase)
+          @total_bytes = args[:total_bytes] if args.key?(:total_bytes)
+        end
+      end
+      
       # Represents an Operation resource. Google Compute Engine has three Operation
       # resources: * [Global](/compute/docs/reference/rest/`$api_version`/
       # globalOperations) * [Regional](/compute/docs/reference/rest/`$api_version`/
@@ -1569,6 +1751,13 @@ module Google
       # resources have a limited retention period.
       class Operation
         include Google::Apis::Core::Hashable
+      
+        # [Output Only] Operation metadata for agentConversations.sendMessage. It holds
+        # no message content, because anyone with compute.regionOperations.get on the
+        # project can read the operation; the reply stays in the owner-only conversation.
+        # Corresponds to the JSON property `agentConversationsSendMessageOperationMetadata`
+        # @return [Google::Apis::DeploymentmanagerAlpha::AgentConversationsSendMessageOperationMetadata]
+        attr_accessor :agent_conversations_send_message_operation_metadata
       
         # [Output Only] The value of `requestId` if you provided it in the request. Not
         # present otherwise.
@@ -1659,6 +1848,16 @@ module Google
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
+      
+        # [Output Only] Operation metadata for microVms.export.
+        # Corresponds to the JSON property `microVmsExportOperationMetadata`
+        # @return [Google::Apis::DeploymentmanagerAlpha::MicroVmsExportOperationMetadata]
+        attr_accessor :micro_vms_export_operation_metadata
+      
+        # [Output Only] Operation metadata for microVms.import.
+        # Corresponds to the JSON property `microVmsImportOperationMetadata`
+        # @return [Google::Apis::DeploymentmanagerAlpha::MicroVmsImportOperationMetadata]
+        attr_accessor :micro_vms_import_operation_metadata
       
         # [Output Only] Name of the operation.
         # Corresponds to the JSON property `name`
@@ -1770,6 +1969,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @agent_conversations_send_message_operation_metadata = args[:agent_conversations_send_message_operation_metadata] if args.key?(:agent_conversations_send_message_operation_metadata)
           @client_operation_id = args[:client_operation_id] if args.key?(:client_operation_id)
           @creation_timestamp = args[:creation_timestamp] if args.key?(:creation_timestamp)
           @description = args[:description] if args.key?(:description)
@@ -1786,6 +1986,8 @@ module Google
           @instances_bulk_insert_operation_metadata = args[:instances_bulk_insert_operation_metadata] if args.key?(:instances_bulk_insert_operation_metadata)
           @instances_troubleshoot_operation_metadata = args[:instances_troubleshoot_operation_metadata] if args.key?(:instances_troubleshoot_operation_metadata)
           @kind = args[:kind] if args.key?(:kind)
+          @micro_vms_export_operation_metadata = args[:micro_vms_export_operation_metadata] if args.key?(:micro_vms_export_operation_metadata)
+          @micro_vms_import_operation_metadata = args[:micro_vms_import_operation_metadata] if args.key?(:micro_vms_import_operation_metadata)
           @name = args[:name] if args.key?(:name)
           @operation_group_id = args[:operation_group_id] if args.key?(:operation_group_id)
           @operation_type = args[:operation_type] if args.key?(:operation_type)

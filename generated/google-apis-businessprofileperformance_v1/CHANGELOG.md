@@ -1,5 +1,9 @@
 # Release history for google-apis-businessprofileperformance_v1
 
+### v0.18.0 (2026-11-29)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.17.0 (2026-10-28)
 
 * Regenerated from discovery document revision 20261026
