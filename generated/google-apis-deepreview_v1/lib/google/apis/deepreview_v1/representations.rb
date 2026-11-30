@@ -82,6 +82,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class DurationRange
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Empty
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -315,6 +321,14 @@ module Google
         end
       end
       
+      class DurationRange
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :max_duration, as: 'maxDuration'
+          property :min_duration, as: 'minDuration'
+        end
+      end
+      
       class Empty
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -332,11 +346,18 @@ module Google
       class EstimateReviewCostResponse
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :document_token_count, :numeric_string => true, as: 'documentTokenCount'
+          property :estimated_model_calls, as: 'estimatedModelCalls'
+          property :explicit_caching_supported, as: 'explicitCachingSupported'
           property :high_cost, as: 'highCost', class: Google::Apis::DeepreviewV1::Money, decorator: Google::Apis::DeepreviewV1::Money::Representation
       
           property :low_cost, as: 'lowCost', class: Google::Apis::DeepreviewV1::Money, decorator: Google::Apis::DeepreviewV1::Money::Representation
       
           property :median_cost, as: 'medianCost', class: Google::Apis::DeepreviewV1::Money, decorator: Google::Apis::DeepreviewV1::Money::Representation
+      
+          property :paid_tier1_estimated_duration, as: 'paidTier1EstimatedDuration', class: Google::Apis::DeepreviewV1::DurationRange, decorator: Google::Apis::DeepreviewV1::DurationRange::Representation
+      
+          property :paid_tier2_plus_estimated_duration, as: 'paidTier2PlusEstimatedDuration', class: Google::Apis::DeepreviewV1::DurationRange, decorator: Google::Apis::DeepreviewV1::DurationRange::Representation
       
           property :past_review_count, as: 'pastReviewCount'
         end
@@ -487,6 +508,7 @@ module Google
       class UserQuota
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :bonus_review_count, as: 'bonusReviewCount'
           property :custom_limit_enabled, as: 'customLimitEnabled'
           property :max_review_count_per_week, as: 'maxReviewCountPerWeek'
           property :name, as: 'name'
