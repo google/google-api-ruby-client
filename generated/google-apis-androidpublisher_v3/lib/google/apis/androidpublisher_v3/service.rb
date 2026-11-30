@@ -5197,6 +5197,44 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
+        # Activates targeting for a specific offer.
+        # @param [String] package_name
+        #   Required. The package of the application for which this subscription was
+        #   purchased. Required.
+        # @param [String] purchase_token
+        #   Required. The purchase token provided to the user's device when the
+        #   subscription was purchased. Required.
+        # @param [Google::Apis::AndroidpublisherV3::ActivateOfferTargetingRequest] activate_offer_targeting_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AndroidpublisherV3::ActivateOfferTargetingResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AndroidpublisherV3::ActivateOfferTargetingResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def activateoffertargeting_purchase_subscriptionsv2(package_name, purchase_token, activate_offer_targeting_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'androidpublisher/v3/applications/{packageName}/purchases/subscriptionsv2/tokens/{purchaseToken}:activateOfferTargeting', options)
+          command.request_representation = Google::Apis::AndroidpublisherV3::ActivateOfferTargetingRequest::Representation
+          command.request_object = activate_offer_targeting_request_object
+          command.response_representation = Google::Apis::AndroidpublisherV3::ActivateOfferTargetingResponse::Representation
+          command.response_class = Google::Apis::AndroidpublisherV3::ActivateOfferTargetingResponse
+          command.params['packageName'] = package_name unless package_name.nil?
+          command.params['purchaseToken'] = purchase_token unless purchase_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Cancel a subscription purchase for the user.
         # @param [String] package_name
         #   Required. The package of the application for which this subscription was
@@ -5230,6 +5268,82 @@ module Google
           command.response_class = Google::Apis::AndroidpublisherV3::CancelSubscriptionPurchaseResponse
           command.params['packageName'] = package_name unless package_name.nil?
           command.params['token'] = token unless token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Cancel a plan transition for a subscription.
+        # @param [String] package_name
+        #   Required. The package of the application for which this subscription was
+        #   purchased (for example, 'com.some.thing').
+        # @param [String] token
+        #   Required. The token provided to the user's device when the subscription was
+        #   purchased.
+        # @param [Google::Apis::AndroidpublisherV3::CancelPlanTransitionRequest] cancel_plan_transition_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AndroidpublisherV3::CancelPlanTransitionResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AndroidpublisherV3::CancelPlanTransitionResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def cancelplantransition_purchase_subscriptionsv2(package_name, token, cancel_plan_transition_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'androidpublisher/v3/applications/{packageName}/purchases/subscriptionsv2/tokens/{token}:cancelPlanTransition', options)
+          command.request_representation = Google::Apis::AndroidpublisherV3::CancelPlanTransitionRequest::Representation
+          command.request_object = cancel_plan_transition_request_object
+          command.response_representation = Google::Apis::AndroidpublisherV3::CancelPlanTransitionResponse::Representation
+          command.response_class = Google::Apis::AndroidpublisherV3::CancelPlanTransitionResponse
+          command.params['packageName'] = package_name unless package_name.nil?
+          command.params['token'] = token unless token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Deactivates targeting for a specific offer.
+        # @param [String] package_name
+        #   Required. The package of the application for which this subscription was
+        #   purchased. Required.
+        # @param [String] purchase_token
+        #   Required. The purchase token provided to the user's device when the
+        #   subscription was purchased. Required.
+        # @param [Google::Apis::AndroidpublisherV3::DeactivateOfferTargetingRequest] deactivate_offer_targeting_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AndroidpublisherV3::DeactivateOfferTargetingResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AndroidpublisherV3::DeactivateOfferTargetingResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def deactivateoffertargeting_purchase_subscriptionsv2(package_name, purchase_token, deactivate_offer_targeting_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'androidpublisher/v3/applications/{packageName}/purchases/subscriptionsv2/tokens/{purchaseToken}:deactivateOfferTargeting', options)
+          command.request_representation = Google::Apis::AndroidpublisherV3::DeactivateOfferTargetingRequest::Representation
+          command.request_object = deactivate_offer_targeting_request_object
+          command.response_representation = Google::Apis::AndroidpublisherV3::DeactivateOfferTargetingResponse::Representation
+          command.response_class = Google::Apis::AndroidpublisherV3::DeactivateOfferTargetingResponse
+          command.params['packageName'] = package_name unless package_name.nil?
+          command.params['purchaseToken'] = purchase_token unless purchase_token.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)
@@ -5339,6 +5453,44 @@ module Google
           command.request_object = revoke_subscription_purchase_request_object
           command.response_representation = Google::Apis::AndroidpublisherV3::RevokeSubscriptionPurchaseResponse::Representation
           command.response_class = Google::Apis::AndroidpublisherV3::RevokeSubscriptionPurchaseResponse
+          command.params['packageName'] = package_name unless package_name.nil?
+          command.params['token'] = token unless token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Schedule a plan transition for a subscription.
+        # @param [String] package_name
+        #   Required. The package of the application for which this subscription was
+        #   purchased (for example, 'com.some.thing').
+        # @param [String] token
+        #   Required. The token provided to the user's device when the subscription was
+        #   purchased.
+        # @param [Google::Apis::AndroidpublisherV3::SchedulePlanTransitionRequest] schedule_plan_transition_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AndroidpublisherV3::SchedulePlanTransitionResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AndroidpublisherV3::SchedulePlanTransitionResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def scheduleplantransition_purchase_subscriptionsv2(package_name, token, schedule_plan_transition_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'androidpublisher/v3/applications/{packageName}/purchases/subscriptionsv2/tokens/{token}:schedulePlanTransition', options)
+          command.request_representation = Google::Apis::AndroidpublisherV3::SchedulePlanTransitionRequest::Representation
+          command.request_object = schedule_plan_transition_request_object
+          command.response_representation = Google::Apis::AndroidpublisherV3::SchedulePlanTransitionResponse::Representation
+          command.response_class = Google::Apis::AndroidpublisherV3::SchedulePlanTransitionResponse
           command.params['packageName'] = package_name unless package_name.nil?
           command.params['token'] = token unless token.nil?
           command.query['fields'] = fields unless fields.nil?
