@@ -1980,6 +1980,13 @@ module Google
         # @return [String]
         attr_accessor :subnetwork
       
+        # Optional. The cluster-level default node version to be used for newly created
+        # node pools where the node version is not explicitly specified. The node
+        # version is also used to reconcile existing node pools to this version.
+        # Corresponds to the JSON property `targetNodeVersion`
+        # @return [String]
+        attr_accessor :target_node_version
+      
         # Configuration for Cloud TPU. This message is deprecated due to the deprecation
         # of 2VM TPU. The end of life date for 2VM TPU is 2025-04-25.
         # Corresponds to the JSON property `tpuConfig`
@@ -2126,6 +2133,7 @@ module Google
           @status = args[:status] if args.key?(:status)
           @status_message = args[:status_message] if args.key?(:status_message)
           @subnetwork = args[:subnetwork] if args.key?(:subnetwork)
+          @target_node_version = args[:target_node_version] if args.key?(:target_node_version)
           @tpu_config = args[:tpu_config] if args.key?(:tpu_config)
           @tpu_ipv4_cidr_block = args[:tpu_ipv4_cidr_block] if args.key?(:tpu_ipv4_cidr_block)
           @user_managed_keys_config = args[:user_managed_keys_config] if args.key?(:user_managed_keys_config)
@@ -4151,6 +4159,31 @@ module Google
         end
       end
       
+      # Additional entries to be added to /etc/hosts.
+      class EtcHostsEntry
+        include Google::Apis::Core::Hashable
+      
+        # The hostname of the host.
+        # Corresponds to the JSON property `host`
+        # @return [String]
+        attr_accessor :host
+      
+        # The IPv4 or IPv6 address of the host.
+        # Corresponds to the JSON property `ip`
+        # @return [String]
+        attr_accessor :ip
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @host = args[:host] if args.key?(:host)
+          @ip = args[:ip] if args.key?(:ip)
+        end
+      end
+      
       # Eviction grace periods are grace periods for each eviction signal.
       class EvictionGracePeriod
         include Google::Apis::Core::Hashable
@@ -5543,6 +5576,59 @@ module Google
         end
       end
       
+      # Definition of possible additional kernel command line arguments to be
+      # configured to the kernel.
+      class KernelCommandlineOverrides
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Defines the change of init_on_alloc.
+        # Corresponds to the JSON property `initOnAlloc`
+        # @return [String]
+        attr_accessor :init_on_alloc
+      
+        # Optional. Defines the change of spec_rstack_overflow.
+        # Corresponds to the JSON property `specRstackOverflow`
+        # @return [String]
+        attr_accessor :spec_rstack_overflow
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @init_on_alloc = args[:init_on_alloc] if args.key?(:init_on_alloc)
+          @spec_rstack_overflow = args[:spec_rstack_overflow] if args.key?(:spec_rstack_overflow)
+        end
+      end
+      
+      # Parameters that can be configured on the kernel.
+      class KernelOverrides
+        include Google::Apis::Core::Hashable
+      
+        # Definition of possible additional kernel command line arguments to be
+        # configured to the kernel.
+        # Corresponds to the JSON property `kernelCommandlineOverrides`
+        # @return [Google::Apis::ContainerV1beta1::KernelCommandlineOverrides]
+        attr_accessor :kernel_commandline_overrides
+      
+        # lrugen (Multi-Gen LRU) options See https://docs.kernel.org/admin-guide/mm/
+        # multigen_lru.html
+        # Corresponds to the JSON property `lruGen`
+        # @return [Google::Apis::ContainerV1beta1::LruGen]
+        attr_accessor :lru_gen
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @kernel_commandline_overrides = args[:kernel_commandline_overrides] if args.key?(:kernel_commandline_overrides)
+          @lru_gen = args[:lru_gen] if args.key?(:lru_gen)
+        end
+      end
+      
       # Contains expiry information about the kubelet certificate.
       class KubeletCertInfo
         include Google::Apis::Core::Hashable
@@ -5588,6 +5674,34 @@ module Google
         end
       end
       
+      # lrugen (Multi-Gen LRU) options See https://docs.kernel.org/admin-guide/mm/
+      # multigen_lru.html
+      class LruGen
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Enable lrugen.
+        # Corresponds to the JSON property `enabled`
+        # @return [Boolean]
+        attr_accessor :enabled
+        alias_method :enabled?, :enabled
+      
+        # Optional. Users can write N to min_ttl_ms to prevent the working set of N
+        # milliseconds from getting evicted.
+        # Corresponds to the JSON property `minTtlMs`
+        # @return [Fixnum]
+        attr_accessor :min_ttl_ms
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @enabled = args[:enabled] if args.key?(:enabled)
+          @min_ttl_ms = args[:min_ttl_ms] if args.key?(:min_ttl_ms)
+        end
+      end
+      
       # Configuration for the legacy Attribute Based Access Control authorization mode.
       class LegacyAbac
         include Google::Apis::Core::Hashable
@@ -5621,6 +5735,21 @@ module Google
         # @return [Google::Apis::ContainerV1beta1::AccurateTimeConfig]
         attr_accessor :accurate_time_config
       
+        # Optional. Additional entries to be added to /etc/hosts.
+        # Corresponds to the JSON property `additionalEtcHosts`
+        # @return [Array<Google::Apis::ContainerV1beta1::EtcHostsEntry>]
+        attr_accessor :additional_etc_hosts
+      
+        # Optional. Additional entries to be added to /etc/resolv.conf.
+        # Corresponds to the JSON property `additionalEtcResolvConf`
+        # @return [Array<Google::Apis::ContainerV1beta1::ResolvedConfEntry>]
+        attr_accessor :additional_etc_resolv_conf
+      
+        # Optional. Additional entries to be added to /etc/systemd/resolved.conf.
+        # Corresponds to the JSON property `additionalEtcSystemdResolvedConf`
+        # @return [Array<Google::Apis::ContainerV1beta1::ResolvedConfEntry>]
+        attr_accessor :additional_etc_systemd_resolved_conf
+      
         # cgroup_mode specifies the cgroup mode to be used on the node.
         # Corresponds to the JSON property `cgroupMode`
         # @return [String]
@@ -5640,6 +5769,11 @@ module Google
         # Corresponds to the JSON property `hugepages`
         # @return [Google::Apis::ContainerV1beta1::HugepagesConfig]
         attr_accessor :hugepages
+      
+        # Parameters that can be configured on the kernel.
+        # Corresponds to the JSON property `kernelOverrides`
+        # @return [Google::Apis::ContainerV1beta1::KernelOverrides]
+        attr_accessor :kernel_overrides
       
         # Configuration for kernel module loading on nodes.
         # Corresponds to the JSON property `nodeKernelModuleLoading`
@@ -5682,6 +5816,11 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :sysctls
       
+        # Optional. Configures the timezone of the node.
+        # Corresponds to the JSON property `timeZone`
+        # @return [String]
+        attr_accessor :time_zone
+      
         # Optional. Defines the transparent hugepage defrag configuration on the node.
         # VM hugepage allocation can be managed by either limiting defragmentation for
         # delayed allocation or skipping it entirely for immediate allocation only. See
@@ -5706,14 +5845,19 @@ module Google
         # Update properties of this object
         def update!(**args)
           @accurate_time_config = args[:accurate_time_config] if args.key?(:accurate_time_config)
+          @additional_etc_hosts = args[:additional_etc_hosts] if args.key?(:additional_etc_hosts)
+          @additional_etc_resolv_conf = args[:additional_etc_resolv_conf] if args.key?(:additional_etc_resolv_conf)
+          @additional_etc_systemd_resolved_conf = args[:additional_etc_systemd_resolved_conf] if args.key?(:additional_etc_systemd_resolved_conf)
           @cgroup_mode = args[:cgroup_mode] if args.key?(:cgroup_mode)
           @custom_node_init = args[:custom_node_init] if args.key?(:custom_node_init)
           @disk_io_scheduler = args[:disk_io_scheduler] if args.key?(:disk_io_scheduler)
           @hugepages = args[:hugepages] if args.key?(:hugepages)
+          @kernel_overrides = args[:kernel_overrides] if args.key?(:kernel_overrides)
           @node_kernel_module_loading = args[:node_kernel_module_loading] if args.key?(:node_kernel_module_loading)
           @node_vfio_config = args[:node_vfio_config] if args.key?(:node_vfio_config)
           @swap_config = args[:swap_config] if args.key?(:swap_config)
           @sysctls = args[:sysctls] if args.key?(:sysctls)
+          @time_zone = args[:time_zone] if args.key?(:time_zone)
           @transparent_hugepage_defrag = args[:transparent_hugepage_defrag] if args.key?(:transparent_hugepage_defrag)
           @transparent_hugepage_enabled = args[:transparent_hugepage_enabled] if args.key?(:transparent_hugepage_enabled)
         end
@@ -9445,6 +9589,31 @@ module Google
           @effective_cpu_reserved_millicore = args[:effective_cpu_reserved_millicore] if args.key?(:effective_cpu_reserved_millicore)
           @effective_memory_reserved_mib = args[:effective_memory_reserved_mib] if args.key?(:effective_memory_reserved_mib)
           @memory_reserved_mib = args[:memory_reserved_mib] if args.key?(:memory_reserved_mib)
+        end
+      end
+      
+      # Additional entries to be added to resolved.conf.
+      class ResolvedConfEntry
+        include Google::Apis::Core::Hashable
+      
+        # The key of resolved.conf
+        # Corresponds to the JSON property `key`
+        # @return [String]
+        attr_accessor :key
+      
+        # Optional. The value of resolved.conf
+        # Corresponds to the JSON property `value`
+        # @return [Array<String>]
+        attr_accessor :value
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @key = args[:key] if args.key?(:key)
+          @value = args[:value] if args.key?(:value)
         end
       end
       
