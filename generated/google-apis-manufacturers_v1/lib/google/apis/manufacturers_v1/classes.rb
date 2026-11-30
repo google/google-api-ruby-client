@@ -80,6 +80,12 @@ module Google
         # @return [String]
         attr_accessor :disclosure_date
       
+        # Optional. URLs of PDF documents for the product, such as user manuals or
+        # specifications.
+        # Corresponds to the JSON property `documentLink`
+        # @return [Array<String>]
+        attr_accessor :document_link
+      
         # A list of excluded destinations such as "ClientExport", "ClientShoppingCatalog"
         # or "PartnerShoppingCatalog". For more information, see https://support.google.
         # com/manufacturers/answer/7443550
@@ -150,6 +156,11 @@ module Google
         # @return [String]
         attr_accessor :item_group_id
       
+        # Optional. The shared title of the product group that this variant belongs to.
+        # Corresponds to the JSON property `itemGroupTitle`
+        # @return [String]
+        attr_accessor :item_group_title
+      
         # The material of the product. For more information, see https://support.google.
         # com/manufacturers/answer/6124116#material.
         # Corresponds to the JSON property `material`
@@ -173,6 +184,12 @@ module Google
         # Corresponds to the JSON property `pattern`
         # @return [String]
         attr_accessor :pattern
+      
+        # Optional. The popularity rank of the product from 0.0 (lowest) to 100.0 (
+        # highest).
+        # Corresponds to the JSON property `popularityRank`
+        # @return [Float]
+        attr_accessor :popularity_rank
       
         # The details of the product. For more information, see https://support.google.
         # com/manufacturers/answer/6124116#productdetail.
@@ -209,6 +226,16 @@ module Google
         # Corresponds to the JSON property `productType`
         # @return [Array<String>]
         attr_accessor :product_type
+      
+        # Optional. Frequently asked questions and answers about the product.
+        # Corresponds to the JSON property `questionAndAnswer`
+        # @return [Array<Google::Apis::ManufacturersV1::QuestionAndAnswer>]
+        attr_accessor :question_and_answer
+      
+        # Optional. Products related to this product, such as accessories or substitutes.
+        # Corresponds to the JSON property `relatedProduct`
+        # @return [Array<Google::Apis::ManufacturersV1::RelatedProduct>]
+        attr_accessor :related_product
       
         # The release date of the product. For more information, see https://support.
         # google.com/manufacturers/answer/6124116#release.
@@ -270,6 +297,11 @@ module Google
         # @return [String]
         attr_accessor :title
       
+        # Optional. The list of all variant-identifying options for the product.
+        # Corresponds to the JSON property `variantOption`
+        # @return [Array<Google::Apis::ManufacturersV1::VariantOption>]
+        attr_accessor :variant_option
+      
         # The videos of the product. For more information, see https://support.google.
         # com/manufacturers/answer/6124116#video.
         # Corresponds to the JSON property `videoLink`
@@ -296,6 +328,7 @@ module Google
           @count = args[:count] if args.key?(:count)
           @description = args[:description] if args.key?(:description)
           @disclosure_date = args[:disclosure_date] if args.key?(:disclosure_date)
+          @document_link = args[:document_link] if args.key?(:document_link)
           @excluded_destination = args[:excluded_destination] if args.key?(:excluded_destination)
           @feature_description = args[:feature_description] if args.key?(:feature_description)
           @flavor = args[:flavor] if args.key?(:flavor)
@@ -307,16 +340,20 @@ module Google
           @included_destination = args[:included_destination] if args.key?(:included_destination)
           @intended_country = args[:intended_country] if args.key?(:intended_country)
           @item_group_id = args[:item_group_id] if args.key?(:item_group_id)
+          @item_group_title = args[:item_group_title] if args.key?(:item_group_title)
           @material = args[:material] if args.key?(:material)
           @mpn = args[:mpn] if args.key?(:mpn)
           @nutrition = args[:nutrition] if args.key?(:nutrition)
           @pattern = args[:pattern] if args.key?(:pattern)
+          @popularity_rank = args[:popularity_rank] if args.key?(:popularity_rank)
           @product_detail = args[:product_detail] if args.key?(:product_detail)
           @product_highlight = args[:product_highlight] if args.key?(:product_highlight)
           @product_line = args[:product_line] if args.key?(:product_line)
           @product_name = args[:product_name] if args.key?(:product_name)
           @product_page_url = args[:product_page_url] if args.key?(:product_page_url)
           @product_type = args[:product_type] if args.key?(:product_type)
+          @question_and_answer = args[:question_and_answer] if args.key?(:question_and_answer)
+          @related_product = args[:related_product] if args.key?(:related_product)
           @release_date = args[:release_date] if args.key?(:release_date)
           @rich_product_content = args[:rich_product_content] if args.key?(:rich_product_content)
           @scent = args[:scent] if args.key?(:scent)
@@ -327,6 +364,7 @@ module Google
           @target_client_id = args[:target_client_id] if args.key?(:target_client_id)
           @theme = args[:theme] if args.key?(:theme)
           @title = args[:title] if args.key?(:title)
+          @variant_option = args[:variant_option] if args.key?(:variant_option)
           @video_link = args[:video_link] if args.key?(:video_link)
           @virtual_model_link = args[:virtual_model_link] if args.key?(:virtual_model_link)
         end
@@ -372,6 +410,19 @@ module Google
         # @return [String]
         attr_accessor :code
       
+        # Optional. A URL to the certification fiche. For example: https://eprel.ec.
+        # europa.eu/fiches/smartphonestablets20231669/Fiche_2556297_EN.pdf In case of
+        # multiple languages, the English version is preferred.
+        # Corresponds to the JSON property `documentLink`
+        # @return [String]
+        attr_accessor :document_link
+      
+        # Optional. A URL to the certification label. For example: https://eprel.ec.
+        # europa.eu/labels/smartphonestablets20231669/Label_2556297.pdf
+        # Corresponds to the JSON property `labelLink`
+        # @return [String]
+        attr_accessor :label_link
+      
         # Optional. A URL link to the certification.
         # Corresponds to the JSON property `link`
         # @return [String]
@@ -405,6 +456,8 @@ module Google
         def update!(**args)
           @authority = args[:authority] if args.key?(:authority)
           @code = args[:code] if args.key?(:code)
+          @document_link = args[:document_link] if args.key?(:document_link)
+          @label_link = args[:label_link] if args.key?(:label_link)
           @link = args[:link] if args.key?(:link)
           @logo = args[:logo] if args.key?(:logo)
           @name = args[:name] if args.key?(:name)
@@ -572,6 +625,19 @@ module Google
         # @return [String]
         attr_accessor :code
       
+        # Optional. A URL to the (English if >1 language) certification fiche. For
+        # example: https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/
+        # Fiche_2556297_EN.pdf
+        # Corresponds to the JSON property `documentLink`
+        # @return [String]
+        attr_accessor :document_link
+      
+        # Optional. A URL to the certification label. For example: https://eprel.ec.
+        # europa.eu/labels/smartphonestablets20231669/Label_2556297.pdf
+        # Corresponds to the JSON property `labelLink`
+        # @return [String]
+        attr_accessor :label_link
+      
         # Optional. A URL link to the certification.
         # Corresponds to the JSON property `link`
         # @return [String]
@@ -605,6 +671,8 @@ module Google
         def update!(**args)
           @authority = args[:authority] if args.key?(:authority)
           @code = args[:code] if args.key?(:code)
+          @document_link = args[:document_link] if args.key?(:document_link)
+          @label_link = args[:label_link] if args.key?(:label_link)
           @link = args[:link] if args.key?(:link)
           @logo = args[:logo] if args.key?(:logo)
           @name = args[:name] if args.key?(:name)
@@ -1316,6 +1384,90 @@ module Google
           @attribute_name = args[:attribute_name] if args.key?(:attribute_name)
           @attribute_value = args[:attribute_value] if args.key?(:attribute_value)
           @section_name = args[:section_name] if args.key?(:section_name)
+        end
+      end
+      
+      # A question and answer about the product.
+      class QuestionAndAnswer
+        include Google::Apis::Core::Hashable
+      
+        # Required. The answer text.
+        # Corresponds to the JSON property `answer`
+        # @return [String]
+        attr_accessor :answer
+      
+        # Required. The question text.
+        # Corresponds to the JSON property `question`
+        # @return [String]
+        attr_accessor :question
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @answer = args[:answer] if args.key?(:answer)
+          @question = args[:question] if args.key?(:question)
+        end
+      end
+      
+      # A product related to this product.
+      class RelatedProduct
+        include Google::Apis::Core::Hashable
+      
+        # Required. The identifier of the related product.
+        # Corresponds to the JSON property `identifier`
+        # @return [String]
+        attr_accessor :identifier
+      
+        # Required. The identifier type of the related product, such as "GTIN" or "ID".
+        # Corresponds to the JSON property `identifierType`
+        # @return [String]
+        attr_accessor :identifier_type
+      
+        # Required. The relationship to the related product, such as "ACCESSORY", "
+        # PART_OF_SET", "REQUIRED_PART", "OFTEN_BOUGHT_WITH", "SUBSTITUTE", or "
+        # DIFFERENT_BRAND".
+        # Corresponds to the JSON property `relationshipType`
+        # @return [String]
+        attr_accessor :relationship_type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @identifier = args[:identifier] if args.key?(:identifier)
+          @identifier_type = args[:identifier_type] if args.key?(:identifier_type)
+          @relationship_type = args[:relationship_type] if args.key?(:relationship_type)
+        end
+      end
+      
+      # A variant-identifying option for the product.
+      class VariantOption
+        include Google::Apis::Core::Hashable
+      
+        # Required. The name of the variant option, such as "Color" or "Watch band style"
+        # .
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Required. The value of the variant option, such as "Red" or "Milanese loop".
+        # Corresponds to the JSON property `value`
+        # @return [String]
+        attr_accessor :value
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @name = args[:name] if args.key?(:name)
+          @value = args[:value] if args.key?(:value)
         end
       end
       

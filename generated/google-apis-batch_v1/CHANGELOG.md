@@ -1,5 +1,10 @@
 # Release history for google-apis-batch_v1
 
+### v0.61.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20261103
+* Regenerated using generator version 0.19.3
+
 ### v0.60.0 (2026-08-02)
 
 * Regenerated from discovery document revision 20260723

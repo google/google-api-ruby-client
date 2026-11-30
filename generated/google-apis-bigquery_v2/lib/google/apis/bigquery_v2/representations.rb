@@ -628,6 +628,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class InstalledPackage
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class IntArray
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1090,6 +1096,24 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class Replica
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ReplicaOptions
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ResourcePolicyMember
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class RestrictionConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1151,6 +1175,12 @@ module Google
       end
       
       class ScriptStatistics
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class SearchIndexingStats
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1498,6 +1528,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class VectorSearchIndexingStats
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class VectorSearchStatistics
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1709,6 +1745,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :connection_id, as: 'connectionId'
           property :file_format, as: 'fileFormat'
+          property :metadata_export_mode, as: 'metadataExportMode'
           property :storage_uri, as: 'storageUri'
           property :table_format, as: 'tableFormat'
         end
@@ -2003,6 +2040,7 @@ module Google
       
           property :external_dataset_reference, as: 'externalDatasetReference', class: Google::Apis::BigqueryV2::ExternalDatasetReference, decorator: Google::Apis::BigqueryV2::ExternalDatasetReference::Representation
       
+          property :failover_reservation_id, as: 'failoverReservationId'
           property :friendly_name, as: 'friendlyName'
           property :id, as: 'id'
           property :is_case_insensitive, as: 'isCaseInsensitive'
@@ -2015,6 +2053,8 @@ module Google
       
           property :location, as: 'location'
           property :max_time_travel_hours, :numeric_string => true, as: 'maxTimeTravelHours'
+          collection :replicas, as: 'replicas', class: Google::Apis::BigqueryV2::Replica, decorator: Google::Apis::BigqueryV2::Replica::Representation
+      
           hash :resource_tags, as: 'resourceTags'
           property :restrictions, as: 'restrictions', class: Google::Apis::BigqueryV2::RestrictionConfig, decorator: Google::Apis::BigqueryV2::RestrictionConfig::Representation
       
@@ -2679,6 +2719,15 @@ module Google
         end
       end
       
+      class InstalledPackage
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :name, as: 'name'
+          property :source_repository, as: 'sourceRepository'
+          property :version, as: 'version'
+        end
+      end
+      
       class IntArray
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -3104,6 +3153,8 @@ module Google
       
           property :schema, as: 'schema', class: Google::Apis::BigqueryV2::TableSchema, decorator: Google::Apis::BigqueryV2::TableSchema::Representation
       
+          property :search_indexing_stats, as: 'searchIndexingStats', class: Google::Apis::BigqueryV2::SearchIndexingStats, decorator: Google::Apis::BigqueryV2::SearchIndexingStats::Representation
+      
           property :search_statistics, as: 'searchStatistics', class: Google::Apis::BigqueryV2::SearchStatistics, decorator: Google::Apis::BigqueryV2::SearchStatistics::Representation
       
           property :spark_statistics, as: 'sparkStatistics', class: Google::Apis::BigqueryV2::SparkStatistics, decorator: Google::Apis::BigqueryV2::SparkStatistics::Representation
@@ -3119,6 +3170,8 @@ module Google
           property :total_slot_ms, :numeric_string => true, as: 'totalSlotMs'
           property :transferred_bytes, :numeric_string => true, as: 'transferredBytes'
           collection :undeclared_query_parameters, as: 'undeclaredQueryParameters', class: Google::Apis::BigqueryV2::QueryParameter, decorator: Google::Apis::BigqueryV2::QueryParameter::Representation
+      
+          property :vector_search_indexing_stats, as: 'vectorSearchIndexingStats', class: Google::Apis::BigqueryV2::VectorSearchIndexingStats, decorator: Google::Apis::BigqueryV2::VectorSearchIndexingStats::Representation
       
           property :vector_search_statistics, as: 'vectorSearchStatistics', class: Google::Apis::BigqueryV2::VectorSearchStatistics, decorator: Google::Apis::BigqueryV2::VectorSearchStatistics::Representation
       
@@ -3542,7 +3595,9 @@ module Google
       class PythonOptions
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :build_connection, as: 'buildConnection'
           property :entry_point, as: 'entryPoint'
+          collection :extra_package_repositories, as: 'extraPackageRepositories'
           collection :packages, as: 'packages'
         end
       end
@@ -3767,6 +3822,37 @@ module Google
         end
       end
       
+      class Replica
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :backfill_completion_time, as: 'backfillCompletionTime'
+          property :creation_time, as: 'creationTime'
+          property :failover_reservation_uri, as: 'failoverReservationUri'
+          property :id, as: 'id'
+          property :location, as: 'location'
+          property :primary_assignment_completion_time, as: 'primaryAssignmentCompletionTime'
+          property :primary_assignment_time, as: 'primaryAssignmentTime'
+          property :replica_options, as: 'replicaOptions', class: Google::Apis::BigqueryV2::ReplicaOptions, decorator: Google::Apis::BigqueryV2::ReplicaOptions::Representation
+      
+          property :replica_state, as: 'replicaState'
+        end
+      end
+      
+      class ReplicaOptions
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :default_kms_key_name, as: 'defaultKmsKeyName'
+        end
+      end
+      
+      class ResourcePolicyMember
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :iam_policy_name_principal, as: 'iamPolicyNamePrincipal'
+          property :iam_policy_uid_principal, as: 'iamPolicyUidPrincipal'
+        end
+      end
+      
       class RestrictionConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -3819,6 +3905,8 @@ module Google
           property :error_result, as: 'errorResult', class: Google::Apis::BigqueryV2::ErrorProto, decorator: Google::Apis::BigqueryV2::ErrorProto::Representation
       
           property :image_size_bytes, :numeric_string => true, as: 'imageSizeBytes'
+          collection :installed_packages, as: 'installedPackages', class: Google::Apis::BigqueryV2::InstalledPackage, decorator: Google::Apis::BigqueryV2::InstalledPackage::Representation
+      
         end
       end
       
@@ -3897,6 +3985,15 @@ module Google
           property :evaluation_kind, as: 'evaluationKind'
           collection :stack_frames, as: 'stackFrames', class: Google::Apis::BigqueryV2::ScriptStackFrame, decorator: Google::Apis::BigqueryV2::ScriptStackFrame::Representation
       
+        end
+      end
+      
+      class SearchIndexingStats
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :base_table, as: 'baseTable', class: Google::Apis::BigqueryV2::TableReference, decorator: Google::Apis::BigqueryV2::TableReference::Representation
+      
+          property :index_name, as: 'indexName'
         end
       end
       
@@ -4167,6 +4264,8 @@ module Google
           property :num_total_logical_bytes, :numeric_string => true, as: 'numTotalLogicalBytes'
           property :num_total_physical_bytes, :numeric_string => true, as: 'numTotalPhysicalBytes'
           property :partition_definition, as: 'partitionDefinition', class: Google::Apis::BigqueryV2::PartitioningDefinition, decorator: Google::Apis::BigqueryV2::PartitioningDefinition::Representation
+      
+          property :policy_member, as: 'policyMember', class: Google::Apis::BigqueryV2::ResourcePolicyMember, decorator: Google::Apis::BigqueryV2::ResourcePolicyMember::Representation
       
           property :range_partitioning, as: 'rangePartitioning', class: Google::Apis::BigqueryV2::RangePartitioning, decorator: Google::Apis::BigqueryV2::RangePartitioning::Representation
       
@@ -4655,6 +4754,15 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :inline_code, as: 'inlineCode'
           property :resource_uri, as: 'resourceUri'
+        end
+      end
+      
+      class VectorSearchIndexingStats
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :base_table, as: 'baseTable', class: Google::Apis::BigqueryV2::TableReference, decorator: Google::Apis::BigqueryV2::TableReference::Representation
+      
+          property :index_name, as: 'indexName'
         end
       end
       

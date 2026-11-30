@@ -625,7 +625,7 @@ module Google
         # @param [String] name
         #   Required. Name of the resource
         # @param [Boolean] force
-        #   Optional. If set to true, the request will force the deletion of the User.
+        #   Optional. If set to `true`, the request will `force` the deletion of the User.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
