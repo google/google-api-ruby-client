@@ -1013,6 +1013,7 @@ module Google
           property :etag, as: 'etag'
           property :is_management_project, as: 'isManagementProject'
           hash :labels, as: 'labels'
+          property :management_type, as: 'managementType'
           property :name, as: 'name'
           property :parent, as: 'parent'
           property :project_id, as: 'projectId'

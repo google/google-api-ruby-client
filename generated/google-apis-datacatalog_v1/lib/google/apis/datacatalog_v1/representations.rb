@@ -214,12 +214,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleCloudDatacatalogV1EntryGroup
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleCloudDatacatalogV1EntryOverview
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -233,24 +227,6 @@ module Google
       end
       
       class GoogleCloudDatacatalogV1FeatureOnlineStoreSpec
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1FieldType
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1FieldTypeEnumType
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1FieldTypeEnumTypeEnumValue
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -310,12 +286,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleCloudDatacatalogV1ImportEntriesRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleCloudDatacatalogV1ImportEntriesResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -340,25 +310,7 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleCloudDatacatalogV1ListEntriesResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1ListEntryGroupsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleCloudDatacatalogV1ListPolicyTagsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1ListTagsResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -383,18 +335,6 @@ module Google
       end
       
       class GoogleCloudDatacatalogV1ModelSpec
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1ModifyEntryContactsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1ModifyEntryOverviewRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -466,25 +406,7 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleCloudDatacatalogV1ReconcileTagsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleCloudDatacatalogV1ReconcileTagsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1RenameTagTemplateFieldEnumValueRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1RenameTagTemplateFieldRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -592,18 +514,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleCloudDatacatalogV1StarEntryRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1StarEntryResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleCloudDatacatalogV1StorageProperties
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -640,18 +550,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleCloudDatacatalogV1TagTemplate
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1TagTemplateField
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleCloudDatacatalogV1TaggedEntry
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -665,18 +563,6 @@ module Google
       end
       
       class GoogleCloudDatacatalogV1TaxonomyService
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1UnstarEntryRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1UnstarEntryResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1102,18 +988,6 @@ module Google
         end
       end
       
-      class GoogleCloudDatacatalogV1EntryGroup
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :data_catalog_timestamps, as: 'dataCatalogTimestamps', class: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1SystemTimestamps, decorator: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1SystemTimestamps::Representation
-      
-          property :description, as: 'description'
-          property :display_name, as: 'displayName'
-          property :name, as: 'name'
-          property :transferred_to_dataplex, as: 'transferredToDataplex'
-        end
-      end
-      
       class GoogleCloudDatacatalogV1EntryOverview
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1133,30 +1007,6 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :storage_type, as: 'storageType'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1FieldType
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :enum_type, as: 'enumType', class: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1FieldTypeEnumType, decorator: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1FieldTypeEnumType::Representation
-      
-          property :primitive_type, as: 'primitiveType'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1FieldTypeEnumType
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :allowed_values, as: 'allowedValues', class: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1FieldTypeEnumTypeEnumValue, decorator: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1FieldTypeEnumTypeEnumValue::Representation
-      
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1FieldTypeEnumTypeEnumValue
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :display_name, as: 'displayName'
         end
       end
       
@@ -1252,14 +1102,6 @@ module Google
         end
       end
       
-      class GoogleCloudDatacatalogV1ImportEntriesRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :gcs_bucket_path, as: 'gcsBucketPath'
-          property :job_id, as: 'jobId'
-        end
-      end
-      
       class GoogleCloudDatacatalogV1ImportEntriesResponse
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1294,38 +1136,11 @@ module Google
         end
       end
       
-      class GoogleCloudDatacatalogV1ListEntriesResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :entries, as: 'entries', class: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1Entry, decorator: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1Entry::Representation
-      
-          property :next_page_token, as: 'nextPageToken'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1ListEntryGroupsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :entry_groups, as: 'entryGroups', class: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1EntryGroup, decorator: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1EntryGroup::Representation
-      
-          property :next_page_token, as: 'nextPageToken'
-        end
-      end
-      
       class GoogleCloudDatacatalogV1ListPolicyTagsResponse
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :next_page_token, as: 'nextPageToken'
           collection :policy_tags, as: 'policyTags', class: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1PolicyTag, decorator: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1PolicyTag::Representation
-      
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1ListTagsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :next_page_token, as: 'nextPageToken'
-          collection :tags, as: 'tags', class: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1Tag, decorator: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1Tag::Representation
       
         end
       end
@@ -1364,22 +1179,6 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :vertex_model_spec, as: 'vertexModelSpec', class: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1VertexModelSpec, decorator: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1VertexModelSpec::Representation
-      
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1ModifyEntryContactsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :contacts, as: 'contacts', class: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1Contacts, decorator: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1Contacts::Representation
-      
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1ModifyEntryOverviewRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :entry_overview, as: 'entryOverview', class: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1EntryOverview, decorator: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1EntryOverview::Representation
       
         end
       end
@@ -1477,36 +1276,12 @@ module Google
         end
       end
       
-      class GoogleCloudDatacatalogV1ReconcileTagsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :force_delete_missing, as: 'forceDeleteMissing'
-          property :tag_template, as: 'tagTemplate'
-          collection :tags, as: 'tags', class: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1Tag, decorator: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1Tag::Representation
-      
-        end
-      end
-      
       class GoogleCloudDatacatalogV1ReconcileTagsResponse
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :created_tags_count, :numeric_string => true, as: 'createdTagsCount'
           property :deleted_tags_count, :numeric_string => true, as: 'deletedTagsCount'
           property :updated_tags_count, :numeric_string => true, as: 'updatedTagsCount'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1RenameTagTemplateFieldEnumValueRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :new_enum_value_display_name, as: 'newEnumValueDisplayName'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1RenameTagTemplateFieldRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :new_tag_template_field_id, as: 'newTagTemplateFieldId'
         end
       end
       
@@ -1683,18 +1458,6 @@ module Google
         end
       end
       
-      class GoogleCloudDatacatalogV1StarEntryRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1StarEntryResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-        end
-      end
-      
       class GoogleCloudDatacatalogV1StorageProperties
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1754,31 +1517,6 @@ module Google
         end
       end
       
-      class GoogleCloudDatacatalogV1TagTemplate
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :dataplex_transfer_status, as: 'dataplexTransferStatus'
-          property :display_name, as: 'displayName'
-          hash :fields, as: 'fields', class: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1TagTemplateField, decorator: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1TagTemplateField::Representation
-      
-          property :is_publicly_readable, as: 'isPubliclyReadable'
-          property :name, as: 'name'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1TagTemplateField
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :description, as: 'description'
-          property :display_name, as: 'displayName'
-          property :is_required, as: 'isRequired'
-          property :name, as: 'name'
-          property :order, as: 'order'
-          property :type, as: 'type', class: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1FieldType, decorator: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1FieldType::Representation
-      
-        end
-      end
-      
       class GoogleCloudDatacatalogV1TaggedEntry
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1811,18 +1549,6 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :identity, as: 'identity'
           property :name, as: 'name'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1UnstarEntryRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1UnstarEntryResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
         end
       end
       
