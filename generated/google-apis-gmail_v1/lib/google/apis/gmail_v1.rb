@@ -48,11 +48,38 @@ module Google
       # Manage drafts and send emails
       AUTH_GMAIL_COMPOSE = 'https://www.googleapis.com/auth/gmail.compose'
 
+      # Read, compose, send, update, and permanently delete your draft emails
+      AUTH_GMAIL_DRAFTS = 'https://www.googleapis.com/auth/gmail.drafts'
+
+      # Compose new draft emails
+      AUTH_GMAIL_DRAFTS_CREATE = 'https://www.googleapis.com/auth/gmail.drafts.create'
+
+      # Read your draft emails
+      AUTH_GMAIL_DRAFTS_READONLY = 'https://www.googleapis.com/auth/gmail.drafts.readonly'
+
       # Add emails into your Gmail mailbox
       AUTH_GMAIL_INSERT = 'https://www.googleapis.com/auth/gmail.insert'
 
       # See and edit your email labels
       AUTH_GMAIL_LABELS = 'https://www.googleapis.com/auth/gmail.labels'
+
+      # Create new email labels
+      AUTH_GMAIL_LABELS_CREATE = 'https://www.googleapis.com/auth/gmail.labels.create'
+
+      # Read your email labels
+      AUTH_GMAIL_LABELS_READONLY = 'https://www.googleapis.com/auth/gmail.labels.readonly'
+
+      # Read, update, and permanently delete all your emails
+      AUTH_GMAIL_MESSAGES = 'https://www.googleapis.com/auth/gmail.messages'
+
+      # Permanently delete all your emails
+      AUTH_GMAIL_MESSAGES_DELETE = 'https://www.googleapis.com/auth/gmail.messages.delete'
+
+      # Update but not delete your emails
+      AUTH_GMAIL_MESSAGES_MODIFY = 'https://www.googleapis.com/auth/gmail.messages.modify'
+
+      # Read your emails
+      AUTH_GMAIL_MESSAGES_READONLY = 'https://www.googleapis.com/auth/gmail.messages.readonly'
 
       # View your email message metadata such as labels and headers, but not the email body
       AUTH_GMAIL_METADATA = 'https://www.googleapis.com/auth/gmail.metadata'
@@ -66,8 +93,17 @@ module Google
       # Send email on your behalf
       AUTH_GMAIL_SEND = 'https://www.googleapis.com/auth/gmail.send'
 
+      # Send email to yourself
+      AUTH_GMAIL_SEND_SELF = 'https://www.googleapis.com/auth/gmail.send.self'
+
       # See, edit, create, or change your email settings and filters in Gmail
       AUTH_GMAIL_SETTINGS_BASIC = 'https://www.googleapis.com/auth/gmail.settings.basic'
+
+      # Read, create, and delete your filters
+      AUTH_GMAIL_SETTINGS_FILTERS = 'https://www.googleapis.com/auth/gmail.settings.filters'
+
+      # Read your filters
+      AUTH_GMAIL_SETTINGS_FILTERS_READONLY = 'https://www.googleapis.com/auth/gmail.settings.filters.readonly'
 
       # Manage your sensitive mail settings, including who can manage your mail
       AUTH_GMAIL_SETTINGS_SHARING = 'https://www.googleapis.com/auth/gmail.settings.sharing'
