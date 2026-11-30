@@ -61,12 +61,12 @@ module Google
       class GoogleFirebaseAppcheckV1AppCheckToken
         include Google::Apis::Core::Hashable
       
-        # The App Check token. App Check tokens are signed [JWTs](https://tools.ietf.org/
-        # html/rfc7519) containing claims that identify the attested app and GCP project.
-        # This token is used to access Google services protected by App Check. These
-        # tokens can also be [verified by your own custom backends](https://firebase.
-        # google.com/docs/app-check/custom-resource-backend) using the Firebase Admin
-        # SDK or third-party libraries.
+        # The App Check token. App Check tokens are signed [JWTs](https://www.rfc-editor.
+        # org/info/rfc7519/) containing claims that identify the attested app and GCP
+        # project. This token is used to access Google services protected by App Check.
+        # These tokens can also be [verified by your own custom backends](https://
+        # firebase.google.com/docs/app-check/custom-resource-backend) using the Firebase
+        # Admin SDK or third-party libraries.
         # Corresponds to the JSON property `token`
         # @return [String]
         attr_accessor :token
@@ -1149,40 +1149,44 @@ module Google
         end
       end
       
-      # A JWK as specified by [section 4 of RFC 7517](https://tools.ietf.org/html/
-      # rfc7517#section-4) and [section 6.3.1 of RFC 7518](https://tools.ietf.org/html/
-      # rfc7518#section-6.3.1).
+      # A JWK as specified by [section 4 of RFC 7517](https://www.rfc-editor.org/info/
+      # rfc7517/#section-4) and [section 6.3.1 of RFC 7518](https://www.rfc-editor.org/
+      # info/rfc7518/#section-6.3.1).
       class GoogleFirebaseAppcheckV1PublicJwk
         include Google::Apis::Core::Hashable
       
-        # See [section 4.4 of RFC 7517](https://tools.ietf.org/html/rfc7517#section-4.4).
+        # See [section 4.4 of RFC 7517](https://www.rfc-editor.org/info/rfc7517/#section-
+        # 4.4).
         # Corresponds to the JSON property `alg`
         # @return [String]
         attr_accessor :alg
       
-        # See [section 6.3.1.2 of RFC 7518](https://tools.ietf.org/html/rfc7518#section-
-        # 6.3.1.2).
+        # See [section 6.3.1.2 of RFC 7518](https://www.rfc-editor.org/info/rfc7518/#
+        # section-6.3.1.2).
         # Corresponds to the JSON property `e`
         # @return [String]
         attr_accessor :e
       
-        # See [section 4.5 of RFC 7517](https://tools.ietf.org/html/rfc7517#section-4.5).
+        # See [section 4.5 of RFC 7517](https://www.rfc-editor.org/info/rfc7517/#section-
+        # 4.5).
         # Corresponds to the JSON property `kid`
         # @return [String]
         attr_accessor :kid
       
-        # See [section 4.1 of RFC 7517](https://tools.ietf.org/html/rfc7517#section-4.1).
+        # See [section 4.1 of RFC 7517](https://www.rfc-editor.org/info/rfc7517/#section-
+        # 4.1).
         # Corresponds to the JSON property `kty`
         # @return [String]
         attr_accessor :kty
       
-        # See [section 6.3.1.1 of RFC 7518](https://tools.ietf.org/html/rfc7518#section-
-        # 6.3.1.1).
+        # See [section 6.3.1.1 of RFC 7518](https://www.rfc-editor.org/info/rfc7518/#
+        # section-6.3.1.1).
         # Corresponds to the JSON property `n`
         # @return [String]
         attr_accessor :n
       
-        # See [section 4.2 of RFC 7517](https://tools.ietf.org/html/rfc7517#section-4.2).
+        # See [section 4.2 of RFC 7517](https://www.rfc-editor.org/info/rfc7517/#section-
+        # 4.2).
         # Corresponds to the JSON property `use`
         # @return [String]
         attr_accessor :use
@@ -1204,13 +1208,13 @@ module Google
       
       # The currently active set of public keys that can be used to verify App Check
       # tokens. This object is a JWK set as specified by [section 5 of RFC 7517](https:
-      # //tools.ietf.org/html/rfc7517#section-5). For security, the response **must
-      # not** be cached for longer than six hours.
+      # //www.rfc-editor.org/info/rfc7517#section-5). For security, the response **
+      # must not** be cached for longer than six hours.
       class GoogleFirebaseAppcheckV1PublicJwkSet
         include Google::Apis::Core::Hashable
       
-        # The set of public keys. See [section 5.1 of RFC 7517](https://tools.ietf.org/
-        # html/rfc7517#section-5).
+        # The set of public keys. See [section 5.1 of RFC 7517](https://www.rfc-editor.
+        # org/info/rfc7517#section-5).
         # Corresponds to the JSON property `keys`
         # @return [Array<Google::Apis::FirebaseappcheckV1::GoogleFirebaseAppcheckV1PublicJwk>]
         attr_accessor :keys
