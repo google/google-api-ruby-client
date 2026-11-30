@@ -58,6 +58,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class CallInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class CartData
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -376,6 +382,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class Money
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class PairData
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -407,6 +419,42 @@ module Google
       end
       
       class PartnerLinkMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class PartnerMatchAdGroup
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class PartnerMatchAdvertiserAccount
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class PartnerMatchCampaign
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class PartnerMatchLineItem
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class PartnerMatchReportEntry
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class PartnerMatchUserList
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -545,6 +593,12 @@ module Google
       end
       
       class RetrieveInsightsResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class RetrievePartnerMatchReportResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -736,6 +790,7 @@ module Google
           property :impression_id, as: 'impressionId'
           property :landing_page_device_info, as: 'landingPageDeviceInfo', class: Google::Apis::DatamanagerV1::DeviceInfo, decorator: Google::Apis::DatamanagerV1::DeviceInfo::Representation
       
+          property :lead_id, as: 'leadId'
           property :match_id, as: 'matchId'
           property :mobile_device_id, as: 'mobileDeviceId'
           property :ppid, as: 'ppid'
@@ -799,6 +854,13 @@ module Google
           property :baseline_location, as: 'baselineLocation', class: Google::Apis::DatamanagerV1::Location, decorator: Google::Apis::DatamanagerV1::Location::Representation
       
           property :location_auto_detection_enabled, as: 'locationAutoDetectionEnabled'
+        end
+      end
+      
+      class CallInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :start_timestamp, as: 'startTimestamp'
         end
       end
       
@@ -930,6 +992,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :reason, as: 'reason'
           property :record_count, :numeric_string => true, as: 'recordCount'
+          collection :record_indices, as: 'recordIndices'
         end
       end
       
@@ -949,6 +1012,8 @@ module Google
           collection :additional_event_parameters, as: 'additionalEventParameters', class: Google::Apis::DatamanagerV1::EventParameter, decorator: Google::Apis::DatamanagerV1::EventParameter::Representation
       
           property :app_instance_id, as: 'appInstanceId'
+          property :call_info, as: 'callInfo', class: Google::Apis::DatamanagerV1::CallInfo, decorator: Google::Apis::DatamanagerV1::CallInfo::Representation
+      
           property :cart_data, as: 'cartData', class: Google::Apis::DatamanagerV1::CartData, decorator: Google::Apis::DatamanagerV1::CartData::Representation
       
           property :client_id, as: 'clientId'
@@ -1362,6 +1427,15 @@ module Google
         end
       end
       
+      class Money
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :currency_code, as: 'currencyCode'
+          property :nanos, as: 'nanos'
+          property :units, :numeric_string => true, as: 'units'
+        end
+      end
+      
       class PairData
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1419,6 +1493,68 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :implicit_accounts, as: 'implicitAccounts', class: Google::Apis::DatamanagerV1::PartnerCustomerAccount, decorator: Google::Apis::DatamanagerV1::PartnerCustomerAccount::Representation
       
+        end
+      end
+      
+      class PartnerMatchAdGroup
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :ad_group_id, :numeric_string => true, as: 'adGroupId'
+          property :display_name, as: 'displayName'
+        end
+      end
+      
+      class PartnerMatchAdvertiserAccount
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :account_id, as: 'accountId'
+          property :account_type, as: 'accountType'
+          property :display_name, as: 'displayName'
+        end
+      end
+      
+      class PartnerMatchCampaign
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :campaign_id, :numeric_string => true, as: 'campaignId'
+          property :display_name, as: 'displayName'
+        end
+      end
+      
+      class PartnerMatchLineItem
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :display_name, as: 'displayName'
+          property :line_item_id, :numeric_string => true, as: 'lineItemId'
+        end
+      end
+      
+      class PartnerMatchReportEntry
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :ad_group, as: 'adGroup', class: Google::Apis::DatamanagerV1::PartnerMatchAdGroup, decorator: Google::Apis::DatamanagerV1::PartnerMatchAdGroup::Representation
+      
+          property :advertiser_account, as: 'advertiserAccount', class: Google::Apis::DatamanagerV1::PartnerMatchAdvertiserAccount, decorator: Google::Apis::DatamanagerV1::PartnerMatchAdvertiserAccount::Representation
+      
+          property :campaign, as: 'campaign', class: Google::Apis::DatamanagerV1::PartnerMatchCampaign, decorator: Google::Apis::DatamanagerV1::PartnerMatchCampaign::Representation
+      
+          property :data_fees, as: 'dataFees', class: Google::Apis::DatamanagerV1::Money, decorator: Google::Apis::DatamanagerV1::Money::Representation
+      
+          property :impression_count, :numeric_string => true, as: 'impressionCount'
+          property :line_item, as: 'lineItem', class: Google::Apis::DatamanagerV1::PartnerMatchLineItem, decorator: Google::Apis::DatamanagerV1::PartnerMatchLineItem::Representation
+      
+          property :media_cost, as: 'mediaCost', class: Google::Apis::DatamanagerV1::Money, decorator: Google::Apis::DatamanagerV1::Money::Representation
+      
+          property :user_list, as: 'userList', class: Google::Apis::DatamanagerV1::PartnerMatchUserList, decorator: Google::Apis::DatamanagerV1::PartnerMatchUserList::Representation
+      
+        end
+      end
+      
+      class PartnerMatchUserList
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :display_name, as: 'displayName'
+          property :user_list_id, :numeric_string => true, as: 'userListId'
         end
       end
       
@@ -1639,6 +1775,15 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :marketing_data_insights, as: 'marketingDataInsights', class: Google::Apis::DatamanagerV1::MarketingDataInsight, decorator: Google::Apis::DatamanagerV1::MarketingDataInsight::Representation
+      
+        end
+      end
+      
+      class RetrievePartnerMatchReportResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :next_page_token, as: 'nextPageToken'
+          collection :partner_match_report_entries, as: 'partnerMatchReportEntries', class: Google::Apis::DatamanagerV1::PartnerMatchReportEntry, decorator: Google::Apis::DatamanagerV1::PartnerMatchReportEntry::Representation
       
         end
       end
@@ -1878,6 +2023,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :reason, as: 'reason'
           property :record_count, :numeric_string => true, as: 'recordCount'
+          collection :record_indices, as: 'recordIndices'
         end
       end
       

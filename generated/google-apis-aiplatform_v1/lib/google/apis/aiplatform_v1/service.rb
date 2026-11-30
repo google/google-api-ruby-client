@@ -8503,14 +8503,17 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Creates an agent.
+        # Creates a new AgentAnomalyDetectionScope.
         # @param [String] parent
-        #   Required. The resource name of the location to create the agent in. Format: `
-        #   projects/`project`/locations/`location``.
-        # @param [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Agent] google_cloud_aiplatform_v1_agent_object
-        # @param [String] idp_nonce
-        #   Optional. Optional. One-time cryptographic nonce issued by the trusted IdP
-        #   provisioning iframe for session and device non-repudiation.
+        #   Required. The resource name of the Location to create the
+        #   AgentAnomalyDetectionScope in. Format: `projects/`project`/locations/`location`
+        #   `
+        # @param [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AgentAnomalyDetectionScope] google_cloud_aiplatform_v1_agent_anomaly_detection_scope_object
+        # @param [String] agent_anomaly_detection_scope_id
+        #   Required. The ID to use for the AgentAnomalyDetectionScope, which will become
+        #   the final component of the AgentAnomalyDetectionScope's resource name. This
+        #   value should be 1-63 characters, and valid characters are /[a-z]([a-z0-9-]`0,
+        #   61`[a-z0-9])?/.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -8528,14 +8531,152 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def create_project_location_agent(parent, google_cloud_aiplatform_v1_agent_object = nil, idp_nonce: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def create_project_location_agent_anomaly_detection_scope(parent, google_cloud_aiplatform_v1_agent_anomaly_detection_scope_object = nil, agent_anomaly_detection_scope_id: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+parent}/agentAnomalyDetectionScopes', options)
+          command.request_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AgentAnomalyDetectionScope::Representation
+          command.request_object = google_cloud_aiplatform_v1_agent_anomaly_detection_scope_object
+          command.response_representation = Google::Apis::AiplatformV1::GoogleLongrunningOperation::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleLongrunningOperation
+          command.params['parent'] = parent unless parent.nil?
+          command.query['agentAnomalyDetectionScopeId'] = agent_anomaly_detection_scope_id unless agent_anomaly_detection_scope_id.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Deletes a specific AgentAnomalyDetectionScope.
+        # @param [String] name
+        #   Required. The name of the AgentAnomalyDetectionScope resource to be deleted.
+        #   Format: `projects/`project`/locations/`location`/agentAnomalyDetectionScopes/`
+        #   agent_anomaly_detection_scope``
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleLongrunningOperation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleLongrunningOperation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def delete_project_location_agent_anomaly_detection_scope(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:delete, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::AiplatformV1::GoogleLongrunningOperation::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleLongrunningOperation
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Gets the details of a specific AgentAnomalyDetectionScope.
+        # @param [String] name
+        #   Required. The name of the AgentAnomalyDetectionScope resource. Format: `
+        #   projects/`project`/locations/`location`/agentAnomalyDetectionScopes/`
+        #   agent_anomaly_detection_scope``
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AgentAnomalyDetectionScope] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AgentAnomalyDetectionScope]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def get_project_location_agent_anomaly_detection_scope(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AgentAnomalyDetectionScope::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AgentAnomalyDetectionScope
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Lists AgentAnomalyDetectionScopes in a Location.
+        # @param [String] parent
+        #   Required. The resource name of the Location to list the
+        #   AgentAnomalyDetectionScopes from. Format: `projects/`project`/locations/`
+        #   location``
+        # @param [Fixnum] page_size
+        #   Optional. The standard list page size. The maximum value is 100; values above
+        #   100 will be coerced to 100. If unspecified, at most 10
+        #   AgentAnomalyDetectionScopes will be returned.
+        # @param [String] page_token
+        #   Optional. The standard list page token.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListAgentAnomalyDetectionScopesResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListAgentAnomalyDetectionScopesResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_project_location_agent_anomaly_detection_scopes(parent, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/agentAnomalyDetectionScopes', options)
+          command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListAgentAnomalyDetectionScopesResponse::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListAgentAnomalyDetectionScopesResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Creates an agent.
+        # @param [String] parent
+        #   Required. The resource name of the location to create the agent in. Format: `
+        #   projects/`project`/locations/`location``.
+        # @param [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Agent] google_cloud_aiplatform_v1_agent_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleLongrunningOperation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleLongrunningOperation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def create_project_location_agent(parent, google_cloud_aiplatform_v1_agent_object = nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:post, 'v1/{+parent}/agents', options)
           command.request_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Agent::Representation
           command.request_object = google_cloud_aiplatform_v1_agent_object
           command.response_representation = Google::Apis::AiplatformV1::GoogleLongrunningOperation::Representation
           command.response_class = Google::Apis::AiplatformV1::GoogleLongrunningOperation
           command.params['parent'] = parent unless parent.nil?
-          command.query['idpNonce'] = idp_nonce unless idp_nonce.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)
@@ -8770,6 +8911,51 @@ module Google
           command.response_class = Google::Apis::AiplatformV1::GoogleLongrunningOperation
           command.params['name'] = name unless name.nil?
           command.query['updateMask'] = update_mask unless update_mask.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Searches the agents in a location that the caller has access to.
+        # @param [String] parent
+        #   Required. The resource name of the location to search agents in. Format: `
+        #   projects/`project`/locations/`location``.
+        # @param [String] filter
+        #   Optional. An [AIP-160](https://google.aip.dev/160) filter over the returned
+        #   agents.
+        # @param [String] order_by
+        #   Optional. A comma-separated list of fields to order by, such as `created desc`.
+        # @param [Fixnum] page_size
+        #   Optional. The maximum number of agents to return. The maximum page size is 100.
+        # @param [String] page_token
+        #   Optional. A page token, received from a previous AgentService.SearchAgents
+        #   call.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SearchAgentsResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SearchAgentsResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def search_project_location_agents(parent, filter: nil, order_by: nil, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/agents:search', options)
+          command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SearchAgentsResponse::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SearchAgentsResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['filter'] = filter unless filter.nil?
+          command.query['orderBy'] = order_by unless order_by.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)
@@ -24742,6 +24928,438 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
+        # Clears (purges) the trained model artifacts derived from a MonitoredAgent's
+        # data. The purged model is rebuilt by the next scheduled training run. To clear
+        # every MonitoredAgent in a location's scope, use the `-` wildcard agent segment
+        # for the name field: `projects/`project`/locations/`location`/monitoredAgents/-`
+        # This is the on-demand data-deletion path for customers who have deleted the
+        # underlying logs / observability data a model was trained on. It deletes only
+        # the derived model artifacts in the tenant project (it does NOT delete the
+        # scope, tenant project, or monitoring). To stop monitoring an agent entirely,
+        # disable it via DisableMonitoredAgent. See go/aad-clear-training-data.
+        # @param [String] name
+        #   Required. The MonitoredAgent whose trained model artifacts to purge. Use the `-
+        #   ` wildcard agent segment to purge every MonitoredAgent in the scope. Format: `
+        #   projects/`project`/locations/`location`/monitoredAgents/`monitored_agent``
+        # @param [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ClearTrainingDataRequest] google_cloud_aiplatform_v1_clear_training_data_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleLongrunningOperation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleLongrunningOperation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def clear_project_location_monitored_agent_training_data(name, google_cloud_aiplatform_v1_clear_training_data_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+name}:clearTrainingData', options)
+          command.request_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ClearTrainingDataRequest::Representation
+          command.request_object = google_cloud_aiplatform_v1_clear_training_data_request_object
+          command.response_representation = Google::Apis::AiplatformV1::GoogleLongrunningOperation::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleLongrunningOperation
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Disables a specific MonitoredAgent.
+        # @param [String] name
+        #   Required. The name of the MonitoredAgent resource to be disabled. Format: `
+        #   projects/`project`/locations/`location`/monitoredAgents/`monitored_agent``
+        # @param [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DisableMonitoredAgentRequest] google_cloud_aiplatform_v1_disable_monitored_agent_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleLongrunningOperation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleLongrunningOperation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def disable_project_location_monitored_agent(name, google_cloud_aiplatform_v1_disable_monitored_agent_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+name}:disable', options)
+          command.request_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DisableMonitoredAgentRequest::Representation
+          command.request_object = google_cloud_aiplatform_v1_disable_monitored_agent_request_object
+          command.response_representation = Google::Apis::AiplatformV1::GoogleLongrunningOperation::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleLongrunningOperation
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Enables a specific MonitoredAgent.
+        # @param [String] name
+        #   Required. The name of the MonitoredAgent resource to be enabled. Format: `
+        #   projects/`project`/locations/`location`/monitoredAgents/`monitored_agent``
+        # @param [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1EnableMonitoredAgentRequest] google_cloud_aiplatform_v1_enable_monitored_agent_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleLongrunningOperation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleLongrunningOperation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def enable_project_location_monitored_agent(name, google_cloud_aiplatform_v1_enable_monitored_agent_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+name}:enable', options)
+          command.request_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1EnableMonitoredAgentRequest::Representation
+          command.request_object = google_cloud_aiplatform_v1_enable_monitored_agent_request_object
+          command.response_representation = Google::Apis::AiplatformV1::GoogleLongrunningOperation::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleLongrunningOperation
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Gets the details of a specific MonitoredAgent.
+        # @param [String] name
+        #   Required. The name of the MonitoredAgent resource. Format: `projects/`project`/
+        #   locations/`location`/monitoredAgents/`monitored_agent``
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1MonitoredAgent] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1MonitoredAgent]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def get_project_location_monitored_agent(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1MonitoredAgent::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1MonitoredAgent
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Lists MonitoredAgents in a specific Location.
+        # @param [String] parent
+        #   Required. The resource name of the Location to list the MonitoredAgents from.
+        #   Format: `projects/`project`/locations/`location``
+        # @param [String] filter
+        #   Optional. An AIP-160 filter, currently restricted to a single equality
+        #   predicate on `state`. The value must be the exact, case-sensitive name of a `
+        #   MonitoredAgent.EnablementState` value: `ACTIVE`, `DISABLED`, `ENABLING`, or `
+        #   ENABLEMENT_STATE_UNSPECIFIED`. A blank or absent filter returns every
+        #   MonitoredAgent in the parent regardless of state; any other value returns `
+        #   INVALID_ARGUMENT`. Example: ``` state = ACTIVE ```
+        # @param [Fixnum] page_size
+        #   Optional. The standard list page size. The maximum value is 100; values above
+        #   100 will be coerced to 100. If unspecified, at most 10 MonitoredAgents will be
+        #   returned.
+        # @param [String] page_token
+        #   Optional. The standard list page token.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListMonitoredAgentsResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListMonitoredAgentsResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_project_location_monitored_agents(parent, filter: nil, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/monitoredAgents', options)
+          command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListMonitoredAgentsResponse::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListMonitoredAgentsResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['filter'] = filter unless filter.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Aggregates AnalyzedSessions across MonitoredAgents. To aggregate across all
+        # MonitoredAgents in a location, use the following format for the parent field: `
+        # projects/`project`/locations/`location`/monitoredAgents/-`
+        # @param [String] parent
+        #   Required. The parent MonitoredAgent resource. Use the `-` wildcard for the
+        #   monitored_agent segment to aggregate across multiple agents in the location.
+        #   Format: `projects/`project`/locations/`location`/monitoredAgents/`
+        #   monitored_agent``
+        # @param [String] filter
+        #   Optional. Filter expression restricting which AnalyzedSessions are included in
+        #   the aggregation. Supports a subset of the `ListAnalyzedSessionsRequest.filter`
+        #   grammar: a closed `detection_time` window with both bounds required. The `
+        #   severity` clause is not supported here. If empty, the aggregation covers the
+        #   last 3 days. Example: ``` detection_time >= "2024-01-01T00:00:00Z" AND
+        #   detection_time <= "2024-01-08T00:00:00Z" ```
+        # @param [Fixnum] page_size
+        #   Optional. The standard list page size. The maximum value is 100; values above
+        #   100 will be coerced to 100. If unspecified, at most 10 MonitoredAgents will be
+        #   returned.
+        # @param [String] page_token
+        #   Optional. The standard list page token.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def aggregate_project_location_monitored_agent_analyzed_session(parent, filter: nil, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/analyzedSessions:aggregate', options)
+          command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponse::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['filter'] = filter unless filter.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Gets the details of a specific AnalyzedSession.
+        # @param [String] name
+        #   Required. The name of the AnalyzedSession resource. Format: `projects/`project`
+        #   /locations/`location`/monitoredAgents/`monitored_agent`/analyzedSessions/`
+        #   analyzed_session``
+        # @param [String] view
+        #   Optional. Resource view to control which fields are returned.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AnalyzedSession] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AnalyzedSession]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def get_project_location_monitored_agent_analyzed_session(name, view: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AnalyzedSession::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AnalyzedSession
+          command.params['name'] = name unless name.nil?
+          command.query['view'] = view unless view.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Lists AnalyzedSessions in a MonitoredAgent.
+        # @param [String] parent
+        #   Required. The parent MonitoredAgent resource. Format: `projects/`project`/
+        #   locations/`location`/monitoredAgents/`monitored_agent``
+        # @param [String] filter
+        #   Optional. Filter expression restricting which AnalyzedSessions are returned.
+        #   Supports a subset of AIP-160: a closed `detection_time` window (both bounds
+        #   required), an equality on `severity`, an equality on `agent_type`, and an
+        #   equality on `session_id`, joined by `AND`. Each clause is optional, may appear
+        #   at most once, and may appear in any order. The `severity` value is the **
+        #   canonical** `Severity` enum name -- `SEVERITY_CRITICAL`, `SEVERITY_HIGH`, `
+        #   SEVERITY_MEDIUM` or `SEVERITY_LOW`. Short forms such as `"CRITICAL"` are
+        #   rejected, as is `SEVERITY_UNSPECIFIED`. It matches sessions whose *maximum*
+        #   severity equals that bucket: a session that fires at both LOW and CRITICAL
+        #   matches `severity = "SEVERITY_CRITICAL"`, not `severity = "SEVERITY_LOW"`. The
+        #   `agent_type` value is the canonical `AgentResource.AgentType` enum name -- `
+        #   REASONING_ENGINE`, `CLOUD_RUN_SERVICE`, `GKE_WORKLOAD`, `GCE_INSTANCE`, `AWS`,
+        #   `AZURE`, `AGENT_TYPE_OTHER` or `AGENT_TYPE_UNSPECIFIED` -- and matches
+        #   sessions run by an agent on that runtime. Unlike `severity`, `agent_type`
+        #   accepts its `UNSPECIFIED` value. The two are not analogous: a session always
+        #   has a computed severity bucket, so `SEVERITY_UNSPECIFIED` is never returned
+        #   and filtering on it could only match nothing. `AGENT_TYPE_UNSPECIFIED` *is*
+        #   returned -- it is what `AnalyzedSession.agent_type` reports for an agent whose
+        #   runtime was never recorded -- so it must remain filterable. The `session_id`
+        #   value is a case-sensitive exact match (no substring or prefix matching) on `
+        #   AnalyzedSession.session_id`. Unlike `severity` and `agent_type` it is not a
+        #   closed enum, so any non-empty value is accepted; an empty value (`session_id =
+        #   ""`) is rejected rather than treated as "no filter". Example (time window,
+        #   severity and runtime): ``` detection_time >= "2024-01-01T00:00:00Z" AND
+        #   detection_time <= "2024-01-08T00:00:00Z" AND severity = "SEVERITY_CRITICAL"
+        #   AND agent_type = "CLOUD_RUN_SERVICE" ``` If empty, results are restricted to
+        #   the last 7 days with no severity, runtime, or session restriction. Other
+        #   fields, additional operators, set membership (`IN`), and boolean combinations (
+        #   `OR`, `NOT`, parentheses) are not yet supported.
+        # @param [String] order_by
+        #   Optional. Comma-separated list of fields to sort by, following AIP-132 syntax.
+        #   The default sort direction is ascending; append " desc" to a field to sort
+        #   descending. Supported fields (any other field yields INVALID_ARGUMENT): * `
+        #   latest_detection_time` - the session's most-recent flagged detection time. `
+        #   latest_detection_time desc` puts the newest sessions first. * `
+        #   max_severity_rank` - the session's bucketed maximum severity, ranked LOW=1 <
+        #   MEDIUM=2 < HIGH=3 < CRITICAL=4. `max_severity_rank desc` puts the most-severe
+        #   sessions first. * `agent_display_name` - the MonitoredAgent's display name.
+        #   Sorted as a STRING (case-sensitive, code-point order). If empty, defaults to `
+        #   latest_detection_time desc`. Multi-field sort (for example, `max_severity_rank
+        #   desc, latest_detection_time desc`) is supported. The `order_by` value MUST
+        #   match the value used on the call that minted any supplied `page_token` (AIP-
+        #   158). Mismatches yield INVALID_ARGUMENT.
+        # @param [Fixnum] page_size
+        #   Optional. The maximum number of analyzed sessions to return.
+        # @param [String] page_token
+        #   Optional. A page token, received from a previous `ListAnalyzedSessions` call.
+        # @param [String] view
+        #   Optional. Resource view to control which fields are returned.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListAnalyzedSessionsResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListAnalyzedSessionsResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_project_location_monitored_agent_analyzed_sessions(parent, filter: nil, order_by: nil, page_size: nil, page_token: nil, view: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/analyzedSessions', options)
+          command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListAnalyzedSessionsResponse::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListAnalyzedSessionsResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['filter'] = filter unless filter.nil?
+          command.query['orderBy'] = order_by unless order_by.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['view'] = view unless view.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Gets the details of a specific AnalyzedInvocation.
+        # @param [String] name
+        #   Required. The name of the AnalyzedInvocation resource. Format: `projects/`
+        #   project`/locations/`location`/monitoredAgents/`monitored_agent`/
+        #   analyzedSessions/`analyzed_session`/analyzedInvocations/`analyzed_invocation``
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AnalyzedInvocation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AnalyzedInvocation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def get_project_location_monitored_agent_analyzed_session_analyzed_invocation(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AnalyzedInvocation::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AnalyzedInvocation
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Lists AnalyzedInvocations in a MonitoredAgent's AnalyzedSession.
+        # @param [String] parent
+        #   Required. The parent AnalyzedSession resource. Format: `projects/`project`/
+        #   locations/`location`/monitoredAgents/`monitored_agent`/analyzedSessions/`
+        #   analyzed_session``
+        # @param [Fixnum] page_size
+        #   Optional. The maximum number of analyzed invocations to return.
+        # @param [String] page_token
+        #   Optional. A page token, received from a previous `ListAnalyzedInvocations`
+        #   call.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListAnalyzedInvocationsResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListAnalyzedInvocationsResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_project_location_monitored_agent_analyzed_session_analyzed_invocations(parent, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/analyzedInvocations', options)
+          command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListAnalyzedInvocationsResponse::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListAnalyzedInvocationsResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Cancels a NasJob. Starts asynchronous cancellation on the NasJob. The server
         # makes a best effort to cancel the job, but success is not guaranteed. Clients
         # can use JobService.GetNasJob or other methods to check whether the
@@ -25596,6 +26214,40 @@ module Google
           command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1NotebookRuntimeTemplate
           command.params['name'] = name unless name.nil?
           command.query['updateMask'] = update_mask unless update_mask.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Sets the default NotebookRuntimeTemplate for a Location.
+        # @param [String] parent
+        #   Required. The resource name of the Location to set the default
+        #   NotebookRuntimeTemplate. Format: `projects/`project`/locations/`location``
+        # @param [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SetDefaultNotebookRuntimeTemplateRequest] google_cloud_aiplatform_v1_set_default_notebook_runtime_template_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SetDefaultNotebookRuntimeTemplateResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SetDefaultNotebookRuntimeTemplateResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def set_project_location_notebook_runtime_template_default(parent, google_cloud_aiplatform_v1_set_default_notebook_runtime_template_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+parent}/notebookRuntimeTemplates:setDefault', options)
+          command.request_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SetDefaultNotebookRuntimeTemplateRequest::Representation
+          command.request_object = google_cloud_aiplatform_v1_set_default_notebook_runtime_template_request_object
+          command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SetDefaultNotebookRuntimeTemplateResponse::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SetDefaultNotebookRuntimeTemplateResponse
+          command.params['parent'] = parent unless parent.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)
@@ -27978,10 +28630,6 @@ module Google
         #   Required. The location to list files under. Format: `projects/`project`/
         #   locations/`location``
         # @param [String] publishers_id
-        # @param [Array<String>, String] ids
-        #   Optional. Batch fetch: return only these files, up to 100 IDs after de-
-        #   duplication. Mutually exclusive with both `page` and `limit`. Serialised as a
-        #   repeated `ids` query parameter, one occurrence per ID.
         # @param [Fixnum] limit
         #   Optional. The number of files to return per page. Defaults to 20 if unset,
         #   maximum 1000. Mutually exclusive with `ids`.
@@ -28005,13 +28653,12 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def list_project_location_publisher_files(parent, publishers_id, ids: nil, limit: nil, page: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def list_project_location_publisher_files(parent, publishers_id, limit: nil, page: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:get, 'v1/{+parent}/publishers/{publishersId}/files', options)
           command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListFilesResponse::Representation
           command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListFilesResponse
           command.params['parent'] = parent unless parent.nil?
           command.params['publishersId'] = publishers_id unless publishers_id.nil?
-          command.query['ids'] = ids unless ids.nil?
           command.query['limit'] = limit unless limit.nil?
           command.query['page'] = page unless page.nil?
           command.query['fields'] = fields unless fields.nil?
@@ -32013,7 +32660,10 @@ module Google
         #   component of the session resource name. If not provided, Vertex AI will
         #   generate a value for this ID. This value may be up to 63 characters, and valid
         #   characters are `[a-z0-9-]`. The first and last characters must be a letter or
-        #   number.
+        #   number. Prefer an ID that contains at least one letter. An ID made up only of
+        #   digits cannot be reused by a new session until the original session has been
+        #   permanently deleted, which happens some time after you delete it. An ID
+        #   containing a letter becomes available again as soon as the session is deleted.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user

@@ -465,6 +465,24 @@ module Google
         #   this interval will have to be the same or after the start.
         # @param [String] filter
         #   The kind of filter to use.
+        # @param [String] filter_expression
+        #   Optional. Restricts the results to jobs that match this [AIP-160](https://
+        #   google.aip.dev/160) filter expression. The expression is ANDed with `filter`
+        #   and the time ranges, and is limited to 4 KiB and 32 levels of nesting. Not yet
+        #   implemented: the service currently ignores this field and returns unfiltered
+        #   results. Support will be added in a future release. Supported fields are `name`
+        #   , `id`, `location`, `job_metadata.sdk_version.version`, `type`, `current_state`
+        #   , `create_time` and `current_state_time`: * String fields support `=` and `!=`,
+        #   where `*` in the value matches any sequence of characters, and `:`, which
+        #   matches the same way but ignores ASCII case. `field:*` matches any non-empty
+        #   value. * `type` and `current_state` support `=`, `!=` and `:` with enum value
+        #   names, e.g. `current_state = JOB_STATE_RUNNING`. * Timestamp fields support `=`
+        #   , `!=`, `<`, `<=`, `>` and `>=` with RFC 3339 values, e.g. `create_time >= "
+        #   2026-10-01T00:00:00Z"`. A job without the timestamp doesn't match any
+        #   comparison on it. Restrictions can be combined with `AND`, `OR`, `NOT` (or its
+        #   equivalent, `-`) and parentheses; `AND` and `OR` can't be mixed without
+        #   parentheses. For example: `name:"wordcount-*" AND -type = JOB_TYPE_STREAMING
+        #   AND (current_state = JOB_STATE_FAILED OR current_state = JOB_STATE_CANCELLED)`.
         # @param [String] location
         #   The [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/
         #   regional-endpoints) that contains this job.
@@ -486,8 +504,8 @@ module Google
         #   Optional. Inclusive start of the interval. If specified, a Timestamp matching
         #   this interval will have to be the same or after the start.
         # @param [String] view
-        #   Deprecated. ListJobs always returns summaries now. Use GetJob for other
-        #   JobViews.
+        #   Deprecated. `ListJobs` always returns summaries now. Use `GetJob` for other `
+        #   JobView`s.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -505,7 +523,7 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def aggregated_project_job(project_id, create_time_range_end_time: nil, create_time_range_start_time: nil, filter: nil, location: nil, name: nil, page_size: nil, page_token: nil, regional_fanout_requested: nil, termination_time_range_end_time: nil, termination_time_range_start_time: nil, view: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def aggregated_project_job(project_id, create_time_range_end_time: nil, create_time_range_start_time: nil, filter: nil, filter_expression: nil, location: nil, name: nil, page_size: nil, page_token: nil, regional_fanout_requested: nil, termination_time_range_end_time: nil, termination_time_range_start_time: nil, view: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:get, 'v1b3/projects/{projectId}/jobs:aggregated', options)
           command.response_representation = Google::Apis::DataflowV1b3::ListJobsResponse::Representation
           command.response_class = Google::Apis::DataflowV1b3::ListJobsResponse
@@ -513,6 +531,7 @@ module Google
           command.query['createTimeRange.endTime'] = create_time_range_end_time unless create_time_range_end_time.nil?
           command.query['createTimeRange.startTime'] = create_time_range_start_time unless create_time_range_start_time.nil?
           command.query['filter'] = filter unless filter.nil?
+          command.query['filterExpression'] = filter_expression unless filter_expression.nil?
           command.query['location'] = location unless location.nil?
           command.query['name'] = name unless name.nil?
           command.query['pageSize'] = page_size unless page_size.nil?
@@ -686,6 +705,24 @@ module Google
         #   this interval will have to be the same or after the start.
         # @param [String] filter
         #   The kind of filter to use.
+        # @param [String] filter_expression
+        #   Optional. Restricts the results to jobs that match this [AIP-160](https://
+        #   google.aip.dev/160) filter expression. The expression is ANDed with `filter`
+        #   and the time ranges, and is limited to 4 KiB and 32 levels of nesting. Not yet
+        #   implemented: the service currently ignores this field and returns unfiltered
+        #   results. Support will be added in a future release. Supported fields are `name`
+        #   , `id`, `location`, `job_metadata.sdk_version.version`, `type`, `current_state`
+        #   , `create_time` and `current_state_time`: * String fields support `=` and `!=`,
+        #   where `*` in the value matches any sequence of characters, and `:`, which
+        #   matches the same way but ignores ASCII case. `field:*` matches any non-empty
+        #   value. * `type` and `current_state` support `=`, `!=` and `:` with enum value
+        #   names, e.g. `current_state = JOB_STATE_RUNNING`. * Timestamp fields support `=`
+        #   , `!=`, `<`, `<=`, `>` and `>=` with RFC 3339 values, e.g. `create_time >= "
+        #   2026-10-01T00:00:00Z"`. A job without the timestamp doesn't match any
+        #   comparison on it. Restrictions can be combined with `AND`, `OR`, `NOT` (or its
+        #   equivalent, `-`) and parentheses; `AND` and `OR` can't be mixed without
+        #   parentheses. For example: `name:"wordcount-*" AND -type = JOB_TYPE_STREAMING
+        #   AND (current_state = JOB_STATE_FAILED OR current_state = JOB_STATE_CANCELLED)`.
         # @param [String] location
         #   The [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/
         #   regional-endpoints) that contains this job.
@@ -707,8 +744,8 @@ module Google
         #   Optional. Inclusive start of the interval. If specified, a Timestamp matching
         #   this interval will have to be the same or after the start.
         # @param [String] view
-        #   Deprecated. ListJobs always returns summaries now. Use GetJob for other
-        #   JobViews.
+        #   Deprecated. `ListJobs` always returns summaries now. Use `GetJob` for other `
+        #   JobView`s.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -726,7 +763,7 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def list_project_jobs(project_id, create_time_range_end_time: nil, create_time_range_start_time: nil, filter: nil, location: nil, name: nil, page_size: nil, page_token: nil, regional_fanout_requested: nil, termination_time_range_end_time: nil, termination_time_range_start_time: nil, view: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def list_project_jobs(project_id, create_time_range_end_time: nil, create_time_range_start_time: nil, filter: nil, filter_expression: nil, location: nil, name: nil, page_size: nil, page_token: nil, regional_fanout_requested: nil, termination_time_range_end_time: nil, termination_time_range_start_time: nil, view: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:get, 'v1b3/projects/{projectId}/jobs', options)
           command.response_representation = Google::Apis::DataflowV1b3::ListJobsResponse::Representation
           command.response_class = Google::Apis::DataflowV1b3::ListJobsResponse
@@ -734,6 +771,7 @@ module Google
           command.query['createTimeRange.endTime'] = create_time_range_end_time unless create_time_range_end_time.nil?
           command.query['createTimeRange.startTime'] = create_time_range_start_time unless create_time_range_start_time.nil?
           command.query['filter'] = filter unless filter.nil?
+          command.query['filterExpression'] = filter_expression unless filter_expression.nil?
           command.query['location'] = location unless location.nil?
           command.query['name'] = name unless name.nil?
           command.query['pageSize'] = page_size unless page_size.nil?
@@ -1499,6 +1537,24 @@ module Google
         #   this interval will have to be the same or after the start.
         # @param [String] filter
         #   The kind of filter to use.
+        # @param [String] filter_expression
+        #   Optional. Restricts the results to jobs that match this [AIP-160](https://
+        #   google.aip.dev/160) filter expression. The expression is ANDed with `filter`
+        #   and the time ranges, and is limited to 4 KiB and 32 levels of nesting. Not yet
+        #   implemented: the service currently ignores this field and returns unfiltered
+        #   results. Support will be added in a future release. Supported fields are `name`
+        #   , `id`, `location`, `job_metadata.sdk_version.version`, `type`, `current_state`
+        #   , `create_time` and `current_state_time`: * String fields support `=` and `!=`,
+        #   where `*` in the value matches any sequence of characters, and `:`, which
+        #   matches the same way but ignores ASCII case. `field:*` matches any non-empty
+        #   value. * `type` and `current_state` support `=`, `!=` and `:` with enum value
+        #   names, e.g. `current_state = JOB_STATE_RUNNING`. * Timestamp fields support `=`
+        #   , `!=`, `<`, `<=`, `>` and `>=` with RFC 3339 values, e.g. `create_time >= "
+        #   2026-10-01T00:00:00Z"`. A job without the timestamp doesn't match any
+        #   comparison on it. Restrictions can be combined with `AND`, `OR`, `NOT` (or its
+        #   equivalent, `-`) and parentheses; `AND` and `OR` can't be mixed without
+        #   parentheses. For example: `name:"wordcount-*" AND -type = JOB_TYPE_STREAMING
+        #   AND (current_state = JOB_STATE_FAILED OR current_state = JOB_STATE_CANCELLED)`.
         # @param [String] name
         #   Optional. The job name.
         # @param [Fixnum] page_size
@@ -1517,8 +1573,8 @@ module Google
         #   Optional. Inclusive start of the interval. If specified, a Timestamp matching
         #   this interval will have to be the same or after the start.
         # @param [String] view
-        #   Deprecated. ListJobs always returns summaries now. Use GetJob for other
-        #   JobViews.
+        #   Deprecated. `ListJobs` always returns summaries now. Use `GetJob` for other `
+        #   JobView`s.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -1536,7 +1592,7 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def list_project_location_jobs(project_id, location, create_time_range_end_time: nil, create_time_range_start_time: nil, filter: nil, name: nil, page_size: nil, page_token: nil, regional_fanout_requested: nil, termination_time_range_end_time: nil, termination_time_range_start_time: nil, view: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def list_project_location_jobs(project_id, location, create_time_range_end_time: nil, create_time_range_start_time: nil, filter: nil, filter_expression: nil, name: nil, page_size: nil, page_token: nil, regional_fanout_requested: nil, termination_time_range_end_time: nil, termination_time_range_start_time: nil, view: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:get, 'v1b3/projects/{projectId}/locations/{location}/jobs', options)
           command.response_representation = Google::Apis::DataflowV1b3::ListJobsResponse::Representation
           command.response_class = Google::Apis::DataflowV1b3::ListJobsResponse
@@ -1545,6 +1601,7 @@ module Google
           command.query['createTimeRange.endTime'] = create_time_range_end_time unless create_time_range_end_time.nil?
           command.query['createTimeRange.startTime'] = create_time_range_start_time unless create_time_range_start_time.nil?
           command.query['filter'] = filter unless filter.nil?
+          command.query['filterExpression'] = filter_expression unless filter_expression.nil?
           command.query['name'] = name unless name.nil?
           command.query['pageSize'] = page_size unless page_size.nil?
           command.query['pageToken'] = page_token unless page_token.nil?

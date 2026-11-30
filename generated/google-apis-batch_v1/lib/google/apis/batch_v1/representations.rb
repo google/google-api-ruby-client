@@ -184,6 +184,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class InstanceFlexibilityPolicy
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class InstancePolicy
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -191,6 +197,12 @@ module Google
       end
       
       class InstancePolicyOrTemplate
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class InstanceSelection
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -566,6 +578,8 @@ module Google
       class AllocationPolicy
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :instance_flexibility_policy, as: 'instanceFlexibilityPolicy', class: Google::Apis::BatchV1::InstanceFlexibilityPolicy, decorator: Google::Apis::BatchV1::InstanceFlexibilityPolicy::Representation
+      
           collection :instances, as: 'instances', class: Google::Apis::BatchV1::InstancePolicyOrTemplate, decorator: Google::Apis::BatchV1::InstancePolicyOrTemplate::Representation
       
           hash :labels, as: 'labels'
@@ -676,6 +690,14 @@ module Google
         end
       end
       
+      class InstanceFlexibilityPolicy
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          hash :instance_selections, as: 'instanceSelections', class: Google::Apis::BatchV1::InstanceSelection, decorator: Google::Apis::BatchV1::InstanceSelection::Representation
+      
+        end
+      end
+      
       class InstancePolicy
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -701,6 +723,14 @@ module Google
           property :instance_template, as: 'instanceTemplate'
           property :policy, as: 'policy', class: Google::Apis::BatchV1::InstancePolicy, decorator: Google::Apis::BatchV1::InstancePolicy::Representation
       
+        end
+      end
+      
+      class InstanceSelection
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :machine_types, as: 'machineTypes'
+          property :rank, as: 'rank'
         end
       end
       
