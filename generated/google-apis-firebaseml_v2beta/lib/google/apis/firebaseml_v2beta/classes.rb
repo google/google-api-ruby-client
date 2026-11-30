@@ -109,6 +109,35 @@ module Google
         end
       end
       
+      # Metadata describes the input audio content. Set this in `Part.audio_metadata`
+      # or `FunctionResponsePart.audio_metadata` when `inline_data` or `file_data`
+      # contains audio to configure static audio preprocessing.
+      class GoogleCloudAiplatformV1beta1AudioMetadata
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The end offset of the audio, relative to the start of the audio
+        # stream.
+        # Corresponds to the JSON property `endOffset`
+        # @return [String]
+        attr_accessor :end_offset
+      
+        # Optional. The start offset of the audio, relative to the start of the audio
+        # stream.
+        # Corresponds to the JSON property `startOffset`
+        # @return [String]
+        attr_accessor :start_offset
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @end_offset = args[:end_offset] if args.key?(:end_offset)
+          @start_offset = args[:start_offset] if args.key?(:start_offset)
+        end
+      end
+      
       # Configuration for audio-specific output formatting.
       class GoogleCloudAiplatformV1beta1AudioResponseFormat
         include Google::Apis::Core::Hashable
@@ -232,6 +261,14 @@ module Google
         # @return [String]
         attr_accessor :mode
       
+        # Optional. The source text to be edited or rewritten via voice instructions.
+        # When provided in `SMART` mode, the model evaluates the audio input against
+        # this text and emits the complete replacement text in the candidate response
+        # rather than appending to it.
+        # Corresponds to the JSON property `sourceText`
+        # @return [String]
+        attr_accessor :source_text
+      
         # Optional. Configures word-level timestamp generation.
         # Corresponds to the JSON property `wordTimestamp`
         # @return [Boolean]
@@ -251,6 +288,7 @@ module Google
           @language_codes = args[:language_codes] if args.key?(:language_codes)
           @language_hints = args[:language_hints] if args.key?(:language_hints)
           @mode = args[:mode] if args.key?(:mode)
+          @source_text = args[:source_text] if args.key?(:source_text)
           @word_timestamp = args[:word_timestamp] if args.key?(:word_timestamp)
         end
       end
@@ -891,6 +929,42 @@ module Google
         end
       end
       
+      # Metadata describes the input document content. Set this in `Part.
+      # document_metadata` or `FunctionResponsePart.document_metadata` when `
+      # inline_data` or `file_data` contains a document to configure static document
+      # preprocessing.
+      class GoogleCloudAiplatformV1beta1DocumentMediaMetadata
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Content layers to return. If empty, defaults to [PAGE_IMAGE] when
+        # DocumentMediaMetadata is set. When DocumentMediaMetadata is not set, default
+        # document processing is used (for example, page images for PDFs).
+        # Corresponds to the JSON property `contentLayers`
+        # @return [Array<String>]
+        attr_accessor :content_layers
+      
+        # Optional. 1-indexed inclusive end page.
+        # Corresponds to the JSON property `endPage`
+        # @return [Fixnum]
+        attr_accessor :end_page
+      
+        # Optional. 1-indexed inclusive start page.
+        # Corresponds to the JSON property `startPage`
+        # @return [Fixnum]
+        attr_accessor :start_page
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @content_layers = args[:content_layers] if args.key?(:content_layers)
+          @end_page = args[:end_page] if args.key?(:end_page)
+          @start_page = args[:start_page] if args.key?(:start_page)
+        end
+      end
+      
       # Describes the options to customize dynamic retrieval.
       class GoogleCloudAiplatformV1beta1DynamicRetrievalConfig
         include Google::Apis::Core::Hashable
@@ -1339,9 +1413,8 @@ module Google
         attr_accessor :data
       
         # Optional. Display name of the blob. Used to provide a label or filename to
-        # distinguish blobs. This field is only returned in PromptMessage for prompt
-        # management. It is currently used in the Gemini GenerateContent calls only when
-        # server side tools (code_execution, google_search, and url_context) are enabled.
+        # distinguish blobs, and to reference the blob from `FunctionResponse.response` (
+        # for example, via ``"$ref": ""``).
         # Corresponds to the JSON property `displayName`
         # @return [String]
         attr_accessor :display_name
@@ -1367,11 +1440,9 @@ module Google
       class GoogleCloudAiplatformV1beta1FunctionResponseFileData
         include Google::Apis::Core::Hashable
       
-        # Optional. Display name of the file data. Used to provide a label or filename
-        # to distinguish file datas. This field is only returned in PromptMessage for
-        # prompt management. It is currently used in the Gemini GenerateContent calls
-        # only when server side tools (code_execution, google_search, and url_context)
-        # are enabled.
+        # Optional. Display name of the file. Used to provide a label or filename to
+        # distinguish file data, and to reference the file from `FunctionResponse.
+        # response` (for example, via ``"$ref": ""``).
         # Corresponds to the JSON property `displayName`
         # @return [String]
         attr_accessor :display_name
@@ -1398,6 +1469,25 @@ module Google
         end
       end
       
+      # Media resolution for the input media of a `FunctionResponsePart`.
+      class GoogleCloudAiplatformV1beta1FunctionResponseMediaResolution
+        include Google::Apis::Core::Hashable
+      
+        # The tokenization quality used for given media.
+        # Corresponds to the JSON property `level`
+        # @return [String]
+        attr_accessor :level
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @level = args[:level] if args.key?(:level)
+        end
+      end
+      
       # A datatype containing media that is part of a `FunctionResponse` message. A `
       # FunctionResponsePart` consists of data which has an associated datatype. A `
       # FunctionResponsePart` can only contain one of the accepted types in `
@@ -1406,6 +1496,21 @@ module Google
       # field is filled with raw bytes.
       class GoogleCloudAiplatformV1beta1FunctionResponsePart
         include Google::Apis::Core::Hashable
+      
+        # Metadata describes the input audio content. Set this in `Part.audio_metadata`
+        # or `FunctionResponsePart.audio_metadata` when `inline_data` or `file_data`
+        # contains audio to configure static audio preprocessing.
+        # Corresponds to the JSON property `audioMetadata`
+        # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1AudioMetadata]
+        attr_accessor :audio_metadata
+      
+        # Metadata describes the input document content. Set this in `Part.
+        # document_metadata` or `FunctionResponsePart.document_metadata` when `
+        # inline_data` or `file_data` contains a document to configure static document
+        # preprocessing.
+        # Corresponds to the JSON property `documentMetadata`
+        # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1DocumentMediaMetadata]
+        attr_accessor :document_metadata
       
         # URI based data for function response.
         # Corresponds to the JSON property `fileData`
@@ -1418,14 +1523,87 @@ module Google
         # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1FunctionResponseBlob]
         attr_accessor :inline_data
       
+        # Optional. The strategy used by the model to process this part's media. This
+        # field is only meaningful for video parts (`inline_data` or `file_data` with a
+        # video MIME type). Non-video parts ignore this field.
+        # Corresponds to the JSON property `mediaProcessing`
+        # @return [String]
+        attr_accessor :media_processing
+      
+        # Media resolution for the input media of a `FunctionResponsePart`.
+        # Corresponds to the JSON property `mediaResolution`
+        # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1FunctionResponseMediaResolution]
+        attr_accessor :media_resolution
+      
+        # Metadata describes the input spreadsheet content. Set this in `Part.
+        # spreadsheet_metadata` or `FunctionResponsePart.spreadsheet_metadata` when `
+        # inline_data` or `file_data` contains a spreadsheet to configure static
+        # spreadsheet preprocessing.
+        # Corresponds to the JSON property `spreadsheetMetadata`
+        # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1SpreadsheetMetadata]
+        attr_accessor :spreadsheet_metadata
+      
+        # Metadata describes the input video content of a `FunctionResponsePart`. Set
+        # this in `FunctionResponsePart.video_metadata` when `inline_data` or `file_data`
+        # contains video to configure static video preprocessing.
+        # Corresponds to the JSON property `videoMetadata`
+        # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1FunctionResponseVideoMetadata]
+        attr_accessor :video_metadata
+      
         def initialize(**args)
            update!(**args)
         end
       
         # Update properties of this object
         def update!(**args)
+          @audio_metadata = args[:audio_metadata] if args.key?(:audio_metadata)
+          @document_metadata = args[:document_metadata] if args.key?(:document_metadata)
           @file_data = args[:file_data] if args.key?(:file_data)
           @inline_data = args[:inline_data] if args.key?(:inline_data)
+          @media_processing = args[:media_processing] if args.key?(:media_processing)
+          @media_resolution = args[:media_resolution] if args.key?(:media_resolution)
+          @spreadsheet_metadata = args[:spreadsheet_metadata] if args.key?(:spreadsheet_metadata)
+          @video_metadata = args[:video_metadata] if args.key?(:video_metadata)
+        end
+      end
+      
+      # Metadata describes the input video content of a `FunctionResponsePart`. Set
+      # this in `FunctionResponsePart.video_metadata` when `inline_data` or `file_data`
+      # contains video to configure static video preprocessing.
+      class GoogleCloudAiplatformV1beta1FunctionResponseVideoMetadata
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO].
+        # Corresponds to the JSON property `contentLayers`
+        # @return [Array<String>]
+        attr_accessor :content_layers
+      
+        # Optional. The end offset of the video.
+        # Corresponds to the JSON property `endOffset`
+        # @return [String]
+        attr_accessor :end_offset
+      
+        # Optional. The frame rate of the video sent to the model. If not specified, the
+        # default value is 1.0. The valid range is (0.0, 24.0].
+        # Corresponds to the JSON property `fps`
+        # @return [Float]
+        attr_accessor :fps
+      
+        # Optional. The start offset of the video.
+        # Corresponds to the JSON property `startOffset`
+        # @return [String]
+        attr_accessor :start_offset
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @content_layers = args[:content_layers] if args.key?(:content_layers)
+          @end_offset = args[:end_offset] if args.key?(:end_offset)
+          @fps = args[:fps] if args.key?(:fps)
+          @start_offset = args[:start_offset] if args.key?(:start_offset)
         end
       end
       
@@ -2144,6 +2322,8 @@ module Google
         attr_accessor :places
       
         # Grounding with Google Maps Routing APIs (ComputeRoutes and SearchAlongRoute).
+        # Also enabled by default for Gemini 4 and later models when no grounding type
+        # is specified.
         # Corresponds to the JSON property `routing`
         # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1GoogleMapsRouting]
         attr_accessor :routing
@@ -2174,6 +2354,8 @@ module Google
       end
       
       # Grounding with Google Maps Routing APIs (ComputeRoutes and SearchAlongRoute).
+      # Also enabled by default for Gemini 4 and later models when no grounding type
+      # is specified.
       class GoogleCloudAiplatformV1beta1GoogleMapsRouting
         include Google::Apis::Core::Hashable
       
@@ -2952,8 +3134,8 @@ module Google
       class GoogleCloudAiplatformV1beta1MultiSpeakerVoiceConfig
         include Google::Apis::Core::Hashable
       
-        # Required. A list of configurations for the voices of the speakers. Exactly two
-        # speaker voice configurations must be provided.
+        # Required. A list of configurations for the voices of the speakers. Between two
+        # and ten speaker voice configurations must be provided.
         # Corresponds to the JSON property `speakerVoiceConfigs`
         # @return [Array<Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1SpeakerVoiceConfig>]
         attr_accessor :speaker_voice_configs
@@ -2976,6 +3158,13 @@ module Google
       class GoogleCloudAiplatformV1beta1Part
         include Google::Apis::Core::Hashable
       
+        # Metadata describes the input audio content. Set this in `Part.audio_metadata`
+        # or `FunctionResponsePart.audio_metadata` when `inline_data` or `file_data`
+        # contains audio to configure static audio preprocessing.
+        # Corresponds to the JSON property `audioMetadata`
+        # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1AudioMetadata]
+        attr_accessor :audio_metadata
+      
         # The transcription of an audio part. For multi-speaker audio, each speaker
         # segment is a separate `Part` with its own `AudioTranscription` carrying the `
         # speaker_label`.
@@ -2988,6 +3177,14 @@ module Google
         # Corresponds to the JSON property `codeExecutionResult`
         # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1CodeExecutionResult]
         attr_accessor :code_execution_result
+      
+        # Metadata describes the input document content. Set this in `Part.
+        # document_metadata` or `FunctionResponsePart.document_metadata` when `
+        # inline_data` or `file_data` contains a document to configure static document
+        # preprocessing.
+        # Corresponds to the JSON property `documentMetadata`
+        # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1DocumentMediaMetadata]
+        attr_accessor :document_metadata
       
         # Code generated by the model that is meant to be executed, and the result
         # returned to the model. Generated when using the `CodeExecution` tool, in which
@@ -3025,9 +3222,9 @@ module Google
         # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1Blob]
         attr_accessor :inline_data
       
-        # Optional. How the model processes this part's media for understanding. Only
-        # meaningful for video parts (`inline_data` or `file_data` with video mime). Non-
-        # video parts ignore this field.
+        # Optional. The strategy used by the model to process this part's media. This
+        # field is only meaningful for video parts (`inline_data` or `file_data` with a
+        # video MIME type). Non-video parts ignore this field.
         # Corresponds to the JSON property `mediaProcessing`
         # @return [String]
         attr_accessor :media_processing
@@ -3041,6 +3238,14 @@ module Google
         # Corresponds to the JSON property `speechMetadata`
         # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1SpeechMetadata]
         attr_accessor :speech_metadata
+      
+        # Metadata describes the input spreadsheet content. Set this in `Part.
+        # spreadsheet_metadata` or `FunctionResponsePart.spreadsheet_metadata` when `
+        # inline_data` or `file_data` contains a spreadsheet to configure static
+        # spreadsheet preprocessing.
+        # Corresponds to the JSON property `spreadsheetMetadata`
+        # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1SpreadsheetMetadata]
+        attr_accessor :spreadsheet_metadata
       
         # Optional. The text content of the part. When sent from the VSCode Gemini Code
         # Assist extension, references to @mentioned items will be converted to markdown
@@ -3064,6 +3269,23 @@ module Google
         # @return [String]
         attr_accessor :thought_signature
       
+        # A predicted server-side `ToolCall` returned from the model. This message
+        # contains information about a tool that the model wants to invoke. The client
+        # is NOT expected to execute this `ToolCall`. Instead, the client should pass
+        # this `ToolCall` back to the API in a subsequent turn within a `Content`
+        # message, along with the corresponding `ToolResponse`.
+        # Corresponds to the JSON property `toolCall`
+        # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1PartToolCall]
+        attr_accessor :tool_call
+      
+        # The output from a server-side `ToolCall` execution. This message contains the
+        # results of a tool invocation that was initiated by a `ToolCall` from the model.
+        # The client should pass this `ToolResponse` back to the API in a subsequent
+        # turn within a `Content` message, along with the corresponding `ToolCall`.
+        # Corresponds to the JSON property `toolResponse`
+        # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1PartToolResponse]
+        attr_accessor :tool_response
+      
         # Provides metadata for a video, including the start and end offsets for
         # clipping and the frame rate.
         # Corresponds to the JSON property `videoMetadata`
@@ -3076,8 +3298,10 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @audio_metadata = args[:audio_metadata] if args.key?(:audio_metadata)
           @audio_transcription = args[:audio_transcription] if args.key?(:audio_transcription)
           @code_execution_result = args[:code_execution_result] if args.key?(:code_execution_result)
+          @document_metadata = args[:document_metadata] if args.key?(:document_metadata)
           @executable_code = args[:executable_code] if args.key?(:executable_code)
           @file_data = args[:file_data] if args.key?(:file_data)
           @function_call = args[:function_call] if args.key?(:function_call)
@@ -3086,9 +3310,12 @@ module Google
           @media_processing = args[:media_processing] if args.key?(:media_processing)
           @media_resolution = args[:media_resolution] if args.key?(:media_resolution)
           @speech_metadata = args[:speech_metadata] if args.key?(:speech_metadata)
+          @spreadsheet_metadata = args[:spreadsheet_metadata] if args.key?(:spreadsheet_metadata)
           @text = args[:text] if args.key?(:text)
           @thought = args[:thought] if args.key?(:thought)
           @thought_signature = args[:thought_signature] if args.key?(:thought_signature)
+          @tool_call = args[:tool_call] if args.key?(:tool_call)
+          @tool_response = args[:tool_response] if args.key?(:tool_response)
           @video_metadata = args[:video_metadata] if args.key?(:video_metadata)
         end
       end
@@ -3109,6 +3336,78 @@ module Google
         # Update properties of this object
         def update!(**args)
           @level = args[:level] if args.key?(:level)
+        end
+      end
+      
+      # A predicted server-side `ToolCall` returned from the model. This message
+      # contains information about a tool that the model wants to invoke. The client
+      # is NOT expected to execute this `ToolCall`. Instead, the client should pass
+      # this `ToolCall` back to the API in a subsequent turn within a `Content`
+      # message, along with the corresponding `ToolResponse`.
+      class GoogleCloudAiplatformV1beta1PartToolCall
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The tool call arguments. Example: `"arg1" : "value1", "arg2" : "
+        # value2" , ...`
+        # Corresponds to the JSON property `args`
+        # @return [Hash<String,Object>]
+        attr_accessor :args
+      
+        # Optional. Unique identifier of the tool call. The server returns the tool
+        # response with the matching `id`.
+        # Corresponds to the JSON property `id`
+        # @return [String]
+        attr_accessor :id
+      
+        # Optional. The type of tool that was called.
+        # Corresponds to the JSON property `toolType`
+        # @return [String]
+        attr_accessor :tool_type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @args = args[:args] if args.key?(:args)
+          @id = args[:id] if args.key?(:id)
+          @tool_type = args[:tool_type] if args.key?(:tool_type)
+        end
+      end
+      
+      # The output from a server-side `ToolCall` execution. This message contains the
+      # results of a tool invocation that was initiated by a `ToolCall` from the model.
+      # The client should pass this `ToolResponse` back to the API in a subsequent
+      # turn within a `Content` message, along with the corresponding `ToolCall`.
+      class GoogleCloudAiplatformV1beta1PartToolResponse
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The identifier of the tool call this response is for.
+        # Corresponds to the JSON property `id`
+        # @return [String]
+        attr_accessor :id
+      
+        # Optional. The tool response.
+        # Corresponds to the JSON property `response`
+        # @return [Hash<String,Object>]
+        attr_accessor :response
+      
+        # Optional. The type of tool that was called, matching the `tool_type` in the
+        # corresponding `ToolCall`.
+        # Corresponds to the JSON property `toolType`
+        # @return [String]
+        attr_accessor :tool_type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @id = args[:id] if args.key?(:id)
+          @response = args[:response] if args.key?(:response)
+          @tool_type = args[:tool_type] if args.key?(:tool_type)
         end
       end
       
@@ -3973,6 +4272,11 @@ module Google
         # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1MultiSpeakerVoiceConfig]
         attr_accessor :multi_speaker_voice_config
       
+        # Optional. Controls text normalization before speech synthesis.
+        # Corresponds to the JSON property `textNormalization`
+        # @return [String]
+        attr_accessor :text_normalization
+      
         # Configuration for a voice.
         # Corresponds to the JSON property `voiceConfig`
         # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1VoiceConfig]
@@ -3986,6 +4290,7 @@ module Google
         def update!(**args)
           @language_code = args[:language_code] if args.key?(:language_code)
           @multi_speaker_voice_config = args[:multi_speaker_voice_config] if args.key?(:multi_speaker_voice_config)
+          @text_normalization = args[:text_normalization] if args.key?(:text_normalization)
           @voice_config = args[:voice_config] if args.key?(:voice_config)
         end
       end
@@ -4012,6 +4317,43 @@ module Google
         def update!(**args)
           @speaker = args[:speaker] if args.key?(:speaker)
           @style = args[:style] if args.key?(:style)
+        end
+      end
+      
+      # Metadata describes the input spreadsheet content. Set this in `Part.
+      # spreadsheet_metadata` or `FunctionResponsePart.spreadsheet_metadata` when `
+      # inline_data` or `file_data` contains a spreadsheet to configure static
+      # spreadsheet preprocessing.
+      class GoogleCloudAiplatformV1beta1SpreadsheetMetadata
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Content layers to return. If empty, defaults to [DATA, FORMULAS]
+        # when SpreadsheetMetadata is set.
+        # Corresponds to the JSON property `contentLayers`
+        # @return [Array<String>]
+        attr_accessor :content_layers
+      
+        # Optional. The 1-indexed index of the sheet to extract, in workbook order. If
+        # not set, all sheets are extracted.
+        # Corresponds to the JSON property `sheetIndex`
+        # @return [Fixnum]
+        attr_accessor :sheet_index
+      
+        # Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10"). If
+        # not set, the full occupied area of the sheet is used.
+        # Corresponds to the JSON property `visibleCells`
+        # @return [String]
+        attr_accessor :visible_cells
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @content_layers = args[:content_layers] if args.key?(:content_layers)
+          @sheet_index = args[:sheet_index] if args.key?(:sheet_index)
+          @visible_cells = args[:visible_cells] if args.key?(:visible_cells)
         end
       end
       
@@ -4201,6 +4543,14 @@ module Google
         # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1FunctionCallingConfig]
         attr_accessor :function_calling_config
       
+        # Optional. If true, the API response will include the server-side tool calls
+        # and responses within the `Content` message. This allows clients to observe the
+        # server's tool interactions.
+        # Corresponds to the JSON property `includeServerSideToolInvocations`
+        # @return [Boolean]
+        attr_accessor :include_server_side_tool_invocations
+        alias_method :include_server_side_tool_invocations?, :include_server_side_tool_invocations
+      
         # Retrieval config.
         # Corresponds to the JSON property `retrievalConfig`
         # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1RetrievalConfig]
@@ -4213,6 +4563,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @function_calling_config = args[:function_calling_config] if args.key?(:function_calling_config)
+          @include_server_side_tool_invocations = args[:include_server_side_tool_invocations] if args.key?(:include_server_side_tool_invocations)
           @retrieval_config = args[:retrieval_config] if args.key?(:retrieval_config)
         end
       end
@@ -4646,6 +4997,11 @@ module Google
       class GoogleCloudAiplatformV1beta1VideoMetadata
         include Google::Apis::Core::Hashable
       
+        # Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO].
+        # Corresponds to the JSON property `contentLayers`
+        # @return [Array<String>]
+        attr_accessor :content_layers
+      
         # Optional. The end offset of the video.
         # Corresponds to the JSON property `endOffset`
         # @return [String]
@@ -4668,6 +5024,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @content_layers = args[:content_layers] if args.key?(:content_layers)
           @end_offset = args[:end_offset] if args.key?(:end_offset)
           @fps = args[:fps] if args.key?(:fps)
           @start_offset = args[:start_offset] if args.key?(:start_offset)

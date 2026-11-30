@@ -1980,6 +1980,30 @@ module Google
         # @return [Array<String>]
         attr_accessor :include_import_ranges
       
+        # Output only. The proposed exclude export IP ranges waiting for hub
+        # administrator's approval.
+        # Corresponds to the JSON property `proposedExcludeExportRanges`
+        # @return [Array<String>]
+        attr_accessor :proposed_exclude_export_ranges
+      
+        # Output only. The proposed exclude import IP ranges waiting for hub
+        # administrator's approval.
+        # Corresponds to the JSON property `proposedExcludeImportRanges`
+        # @return [Array<String>]
+        attr_accessor :proposed_exclude_import_ranges
+      
+        # Output only. The proposed include export IP ranges waiting for hub
+        # administrator's approval.
+        # Corresponds to the JSON property `proposedIncludeExportRanges`
+        # @return [Array<String>]
+        attr_accessor :proposed_include_export_ranges
+      
+        # Output only. The proposed include import IP ranges waiting for hub
+        # administrator's approval.
+        # Corresponds to the JSON property `proposedIncludeImportRanges`
+        # @return [Array<String>]
+        attr_accessor :proposed_include_import_ranges
+      
         # A value that controls whether site-to-site data transfer is enabled for these
         # resources. Data transfer is available only in [supported locations](https://
         # cloud.google.com/network-connectivity/docs/network-connectivity-center/
@@ -2009,6 +2033,10 @@ module Google
           @exclude_import_ranges = args[:exclude_import_ranges] if args.key?(:exclude_import_ranges)
           @include_export_ranges = args[:include_export_ranges] if args.key?(:include_export_ranges)
           @include_import_ranges = args[:include_import_ranges] if args.key?(:include_import_ranges)
+          @proposed_exclude_export_ranges = args[:proposed_exclude_export_ranges] if args.key?(:proposed_exclude_export_ranges)
+          @proposed_exclude_import_ranges = args[:proposed_exclude_import_ranges] if args.key?(:proposed_exclude_import_ranges)
+          @proposed_include_export_ranges = args[:proposed_include_export_ranges] if args.key?(:proposed_include_export_ranges)
+          @proposed_include_import_ranges = args[:proposed_include_import_ranges] if args.key?(:proposed_include_import_ranges)
           @site_to_site_data_transfer = args[:site_to_site_data_transfer] if args.key?(:site_to_site_data_transfer)
           @uris = args[:uris] if args.key?(:uris)
           @vpc_network = args[:vpc_network] if args.key?(:vpc_network)
@@ -2117,6 +2145,30 @@ module Google
         # @return [Array<Google::Apis::NetworkconnectivityV1::RouterApplianceInstance>]
         attr_accessor :instances
       
+        # Output only. The proposed exclude export IP ranges waiting for hub
+        # administrator's approval.
+        # Corresponds to the JSON property `proposedExcludeExportRanges`
+        # @return [Array<String>]
+        attr_accessor :proposed_exclude_export_ranges
+      
+        # Output only. The proposed exclude import IP ranges waiting for hub
+        # administrator's approval.
+        # Corresponds to the JSON property `proposedExcludeImportRanges`
+        # @return [Array<String>]
+        attr_accessor :proposed_exclude_import_ranges
+      
+        # Output only. The proposed include export IP ranges waiting for hub
+        # administrator's approval.
+        # Corresponds to the JSON property `proposedIncludeExportRanges`
+        # @return [Array<String>]
+        attr_accessor :proposed_include_export_ranges
+      
+        # Output only. The proposed include import IP ranges waiting for hub
+        # administrator's approval.
+        # Corresponds to the JSON property `proposedIncludeImportRanges`
+        # @return [Array<String>]
+        attr_accessor :proposed_include_import_ranges
+      
         # A value that controls whether site-to-site data transfer is enabled for these
         # resources. Data transfer is available only in [supported locations](https://
         # cloud.google.com/network-connectivity/docs/network-connectivity-center/
@@ -2143,6 +2195,10 @@ module Google
           @include_export_ranges = args[:include_export_ranges] if args.key?(:include_export_ranges)
           @include_import_ranges = args[:include_import_ranges] if args.key?(:include_import_ranges)
           @instances = args[:instances] if args.key?(:instances)
+          @proposed_exclude_export_ranges = args[:proposed_exclude_export_ranges] if args.key?(:proposed_exclude_export_ranges)
+          @proposed_exclude_import_ranges = args[:proposed_exclude_import_ranges] if args.key?(:proposed_exclude_import_ranges)
+          @proposed_include_export_ranges = args[:proposed_include_export_ranges] if args.key?(:proposed_include_export_ranges)
+          @proposed_include_import_ranges = args[:proposed_include_import_ranges] if args.key?(:proposed_include_import_ranges)
           @site_to_site_data_transfer = args[:site_to_site_data_transfer] if args.key?(:site_to_site_data_transfer)
           @vpc_network = args[:vpc_network] if args.key?(:vpc_network)
         end
@@ -2236,6 +2292,30 @@ module Google
         # @return [Array<String>]
         attr_accessor :include_import_ranges
       
+        # Output only. The proposed exclude export IP ranges waiting for hub
+        # administrator's approval.
+        # Corresponds to the JSON property `proposedExcludeExportRanges`
+        # @return [Array<String>]
+        attr_accessor :proposed_exclude_export_ranges
+      
+        # Output only. The proposed exclude import IP ranges waiting for hub
+        # administrator's approval.
+        # Corresponds to the JSON property `proposedExcludeImportRanges`
+        # @return [Array<String>]
+        attr_accessor :proposed_exclude_import_ranges
+      
+        # Output only. The proposed include export IP ranges waiting for hub
+        # administrator's approval.
+        # Corresponds to the JSON property `proposedIncludeExportRanges`
+        # @return [Array<String>]
+        attr_accessor :proposed_include_export_ranges
+      
+        # Output only. The proposed include import IP ranges waiting for hub
+        # administrator's approval.
+        # Corresponds to the JSON property `proposedIncludeImportRanges`
+        # @return [Array<String>]
+        attr_accessor :proposed_include_import_ranges
+      
         # A value that controls whether site-to-site data transfer is enabled for these
         # resources. Data transfer is available only in [supported locations](https://
         # cloud.google.com/network-connectivity/docs/network-connectivity-center/
@@ -2265,6 +2345,10 @@ module Google
           @exclude_import_ranges = args[:exclude_import_ranges] if args.key?(:exclude_import_ranges)
           @include_export_ranges = args[:include_export_ranges] if args.key?(:include_export_ranges)
           @include_import_ranges = args[:include_import_ranges] if args.key?(:include_import_ranges)
+          @proposed_exclude_export_ranges = args[:proposed_exclude_export_ranges] if args.key?(:proposed_exclude_export_ranges)
+          @proposed_exclude_import_ranges = args[:proposed_exclude_import_ranges] if args.key?(:proposed_exclude_import_ranges)
+          @proposed_include_export_ranges = args[:proposed_include_export_ranges] if args.key?(:proposed_include_export_ranges)
+          @proposed_include_import_ranges = args[:proposed_include_import_ranges] if args.key?(:proposed_include_import_ranges)
           @site_to_site_data_transfer = args[:site_to_site_data_transfer] if args.key?(:site_to_site_data_transfer)
           @uris = args[:uris] if args.key?(:uris)
           @vpc_network = args[:vpc_network] if args.key?(:vpc_network)

@@ -810,8 +810,8 @@ module Google
         # @return [String]
         attr_accessor :description
       
-        # Optional. Output only. The etag for the binding. If this is provided on update,
-        # it must match the server's etag.
+        # Output only. The etag for the binding. If this is provided on update, it must
+        # match the server's etag.
         # Corresponds to the JSON property `etag`
         # @return [String]
         attr_accessor :etag
@@ -1009,6 +1009,12 @@ module Google
         # @return [String]
         attr_accessor :update_time
       
+        # VerificationSummary contains the status and timestamp of the latest Automated
+        # Verification test.
+        # Corresponds to the JSON property `verificationSummary`
+        # @return [Google::Apis::BackupdrV1::VerificationSummary]
+        attr_accessor :verification_summary
+      
         def initialize(**args)
            update!(**args)
         end
@@ -1042,6 +1048,7 @@ module Google
           @service_locks = args[:service_locks] if args.key?(:service_locks)
           @state = args[:state] if args.key?(:state)
           @update_time = args[:update_time] if args.key?(:update_time)
+          @verification_summary = args[:verification_summary] if args.key?(:verification_summary)
         end
       end
       
@@ -1894,6 +1901,25 @@ module Google
         end
       end
       
+      # Configuration for selecting a backup.
+      class BackupSelectionConfig
+        include Google::Apis::Core::Hashable
+      
+        # Required. Immutable. The fully qualified URI of the backupdr data source.
+        # Corresponds to the JSON property `dataSource`
+        # @return [String]
+        attr_accessor :data_source
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @data_source = args[:data_source] if args.key?(:data_source)
+        end
+      end
+      
       # Message describing a BackupVault object.
       class BackupVault
         include Google::Apis::Core::Hashable
@@ -2213,19 +2239,19 @@ module Google
         # @return [String]
         attr_accessor :last_evaluation_time
       
-        # Identifier. The resource name of the `BindingMatchingResource`. Format: `
-        # projects/`project`/locations/`location`/autoProtectionPolicies/`
+        # Output only. Identifier. The resource name of the `BindingMatchingResource`.
+        # Format: `projects/`project`/locations/`location`/autoProtectionPolicies/`
         # auto_protection_policy`/bindings/`binding`/matchingResources/`
         # matching_resource``
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name
       
-        # Required. Immutable. Resource name of the workload that matches the criteria
-        # of the binding. The format can be either a relative resource name (e.g., `
-        # projects/my-project/zones/us-central1-a/instances/my-instance`) or a
-        # schemeless full resource name (e.g., `//compute.googleapis.com/projects/my-
-        # project/zones/us-central1-a/instances/my-instance`).
+        # Output only. Resource name of the workload that matches the criteria of the
+        # binding. The format can be either a relative resource name (e.g., `projects/my-
+        # project/zones/us-central1-a/instances/my-instance`) or a schemeless full
+        # resource name (e.g., `//compute.googleapis.com/projects/my-project/zones/us-
+        # central1-a/instances/my-instance`).
         # Corresponds to the JSON property `resource`
         # @return [String]
         attr_accessor :resource
@@ -2273,6 +2299,72 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+        end
+      end
+      
+      # Info for Cleanup phase execution.
+      class CleanupPhaseInfo
+        include Google::Apis::Core::Hashable
+      
+        # Output only. Time taken to perform the cleanup of restored resource.
+        # Corresponds to the JSON property `cleanupDuration`
+        # @return [String]
+        attr_accessor :cleanup_duration
+      
+        # Output only. The time when the resources will be cleaned up.
+        # Corresponds to the JSON property `cleanupTime`
+        # @return [String]
+        attr_accessor :cleanup_time
+      
+        # Output only. End time of the phase.
+        # Corresponds to the JSON property `endTime`
+        # @return [String]
+        attr_accessor :end_time
+      
+        # The `Status` type defines a logical error model that is suitable for different
+        # programming environments, including REST APIs and RPC APIs. It is used by [
+        # gRPC](https://github.com/grpc). Each `Status` message contains three pieces of
+        # data: error code, error message, and error details. You can find out more
+        # about this error model and how to work with it in the [API Design Guide](https:
+        # //cloud.google.com/apis/design/errors).
+        # Corresponds to the JSON property `error`
+        # @return [Google::Apis::BackupdrV1::Status]
+        attr_accessor :error
+      
+        # Defines the specific cleanup action.
+        # Corresponds to the JSON property `failureCleanupRule`
+        # @return [Google::Apis::BackupdrV1::RestoreVerificationCleanupRule]
+        attr_accessor :failure_cleanup_rule
+      
+        # Output only. The state of this phase.
+        # Corresponds to the JSON property `phaseState`
+        # @return [String]
+        attr_accessor :phase_state
+      
+        # Output only. Start time of the phase.
+        # Corresponds to the JSON property `startTime`
+        # @return [String]
+        attr_accessor :start_time
+      
+        # Defines the specific cleanup action.
+        # Corresponds to the JSON property `successCleanupRule`
+        # @return [Google::Apis::BackupdrV1::RestoreVerificationCleanupRule]
+        attr_accessor :success_cleanup_rule
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cleanup_duration = args[:cleanup_duration] if args.key?(:cleanup_duration)
+          @cleanup_time = args[:cleanup_time] if args.key?(:cleanup_time)
+          @end_time = args[:end_time] if args.key?(:end_time)
+          @error = args[:error] if args.key?(:error)
+          @failure_cleanup_rule = args[:failure_cleanup_rule] if args.key?(:failure_cleanup_rule)
+          @phase_state = args[:phase_state] if args.key?(:phase_state)
+          @start_time = args[:start_time] if args.key?(:start_time)
+          @success_cleanup_rule = args[:success_cleanup_rule] if args.key?(:success_cleanup_rule)
         end
       end
       
@@ -3827,6 +3919,33 @@ module Google
         end
       end
       
+      # Summary of the last execution.
+      class ExecutionSummary
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The resource name of the last execution. Format: `projects/`
+        # project`/locations/`location`/restoreTemplates/`restore_template`/executions/`
+        # execution``
+        # Corresponds to the JSON property `lastExecution`
+        # @return [String]
+        attr_accessor :last_execution
+      
+        # Output only. The state of the last execution.
+        # Corresponds to the JSON property `lastExecutionState`
+        # @return [String]
+        attr_accessor :last_execution_state
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @last_execution = args[:last_execution] if args.key?(:last_execution)
+          @last_execution_state = args[:last_execution_state] if args.key?(:last_execution_state)
+        end
+      end
+      
       # Represents a textual expression in the Common Expression Language (CEL) syntax.
       # CEL is a C-like expression language. The syntax and semantics of CEL are
       # documented at https://github.com/google/cel-spec. Example (Comparison): title:
@@ -4565,6 +4684,14 @@ module Google
         # @return [String]
         attr_accessor :resource_type
       
+        # Optional. If set to `true`, only provisions the Backup and DR service agent
+        # for the project and skips creating the default BackupVault and BackupPlan
+        # resources. When set to `true`, `validate_only` must also be set to `true`.
+        # Corresponds to the JSON property `serviceAgentOnly`
+        # @return [Boolean]
+        attr_accessor :service_agent_only
+        alias_method :service_agent_only?, :service_agent_only
+      
         # Optional. If set, validates the request and returns the result, but does not
         # actually run it.
         # Corresponds to the JSON property `validateOnly`
@@ -4582,6 +4709,7 @@ module Google
           @cloud_sql_instance_initialization_config = args[:cloud_sql_instance_initialization_config] if args.key?(:cloud_sql_instance_initialization_config)
           @request_id = args[:request_id] if args.key?(:request_id)
           @resource_type = args[:resource_type] if args.key?(:resource_type)
+          @service_agent_only = args[:service_agent_only] if args.key?(:service_agent_only)
           @validate_only = args[:validate_only] if args.key?(:validate_only)
         end
       end
@@ -4809,7 +4937,7 @@ module Google
         # @return [String]
         attr_accessor :next_page_token
       
-        # Locations that could not be reached.
+        # Unordered list. Locations that could not be reached.
         # Corresponds to the JSON property `unreachable`
         # @return [Array<String>]
         attr_accessor :unreachable
@@ -5250,6 +5378,139 @@ module Google
         def update!(**args)
           @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
           @resource_backup_configs = args[:resource_backup_configs] if args.key?(:resource_backup_configs)
+        end
+      end
+      
+      # Response message for listing RestoreTemplateExecutions.
+      class ListRestoreTemplateExecutionsResponse
+        include Google::Apis::Core::Hashable
+      
+        # A token identifying a page of results.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # The list of RestoreTemplateExecution instances.
+        # Corresponds to the JSON property `restoreTemplateExecutions`
+        # @return [Array<Google::Apis::BackupdrV1::RestoreTemplateExecution>]
+        attr_accessor :restore_template_executions
+      
+        # Locations that could not be reached.
+        # Corresponds to the JSON property `unreachable`
+        # @return [Array<String>]
+        attr_accessor :unreachable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @restore_template_executions = args[:restore_template_executions] if args.key?(:restore_template_executions)
+          @unreachable = args[:unreachable] if args.key?(:unreachable)
+        end
+      end
+      
+      # Response message for listing RestoreTemplates.
+      class ListRestoreTemplatesResponse
+        include Google::Apis::Core::Hashable
+      
+        # A token which may be sent as `page_token` in a subsequent `
+        # ListRestoreTemplates` call.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # The list of RestoreTemplates.
+        # Corresponds to the JSON property `restoreTemplates`
+        # @return [Array<Google::Apis::BackupdrV1::RestoreTemplate>]
+        attr_accessor :restore_templates
+      
+        # Locations that could not be reached.
+        # Corresponds to the JSON property `unreachable`
+        # @return [Array<String>]
+        attr_accessor :unreachable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @restore_templates = args[:restore_templates] if args.key?(:restore_templates)
+          @unreachable = args[:unreachable] if args.key?(:unreachable)
+        end
+      end
+      
+      # Response message for ListRestoreVerificationPlanAssociations.
+      class ListRestoreVerificationPlanAssociationsResponse
+        include Google::Apis::Core::Hashable
+      
+        # A token, which can be sent as `page_token` to retrieve the next page. If this
+        # field is omitted, there are no subsequent pages.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # The list of RestoreVerificationPlanAssociations.
+        # Corresponds to the JSON property `restoreVerificationPlanAssociations`
+        # @return [Array<Google::Apis::BackupdrV1::RestoreVerificationPlanAssociation>]
+        attr_accessor :restore_verification_plan_associations
+      
+        # Unordered list. Locations that could not be reached.
+        # Corresponds to the JSON property `unreachable`
+        # @return [Array<String>]
+        attr_accessor :unreachable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @restore_verification_plan_associations = args[:restore_verification_plan_associations] if args.key?(:restore_verification_plan_associations)
+          @unreachable = args[:unreachable] if args.key?(:unreachable)
+        end
+      end
+      
+      # The response message for getting a list of `RestoreVerificationPlans`.
+      class ListRestoreVerificationPlansResponse
+        include Google::Apis::Core::Hashable
+      
+        # A token which may be sent as page_token in a subsequent `
+        # ListRestoreVerificationPlans` call to retrieve the next page of results. If
+        # this field is omitted or empty, then there are no more results to return.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # The list of `RestoreVerificationPlans` in the project for the specified
+        # location. If the ``location`` value in the request is "-", the response
+        # contains a list of resources from all locations. In case any location is
+        # unreachable, the response will only return restore verification plans in
+        # reachable locations and the 'unreachable' field will be populated with a list
+        # of unreachable locations.
+        # Corresponds to the JSON property `restoreVerificationPlans`
+        # @return [Array<Google::Apis::BackupdrV1::RestoreVerificationPlan>]
+        attr_accessor :restore_verification_plans
+      
+        # Locations that could not be reached.
+        # Corresponds to the JSON property `unreachable`
+        # @return [Array<String>]
+        attr_accessor :unreachable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @restore_verification_plans = args[:restore_verification_plans] if args.key?(:restore_verification_plans)
+          @unreachable = args[:unreachable] if args.key?(:unreachable)
         end
       end
       
@@ -6000,6 +6261,239 @@ module Google
         end
       end
       
+      # Configuration for Post-Restore.
+      class PostRestoreConfig
+        include Google::Apis::Core::Hashable
+      
+        # Cloud Run job action to execute. Format: `projects/`project`/locations/`
+        # location`/jobs/`job``
+        # Corresponds to the JSON property `cloudRunJob`
+        # @return [String]
+        attr_accessor :cloud_run_job
+      
+        # Optional. The `timeout` for this phase. If set, the `timeout` must be positive
+        # and less than or equal to 24 hours (86400s).
+        # Corresponds to the JSON property `timeout`
+        # @return [String]
+        attr_accessor :timeout
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cloud_run_job = args[:cloud_run_job] if args.key?(:cloud_run_job)
+          @timeout = args[:timeout] if args.key?(:timeout)
+        end
+      end
+      
+      # Info for Post-Restore phase execution.
+      class PostRestorePhaseInfo
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The fully qualified URI of the Cloud Run Execution triggered for
+        # post-restore actions.
+        # Corresponds to the JSON property `cloudRunExecution`
+        # @return [String]
+        attr_accessor :cloud_run_execution
+      
+        # Output only. End time of the phase.
+        # Corresponds to the JSON property `endTime`
+        # @return [String]
+        attr_accessor :end_time
+      
+        # The `Status` type defines a logical error model that is suitable for different
+        # programming environments, including REST APIs and RPC APIs. It is used by [
+        # gRPC](https://github.com/grpc). Each `Status` message contains three pieces of
+        # data: error code, error message, and error details. You can find out more
+        # about this error model and how to work with it in the [API Design Guide](https:
+        # //cloud.google.com/apis/design/errors).
+        # Corresponds to the JSON property `error`
+        # @return [Google::Apis::BackupdrV1::Status]
+        attr_accessor :error
+      
+        # Output only. The state of this phase.
+        # Corresponds to the JSON property `phaseState`
+        # @return [String]
+        attr_accessor :phase_state
+      
+        # Configuration for Post-Restore.
+        # Corresponds to the JSON property `postRestoreConfig`
+        # @return [Google::Apis::BackupdrV1::PostRestoreConfig]
+        attr_accessor :post_restore_config
+      
+        # Output only. Start time of the phase.
+        # Corresponds to the JSON property `startTime`
+        # @return [String]
+        attr_accessor :start_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cloud_run_execution = args[:cloud_run_execution] if args.key?(:cloud_run_execution)
+          @end_time = args[:end_time] if args.key?(:end_time)
+          @error = args[:error] if args.key?(:error)
+          @phase_state = args[:phase_state] if args.key?(:phase_state)
+          @post_restore_config = args[:post_restore_config] if args.key?(:post_restore_config)
+          @start_time = args[:start_time] if args.key?(:start_time)
+        end
+      end
+      
+      # Configuration for Pre-Restore.
+      class PreRestoreConfig
+        include Google::Apis::Core::Hashable
+      
+        # Cloud Run job action to execute. Format: `projects/`project`/locations/`
+        # location`/jobs/`job``
+        # Corresponds to the JSON property `cloudRunJob`
+        # @return [String]
+        attr_accessor :cloud_run_job
+      
+        # Optional. The `timeout` for this phase. If set, the `timeout` must be positive
+        # and less than or equal to 24 hours (86400s).
+        # Corresponds to the JSON property `timeout`
+        # @return [String]
+        attr_accessor :timeout
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cloud_run_job = args[:cloud_run_job] if args.key?(:cloud_run_job)
+          @timeout = args[:timeout] if args.key?(:timeout)
+        end
+      end
+      
+      # Info for Pre-Restore phase execution.
+      class PreRestorePhaseInfo
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The fully qualified URI of the Cloud Run Execution triggered for
+        # pre-restore actions.
+        # Corresponds to the JSON property `cloudRunExecution`
+        # @return [String]
+        attr_accessor :cloud_run_execution
+      
+        # Output only. End time of the phase.
+        # Corresponds to the JSON property `endTime`
+        # @return [String]
+        attr_accessor :end_time
+      
+        # The `Status` type defines a logical error model that is suitable for different
+        # programming environments, including REST APIs and RPC APIs. It is used by [
+        # gRPC](https://github.com/grpc). Each `Status` message contains three pieces of
+        # data: error code, error message, and error details. You can find out more
+        # about this error model and how to work with it in the [API Design Guide](https:
+        # //cloud.google.com/apis/design/errors).
+        # Corresponds to the JSON property `error`
+        # @return [Google::Apis::BackupdrV1::Status]
+        attr_accessor :error
+      
+        # Output only. The state of this phase.
+        # Corresponds to the JSON property `phaseState`
+        # @return [String]
+        attr_accessor :phase_state
+      
+        # Configuration for Pre-Restore.
+        # Corresponds to the JSON property `preRestoreConfig`
+        # @return [Google::Apis::BackupdrV1::PreRestoreConfig]
+        attr_accessor :pre_restore_config
+      
+        # Output only. Start time of the phase.
+        # Corresponds to the JSON property `startTime`
+        # @return [String]
+        attr_accessor :start_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cloud_run_execution = args[:cloud_run_execution] if args.key?(:cloud_run_execution)
+          @end_time = args[:end_time] if args.key?(:end_time)
+          @error = args[:error] if args.key?(:error)
+          @phase_state = args[:phase_state] if args.key?(:phase_state)
+          @pre_restore_config = args[:pre_restore_config] if args.key?(:pre_restore_config)
+          @start_time = args[:start_time] if args.key?(:start_time)
+        end
+      end
+      
+      # Info for Prepare phase execution.
+      class PreparePhaseInfo
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The source backup used for the restore. The fully qualified URI
+        # of the backupdr backup.
+        # Corresponds to the JSON property `backup`
+        # @return [String]
+        attr_accessor :backup
+      
+        # Configuration for selecting a backup.
+        # Corresponds to the JSON property `backupSelectionConfig`
+        # @return [Google::Apis::BackupdrV1::BackupSelectionConfig]
+        attr_accessor :backup_selection_config
+      
+        # Output only. End time of the phase.
+        # Corresponds to the JSON property `endTime`
+        # @return [String]
+        attr_accessor :end_time
+      
+        # The `Status` type defines a logical error model that is suitable for different
+        # programming environments, including REST APIs and RPC APIs. It is used by [
+        # gRPC](https://github.com/grpc). Each `Status` message contains three pieces of
+        # data: error code, error message, and error details. You can find out more
+        # about this error model and how to work with it in the [API Design Guide](https:
+        # //cloud.google.com/apis/design/errors).
+        # Corresponds to the JSON property `error`
+        # @return [Google::Apis::BackupdrV1::Status]
+        attr_accessor :error
+      
+        # Output only. Indicates whether the backup was explicitly passed in the request.
+        # Corresponds to the JSON property `isBackupExplicitlyPassed`
+        # @return [Boolean]
+        attr_accessor :is_backup_explicitly_passed
+        alias_method :is_backup_explicitly_passed?, :is_backup_explicitly_passed
+      
+        # Output only. The state of this phase.
+        # Corresponds to the JSON property `phaseState`
+        # @return [String]
+        attr_accessor :phase_state
+      
+        # Output only. The restore verification plan association associated with the
+        # execution.
+        # Corresponds to the JSON property `restoreVerificationPlanAssociation`
+        # @return [String]
+        attr_accessor :restore_verification_plan_association
+      
+        # Output only. Start time of the phase.
+        # Corresponds to the JSON property `startTime`
+        # @return [String]
+        attr_accessor :start_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @backup = args[:backup] if args.key?(:backup)
+          @backup_selection_config = args[:backup_selection_config] if args.key?(:backup_selection_config)
+          @end_time = args[:end_time] if args.key?(:end_time)
+          @error = args[:error] if args.key?(:error)
+          @is_backup_explicitly_passed = args[:is_backup_explicitly_passed] if args.key?(:is_backup_explicitly_passed)
+          @phase_state = args[:phase_state] if args.key?(:phase_state)
+          @restore_verification_plan_association = args[:restore_verification_plan_association] if args.key?(:restore_verification_plan_association)
+          @start_time = args[:start_time] if args.key?(:start_time)
+        end
+      end
+      
       # RegionDiskTargetEnvironment represents the target environment for the disk.
       class RegionDiskTargetEnvironment
         include Google::Apis::Core::Hashable
@@ -6264,6 +6758,455 @@ module Google
         end
       end
       
+      # Info for Restore phase execution.
+      class RestorePhaseInfo
+        include Google::Apis::Core::Hashable
+      
+        # Output only. End time of the phase.
+        # Corresponds to the JSON property `endTime`
+        # @return [String]
+        attr_accessor :end_time
+      
+        # The `Status` type defines a logical error model that is suitable for different
+        # programming environments, including REST APIs and RPC APIs. It is used by [
+        # gRPC](https://github.com/grpc). Each `Status` message contains three pieces of
+        # data: error code, error message, and error details. You can find out more
+        # about this error model and how to work with it in the [API Design Guide](https:
+        # //cloud.google.com/apis/design/errors).
+        # Corresponds to the JSON property `error`
+        # @return [Google::Apis::BackupdrV1::Status]
+        attr_accessor :error
+      
+        # Output only. The state of this phase.
+        # Corresponds to the JSON property `phaseState`
+        # @return [String]
+        attr_accessor :phase_state
+      
+        # Output only. Time taken to restore the resource.
+        # Corresponds to the JSON property `restoreDuration`
+        # @return [String]
+        attr_accessor :restore_duration
+      
+        # Output only. Snapshot of environment config used during restore of this
+        # RestoreTemplateExecution.
+        # Corresponds to the JSON property `restoreProperties`
+        # @return [Hash<String,Object>]
+        attr_accessor :restore_properties
+      
+        # Output only. The resource created or restored by this execution.
+        # Corresponds to the JSON property `restoreResource`
+        # @return [String]
+        attr_accessor :restore_resource
+      
+        # Output only. Start time of the phase.
+        # Corresponds to the JSON property `startTime`
+        # @return [String]
+        attr_accessor :start_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @end_time = args[:end_time] if args.key?(:end_time)
+          @error = args[:error] if args.key?(:error)
+          @phase_state = args[:phase_state] if args.key?(:phase_state)
+          @restore_duration = args[:restore_duration] if args.key?(:restore_duration)
+          @restore_properties = args[:restore_properties] if args.key?(:restore_properties)
+          @restore_resource = args[:restore_resource] if args.key?(:restore_resource)
+          @start_time = args[:start_time] if args.key?(:start_time)
+        end
+      end
+      
+      # A `RestoreTemplate` encapsulates DR readiness configurations for validating
+      # backups.
+      class RestoreTemplate
+        include Google::Apis::Core::Hashable
+      
+        # Configuration for selecting a backup.
+        # Corresponds to the JSON property `backupSelectionConfig`
+        # @return [Google::Apis::BackupdrV1::BackupSelectionConfig]
+        attr_accessor :backup_selection_config
+      
+        # Output only. The time when the restore template was created.
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # Optional. User-provided description of the restore template.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Optional. Etag for concurrency control.
+        # Corresponds to the JSON property `etag`
+        # @return [String]
+        attr_accessor :etag
+      
+        # Summary of the last execution.
+        # Corresponds to the JSON property `executionSummary`
+        # @return [Google::Apis::BackupdrV1::ExecutionSummary]
+        attr_accessor :execution_summary
+      
+        # Optional. User-defined labels.
+        # Corresponds to the JSON property `labels`
+        # @return [Hash<String,String>]
+        attr_accessor :labels
+      
+        # Identifier. The resource name of the RestoreTemplate.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Configuration for Post-Restore.
+        # Corresponds to the JSON property `postRestoreConfig`
+        # @return [Google::Apis::BackupdrV1::PostRestoreConfig]
+        attr_accessor :post_restore_config
+      
+        # Configuration for Pre-Restore.
+        # Corresponds to the JSON property `preRestoreConfig`
+        # @return [Google::Apis::BackupdrV1::PreRestoreConfig]
+        attr_accessor :pre_restore_config
+      
+        # Required. Immutable. The specific type of the workload being restored. The
+        # format is "`service_name`/`resource_kind`", for example, "compute.googleapis.
+        # com/Instance".
+        # Corresponds to the JSON property `resourceType`
+        # @return [String]
+        attr_accessor :resource_type
+      
+        # Required. Defines target environments where the resource will be restored. The
+        # target resource name in `restore_properties` supports the ``EXECUTION_ID``
+        # token to dynamically generate unique resource names for each execution. During
+        # restore execution, every occurrence of ``EXECUTION_ID`` in the target resource
+        # name is replaced with the 8-character `RestoreTemplateExecution` ID (for
+        # example, `"restored-resource-`EXECUTION_ID`"` or `"restored-`EXECUTION_ID`-
+        # resource"` resolves to `"restored-resource-5d437b06"` or `"restored-5d437b06-
+        # resource"`).
+        # Corresponds to the JSON property `restoreProperties`
+        # @return [Hash<String,Object>]
+        attr_accessor :restore_properties
+      
+        # Output only. The state of the restore template.
+        # Corresponds to the JSON property `state`
+        # @return [String]
+        attr_accessor :state
+      
+        # Output only. The time when the restore template was last updated.
+        # Corresponds to the JSON property `updateTime`
+        # @return [String]
+        attr_accessor :update_time
+      
+        # Configuration for Verification.
+        # Corresponds to the JSON property `verificationConfig`
+        # @return [Google::Apis::BackupdrV1::VerificationConfig]
+        attr_accessor :verification_config
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @backup_selection_config = args[:backup_selection_config] if args.key?(:backup_selection_config)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @description = args[:description] if args.key?(:description)
+          @etag = args[:etag] if args.key?(:etag)
+          @execution_summary = args[:execution_summary] if args.key?(:execution_summary)
+          @labels = args[:labels] if args.key?(:labels)
+          @name = args[:name] if args.key?(:name)
+          @post_restore_config = args[:post_restore_config] if args.key?(:post_restore_config)
+          @pre_restore_config = args[:pre_restore_config] if args.key?(:pre_restore_config)
+          @resource_type = args[:resource_type] if args.key?(:resource_type)
+          @restore_properties = args[:restore_properties] if args.key?(:restore_properties)
+          @state = args[:state] if args.key?(:state)
+          @update_time = args[:update_time] if args.key?(:update_time)
+          @verification_config = args[:verification_config] if args.key?(:verification_config)
+        end
+      end
+      
+      # A `RestoreTemplateExecution` represents a single historical or active
+      # execution run.
+      class RestoreTemplateExecution
+        include Google::Apis::Core::Hashable
+      
+        # Info for Cleanup phase execution.
+        # Corresponds to the JSON property `cleanupPhaseInfo`
+        # @return [Google::Apis::BackupdrV1::CleanupPhaseInfo]
+        attr_accessor :cleanup_phase_info
+      
+        # Output only. Create time of the execution.
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # Identifier. Resource name of the execution.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Output only. The current active phase.
+        # Corresponds to the JSON property `phase`
+        # @return [String]
+        attr_accessor :phase
+      
+        # Info for Post-Restore phase execution.
+        # Corresponds to the JSON property `postRestorePhaseInfo`
+        # @return [Google::Apis::BackupdrV1::PostRestorePhaseInfo]
+        attr_accessor :post_restore_phase_info
+      
+        # Info for Pre-Restore phase execution.
+        # Corresponds to the JSON property `preRestorePhaseInfo`
+        # @return [Google::Apis::BackupdrV1::PreRestorePhaseInfo]
+        attr_accessor :pre_restore_phase_info
+      
+        # Info for Prepare phase execution.
+        # Corresponds to the JSON property `preparePhaseInfo`
+        # @return [Google::Apis::BackupdrV1::PreparePhaseInfo]
+        attr_accessor :prepare_phase_info
+      
+        # Output only. The workload resource type being restored. The format is "`
+        # service_name`/`resource_kind`", for example, "compute.googleapis.com/Instance".
+        # Corresponds to the JSON property `resourceType`
+        # @return [String]
+        attr_accessor :resource_type
+      
+        # Info for Restore phase execution.
+        # Corresponds to the JSON property `restorePhaseInfo`
+        # @return [Google::Apis::BackupdrV1::RestorePhaseInfo]
+        attr_accessor :restore_phase_info
+      
+        # Output only. State of the execution.
+        # Corresponds to the JSON property `state`
+        # @return [String]
+        attr_accessor :state
+      
+        # Output only. The type of the execution.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        # Output only. Update time of the execution.
+        # Corresponds to the JSON property `updateTime`
+        # @return [String]
+        attr_accessor :update_time
+      
+        # Info for Verification phase execution.
+        # Corresponds to the JSON property `verificationPhaseInfo`
+        # @return [Google::Apis::BackupdrV1::VerificationPhaseInfo]
+        attr_accessor :verification_phase_info
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cleanup_phase_info = args[:cleanup_phase_info] if args.key?(:cleanup_phase_info)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @name = args[:name] if args.key?(:name)
+          @phase = args[:phase] if args.key?(:phase)
+          @post_restore_phase_info = args[:post_restore_phase_info] if args.key?(:post_restore_phase_info)
+          @pre_restore_phase_info = args[:pre_restore_phase_info] if args.key?(:pre_restore_phase_info)
+          @prepare_phase_info = args[:prepare_phase_info] if args.key?(:prepare_phase_info)
+          @resource_type = args[:resource_type] if args.key?(:resource_type)
+          @restore_phase_info = args[:restore_phase_info] if args.key?(:restore_phase_info)
+          @state = args[:state] if args.key?(:state)
+          @type = args[:type] if args.key?(:type)
+          @update_time = args[:update_time] if args.key?(:update_time)
+          @verification_phase_info = args[:verification_phase_info] if args.key?(:verification_phase_info)
+        end
+      end
+      
+      # Defines the specific cleanup action.
+      class RestoreVerificationCleanupRule
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Duration after restore finishes when cleanup triggers. Delay must be
+        # non-negative and at most 30 days (2592000 seconds).
+        # Corresponds to the JSON property `cleanupDelay`
+        # @return [String]
+        attr_accessor :cleanup_delay
+      
+        # Optional. If set to true, the restored resource will not be cleaned up.
+        # Corresponds to the JSON property `skipCleanup`
+        # @return [Boolean]
+        attr_accessor :skip_cleanup
+        alias_method :skip_cleanup?, :skip_cleanup
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cleanup_delay = args[:cleanup_delay] if args.key?(:cleanup_delay)
+          @skip_cleanup = args[:skip_cleanup] if args.key?(:skip_cleanup)
+        end
+      end
+      
+      # A `RestoreVerificationPlan` specifies the scheduling and clean-up template for
+      # automated restore verification. It contains a `schedule` to dictate when the
+      # verifications should run, and a `RestoreVerificationCleanupRule` for post-
+      # verification resource deletion.
+      class RestoreVerificationPlan
+        include Google::Apis::Core::Hashable
+      
+        # Output only. When the `RestoreVerificationPlan` was created.
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # Optional. The description of the `RestoreVerificationPlan` resource. The
+        # description allows for additional details about `RestoreVerificationPlan` and
+        # its use cases to be provided. An example description is the following: "This
+        # is a restore verification plan that performs a daily verification and cleans
+        # up the resources immediately after." The description must be at most 2048
+        # characters.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Defines the specific cleanup action.
+        # Corresponds to the JSON property `failureCleanupRule`
+        # @return [Google::Apis::BackupdrV1::RestoreVerificationCleanupRule]
+        attr_accessor :failure_cleanup_rule
+      
+        # Optional. User-defined labels.
+        # Corresponds to the JSON property `labels`
+        # @return [Hash<String,String>]
+        attr_accessor :labels
+      
+        # Output only. Identifier. The resource name of the `RestoreVerificationPlan`.
+        # Format: `projects/`project`/locations/`location`/restoreVerificationPlans/`
+        # restoreVerificationPlan``
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Required. Describes the schedule on which the restore verification will be
+        # executed. The schedule is specified as a [Crontab](https://en.wikipedia.org/
+        # wiki/Cron#Overview) string.
+        # Corresponds to the JSON property `schedule`
+        # @return [String]
+        attr_accessor :schedule
+      
+        # Output only. The `State` for the `RestoreVerificationPlan`.
+        # Corresponds to the JSON property `state`
+        # @return [String]
+        attr_accessor :state
+      
+        # Defines the specific cleanup action.
+        # Corresponds to the JSON property `successCleanupRule`
+        # @return [Google::Apis::BackupdrV1::RestoreVerificationCleanupRule]
+        attr_accessor :success_cleanup_rule
+      
+        # Optional. Specifies the time zone to be used in interpreting schedule. The
+        # value of this field must be a time zone name from the [tz database](https://en.
+        # wikipedia.org/wiki/Tz_database), like "America/New_York" or "UTC". Defaults to
+        # `UTC` if not specified.
+        # Corresponds to the JSON property `timeZone`
+        # @return [String]
+        attr_accessor :time_zone
+      
+        # Output only. When the `RestoreVerificationPlan` was last updated.
+        # Corresponds to the JSON property `updateTime`
+        # @return [String]
+        attr_accessor :update_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @description = args[:description] if args.key?(:description)
+          @failure_cleanup_rule = args[:failure_cleanup_rule] if args.key?(:failure_cleanup_rule)
+          @labels = args[:labels] if args.key?(:labels)
+          @name = args[:name] if args.key?(:name)
+          @schedule = args[:schedule] if args.key?(:schedule)
+          @state = args[:state] if args.key?(:state)
+          @success_cleanup_rule = args[:success_cleanup_rule] if args.key?(:success_cleanup_rule)
+          @time_zone = args[:time_zone] if args.key?(:time_zone)
+          @update_time = args[:update_time] if args.key?(:update_time)
+        end
+      end
+      
+      # A `RestoreVerificationPlanAssociation` binds a specific workload to a `
+      # RestoreVerificationPlan`.
+      class RestoreVerificationPlanAssociation
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The time when the association was created.
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # Optional. The description of the `RestoreVerificationPlanAssociation` resource.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Optional. User-defined labels.
+        # Corresponds to the JSON property `labels`
+        # @return [Hash<String,String>]
+        attr_accessor :labels
+      
+        # Output only. Identifier. The resource name of the `
+        # RestoreVerificationPlanAssociation`. Format: `projects/`project`/locations/`
+        # location`/restoreVerificationPlans/`restore_verification_plan`/associations/`
+        # association``
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Required. Immutable. The type of the Google Cloud resource (e.g., `compute.
+        # googleapis.com/Instance`, `sqladmin.googleapis.com/Instance`).
+        # Corresponds to the JSON property `resourceType`
+        # @return [String]
+        attr_accessor :resource_type
+      
+        # Required. Immutable. The canonical name of the RestoreTemplate to trigger.
+        # Corresponds to the JSON property `restoreTemplate`
+        # @return [String]
+        attr_accessor :restore_template
+      
+        # Output only. The `State` for the `RestoreVerificationPlanAssociation`.
+        # Corresponds to the JSON property `state`
+        # @return [String]
+        attr_accessor :state
+      
+        # `TriggerSummary` contains the results of the most recent automated restore
+        # initiation and the next scheduled execution time.
+        # Corresponds to the JSON property `triggerSummary`
+        # @return [Google::Apis::BackupdrV1::TriggerSummary]
+        attr_accessor :trigger_summary
+      
+        # Output only. The time when the association was updated.
+        # Corresponds to the JSON property `updateTime`
+        # @return [String]
+        attr_accessor :update_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @description = args[:description] if args.key?(:description)
+          @labels = args[:labels] if args.key?(:labels)
+          @name = args[:name] if args.key?(:name)
+          @resource_type = args[:resource_type] if args.key?(:resource_type)
+          @restore_template = args[:restore_template] if args.key?(:restore_template)
+          @state = args[:state] if args.key?(:state)
+          @trigger_summary = args[:trigger_summary] if args.key?(:trigger_summary)
+          @update_time = args[:update_time] if args.key?(:update_time)
+        end
+      end
+      
       # Message for rules config info.
       class RuleConfigInfo
         include Google::Apis::Core::Hashable
@@ -6304,6 +7247,38 @@ module Google
           @last_backup_state = args[:last_backup_state] if args.key?(:last_backup_state)
           @last_successful_backup_consistency_time = args[:last_successful_backup_consistency_time] if args.key?(:last_successful_backup_consistency_time)
           @rule_id = args[:rule_id] if args.key?(:rule_id)
+        end
+      end
+      
+      # Request message for running a RestoreTemplate.
+      class RunRestoreTemplateRequest
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The resource name of the Backup to restore from. If not specified,
+        # the latest backup matching the backup selection configuration in the
+        # RestoreTemplate will be used. Format: 'projects/`project`/locations/`location`/
+        # backupVaults/`backup_vault`/dataSources/`data_source`/backups/`backup`'
+        # Corresponds to the JSON property `backup`
+        # @return [String]
+        attr_accessor :backup
+      
+        # Optional. An optional request ID to identify requests. Specify a unique
+        # request ID so that if you must retry your request, the server will know to
+        # ignore the request if it has already been completed. The request ID must be a
+        # valid UUID with the exception that zero UUID is not supported (00000000-0000-
+        # 0000-0000-000000000000).
+        # Corresponds to the JSON property `requestId`
+        # @return [String]
+        attr_accessor :request_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @backup = args[:backup] if args.key?(:backup)
+          @request_id = args[:request_id] if args.key?(:request_id)
         end
       end
       
@@ -6862,6 +7837,212 @@ module Google
           @labels = args[:labels] if args.key?(:labels)
           @request_id = args[:request_id] if args.key?(:request_id)
           @rule_id = args[:rule_id] if args.key?(:rule_id)
+        end
+      end
+      
+      # Request message for triggering a restore cleanup.
+      class TriggerRestoreCleanupRequest
+        include Google::Apis::Core::Hashable
+      
+        # Optional. An optional request ID to identify requests. Specify a unique
+        # request ID so that if you must retry your request, the server will know to
+        # ignore the request if it has already been completed. The server will guarantee
+        # that for at least 60 minutes after the first request. The request ID must be a
+        # valid UUID with the exception that zero UUID is not supported (00000000-0000-
+        # 0000-0000-000000000000).
+        # Corresponds to the JSON property `requestId`
+        # @return [String]
+        attr_accessor :request_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @request_id = args[:request_id] if args.key?(:request_id)
+        end
+      end
+      
+      # Request message for TriggerRestoreVerification.
+      class TriggerRestoreVerificationRequest
+        include Google::Apis::Core::Hashable
+      
+        # Optional. An optional request ID to identify requests. Specify a unique
+        # request ID so that if you must retry your request, the server will know that
+        # the server has already received the duplicate request and can avoid responding
+        # with an error. The request ID must be a valid UUID with the exception that
+        # zero UUID is not supported (00000000-0000-0000-0000-000000000000).
+        # Corresponds to the JSON property `requestId`
+        # @return [String]
+        attr_accessor :request_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @request_id = args[:request_id] if args.key?(:request_id)
+        end
+      end
+      
+      # `TriggerSummary` contains the results of the most recent automated restore
+      # initiation and the next scheduled execution time.
+      class TriggerSummary
+        include Google::Apis::Core::Hashable
+      
+        # The `Status` type defines a logical error model that is suitable for different
+        # programming environments, including REST APIs and RPC APIs. It is used by [
+        # gRPC](https://github.com/grpc). Each `Status` message contains three pieces of
+        # data: error code, error message, and error details. You can find out more
+        # about this error model and how to work with it in the [API Design Guide](https:
+        # //cloud.google.com/apis/design/errors).
+        # Corresponds to the JSON property `lastTriggerError`
+        # @return [Google::Apis::BackupdrV1::Status]
+        attr_accessor :last_trigger_error
+      
+        # Output only. The time of the most recent trigger initiation.
+        # Corresponds to the JSON property `lastTriggerTime`
+        # @return [String]
+        attr_accessor :last_trigger_time
+      
+        # Output only. The resource name of the most recent initiated
+        # RestoreTemplateExecution. Format: `projects/`project`/locations/`location`/
+        # restoreTemplates/`restore_template`/executions/`execution``
+        # Corresponds to the JSON property `lastVerificationExecution`
+        # @return [String]
+        attr_accessor :last_verification_execution
+      
+        # Output only. The scheduled time of the next trigger initiation.
+        # Corresponds to the JSON property `nextTriggerTime`
+        # @return [String]
+        attr_accessor :next_trigger_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @last_trigger_error = args[:last_trigger_error] if args.key?(:last_trigger_error)
+          @last_trigger_time = args[:last_trigger_time] if args.key?(:last_trigger_time)
+          @last_verification_execution = args[:last_verification_execution] if args.key?(:last_verification_execution)
+          @next_trigger_time = args[:next_trigger_time] if args.key?(:next_trigger_time)
+        end
+      end
+      
+      # Configuration for Verification.
+      class VerificationConfig
+        include Google::Apis::Core::Hashable
+      
+        # Cloud Run job action to execute. Format: `projects/`project`/locations/`
+        # location`/jobs/`job``
+        # Corresponds to the JSON property `cloudRunJob`
+        # @return [String]
+        attr_accessor :cloud_run_job
+      
+        # Optional. The `timeout` for this phase. If set, the `timeout` must be positive
+        # and less than or equal to 24 hours (86400s).
+        # Corresponds to the JSON property `timeout`
+        # @return [String]
+        attr_accessor :timeout
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cloud_run_job = args[:cloud_run_job] if args.key?(:cloud_run_job)
+          @timeout = args[:timeout] if args.key?(:timeout)
+        end
+      end
+      
+      # Info for Verification phase execution.
+      class VerificationPhaseInfo
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The fully qualified URI of the Cloud Run Execution triggered for
+        # verification.
+        # Corresponds to the JSON property `cloudRunExecution`
+        # @return [String]
+        attr_accessor :cloud_run_execution
+      
+        # Output only. End time of the phase.
+        # Corresponds to the JSON property `endTime`
+        # @return [String]
+        attr_accessor :end_time
+      
+        # The `Status` type defines a logical error model that is suitable for different
+        # programming environments, including REST APIs and RPC APIs. It is used by [
+        # gRPC](https://github.com/grpc). Each `Status` message contains three pieces of
+        # data: error code, error message, and error details. You can find out more
+        # about this error model and how to work with it in the [API Design Guide](https:
+        # //cloud.google.com/apis/design/errors).
+        # Corresponds to the JSON property `error`
+        # @return [Google::Apis::BackupdrV1::Status]
+        attr_accessor :error
+      
+        # Output only. The state of this phase.
+        # Corresponds to the JSON property `phaseState`
+        # @return [String]
+        attr_accessor :phase_state
+      
+        # Output only. Start time of the phase.
+        # Corresponds to the JSON property `startTime`
+        # @return [String]
+        attr_accessor :start_time
+      
+        # Configuration for Verification.
+        # Corresponds to the JSON property `verificationConfig`
+        # @return [Google::Apis::BackupdrV1::VerificationConfig]
+        attr_accessor :verification_config
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cloud_run_execution = args[:cloud_run_execution] if args.key?(:cloud_run_execution)
+          @end_time = args[:end_time] if args.key?(:end_time)
+          @error = args[:error] if args.key?(:error)
+          @phase_state = args[:phase_state] if args.key?(:phase_state)
+          @start_time = args[:start_time] if args.key?(:start_time)
+          @verification_config = args[:verification_config] if args.key?(:verification_config)
+        end
+      end
+      
+      # VerificationSummary contains the status and timestamp of the latest Automated
+      # Verification test.
+      class VerificationSummary
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The last verification execution.
+        # Corresponds to the JSON property `lastVerificationExecution`
+        # @return [String]
+        attr_accessor :last_verification_execution
+      
+        # Output only. The state of the last verification.
+        # Corresponds to the JSON property `lastVerificationState`
+        # @return [String]
+        attr_accessor :last_verification_state
+      
+        # Output only. The time when the backup was last verified.
+        # Corresponds to the JSON property `lastVerificationTime`
+        # @return [String]
+        attr_accessor :last_verification_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @last_verification_execution = args[:last_verification_execution] if args.key?(:last_verification_execution)
+          @last_verification_state = args[:last_verification_state] if args.key?(:last_verification_state)
+          @last_verification_time = args[:last_verification_time] if args.key?(:last_verification_time)
         end
       end
       

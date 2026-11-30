@@ -1327,8 +1327,8 @@ module Google
         attr_accessor :target_axis
       
         # The type of this series. Valid only if the chartType is COMBO. Different types
-        # will change the way the series is visualized. Only LINE, AREA, and COLUMN are
-        # supported.
+        # will change the way the series is visualized. Only LINE, AREA, STEPPED_AREA,
+        # and COLUMN are supported.
         # Corresponds to the JSON property `type`
         # @return [String]
         attr_accessor :type
@@ -1399,7 +1399,7 @@ module Google
         attr_accessor :legend_position
       
         # Gets whether all lines should be rendered smooth or straight by default.
-        # Applies to Line charts.
+        # Applies to Line and Combo charts.
         # Corresponds to the JSON property `lineSmoothing`
         # @return [Boolean]
         attr_accessor :line_smoothing
