@@ -457,19 +457,19 @@ module Google
         attr_accessor :name
       
         # Required. The reference to the service that runs the extension. To configure a
-        # callout extension: For global AuthzExtension, `service` must be a fully-
+        # callout extension: For a global AuthzExtension, `service` must be a fully
         # qualified reference to a [backend service](https://cloud.google.com/compute/
         # docs/reference/rest/v1/backendServices) in the format: `https://www.googleapis.
         # com/compute/v1/projects/`project`/global/backendServices/`backendService``.
-        # For regional AuthzExtension, `service` must be a fully-qualified reference to
-        # one of the following: * a [backend service](https://cloud.google.com/compute/
-        # docs/reference/rest/v1/backendServices) in the format: `https://www.googleapis.
-        # com/compute/v1/projects/`project`/regions/`region`/backendServices/`
-        # backendService``. * a fully qualified domain name that can be resolved by the
-        # Google Cloud DNS. * `iap.googleapis.com` and it can only be referenced by an
-        # AuthzPolicy with the policyProfile set to REQUEST_AUTHZ. * `modelarmor..rep.
-        # googleapis.com` and it can only be referenced by an AuthzPolicy with the
-        # policyProfile set to CONTENT_AUTHZ.
+        # For a regional AuthzExtension, `service` must be a fully qualified reference
+        # to one of the following: * A [backend service](https://cloud.google.com/
+        # compute/docs/reference/rest/v1/backendServices) in the format: `https://www.
+        # googleapis.com/compute/v1/projects/`project`/regions/`region`/backendServices/`
+        # backendService``. * A fully qualified domain name that can be resolved by
+        # Cloud DNS. * `iap.googleapis.com` and can be referenced only by an `
+        # AuthzPolicy` with the `policyProfile` set to `REQUEST_AUTHZ`. * `modelarmor..
+        # rep.googleapis.com` and it can only be referenced by an `AuthzPolicy` with the
+        # `policyProfile` set to `CONTENT_AUTHZ`.
         # Corresponds to the JSON property `service`
         # @return [String]
         attr_accessor :service
@@ -531,8 +531,8 @@ module Google
       
       # `CdnEdgeExtension` is a resource that lets the extension service modify the
       # headers of both requests to the cache and responses from the cache served by
-      # an [`EdgeCacheService`](https://cloud.google.com/media-cdn/docs/reference/rest/
-      # v1/projects.locations.edgeCacheServices).
+      # an [`EdgeCacheService`](/media-cdn/docs/reference/rest/v1/projects.locations.
+      # edgeCacheServices).
       class CdnEdgeExtension
         include Google::Apis::Core::Hashable
       
@@ -569,7 +569,7 @@ module Google
         # @return [String]
         attr_accessor :name
       
-        # Specifies the set of targets to which `CdnEdgeExtension` should be applied to.
+        # Specifies the set of targets to which a `CdnEdgeExtension` will be applied.
         # Corresponds to the JSON property `target`
         # @return [Google::Apis::NetworkservicesV1beta1::CdnEdgeExtensionTarget]
         attr_accessor :target
@@ -595,16 +595,16 @@ module Google
         end
       end
       
-      # Specifies the set of targets to which `CdnEdgeExtension` should be applied to.
+      # Specifies the set of targets to which a `CdnEdgeExtension` will be applied.
       class CdnEdgeExtensionTarget
         include Google::Apis::Core::Hashable
       
         # Required. A list of references to the resources that are targeted by `
         # CdnEdgeExtension`. Types of resources supported: `EdgeCacheService`. The
-        # format must be the full resource name of [EdgeCacheService](https://cloud.
-        # google.com/media-cdn/docs/reference/rest/v1/projects.locations.
-        # edgeCacheServices) in the following format: `//networkservices.googleapis.com/
-        # projects/`project`/locations/`location`/edgeCacheServices/`edgeCacheService``.
+        # format must be the full resource name of an [`EdgeCacheService`](/media-cdn/
+        # docs/reference/rest/v1/projects.locations.edgeCacheServices) in the following
+        # format: `//networkservices.googleapis.com/projects/`project`/locations/`
+        # location`/edgeCacheServices/`edgeCacheService``.
         # Corresponds to the JSON property `resources`
         # @return [Array<String>]
         attr_accessor :resources
@@ -865,6 +865,449 @@ module Google
         end
       end
       
+      # ExpressLink provides automated, zero-friction service-to-service secure
+      # connectivity across network boundaries without manual infrastructure
+      # configuration toil.
+      class ExpressLink
+        include Google::Apis::Core::Hashable
+      
+        # CloudRunSecurityInfo provides security details for Cloud Run to Cloud Run
+        # ExpressLinks.
+        # Corresponds to the JSON property `cloudRunSecurityInfo`
+        # @return [Google::Apis::NetworkservicesV1beta1::ExpressLinkCloudRunSecurityInfo]
+        attr_accessor :cloud_run_security_info
+      
+        # CloudRunSourceInfo provides observability details for Cloud Run source
+        # services.
+        # Corresponds to the JSON property `cloudRunSourceInfo`
+        # @return [Google::Apis::NetworkservicesV1beta1::ExpressLinkCloudRunSourceInfo]
+        attr_accessor :cloud_run_source_info
+      
+        # Output only. The connection status and negotiated parameters.
+        # Corresponds to the JSON property `connectionStatus`
+        # @return [Array<Google::Apis::NetworkservicesV1beta1::ExpressLinkConnectionStatus>]
+        attr_accessor :connection_status
+      
+        # Output only. The timestamp when the resource was created.
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # Optional. A free-text description of the resource. Max length 1024 characters.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # The destination of the traffic. This defines the service that the source wants
+        # to connect to.
+        # Corresponds to the JSON property `destination`
+        # @return [Google::Apis::NetworkservicesV1beta1::ExpressLinkDestination]
+        attr_accessor :destination
+      
+        # Optional. Etag of the resource. If this is provided, it must match the server'
+        # s etag. If the provided etag does not match the server's etag, the request
+        # will fail with a 409 ABORTED error.
+        # Corresponds to the JSON property `etag`
+        # @return [String]
+        attr_accessor :etag
+      
+        # ForwardingRuleInfo provides operational details when the ExpressLink
+        # destination is a Forwarding Rule.
+        # Corresponds to the JSON property `forwardingRuleInfo`
+        # @return [Google::Apis::NetworkservicesV1beta1::ExpressLinkForwardingRuleInfo]
+        attr_accessor :forwarding_rule_info
+      
+        # Optional. Set of label tags associated with the ExpressLink resource.
+        # Corresponds to the JSON property `labels`
+        # @return [Hash<String,String>]
+        attr_accessor :labels
+      
+        # Optional. A list of matches define conditions used to match requests to
+        # destination services. Each match is independent with the OR semantic, i.e. we
+        # consider it matched if ANY one of the matches is satisfied. If an ExpressLink
+        # has only one Cloud Run service, Match is optional. If not specified, only the
+        # default hostname `-..run.app` can be used. If an ExpressLink has multiple
+        # Cloud Run services, at least one Match with valid hostname is required.
+        # Corresponds to the JSON property `matches`
+        # @return [Array<Google::Apis::NetworkservicesV1beta1::ExpressLinkMatch>]
+        attr_accessor :matches
+      
+        # Identifier. Name of the ExpressLink resource. It matches pattern `projects/*/
+        # locations/*/expressLinks/`.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Private Service Connect (PSC) endpoint information populated in the Get API
+        # responses if the ExpressLink resource is bound to a PSC service.
+        # Corresponds to the JSON property `pscEndpointInfo`
+        # @return [Google::Apis::NetworkservicesV1beta1::ExpressLinkPscEndpointInfo]
+        attr_accessor :psc_endpoint_info
+      
+        # The source of the traffic. This defines where the connection originates from.
+        # Corresponds to the JSON property `source`
+        # @return [Google::Apis::NetworkservicesV1beta1::ExpressLinkSource]
+        attr_accessor :source
+      
+        # Output only. The timestamp when the resource was updated.
+        # Corresponds to the JSON property `updateTime`
+        # @return [String]
+        attr_accessor :update_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cloud_run_security_info = args[:cloud_run_security_info] if args.key?(:cloud_run_security_info)
+          @cloud_run_source_info = args[:cloud_run_source_info] if args.key?(:cloud_run_source_info)
+          @connection_status = args[:connection_status] if args.key?(:connection_status)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @description = args[:description] if args.key?(:description)
+          @destination = args[:destination] if args.key?(:destination)
+          @etag = args[:etag] if args.key?(:etag)
+          @forwarding_rule_info = args[:forwarding_rule_info] if args.key?(:forwarding_rule_info)
+          @labels = args[:labels] if args.key?(:labels)
+          @matches = args[:matches] if args.key?(:matches)
+          @name = args[:name] if args.key?(:name)
+          @psc_endpoint_info = args[:psc_endpoint_info] if args.key?(:psc_endpoint_info)
+          @source = args[:source] if args.key?(:source)
+          @update_time = args[:update_time] if args.key?(:update_time)
+        end
+      end
+      
+      # AuthenticationMethod specifies identity type and credential type pair.
+      class ExpressLinkAuthenticationMethod
+        include Google::Apis::Core::Hashable
+      
+        # Output only. Credential type supported or used.
+        # Corresponds to the JSON property `credentialType`
+        # @return [String]
+        attr_accessor :credential_type
+      
+        # Output only. Identity type supported or used.
+        # Corresponds to the JSON property `identityType`
+        # @return [String]
+        attr_accessor :identity_type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @credential_type = args[:credential_type] if args.key?(:credential_type)
+          @identity_type = args[:identity_type] if args.key?(:identity_type)
+        end
+      end
+      
+      # CloudRunSecurityInfo provides security details for Cloud Run to Cloud Run
+      # ExpressLinks.
+      class ExpressLinkCloudRunSecurityInfo
+        include Google::Apis::Core::Hashable
+      
+        # Output only. Identifies the level of mTLS transport security in use.
+        # Corresponds to the JSON property `mtlsTier`
+        # @return [String]
+        attr_accessor :mtls_tier
+      
+        # Output only. The inbound server authentication methods required by the
+        # destination Cloud Run service.
+        # Corresponds to the JSON property `serverAuthenticationMethods`
+        # @return [Array<Google::Apis::NetworkservicesV1beta1::ExpressLinkAuthenticationMethod>]
+        attr_accessor :server_authentication_methods
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @mtls_tier = args[:mtls_tier] if args.key?(:mtls_tier)
+          @server_authentication_methods = args[:server_authentication_methods] if args.key?(:server_authentication_methods)
+        end
+      end
+      
+      # CloudRunSourceInfo provides observability details for Cloud Run source
+      # services.
+      class ExpressLinkCloudRunSourceInfo
+        include Google::Apis::Core::Hashable
+      
+        # Output only. Observability details for Cloud Run source workloads.
+        # Corresponds to the JSON property `workloads`
+        # @return [Array<Google::Apis::NetworkservicesV1beta1::ExpressLinkCloudRunSourceInfoWorkloadInfo>]
+        attr_accessor :workloads
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @workloads = args[:workloads] if args.key?(:workloads)
+        end
+      end
+      
+      # WorkloadInfo provides observability details for a single Cloud Run source
+      # workload.
+      class ExpressLinkCloudRunSourceInfoWorkloadInfo
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The outbound authentication methods the workload is capable of.
+        # Corresponds to the JSON property `clientAuthenticationMethods`
+        # @return [Array<Google::Apis::NetworkservicesV1beta1::ExpressLinkAuthenticationMethod>]
+        attr_accessor :client_authentication_methods
+      
+        # Output only. Consumer VPC network resource name.
+        # Corresponds to the JSON property `vpcNetwork`
+        # @return [String]
+        attr_accessor :vpc_network
+      
+        # Output only. The URI of the source workload (e.g. Cloud Run revision).
+        # Corresponds to the JSON property `workloadUri`
+        # @return [String]
+        attr_accessor :workload_uri
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @client_authentication_methods = args[:client_authentication_methods] if args.key?(:client_authentication_methods)
+          @vpc_network = args[:vpc_network] if args.key?(:vpc_network)
+          @workload_uri = args[:workload_uri] if args.key?(:workload_uri)
+        end
+      end
+      
+      # ConnectionStatus details the resolved state, error status, and negotiated
+      # configuration of the ExpressLink resource.
+      class ExpressLinkConnectionStatus
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The negotiated credential type.
+        # Corresponds to the JSON property `credentialType`
+        # @return [String]
+        attr_accessor :credential_type
+      
+        # Output only. Code representing the type of error encountered.
+        # Corresponds to the JSON property `error`
+        # @return [String]
+        attr_accessor :error
+      
+        # Output only. Detailed error message explaining the binding failure.
+        # Corresponds to the JSON property `errorMessage`
+        # @return [String]
+        attr_accessor :error_message
+      
+        # Output only. The list of hostnames that will route to this destination.
+        # Corresponds to the JSON property `hostnames`
+        # @return [Array<Google::Apis::NetworkservicesV1beta1::ExpressLinkConnectionStatusHostnameInfo>]
+        attr_accessor :hostnames
+      
+        # Output only. The route type of the connection (e.g. HTTP).
+        # Corresponds to the JSON property `routeType`
+        # @return [String]
+        attr_accessor :route_type
+      
+        # Output only. The URI of the source workload this status applies to.
+        # Corresponds to the JSON property `workloadUri`
+        # @return [String]
+        attr_accessor :workload_uri
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @credential_type = args[:credential_type] if args.key?(:credential_type)
+          @error = args[:error] if args.key?(:error)
+          @error_message = args[:error_message] if args.key?(:error_message)
+          @hostnames = args[:hostnames] if args.key?(:hostnames)
+          @route_type = args[:route_type] if args.key?(:route_type)
+          @workload_uri = args[:workload_uri] if args.key?(:workload_uri)
+        end
+      end
+      
+      # HostnameInfo provides details about a hostname that routes to this destination.
+      class ExpressLinkConnectionStatusHostnameInfo
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The hostname string.
+        # Corresponds to the JSON property `hostname`
+        # @return [String]
+        attr_accessor :hostname
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @hostname = args[:hostname] if args.key?(:hostname)
+        end
+      end
+      
+      # The destination of the traffic. This defines the service that the source wants
+      # to connect to.
+      class ExpressLinkDestination
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The service URIs to which the ExpressLink resource is bound. Can be
+        # one of the following (all the service URIs should have the same type): `//
+        # compute.googleapis.com/projects/*/regions/*/serviceAttachments/`; `//compute.
+        # googleapis.com/projects/*/regions/*/forwardingRules/`; `//run.googleapis.com/
+        # projects/*/locations/*/services/`.
+        # Corresponds to the JSON property `services`
+        # @return [Array<String>]
+        attr_accessor :services
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @services = args[:services] if args.key?(:services)
+        end
+      end
+      
+      # ForwardingRuleInfo provides operational details when the ExpressLink
+      # destination is a Forwarding Rule.
+      class ExpressLinkForwardingRuleInfo
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The IP address of the forwarding rule.
+        # Corresponds to the JSON property `ipAddress`
+        # @return [String]
+        attr_accessor :ip_address
+      
+        # Output only. The port or port range of the forwarding rule.
+        # Corresponds to the JSON property `port`
+        # @return [String]
+        attr_accessor :port
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @ip_address = args[:ip_address] if args.key?(:ip_address)
+          @port = args[:port] if args.key?(:port)
+        end
+      end
+      
+      # Match defines the predicate used to match requests to destination services.
+      class ExpressLinkMatch
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Specifies the hostname to match against the HTTP request host header.
+        # Hostname is the fully qualified domain name of a network host, as defined by
+        # RFC1123 with the exception that: - IPs are not allowed. - Wildcard labels (`*.`
+        # ) are not allowed. Hostname must be "precise" which is a domain name without
+        # the terminating dot of a network host (e.g. `foo.example.com`). Note that as
+        # per RFC1035 and RFC1123, a label must consist of lower case alphanumeric
+        # characters or '-', and must start and end with an alphanumeric character. No
+        # other punctuation is allowed.
+        # Corresponds to the JSON property `hostname`
+        # @return [String]
+        attr_accessor :hostname
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @hostname = args[:hostname] if args.key?(:hostname)
+        end
+      end
+      
+      # Private Service Connect (PSC) endpoint information populated in the Get API
+      # responses if the ExpressLink resource is bound to a PSC service.
+      class ExpressLinkPscEndpointInfo
+        include Google::Apis::Core::Hashable
+      
+        # Output only. A list of PSC endpoints mapped to the PSC producer service.
+        # Corresponds to the JSON property `pscEndpoints`
+        # @return [Array<Google::Apis::NetworkservicesV1beta1::ExpressLinkPscEndpointInfoPscEndpoint>]
+        attr_accessor :psc_endpoints
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @psc_endpoints = args[:psc_endpoints] if args.key?(:psc_endpoints)
+        end
+      end
+      
+      # Private Service Connect (PSC) endpoint details.
+      class ExpressLinkPscEndpointInfoPscEndpoint
+        include Google::Apis::Core::Hashable
+      
+        # Output only. Whether the PSC endpoint is accessible from all regions.
+        # Corresponds to the JSON property `allowGlobalAccess`
+        # @return [Boolean]
+        attr_accessor :allow_global_access
+        alias_method :allow_global_access?, :allow_global_access
+      
+        # Output only. The ForwardingRule resource name of the PSC endpoint. Should
+        # match the pattern: `projects/*/regions/*/forwardingRules/`.
+        # Corresponds to the JSON property `forwardingRule`
+        # @return [String]
+        attr_accessor :forwarding_rule
+      
+        # Output only. The IP address of the PSC endpoint.
+        # Corresponds to the JSON property `pscEndpointAddress`
+        # @return [String]
+        attr_accessor :psc_endpoint_address
+      
+        # Output only. The resource name of the consumer VPC network. Should match the
+        # pattern: `projects/*/global/networks/`.
+        # Corresponds to the JSON property `vpcNetwork`
+        # @return [String]
+        attr_accessor :vpc_network
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @allow_global_access = args[:allow_global_access] if args.key?(:allow_global_access)
+          @forwarding_rule = args[:forwarding_rule] if args.key?(:forwarding_rule)
+          @psc_endpoint_address = args[:psc_endpoint_address] if args.key?(:psc_endpoint_address)
+          @vpc_network = args[:vpc_network] if args.key?(:vpc_network)
+        end
+      end
+      
+      # The source of the traffic. This defines where the connection originates from.
+      class ExpressLinkSource
+        include Google::Apis::Core::Hashable
+      
+        # Optional. A list of resources attached to the ExpressLink. The resources can
+        # be Cloud Run services of the format: `//run.googleapis.com/projects/*/
+        # locations/*/services/`. The location of the resources must match the location
+        # of the ExpressLink (unless the ExpressLink is global).
+        # Corresponds to the JSON property `services`
+        # @return [Array<String>]
+        attr_accessor :services
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @services = args[:services] if args.key?(:services)
+        end
+      end
+      
       # `ExtensionBinding` is a resource representing the attachment of an extension
       # to a service.
       class ExtensionBinding
@@ -888,7 +1331,7 @@ module Google
         attr_accessor :etag
       
         # Optional. Determines the behavior of the extension binding when the call to
-        # the extension fails or times out. Default value is `FALSE`. When set to `TRUE`,
+        # the extension fails or times out. Default value is `false`. When set to `true`,
         # failures of the extension are silently ignored.
         # Corresponds to the JSON property `failOpen`
         # @return [Boolean]
@@ -922,7 +1365,7 @@ module Google
         attr_accessor :priority
       
         # Required. The name of the extension that this binding should attach to target
-        # resources. Format: For Google-provided extensions, specify the service
+        # resources. Format: * For Google-provided extensions, specify the service
         # endpoint, for example `modelarmor.us-central1.rep.googleapis.com`.
         # Corresponds to the JSON property `producerExtension`
         # @return [String]
@@ -1023,7 +1466,7 @@ module Google
         attr_accessor :contains
       
         # Optional. The input string must match exactly the string specified here.
-        # Examples: * `abc` only matches the value `abc`.
+        # Examples: * `abc` matches only the value `abc`.
         # Corresponds to the JSON property `exact`
         # @return [String]
         attr_accessor :exact
@@ -1096,7 +1539,7 @@ module Google
         # @return [Google::Apis::NetworkservicesV1beta1::ExtensionBindingMatchConditionToDestinationHeaderSet]
         attr_accessor :header_set
       
-        # Optional. A list of HTTP Hosts to match against. Limited to 10 hosts. If not
+        # Optional. A list of HTTP hosts to match against. Limited to 10 hosts. If not
         # specified, any host is allowed. If specified, a match occurs if any of the
         # hosts matches the host value in the request.
         # Corresponds to the JSON property `hosts`
@@ -1105,18 +1548,18 @@ module Google
       
         # Optional. A list of paths to match against. Limited to 10 paths. If not
         # specified, any path is allowed. Note that this path match includes the query
-        # parameters. For gRPC services, this should be a fully-qualified name of the
-        # form /package.service/method.
+        # parameters. For gRPC services, this should be a fully qualified name of the
+        # form `/package.service/method`.
         # Corresponds to the JSON property `paths`
         # @return [Array<Google::Apis::NetworkservicesV1beta1::ExtensionBindingMatchConditionStringMatch>]
         attr_accessor :paths
       
         # Optional. A list of non-empty strings whose value is matched against the
-        # resource to which a request is sent (e.g., an Agent in AiApplication). If not
-        # specified, any resource is allowed. If specified, a match occurs if any of the
-        # resources matches the resource value in the request. Limited to 5 resources.
-        # When matching against resources in the AgentRegistry, use the URNs of the
-        # registry resources.
+        # resource to which a request is sent (for example, an `Agent` in `AiApplication`
+        # ). If not specified, any resource is allowed. If specified, a match occurs if
+        # any of the resources matches the resource value in the request. Limited to 5
+        # resources. When matching against resources in the Agent Registry, use the URNs
+        # of the registry resources.
         # Corresponds to the JSON property `resources`
         # @return [Array<Google::Apis::NetworkservicesV1beta1::ExtensionBindingMatchConditionStringMatch>]
         attr_accessor :resources
@@ -1218,11 +1661,11 @@ module Google
       class ExtensionChain
         include Google::Apis::Core::Hashable
       
-        # Required. A set of extensions to execute for the matching request. At least
-        # one extension is required. Up to 3 extensions can be defined for each
-        # extension chain for `LbTrafficExtension` resource. `LbRouteExtension`, `
-        # LbEdgeExtension`, and `LbTcpExtension` chains are limited to 1 extension per
-        # extension chain.
+        # Required. A set of extensions to run for the matching request. Up to three
+        # extensions can be defined for each extension chain for the `LbTrafficExtension`
+        # resource. You can define a maximum of two extensions for each extension chain
+        # for the `CdnEdgeExtension` resource. `LbRouteExtension`, `LbEdgeExtension`,
+        # and `LbTcpExtension` chains are limited to one extension per extension chain.
         # Corresponds to the JSON property `extensions`
         # @return [Array<Google::Apis::NetworkservicesV1beta1::ExtensionChainExtension>]
         attr_accessor :extensions
@@ -1371,7 +1814,7 @@ module Google
         attr_accessor :response_body_send_mode
       
         # Required. The reference to the service that runs the extension. To configure a
-        # callout extension, `service` must be a fully-qualified reference to a [backend
+        # callout extension, `service` must be a fully qualified reference to a [backend
         # service](https://cloud.google.com/compute/docs/reference/rest/v1/
         # backendServices) in the format: `https://www.googleapis.com/compute/v1/
         # projects/`project`/regions/`region`/backendServices/`backendService`` or `
@@ -1381,9 +1824,8 @@ module Google
         # service-extensions/docs/reference/rest/v1beta1/projects.locations.wasmPlugins)
         # in the format: `projects/`project`/locations/`location`/wasmPlugins/`plugin``
         # or `//networkservices.googleapis.com/projects/`project`/locations/`location`/
-        # wasmPlugins/`wasmPlugin``. Plugin extensions are currently supported for the `
-        # LbTrafficExtension`, the `LbRouteExtension`, and the `LbEdgeExtension`
-        # resources.
+        # wasmPlugins/`wasmPlugin``. Supports plugin extensions for `LbTrafficExtension`,
+        # `LbRouteExtension`, `LbEdgeExtension`, and `CdnEdgeExtension` resources.
         # Corresponds to the JSON property `service`
         # @return [String]
         attr_accessor :service
@@ -3493,7 +3935,7 @@ module Google
         end
       end
       
-      # Message for response to listing `CdnEdgeExtension` resources.
+      # Contains the response from listing `CdnEdgeExtension` resources.
       class ListCdnEdgeExtensionsResponse
         include Google::Apis::Core::Hashable
       
@@ -3554,6 +3996,41 @@ module Google
         # Update properties of this object
         def update!(**args)
           @endpoint_policies = args[:endpoint_policies] if args.key?(:endpoint_policies)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @unreachable = args[:unreachable] if args.key?(:unreachable)
+        end
+      end
+      
+      # Response returned by the ListExpressLinks method.
+      class ListExpressLinksResponse
+        include Google::Apis::Core::Hashable
+      
+        # List of ExpressLink resources.
+        # Corresponds to the JSON property `expressLinks`
+        # @return [Array<Google::Apis::NetworkservicesV1beta1::ExpressLink>]
+        attr_accessor :express_links
+      
+        # If there might be more results than those appearing in this response, then `
+        # next_page_token` is included. To get the next set of results, call this method
+        # again using the value of `next_page_token` as `page_token`.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # Unordered list. Unreachable resources. Populated when the request attempts to
+        # list all resources across all supported locations, while some locations are
+        # temporarily unavailable.
+        # Corresponds to the JSON property `unreachable`
+        # @return [Array<String>]
+        attr_accessor :unreachable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @express_links = args[:express_links] if args.key?(:express_links)
           @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
           @unreachable = args[:unreachable] if args.key?(:unreachable)
         end
@@ -4334,6 +4811,65 @@ module Google
         end
       end
       
+      # Configuration for logging collection.
+      class LoggingConfiguration
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Indicates whether logging is enabled or disabled. Set to true to
+        # explicitly enable, or false to explicitly disable.
+        # Corresponds to the JSON property `enable`
+        # @return [Boolean]
+        attr_accessor :enable
+        alias_method :enable?, :enable
+      
+        # Optional. The list of HTTP request headers to be logged. This field can only
+        # be specified if logging is enabled.
+        # Corresponds to the JSON property `loggingHttpRequestHeaders`
+        # @return [Array<String>]
+        attr_accessor :logging_http_request_headers
+      
+        # Optional. The list of HTTP response headers to be logged. This field can only
+        # be specified if logging is enabled.
+        # Corresponds to the JSON property `loggingHttpResponseHeaders`
+        # @return [Array<String>]
+        attr_accessor :logging_http_response_headers
+      
+        # Optional. Contains a list of optional fields to include in the logs. This
+        # field can only be specified if logging is enabled and `optional_mode` is set
+        # to `CUSTOM`.
+        # Corresponds to the JSON property `optionalFields`
+        # @return [Array<String>]
+        attr_accessor :optional_fields
+      
+        # Optional. Configures whether all, none, or a subset of optional fields should
+        # be added to the reported logs. This field can only be specified if logging is
+        # enabled.
+        # Corresponds to the JSON property `optionalMode`
+        # @return [String]
+        attr_accessor :optional_mode
+      
+        # Optional. Specifies the logging sampling rate. The sampling rate is a float
+        # number in the interval [0, 1]. This field can only be specified if logging is
+        # enabled.
+        # Corresponds to the JSON property `sampleRate`
+        # @return [Float]
+        attr_accessor :sample_rate
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @enable = args[:enable] if args.key?(:enable)
+          @logging_http_request_headers = args[:logging_http_request_headers] if args.key?(:logging_http_request_headers)
+          @logging_http_response_headers = args[:logging_http_response_headers] if args.key?(:logging_http_response_headers)
+          @optional_fields = args[:optional_fields] if args.key?(:optional_fields)
+          @optional_mode = args[:optional_mode] if args.key?(:optional_mode)
+          @sample_rate = args[:sample_rate] if args.key?(:sample_rate)
+        end
+      end
+      
       # Mesh represents a logical configuration grouping for workload to workload
       # communication within a service mesh. Routes that point to mesh dictate how
       # requests are routed within this logical mesh boundary.
@@ -4656,8 +5192,8 @@ module Google
         end
       end
       
-      # `ProducerExtension` is a resource representing producer defined configuration
-      # for their service extension.
+      # `ProducerExtension` is a resource that represents a producer-defined
+      # configuration for its service extension.
       class ProducerExtension
         include Google::Apis::Core::Hashable
       
@@ -4671,9 +5207,9 @@ module Google
         # @return [String]
         attr_accessor :description
       
-        # Optional. Etag of the resource. If this is provided, it must match the server'
-        # s etag. If the provided etag does not match the server's etag, the request
-        # will fail with a 409 ABORTED error.
+        # Optional. ETag of the resource. If this is provided, it must match the server'
+        # s ETag. If the provided ETag doesn't match the server's ETag, then the request
+        # fails with a `409 ABORTED` error.
         # Corresponds to the JSON property `etag`
         # @return [String]
         attr_accessor :etag
@@ -4697,7 +5233,7 @@ module Google
         # @return [String]
         attr_accessor :name
       
-        # Required. The phase in which this `ProducerExtension` should execute.
+        # Required. The phase in which this `ProducerExtension` runs.
         # Corresponds to the JSON property `phase`
         # @return [String]
         attr_accessor :phase
@@ -4724,6 +5260,36 @@ module Google
         end
       end
       
+      # Specifies how the `ProducerExtension` acts on events. This information is
+      # required to parallelize the execution of `ProducerExtension` resources.
+      class ProducerExtensionExtensionBehavior
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Specifies how the `ProducerExtension` acts on the request body event.
+        # This can be used to determine whether the `ProducerExtension` can run in
+        # parallel with other extensions in the request direction.
+        # Corresponds to the JSON property `requestBodyAction`
+        # @return [String]
+        attr_accessor :request_body_action
+      
+        # Optional. Specifies how the `ProducerExtension` acts on the response body
+        # event. This can be used to determine whether the `ProducerExtension` can run
+        # in parallel with other extensions in the response direction.
+        # Corresponds to the JSON property `responseBodyAction`
+        # @return [String]
+        attr_accessor :response_body_action
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @request_body_action = args[:request_body_action] if args.key?(:request_body_action)
+          @response_body_action = args[:response_body_action] if args.key?(:response_body_action)
+        end
+      end
+      
       # The configuration for the service that this `ProducerExtension` offers.
       class ProducerExtensionExtensionSettings
         include Google::Apis::Core::Hashable
@@ -4733,13 +5299,19 @@ module Google
         # @return [String]
         attr_accessor :authority
       
+        # Specifies how the `ProducerExtension` acts on events. This information is
+        # required to parallelize the execution of `ProducerExtension` resources.
+        # Corresponds to the JSON property `extensionBehavior`
+        # @return [Google::Apis::NetworkservicesV1beta1::ProducerExtensionExtensionBehavior]
+        attr_accessor :extension_behavior
+      
         # Optional. This field is not supported.
         # Corresponds to the JSON property `observabilityMode`
         # @return [Boolean]
         attr_accessor :observability_mode
         alias_method :observability_mode?, :observability_mode
       
-        # Required. URI of the PSC attachment.
+        # Required. The URI of the Private Service Connect (PSC) attachment.
         # Corresponds to the JSON property `service`
         # @return [String]
         attr_accessor :service
@@ -4756,6 +5328,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @authority = args[:authority] if args.key?(:authority)
+          @extension_behavior = args[:extension_behavior] if args.key?(:extension_behavior)
           @observability_mode = args[:observability_mode] if args.key?(:observability_mode)
           @service = args[:service] if args.key?(:service)
           @supported_events = args[:supported_events] if args.key?(:supported_events)
@@ -4847,12 +5420,12 @@ module Google
         end
       end
       
-      # ServiceLbPolicy holds global load balancing and traffic distribution
-      # configuration that can be applied to a BackendService.
+      # ServiceLbPolicy holds load balancing and traffic distribution configuration
+      # that can be applied to a global or regional BackendService.
       class ServiceLbPolicy
         include Google::Apis::Core::Hashable
       
-        # Option to specify if an unhealthy IG/NEG should be considered for global load
+        # Option to specify if an unhealthy IG/NEG should be considered for load
         # balancing and traffic routing.
         # Corresponds to the JSON property `autoCapacityDrain`
         # @return [Google::Apis::NetworkservicesV1beta1::ServiceLbPolicyAutoCapacityDrain]
@@ -4919,7 +5492,7 @@ module Google
         end
       end
       
-      # Option to specify if an unhealthy IG/NEG should be considered for global load
+      # Option to specify if an unhealthy IG/NEG should be considered for load
       # balancing and traffic routing.
       class ServiceLbPolicyAutoCapacityDrain
         include Google::Apis::Core::Hashable
@@ -5277,6 +5850,11 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :labels
       
+        # Configuration for logging collection.
+        # Corresponds to the JSON property `loggingConfiguration`
+        # @return [Google::Apis::NetworkservicesV1beta1::LoggingConfiguration]
+        attr_accessor :logging_configuration
+      
         # Configuration for metrics collection.
         # Corresponds to the JSON property `metricsConfiguration`
         # @return [Google::Apis::NetworkservicesV1beta1::MetricsConfiguration]
@@ -5327,6 +5905,7 @@ module Google
           @display_name = args[:display_name] if args.key?(:display_name)
           @etag = args[:etag] if args.key?(:etag)
           @labels = args[:labels] if args.key?(:labels)
+          @logging_configuration = args[:logging_configuration] if args.key?(:logging_configuration)
           @metrics_configuration = args[:metrics_configuration] if args.key?(:metrics_configuration)
           @name = args[:name] if args.key?(:name)
           @reconciling = args[:reconciling] if args.key?(:reconciling)

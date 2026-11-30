@@ -154,6 +154,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class AssistantConfirmationRequestTarget
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class AssistantConfirmationResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1826,6 +1832,7 @@ module Google
           property :gcs_uri, as: 'gcsUri'
           property :mime_type, as: 'mimeType'
           property :state, as: 'state'
+          property :target_app, as: 'targetApp'
         end
       end
       
@@ -1840,7 +1847,19 @@ module Google
           property :positive_label, as: 'positiveLabel'
           collection :questions, as: 'questions', class: Google::Apis::CesV1::OptionQuestionsChunkQuestion, decorator: Google::Apis::CesV1::OptionQuestionsChunkQuestion::Representation
       
+          collection :targets, as: 'targets', class: Google::Apis::CesV1::AssistantConfirmationRequestTarget, decorator: Google::Apis::CesV1::AssistantConfirmationRequestTarget::Representation
+      
           property :tool, as: 'tool'
+        end
+      end
+      
+      class AssistantConfirmationRequestTarget
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :action, as: 'action'
+          property :display_name, as: 'displayName'
+          property :resource, as: 'resource'
+          property :target_app, as: 'targetApp'
         end
       end
       
@@ -4099,6 +4118,7 @@ module Google
           property :display_name, as: 'displayName'
           property :id, as: 'id'
           property :parent_tool_call_id, as: 'parentToolCallId'
+          property :target_app, as: 'targetApp'
           property :tool, as: 'tool'
           property :toolset_tool, as: 'toolsetTool', class: Google::Apis::CesV1::ToolsetTool, decorator: Google::Apis::CesV1::ToolsetTool::Representation
       
@@ -4130,6 +4150,7 @@ module Google
           property :id, as: 'id'
           property :parent_tool_call_id, as: 'parentToolCallId'
           hash :response, as: 'response'
+          property :target_app, as: 'targetApp'
           property :tool, as: 'tool'
           property :toolset_tool, as: 'toolsetTool', class: Google::Apis::CesV1::ToolsetTool, decorator: Google::Apis::CesV1::ToolsetTool::Representation
       
@@ -4251,6 +4272,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :final_sequence_number, :numeric_string => true, as: 'finalSequenceNumber'
           property :reason, as: 'reason'
+          collection :touched_apps, as: 'touchedApps'
           property :turn_id, as: 'turnId'
         end
       end
