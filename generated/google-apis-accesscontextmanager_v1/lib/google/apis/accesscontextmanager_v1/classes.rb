@@ -1603,7 +1603,7 @@ module Google
         end
       end
       
-      # A configured service perimeter returned by Access Context Manager.
+      # A configured ServicePerimeter returned by Access Context Manager.
       class LookupConfiguredServicePerimeterResponse
         include Google::Apis::Core::Hashable
       
@@ -1619,16 +1619,16 @@ module Google
         # @return [String]
         attr_accessor :restricted_resource_dry_run
       
-        # Fully qualified name of the configured enforced perimeter. Format: `
-        # accessPolicies/`policy_id`/servicePerimeters/`perimeter_name`` This field is
-        # empty if no enforced perimeter applies.
+        # Fully qualified name of the configured enforced perimeter. This field is empty
+        # if no enforced perimeter applies. Format: `accessPolicies/`policy_id`/
+        # servicePerimeters/`perimeter_name``
         # Corresponds to the JSON property `servicePerimeter`
         # @return [String]
         attr_accessor :service_perimeter
       
-        # Fully qualified name of the configured dry-run perimeter. Format: `
-        # accessPolicies/`policy_id`/servicePerimeters/`perimeter_name`` This field is
-        # empty if no dry-run perimeter configuration applies.
+        # Fully qualified name of the configured dry-run perimeter. This field is empty
+        # if no dry-run perimeter configuration applies. Format: `accessPolicies/`
+        # policy_id`/servicePerimeters/`perimeter_name``
         # Corresponds to the JSON property `servicePerimeterDryRun`
         # @return [String]
         attr_accessor :service_perimeter_dry_run

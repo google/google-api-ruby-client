@@ -130,6 +130,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class DeveloperIntegrityVerdict
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class EndPoint
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -681,6 +687,8 @@ module Google
           property :droid_guard_blob, as: 'droidGuardBlob'
           collection :events, as: 'events', class: Google::Apis::GamesV1::PlayerGameEvent, decorator: Google::Apis::GamesV1::PlayerGameEvent::Representation
       
+          collection :integrity_verdicts, as: 'integrityVerdicts', class: Google::Apis::GamesV1::DeveloperIntegrityVerdict, decorator: Google::Apis::GamesV1::DeveloperIntegrityVerdict::Representation
+      
           property :package_name, as: 'packageName'
           property :request_time, as: 'requestTime'
           property :salt, as: 'salt'
@@ -711,6 +719,15 @@ module Google
       
           property :kind, as: 'kind'
           property :next_page_token, as: 'nextPageToken'
+        end
+      end
+      
+      class DeveloperIntegrityVerdict
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :category, as: 'category'
+          property :description, as: 'description'
+          property :source, as: 'source'
         end
       end
       

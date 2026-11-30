@@ -16,13 +16,13 @@ module Google
   module Apis
     module DataformV1beta1
       # Version of the google-apis-dataform_v1beta1 gem
-      GEM_VERSION = "0.67.0"
+      GEM_VERSION = "0.68.0"
 
       # Version of the code generator used to generate this client
-      GENERATOR_VERSION = "0.19.1"
+      GENERATOR_VERSION = "0.19.3"
 
       # Revision of the discovery document this client was generated from
-      REVISION = "20261021"
+      REVISION = "20261030"
     end
   end
 end
