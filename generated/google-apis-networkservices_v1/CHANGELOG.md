@@ -1,5 +1,10 @@
 # Release history for google-apis-networkservices_v1
 
+### v0.83.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20261111
+* Regenerated using generator version 0.19.3
+
 ### v0.82.0 (2026-10-28)
 
 * Regenerated from discovery document revision 20261015
