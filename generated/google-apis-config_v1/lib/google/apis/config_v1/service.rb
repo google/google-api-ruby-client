@@ -703,7 +703,7 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Deletes Terraform state file in a given deployment.
+        # Deletes state file in a given deployment.
         # @param [String] name
         #   Required. The name of the deployment in the format: 'projects/`project_id`/
         #   locations/`location`/deployments/`deployment`'.
@@ -768,7 +768,7 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Exports Terraform state file from a given deployment.
+        # Exports state file from a given deployment.
         # @param [String] parent
         #   Required. The parent in whose context the statefile is listed. The parent
         #   value is in the format: 'projects/`project_id`/locations/`location`/
@@ -879,8 +879,8 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Imports Terraform state file in a given deployment. The state file does not
-        # take effect until the Deployment has been unlocked.
+        # Imports state file in a given deployment. The state file does not take effect
+        # until the Deployment has been unlocked.
         # @param [String] parent
         #   Required. The parent in whose context the statefile is listed. The parent
         #   value is in the format: 'projects/`project_id`/locations/`location`/
@@ -1167,7 +1167,7 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Exports Terraform state file from a given revision.
+        # Exports state file from a given revision.
         # @param [String] parent
         #   Required. The parent in whose context the statefile is listed. The parent
         #   value is in the format: 'projects/`project_id`/locations/`location`/
