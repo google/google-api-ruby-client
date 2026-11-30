@@ -2097,6 +2097,7 @@ module Google
           property :result, as: 'result'
           property :sample_time, as: 'sampleTime', class: Google::Apis::HealthV4::ObservationSampleTime, decorator: Google::Apis::HealthV4::ObservationSampleTime::Representation
       
+          property :test_type, as: 'testType'
         end
       end
       

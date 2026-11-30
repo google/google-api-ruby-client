@@ -1,5 +1,10 @@
 # Release history for google-apis-osconfig_v2
 
+### v0.11.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20261022
+* Regenerated using generator version 0.19.3
+
 ### v0.10.0 (2026-10-21)
 
 * Regenerated from discovery document revision 20261001
