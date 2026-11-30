@@ -86,6 +86,77 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
+        # Retrieves the Android Profiling Manager configuration for an app.
+        # @param [String] name
+        #   Required. The resource name of the Profiling Manager configuration to retrieve.
+        #   Format: "projects/`project`/apps/`app`/profilingManagerConfig".
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::FirebasecrashlyticsV1alpha::ProfilingManagerConfig] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::FirebasecrashlyticsV1alpha::ProfilingManagerConfig]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def get_project_app_profiling_manager_config(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1alpha/{+name}', options)
+          command.response_representation = Google::Apis::FirebasecrashlyticsV1alpha::ProfilingManagerConfig::Representation
+          command.response_class = Google::Apis::FirebasecrashlyticsV1alpha::ProfilingManagerConfig
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Updates the Android Profiling Manager configuration for an app.
+        # @param [String] name
+        #   Identifier. The resource name of the Profiling Manager configuration. Format: "
+        #   projects/`project`/apps/`app`/profilingManagerConfig".
+        # @param [Google::Apis::FirebasecrashlyticsV1alpha::ProfilingManagerConfig] profiling_manager_config_object
+        # @param [String] update_mask
+        #   Optional. The list of ProfilingManagerConfig fields to update (`gcs_bucket`, `
+        #   heap_dump_collection_enabled`). If omitted, all populated (non-default) fields
+        #   are updated; specify an explicit `update_mask` (or `*`) when clearing a field
+        #   to its default value (such as `""` or `false`).
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::FirebasecrashlyticsV1alpha::ProfilingManagerConfig] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::FirebasecrashlyticsV1alpha::ProfilingManagerConfig]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def update_project_app_profiling_manager_config(name, profiling_manager_config_object = nil, update_mask: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:patch, 'v1alpha/{+name}', options)
+          command.request_representation = Google::Apis::FirebasecrashlyticsV1alpha::ProfilingManagerConfig::Representation
+          command.request_object = profiling_manager_config_object
+          command.response_representation = Google::Apis::FirebasecrashlyticsV1alpha::ProfilingManagerConfig::Representation
+          command.response_class = Google::Apis::FirebasecrashlyticsV1alpha::ProfilingManagerConfig
+          command.params['name'] = name unless name.nil?
+          command.query['updateMask'] = update_mask unless update_mask.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Fetch a batch of up to 100 events by name.
         # @param [String] parent
         #   Required. The firebase application. Format: "projects/`project`/apps/`app_id`".
@@ -186,19 +257,30 @@ module Google
         #   Only counts events in the given app version. This string matches Version.
         #   display_name. Format: "display_version (build_version)" e.g. "1.2.3 (456)".
         # @param [String] filter_expression
-        #   Optional. Filters events by custom keys (https://firebase.google.com/docs/
-        #   crashlytics/customize-crash-reports#add-keys). Supported forms: * Equality: `
-        #   custom_keys.level = "vip"` * Has: `custom_keys.level:"vip"` (matches the same
-        #   events as equality) * Presence: `custom_keys.level:*` * OR across values of
-        #   one key: `custom_keys.level = "vip" OR custom_keys.level = "enterprise"` * AND
-        #   across different keys: `custom_keys.level = "vip" AND custom_keys.region = "us"
-        #   ` Keys are case-sensitive. Keys and values containing spaces must be double-
-        #   quoted, for example `custom_keys."app state" = "background"`. OR across
-        #   different keys, repeating a key within an AND, NOT, and comparators other than
-        #   `=` and `:` are rejected with INVALID_ARGUMENT. Wildcards are not supported in
-        #   values; use `custom_keys.:*` to match events that set a key to any value. This
-        #   filter expression applies in addition to the `filter` field above. The syntax
-        #   is a subset of AIP-160 (https://google.aip.dev/160).
+        #   Optional. Filters events by `crashlytics_session_id` and/or `custom_keys` (
+        #   https://firebase.google.com/docs/crashlytics/customize-crash-reports#add-keys).
+        #   Supported fields and forms: * `crashlytics_session_id` (mobile apps only;
+        #   matches Event.crashlytics_session_id): * Equality: `crashlytics_session_id = "
+        #   abc"` * Has: `crashlytics_session_id:"abc"` (matches the same events as
+        #   equality) * OR across session IDs: `crashlytics_session_id = "abc" OR
+        #   crashlytics_session_id = "def"` * `custom_keys.` (matches Event.custom_keys): *
+        #   Equality: `custom_keys.level = "vip"` * Has: `custom_keys.level:"vip"` (
+        #   matches the same events as equality) * Presence: `custom_keys.level:*` * OR
+        #   across values of one key: `custom_keys.level = "vip" OR custom_keys.level = "
+        #   enterprise"` * AND across different fields or custom keys: * `(
+        #   crashlytics_session_id = "abc" OR crashlytics_session_id = "def") AND
+        #   custom_keys.level = "vip"` * `custom_keys.level = "vip" AND custom_keys.region
+        #   = "us"` Filtering by `crashlytics_session_id` is supported only for mobile
+        #   apps; requests for web apps that specify `crashlytics_session_id` are rejected
+        #   with INVALID_ARGUMENT. Custom keys and values are case-sensitive. Keys and
+        #   values containing spaces must be double-quoted, for example `custom_keys."app
+        #   state" = "background"`. Empty `crashlytics_session_id` values, OR across
+        #   different fields or keys, repeating the same field or key within an AND, NOT,
+        #   and comparators other than `=` and `:` are rejected with INVALID_ARGUMENT.
+        #   Wildcards are not supported in values; for custom keys, use `custom_keys.:*`
+        #   to match events that set a key to any value. This filter expression applies in
+        #   addition to the `filter` field above. The syntax is a subset of AIP-160 (https:
+        #   //google.aip.dev/160).
         # @param [Fixnum] page_size
         #   Optional. The maximum number of events per page. If omitted, defaults to 10.
         # @param [String] page_token

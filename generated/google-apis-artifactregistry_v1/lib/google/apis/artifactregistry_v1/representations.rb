@@ -1537,8 +1537,12 @@ module Google
       class PrewarmedArtifact
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :create_time, as: 'createTime'
+          property :error_message, as: 'errorMessage'
           property :expiration_time, as: 'expirationTime'
           property :location, as: 'location'
+          property :size_bytes, :numeric_string => true, as: 'sizeBytes'
+          property :state, as: 'state'
           property :uri, as: 'uri'
         end
       end
