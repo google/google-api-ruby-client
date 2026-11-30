@@ -22,7 +22,8 @@ module Google
     module PlacesV1
       # Places API (New)
       #
-      # 
+      # The Places API allows developers to access a variety of search and retrieval
+      #  endpoints for a Place.
       #
       # @example
       #    require 'google/apis/places_v1'
@@ -30,7 +31,7 @@ module Google
       #    Places = Google::Apis::PlacesV1 # Alias the module
       #    service = Places::MapsPlacesService.new
       #
-      # @see https://mapsplatform.google.com/maps-products/#places-section
+      # @see https://developers.google.com/maps/documentation/places/web-service
       class MapsPlacesService < Google::Apis::Core::BaseService
         DEFAULT_ENDPOINT_TEMPLATE = "https://places.$UNIVERSE_DOMAIN$/"
 
