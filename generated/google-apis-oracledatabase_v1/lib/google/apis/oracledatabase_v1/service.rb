@@ -1187,6 +1187,74 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
+        # Disables the Workload Identity Connector for a Cloud VM Cluster.
+        # @param [String] name
+        #   Required. The name of the Cloud VM Cluster in the following format: projects/`
+        #   project`/locations/`location`/cloudVmClusters/`cloud_vm_cluster`
+        # @param [Google::Apis::OracledatabaseV1::DisableCloudVmClusterIdentityConnectorRequest] disable_cloud_vm_cluster_identity_connector_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::OracledatabaseV1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::OracledatabaseV1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def disable_project_location_cloud_vm_cluster_identity_connector(name, disable_cloud_vm_cluster_identity_connector_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+name}:disableIdentityConnector', options)
+          command.request_representation = Google::Apis::OracledatabaseV1::DisableCloudVmClusterIdentityConnectorRequest::Representation
+          command.request_object = disable_cloud_vm_cluster_identity_connector_request_object
+          command.response_representation = Google::Apis::OracledatabaseV1::Operation::Representation
+          command.response_class = Google::Apis::OracledatabaseV1::Operation
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Enables the Workload Identity Connector for a Cloud VM Cluster.
+        # @param [String] name
+        #   Required. The name of the Cloud VM Cluster in the following format: projects/`
+        #   project`/locations/`location`/cloudVmClusters/`cloud_vm_cluster`
+        # @param [Google::Apis::OracledatabaseV1::EnableCloudVmClusterIdentityConnectorRequest] enable_cloud_vm_cluster_identity_connector_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::OracledatabaseV1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::OracledatabaseV1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def enable_project_location_cloud_vm_cluster_identity_connector(name, enable_cloud_vm_cluster_identity_connector_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+name}:enableIdentityConnector', options)
+          command.request_representation = Google::Apis::OracledatabaseV1::EnableCloudVmClusterIdentityConnectorRequest::Representation
+          command.request_object = enable_cloud_vm_cluster_identity_connector_request_object
+          command.response_representation = Google::Apis::OracledatabaseV1::Operation::Representation
+          command.response_class = Google::Apis::OracledatabaseV1::Operation
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Gets details of a single VM Cluster.
         # @param [String] name
         #   Required. The name of the Cloud VM Cluster in the following format: projects/`
@@ -1752,6 +1820,49 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
+        # Lists all the DbSystemComputePerformances for the given project and location.
+        # @param [String] parent
+        #   Required. Parent value for ListDbSystemComputePerformancesRequest Format:
+        #   projects/`project`/locations/`location`
+        # @param [String] filter
+        #   Optional. An expression for filtering the results of the request. Only the `
+        #   db_system_shape` field is supported in the following format: `db_system_shape="
+        #   `db_system_shape`"`.
+        # @param [Fixnum] page_size
+        #   Optional. Requested page size. Server may return fewer items than requested.
+        #   If unspecified, server will pick an appropriate default.
+        # @param [String] page_token
+        #   Optional. A token identifying a page of results the server should return.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::OracledatabaseV1::ListDbSystemComputePerformancesResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::OracledatabaseV1::ListDbSystemComputePerformancesResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_project_location_db_system_compute_performances(parent, filter: nil, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/dbSystemComputePerformances', options)
+          command.response_representation = Google::Apis::OracledatabaseV1::ListDbSystemComputePerformancesResponse::Representation
+          command.response_class = Google::Apis::OracledatabaseV1::ListDbSystemComputePerformancesResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['filter'] = filter unless filter.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Lists all the DbSystemInitialStorageSizes for the given project and location.
         # @param [String] parent
         #   Required. The parent value for the DbSystemInitialStorageSize resource with
@@ -2227,6 +2338,74 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
+        # Disables the Workload Identity Connector for an Exadb VM Cluster.
+        # @param [String] name
+        #   Required. The name of the Exadb VM Cluster in the following format: projects/`
+        #   project`/locations/`location`/exadbVmClusters/`exadb_vm_cluster`
+        # @param [Google::Apis::OracledatabaseV1::DisableExadbVmClusterIdentityConnectorRequest] disable_exadb_vm_cluster_identity_connector_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::OracledatabaseV1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::OracledatabaseV1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def disable_project_location_exadb_vm_cluster_identity_connector(name, disable_exadb_vm_cluster_identity_connector_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+name}:disableIdentityConnector', options)
+          command.request_representation = Google::Apis::OracledatabaseV1::DisableExadbVmClusterIdentityConnectorRequest::Representation
+          command.request_object = disable_exadb_vm_cluster_identity_connector_request_object
+          command.response_representation = Google::Apis::OracledatabaseV1::Operation::Representation
+          command.response_class = Google::Apis::OracledatabaseV1::Operation
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Enables the Workload Identity Connector for an Exadb VM Cluster.
+        # @param [String] name
+        #   Required. The name of the Exadb VM Cluster in the following format: projects/`
+        #   project`/locations/`location`/exadbVmClusters/`exadb_vm_cluster`
+        # @param [Google::Apis::OracledatabaseV1::EnableExadbVmClusterIdentityConnectorRequest] enable_exadb_vm_cluster_identity_connector_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::OracledatabaseV1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::OracledatabaseV1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def enable_project_location_exadb_vm_cluster_identity_connector(name, enable_exadb_vm_cluster_identity_connector_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+name}:enableIdentityConnector', options)
+          command.request_representation = Google::Apis::OracledatabaseV1::EnableExadbVmClusterIdentityConnectorRequest::Representation
+          command.request_object = enable_exadb_vm_cluster_identity_connector_request_object
+          command.response_representation = Google::Apis::OracledatabaseV1::Operation::Representation
+          command.response_class = Google::Apis::OracledatabaseV1::Operation
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Gets details of a single Exadb (Exascale) VM Cluster.
         # @param [String] name
         #   Required. The name of the ExadbVmCluster in the following format: projects/`
@@ -2642,6 +2821,48 @@ module Google
           command.params['name'] = name unless name.nil?
           command.query['requestId'] = request_id unless request_id.nil?
           command.query['updateMask'] = update_mask unless update_mask.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Lists Flex Components in a given project and location.
+        # @param [String] parent
+        #   Required. Parent value for ListFlexComponentsRequest Format: projects/`project`
+        #   /locations/`location`
+        # @param [String] filter
+        #   Optional. An expression for filtering the results of the request. Only the `
+        #   shape` field is supported in the following format: `shape="`shape`"`.
+        # @param [Fixnum] page_size
+        #   Optional. Requested page size. Server may return fewer items than requested.
+        #   If unspecified, server will pick an appropriate default.
+        # @param [String] page_token
+        #   Optional. A token identifying a page of results the server should return.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::OracledatabaseV1::ListFlexComponentsResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::OracledatabaseV1::ListFlexComponentsResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_project_location_flex_components(parent, filter: nil, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/flexComponents', options)
+          command.response_representation = Google::Apis::OracledatabaseV1::ListFlexComponentsResponse::Representation
+          command.response_class = Google::Apis::OracledatabaseV1::ListFlexComponentsResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['filter'] = filter unless filter.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)
@@ -4056,6 +4277,56 @@ module Google
           command.query['orderBy'] = order_by unless order_by.nil?
           command.query['pageSize'] = page_size unless page_size.nil?
           command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Updates the `labels` of a single ODB DNS Zone.
+        # @param [String] name
+        #   Identifier. The name of the OdbDnsZone resource in the following format:
+        #   projects/`project`/locations/`location`/odbNetworks/`odb_network`/odbDnsZones/`
+        #   odb_dns_zone`
+        # @param [Google::Apis::OracledatabaseV1::OdbDnsZone] odb_dns_zone_object
+        # @param [String] request_id
+        #   Optional. An optional ID to identify the request. This value is used to
+        #   identify duplicate requests. If you make a request with the same request ID
+        #   and the original request is still in progress or completed, the server ignores
+        #   the second request. This prevents clients from accidentally creating duplicate
+        #   commitments. The request ID must be a valid UUID with the exception that zero
+        #   UUID is not supported (00000000-0000-0000-0000-000000000000).
+        # @param [String] update_mask
+        #   Optional. A mask specifying which fields in the OdbDnsZone should be updated.
+        #   A field specified in the mask is updated. If a mask isn't provided, the
+        #   service treats this as an implied field mask equivalent to all fields that are
+        #   populated (have a non-empty value). To clear or unset a field, the field must
+        #   be explicitly specified in the `update_mask`.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::OracledatabaseV1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::OracledatabaseV1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def patch_project_location_odb_network_odb_dns_zone(name, odb_dns_zone_object = nil, request_id: nil, update_mask: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:patch, 'v1/{+name}', options)
+          command.request_representation = Google::Apis::OracledatabaseV1::OdbDnsZone::Representation
+          command.request_object = odb_dns_zone_object
+          command.response_representation = Google::Apis::OracledatabaseV1::Operation::Representation
+          command.response_class = Google::Apis::OracledatabaseV1::Operation
+          command.params['name'] = name unless name.nil?
+          command.query['requestId'] = request_id unless request_id.nil?
+          command.query['updateMask'] = update_mask unless update_mask.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)
