@@ -66,6 +66,9 @@ module Google
       end
       
       # A key-value pair representing a custom attribute associated with a resource.
+      # Attributes are resource metadata used to organize and search for resources. Do
+      # not include sensitive information, such as personally identifiable information
+      # or credentials, in attribute `key` or `value`.
       class Attribute
         include Google::Apis::Core::Hashable
       
@@ -160,7 +163,9 @@ module Google
         # @return [Array<Google::Apis::CloudnumberregistryV1alpha::Attribute>]
         attr_accessor :attributes
       
-        # Optional. The description of the CustomRange.
+        # Optional. The description of the CustomRange. Do not include sensitive
+        # information, such as personally identifiable information or credentials, in
+        # the `description` field.
         # Corresponds to the JSON property `description`
         # @return [String]
         attr_accessor :description
@@ -582,7 +587,7 @@ module Google
         # @return [String]
         attr_accessor :next_page_token
       
-        # Locations that could not be reached.
+        # Unordered list. Locations that could not be reached.
         # Corresponds to the JSON property `unreachable`
         # @return [Array<String>]
         attr_accessor :unreachable
@@ -614,7 +619,7 @@ module Google
         # @return [String]
         attr_accessor :next_page_token
       
-        # Locations that could not be reached.
+        # Unordered list. Locations that could not be reached.
         # Corresponds to the JSON property `unreachable`
         # @return [Array<String>]
         attr_accessor :unreachable
@@ -646,7 +651,7 @@ module Google
         # @return [String]
         attr_accessor :next_page_token
       
-        # Locations that could not be reached.
+        # Unordered list. Locations that could not be reached.
         # Corresponds to the JSON property `unreachable`
         # @return [Array<String>]
         attr_accessor :unreachable
@@ -737,7 +742,7 @@ module Google
         # @return [Array<Google::Apis::CloudnumberregistryV1alpha::OrgNumberRegistry>]
         attr_accessor :org_number_registries
       
-        # Locations that could not be reached.
+        # Unordered list. Locations that could not be reached.
         # Corresponds to the JSON property `unreachable`
         # @return [Array<String>]
         attr_accessor :unreachable
@@ -768,7 +773,7 @@ module Google
         # @return [Array<Google::Apis::CloudnumberregistryV1alpha::Realm>]
         attr_accessor :realms
       
-        # Locations that could not be reached.
+        # Unordered list. Locations that could not be reached.
         # Corresponds to the JSON property `unreachable`
         # @return [Array<String>]
         attr_accessor :unreachable
@@ -799,7 +804,7 @@ module Google
         # @return [Array<Google::Apis::CloudnumberregistryV1alpha::RegistryBook>]
         attr_accessor :registry_books
       
-        # Locations that could not be reached.
+        # Unordered list. Locations that could not be reached.
         # Corresponds to the JSON property `unreachable`
         # @return [Array<String>]
         attr_accessor :unreachable
@@ -1401,7 +1406,7 @@ module Google
         # @return [Array<Google::Apis::CloudnumberregistryV1alpha::SearchIpResourcesResult>]
         attr_accessor :results
       
-        # Locations that could not be reached.
+        # Unordered list. Locations that could not be reached.
         # Corresponds to the JSON property `unreachable`
         # @return [Array<String>]
         attr_accessor :unreachable
