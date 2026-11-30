@@ -996,7 +996,10 @@ module Google
       class CommonLanguageSettings
         include Google::Apis::Core::Hashable
       
-        # The destination where API teams want this client library to be published.
+        # Deprecated: Client libraries are published for all supported languages by
+        # default when a `library_settings` entry is present with a `version` and `
+        # launch_stage`. The destination where API teams want this client library to be
+        # published.
         # Corresponds to the JSON property `destinations`
         # @return [Array<String>]
         attr_accessor :destinations
@@ -2170,6 +2173,34 @@ module Google
         def update!(**args)
           @common = args[:common] if args.key?(:common)
           @renamed_services = args[:renamed_services] if args.key?(:renamed_services)
+        end
+      end
+      
+      # Rich semantic information of an API field beyond basic typing.
+      class GoogleApiFieldInfo
+        include Google::Apis::Core::Hashable
+      
+        # The standard format of a field value. This does not explicitly configure any
+        # API consumer, just documents the API's format for the field it is applied to.
+        # Corresponds to the JSON property `format`
+        # @return [String]
+        attr_accessor :format
+      
+        # The type(s) that the annotated, generic field may represent. Currently, this
+        # must only be used on fields of type `google.protobuf.Any`. Supporting other
+        # generic types may be considered in the future.
+        # Corresponds to the JSON property `referencedTypes`
+        # @return [Array<Google::Apis::ServicemanagementV1::TypeReference>]
+        attr_accessor :referenced_types
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @format = args[:format] if args.key?(:format)
+          @referenced_types = args[:referenced_types] if args.key?(:referenced_types)
         end
       end
       
@@ -5014,6 +5045,31 @@ module Google
           @options = args[:options] if args.key?(:options)
           @source_context = args[:source_context] if args.key?(:source_context)
           @syntax = args[:syntax] if args.key?(:syntax)
+        end
+      end
+      
+      # A reference to a message type, for use in FieldInfo.
+      class TypeReference
+        include Google::Apis::Core::Hashable
+      
+        # The name of the type that the annotated, generic field may represent. If the
+        # type is in the same protobuf package, the value can be the simple message name
+        # e.g., `"MyMessage"`. Otherwise, the value must be the fully-qualified message
+        # name e.g., `"google.library.v1.Book"`. If the type(s) are unknown to the
+        # service (e.g. the field accepts generic user input), use the wildcard `"*"` to
+        # denote this behavior. See [AIP-202](https://google.aip.dev/202#type-references)
+        # for more details.
+        # Corresponds to the JSON property `typeName`
+        # @return [String]
+        attr_accessor :type_name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @type_name = args[:type_name] if args.key?(:type_name)
         end
       end
       

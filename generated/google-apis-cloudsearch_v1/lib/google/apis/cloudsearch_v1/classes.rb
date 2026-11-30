@@ -6454,6 +6454,11 @@ module Google
         # @return [String]
         attr_accessor :language_code
       
+        # Optional. The BCP-47 language code representing the language of the query.
+        # Corresponds to the JSON property `queryLanguageCode`
+        # @return [String]
+        attr_accessor :query_language_code
+      
         # The ID generated when you create a search application using the [admin console]
         # (https://support.google.com/a/answer/9043922).
         # Corresponds to the JSON property `searchApplicationId`
@@ -6480,6 +6485,7 @@ module Google
           @country_code = args[:country_code] if args.key?(:country_code)
           @debug_options = args[:debug_options] if args.key?(:debug_options)
           @language_code = args[:language_code] if args.key?(:language_code)
+          @query_language_code = args[:query_language_code] if args.key?(:query_language_code)
           @search_application_id = args[:search_application_id] if args.key?(:search_application_id)
           @time_zone = args[:time_zone] if args.key?(:time_zone)
         end
@@ -7145,7 +7151,7 @@ module Google
         end
       end
       
-      # The search API response. NEXT ID: 20
+      # The search API response. NEXT ID: 21
       class SearchResponse
         include Google::Apis::Core::Hashable
       
