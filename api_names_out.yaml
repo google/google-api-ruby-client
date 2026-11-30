@@ -471180,6 +471180,7 @@
 "/workstations:v1/BoostConfig/accelerators": accelerators
 "/workstations:v1/BoostConfig/accelerators/accelerator": accelerator
 "/workstations:v1/BoostConfig/bootDiskSizeGb": boot_disk_size_gb
+"/workstations:v1/BoostConfig/enableAutomaticFailover": enable_automatic_failover
 "/workstations:v1/BoostConfig/enableNestedVirtualization": enable_nested_virtualization
 "/workstations:v1/BoostConfig/id": id
 "/workstations:v1/BoostConfig/machineType": machine_type
@@ -471215,6 +471216,8 @@
 "/workstations:v1/GceHyperdiskBalancedHighAvailability": gce_hyperdisk_balanced_high_availability
 "/workstations:v1/GceHyperdiskBalancedHighAvailability/archiveTimeout": archive_timeout
 "/workstations:v1/GceHyperdiskBalancedHighAvailability/maxSizeGb": max_size_gb
+"/workstations:v1/GceHyperdiskBalancedHighAvailability/provisionedIops": provisioned_iops
+"/workstations:v1/GceHyperdiskBalancedHighAvailability/provisionedThroughput": provisioned_throughput
 "/workstations:v1/GceHyperdiskBalancedHighAvailability/reclaimPolicy": reclaim_policy
 "/workstations:v1/GceHyperdiskBalancedHighAvailability/sizeGb": size_gb
 "/workstations:v1/GceHyperdiskBalancedHighAvailability/sourceSnapshot": source_snapshot
@@ -471415,6 +471418,7 @@
 "/workstations:v1/WorkstationCluster/annotations/annotation": annotation
 "/workstations:v1/WorkstationCluster/conditions": conditions
 "/workstations:v1/WorkstationCluster/conditions/condition": condition
+"/workstations:v1/WorkstationCluster/consoleBaseUrl": console_base_url
 "/workstations:v1/WorkstationCluster/controlPlaneIp": control_plane_ip
 "/workstations:v1/WorkstationCluster/createTime": create_time
 "/workstations:v1/WorkstationCluster/degraded": degraded
