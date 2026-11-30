@@ -34,6 +34,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class CreateFromSourceRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class DailyCycle
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -178,6 +184,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ListVolumePoolsResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ListVolumesResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Location
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -191,6 +209,12 @@ module Google
       end
       
       class MaintenanceWindow
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class MountPoint
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -304,7 +328,25 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class UnfreezeVolumeRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class UpdatePolicy
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class Volume
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class VolumePool
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -341,6 +383,18 @@ module Google
       class CancelOperationRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
+      class CreateFromSourceRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :backup, as: 'backup'
+          collection :ip_acls, as: 'ipAcls', class: Google::Apis::FileV1::NfsExportOptions, decorator: Google::Apis::FileV1::NfsExportOptions::Representation
+      
+          property :quota, :numeric_string => true, as: 'quota'
+          property :request_id, as: 'requestId'
+          property :volume_id, as: 'volumeId'
         end
       end
       
@@ -613,6 +667,26 @@ module Google
         end
       end
       
+      class ListVolumePoolsResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :next_page_token, as: 'nextPageToken'
+          collection :unreachable, as: 'unreachable'
+          collection :volume_pools, as: 'volumePools', class: Google::Apis::FileV1::VolumePool, decorator: Google::Apis::FileV1::VolumePool::Representation
+      
+        end
+      end
+      
+      class ListVolumesResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :next_page_token, as: 'nextPageToken'
+          collection :unreachable, as: 'unreachable'
+          collection :volumes, as: 'volumes', class: Google::Apis::FileV1::Volume, decorator: Google::Apis::FileV1::Volume::Representation
+      
+        end
+      end
+      
       class Location
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -645,6 +719,14 @@ module Google
       
           property :weekly_cycle, as: 'weeklyCycle', class: Google::Apis::FileV1::WeeklyCycle, decorator: Google::Apis::FileV1::WeeklyCycle::Representation
       
+        end
+      end
+      
+      class MountPoint
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :ip_address, as: 'ipAddress'
+          property :mount_name, as: 'mountName'
         end
       end
       
@@ -823,6 +905,16 @@ module Google
         end
       end
       
+      class UnfreezeVolumeRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :ip_acls, as: 'ipAcls', class: Google::Apis::FileV1::NfsExportOptions, decorator: Google::Apis::FileV1::NfsExportOptions::Representation
+      
+          property :quota, :numeric_string => true, as: 'quota'
+          property :request_id, as: 'requestId'
+        end
+      end
+      
       class UpdatePolicy
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -831,6 +923,39 @@ module Google
       
           property :window, as: 'window', class: Google::Apis::FileV1::MaintenanceWindow, decorator: Google::Apis::FileV1::MaintenanceWindow::Representation
       
+        end
+      end
+      
+      class Volume
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :create_time, as: 'createTime'
+          property :description, as: 'description'
+          collection :ip_acls, as: 'ipAcls', class: Google::Apis::FileV1::NfsExportOptions, decorator: Google::Apis::FileV1::NfsExportOptions::Representation
+      
+          hash :labels, as: 'labels'
+          property :mount_point, as: 'mountPoint', class: Google::Apis::FileV1::MountPoint, decorator: Google::Apis::FileV1::MountPoint::Representation
+      
+          property :name, as: 'name'
+          property :quota_mib, :numeric_string => true, as: 'quotaMib'
+          property :state, as: 'state'
+        end
+      end
+      
+      class VolumePool
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :active_volume_count, as: 'activeVolumeCount'
+          property :active_volume_iops, as: 'activeVolumeIops'
+          property :auto_freeze_delay, as: 'autoFreezeDelay'
+          property :create_time, as: 'createTime'
+          property :default_volume_quota_mib, as: 'defaultVolumeQuotaMib'
+          property :description, as: 'description'
+          hash :labels, as: 'labels'
+          property :name, as: 'name'
+          property :network, as: 'network'
+          property :state, as: 'state'
+          property :uid, as: 'uid'
         end
       end
       
