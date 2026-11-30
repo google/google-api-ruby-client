@@ -682,6 +682,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleChromeManagementVersionsV1AnnualSubscriptionInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleChromeManagementVersionsV1AttestationCredential
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -904,6 +910,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleChromeManagementVersionsV1LicenseCounts
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleChromeManagementVersionsV1ListChromeBrowserProfileCommandsResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -965,6 +977,12 @@ module Google
       end
       
       class GoogleChromeManagementVersionsV1PaloAltoNetworksConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleChromeManagementVersionsV1PerpetualLicenseInfo
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1121,6 +1139,12 @@ module Google
       end
       
       class GoogleChromeManagementVersionsV1SubjectAltName
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleChromeManagementVersionsV1SubscriptionInfo
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1349,6 +1373,8 @@ module Google
           property :manifest_version, :numeric_string => true, as: 'manifestVersion'
           property :min_user_count, as: 'minUserCount'
           collection :permissions, as: 'permissions', class: Google::Apis::ChromemanagementV1::GoogleChromeManagementV1ChromeAppPermission, decorator: Google::Apis::ChromemanagementV1::GoogleChromeManagementV1ChromeAppPermission::Representation
+      
+          property :risk_assessment, as: 'riskAssessment', class: Google::Apis::ChromemanagementV1::GoogleChromeManagementV1RiskAssessmentData, decorator: Google::Apis::ChromemanagementV1::GoogleChromeManagementV1RiskAssessmentData::Representation
       
           collection :site_access, as: 'siteAccess', class: Google::Apis::ChromemanagementV1::GoogleChromeManagementV1ChromeAppSiteAccess, decorator: Google::Apis::ChromemanagementV1::GoogleChromeManagementV1ChromeAppSiteAccess::Representation
       
@@ -2448,6 +2474,15 @@ module Google
         end
       end
       
+      class GoogleChromeManagementVersionsV1AnnualSubscriptionInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :counts, as: 'counts', class: Google::Apis::ChromemanagementV1::GoogleChromeManagementVersionsV1LicenseCounts, decorator: Google::Apis::ChromemanagementV1::GoogleChromeManagementVersionsV1LicenseCounts::Representation
+      
+          property :subscription_end_time, as: 'subscriptionEndTime'
+        end
+      end
+      
       class GoogleChromeManagementVersionsV1AttestationCredential
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2900,6 +2935,15 @@ module Google
         end
       end
       
+      class GoogleChromeManagementVersionsV1LicenseCounts
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :assigned_count, :numeric_string => true, as: 'assignedCount'
+          property :total_purchased_count, :numeric_string => true, as: 'totalPurchasedCount'
+          property :unassigned_count, :numeric_string => true, as: 'unassignedCount'
+        end
+      end
+      
       class GoogleChromeManagementVersionsV1ListChromeBrowserProfileCommandsResponse
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2991,6 +3035,16 @@ module Google
           property :host, as: 'host'
           property :reporting_settings, as: 'reportingSettings', class: Google::Apis::ChromemanagementV1::GoogleChromeManagementVersionsV1ReportingSettings, decorator: Google::Apis::ChromemanagementV1::GoogleChromeManagementVersionsV1ReportingSettings::Representation
       
+        end
+      end
+      
+      class GoogleChromeManagementVersionsV1PerpetualLicenseInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :conditionally_available_count, :numeric_string => true, as: 'conditionallyAvailableCount'
+          property :counts, as: 'counts', class: Google::Apis::ChromemanagementV1::GoogleChromeManagementVersionsV1LicenseCounts, decorator: Google::Apis::ChromemanagementV1::GoogleChromeManagementVersionsV1LicenseCounts::Representation
+      
+          property :retired_count, :numeric_string => true, as: 'retiredCount'
         end
       end
       
@@ -3246,6 +3300,19 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :type, as: 'type'
           property :value, as: 'value'
+        end
+      end
+      
+      class GoogleChromeManagementVersionsV1SubscriptionInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :chrome_enterprise_upgrade_annual, as: 'chromeEnterpriseUpgradeAnnual', class: Google::Apis::ChromemanagementV1::GoogleChromeManagementVersionsV1AnnualSubscriptionInfo, decorator: Google::Apis::ChromemanagementV1::GoogleChromeManagementVersionsV1AnnualSubscriptionInfo::Representation
+      
+          property :chrome_perpetual_upgrade, as: 'chromePerpetualUpgrade', class: Google::Apis::ChromemanagementV1::GoogleChromeManagementVersionsV1PerpetualLicenseInfo, decorator: Google::Apis::ChromemanagementV1::GoogleChromeManagementVersionsV1PerpetualLicenseInfo::Representation
+      
+          property :kiosk_signage_upgrade_annual, as: 'kioskSignageUpgradeAnnual', class: Google::Apis::ChromemanagementV1::GoogleChromeManagementVersionsV1AnnualSubscriptionInfo, decorator: Google::Apis::ChromemanagementV1::GoogleChromeManagementVersionsV1AnnualSubscriptionInfo::Representation
+      
+          property :name, as: 'name'
         end
       end
       
