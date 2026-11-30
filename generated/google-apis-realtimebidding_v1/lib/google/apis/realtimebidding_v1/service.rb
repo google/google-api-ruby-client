@@ -139,6 +139,9 @@ module Google
         #   123`. If you want to access all creatives pertaining to both the bidder and
         #   all of its child seat accounts, you would use `bidders/`bidderAccountId``, for
         #   example, for all creatives pertaining to bidder (`123`), use `bidders/123`.
+        # @param [String] ad_category_taxonomy_override
+        #   Optional. The category taxonomy to use for the response. Overrides the default
+        #   category taxonomy for the bidder.
         # @param [String] filter
         #   Query string to filter creatives. If no filter is specified, all active
         #   creatives will be returned. Example: 'accountId=12345 AND (dealsStatus:
@@ -177,11 +180,12 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def list_bidder_creatives(parent, filter: nil, page_size: nil, page_token: nil, view: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def list_bidder_creatives(parent, ad_category_taxonomy_override: nil, filter: nil, page_size: nil, page_token: nil, view: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:get, 'v1/{+parent}/creatives', options)
           command.response_representation = Google::Apis::RealtimebiddingV1::ListCreativesResponse::Representation
           command.response_class = Google::Apis::RealtimebiddingV1::ListCreativesResponse
           command.params['parent'] = parent unless parent.nil?
+          command.query['adCategoryTaxonomyOverride'] = ad_category_taxonomy_override unless ad_category_taxonomy_override.nil?
           command.query['filter'] = filter unless filter.nil?
           command.query['pageSize'] = page_size unless page_size.nil?
           command.query['pageToken'] = page_token unless page_token.nil?
@@ -1130,6 +1134,9 @@ module Google
         # Gets a creative.
         # @param [String] name
         #   Required. Name of the creative to retrieve. See creative.name.
+        # @param [String] ad_category_taxonomy_override
+        #   Optional. The category taxonomy to use for the response. Overrides the default
+        #   category taxonomy for the bidder.
         # @param [String] view
         #   Controls the amount of information included in the response. By default only
         #   creativeServingDecision is included. To retrieve the entire creative resource (
@@ -1152,11 +1159,12 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def get_buyer_creative(name, view: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def get_buyer_creative(name, ad_category_taxonomy_override: nil, view: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:get, 'v1/{+name}', options)
           command.response_representation = Google::Apis::RealtimebiddingV1::Creative::Representation
           command.response_class = Google::Apis::RealtimebiddingV1::Creative
           command.params['name'] = name unless name.nil?
+          command.query['adCategoryTaxonomyOverride'] = ad_category_taxonomy_override unless ad_category_taxonomy_override.nil?
           command.query['view'] = view unless view.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
@@ -1181,6 +1189,9 @@ module Google
         #   123`. If you want to access all creatives pertaining to both the bidder and
         #   all of its child seat accounts, you would use `bidders/`bidderAccountId``, for
         #   example, for all creatives pertaining to bidder (`123`), use `bidders/123`.
+        # @param [String] ad_category_taxonomy_override
+        #   Optional. The category taxonomy to use for the response. Overrides the default
+        #   category taxonomy for the bidder.
         # @param [String] filter
         #   Query string to filter creatives. If no filter is specified, all active
         #   creatives will be returned. Example: 'accountId=12345 AND (dealsStatus:
@@ -1219,11 +1230,12 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def list_buyer_creatives(parent, filter: nil, page_size: nil, page_token: nil, view: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def list_buyer_creatives(parent, ad_category_taxonomy_override: nil, filter: nil, page_size: nil, page_token: nil, view: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:get, 'v1/{+parent}/creatives', options)
           command.response_representation = Google::Apis::RealtimebiddingV1::ListCreativesResponse::Representation
           command.response_class = Google::Apis::RealtimebiddingV1::ListCreativesResponse
           command.params['parent'] = parent unless parent.nil?
+          command.query['adCategoryTaxonomyOverride'] = ad_category_taxonomy_override unless ad_category_taxonomy_override.nil?
           command.query['filter'] = filter unless filter.nil?
           command.query['pageSize'] = page_size unless page_size.nil?
           command.query['pageToken'] = page_token unless page_token.nil?
