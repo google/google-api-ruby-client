@@ -364,6 +364,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GcsSource
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GenerateSshScriptRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1755,6 +1761,14 @@ module Google
         end
       end
       
+      class GcsSource
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :bucket, as: 'bucket'
+          property :prefix, as: 'prefix'
+        end
+      end
+      
       class GenerateSshScriptRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2600,6 +2614,8 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :auto_commit, as: 'autoCommit'
           property :destination_connection_profile, as: 'destinationConnectionProfile'
+          property :gcs_source, as: 'gcsSource', class: Google::Apis::DatamigrationV1::GcsSource, decorator: Google::Apis::DatamigrationV1::GcsSource::Representation
+      
           property :source_connection_profile, as: 'sourceConnectionProfile'
         end
       end
@@ -2727,6 +2743,8 @@ module Google
       class SourceObjectsConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          collection :excluded_object_configs, as: 'excludedObjectConfigs', class: Google::Apis::DatamigrationV1::SourceObjectConfig, decorator: Google::Apis::DatamigrationV1::SourceObjectConfig::Representation
+      
           collection :object_configs, as: 'objectConfigs', class: Google::Apis::DatamigrationV1::SourceObjectConfig, decorator: Google::Apis::DatamigrationV1::SourceObjectConfig::Representation
       
           property :objects_selection_type, as: 'objectsSelectionType'

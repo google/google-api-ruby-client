@@ -124,6 +124,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ConnectionsCount
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class ContinuousBackupConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1050,6 +1056,13 @@ module Google
         end
       end
       
+      class ConnectionsCount
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :target_count, :numeric_string => true, as: 'targetCount'
+        end
+      end
+      
       class ContinuousBackupConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1521,6 +1534,8 @@ module Google
       class Policy
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :connections_count, as: 'connectionsCount', class: Google::Apis::AlloydbV1::ConnectionsCount, decorator: Google::Apis::AlloydbV1::ConnectionsCount::Representation
+      
           property :cool_down_period_sec, :numeric_string => true, as: 'coolDownPeriodSec'
           property :cpu_utilization, as: 'cpuUtilization', class: Google::Apis::AlloydbV1::CpuUtilization, decorator: Google::Apis::AlloydbV1::CpuUtilization::Representation
       
