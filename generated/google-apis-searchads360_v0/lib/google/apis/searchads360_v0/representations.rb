@@ -922,6 +922,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleAdsSearchads360V0ResourcesSearchAds360BiddingStrategy
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleAdsSearchads360V0ResourcesSearchAds360Field
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1670,6 +1676,8 @@ module Google
           property :vertical_ads_listing_city, as: 'verticalAdsListingCity'
           property :vertical_ads_listing_country, as: 'verticalAdsListingCountry'
           property :vertical_ads_listing_region, as: 'verticalAdsListingRegion'
+          property :vertical_ads_listing_user_rating, :numeric_string => true, as: 'verticalAdsListingUserRating'
+          property :vertical_ads_listing_venue, as: 'verticalAdsListingVenue'
           property :vertical_ads_partner_account, :numeric_string => true, as: 'verticalAdsPartnerAccount'
           property :vertical_ads_vertical, as: 'verticalAdsVertical'
           property :week, as: 'week'
@@ -2553,6 +2561,7 @@ module Google
       class GoogleAdsSearchads360V0ResourcesBiddingStrategy
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :auction_time_bidding_enabled, as: 'auctionTimeBiddingEnabled'
           property :campaign_count, :numeric_string => true, as: 'campaignCount'
           property :currency_code, as: 'currencyCode'
           property :effective_currency_code, as: 'effectiveCurrencyCode'
@@ -2565,6 +2574,7 @@ module Google
       
           property :name, as: 'name'
           property :non_removed_campaign_count, :numeric_string => true, as: 'nonRemovedCampaignCount'
+          property :portfolio_group_enabled, as: 'portfolioGroupEnabled'
           property :resource_name, as: 'resourceName'
           property :status, as: 'status'
           property :target_cpa, as: 'targetCpa', class: Google::Apis::Searchads360V0::GoogleAdsSearchads360V0CommonTargetCpa, decorator: Google::Apis::Searchads360V0::GoogleAdsSearchads360V0CommonTargetCpa::Representation
@@ -3056,6 +3066,14 @@ module Google
         end
       end
       
+      class GoogleAdsSearchads360V0ResourcesSearchAds360BiddingStrategy
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :portfolio_group_bidding_strategy, as: 'portfolioGroupBiddingStrategy'
+          property :resource_name, as: 'resourceName'
+        end
+      end
+      
       class GoogleAdsSearchads360V0ResourcesSearchAds360Field
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -3293,6 +3311,8 @@ module Google
           property :product_bidding_category_constant, as: 'productBiddingCategoryConstant', class: Google::Apis::Searchads360V0::GoogleAdsSearchads360V0ResourcesProductBiddingCategoryConstant, decorator: Google::Apis::Searchads360V0::GoogleAdsSearchads360V0ResourcesProductBiddingCategoryConstant::Representation
       
           property :product_group_view, as: 'productGroupView', class: Google::Apis::Searchads360V0::GoogleAdsSearchads360V0ResourcesProductGroupView, decorator: Google::Apis::Searchads360V0::GoogleAdsSearchads360V0ResourcesProductGroupView::Representation
+      
+          property :search_ads360_bidding_strategy, as: 'searchAds360BiddingStrategy', class: Google::Apis::Searchads360V0::GoogleAdsSearchads360V0ResourcesSearchAds360BiddingStrategy, decorator: Google::Apis::Searchads360V0::GoogleAdsSearchads360V0ResourcesSearchAds360BiddingStrategy::Representation
       
           property :segments, as: 'segments', class: Google::Apis::Searchads360V0::GoogleAdsSearchads360V0CommonSegments, decorator: Google::Apis::Searchads360V0::GoogleAdsSearchads360V0CommonSegments::Representation
       

@@ -670,6 +670,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudDiscoveryengineV1EngineFeaturePolicy
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDiscoveryengineV1EngineFeaturePolicyMember
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudDiscoveryengineV1EngineKnowledgeGraphConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -2003,6 +2015,18 @@ module Google
       end
       
       class GoogleCloudDiscoveryengineV1alphaEngineCommonConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicy
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicyMember
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -4091,6 +4115,18 @@ module Google
       end
       
       class GoogleCloudDiscoveryengineV1betaEngineCommonConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDiscoveryengineV1betaEngineFeaturePolicy
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDiscoveryengineV1betaEngineFeaturePolicyMember
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -5931,6 +5967,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           hash :action_params, as: 'actionParams'
           property :create_bap_connection, as: 'createBapConnection'
+          collection :customer_managed_scopes, as: 'customerManagedScopes'
           property :is_action_configured, as: 'isActionConfigured'
           property :json_action_params, as: 'jsonActionParams'
           property :service_name, as: 'serviceName'
@@ -6769,6 +6806,7 @@ module Google
           property :display_name, as: 'displayName'
           property :enabled, as: 'enabled'
           property :name, as: 'name'
+          property :readonly, as: 'readonly'
         end
       end
       
@@ -6805,9 +6843,14 @@ module Google
           hash :connector_tenant_info, as: 'connectorTenantInfo'
           property :create_time, as: 'createTime'
           collection :data_store_ids, as: 'dataStoreIds'
+          property :delayed_global_feature_toggle_state_allowed, as: 'delayedGlobalFeatureToggleStateAllowed'
           property :disable_analytics, as: 'disableAnalytics'
           property :display_name, as: 'displayName'
+          hash :effective_features, as: 'effectiveFeatures'
+          hash :feature_policies, as: 'featurePolicies', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1EngineFeaturePolicy, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1EngineFeaturePolicy::Representation
+      
           hash :features, as: 'features'
+          property :global_feature_toggle_state, as: 'globalFeatureToggleState'
           property :industry_vertical, as: 'industryVertical'
           property :knowledge_graph_config, as: 'knowledgeGraphConfig', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1EngineKnowledgeGraphConfig, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1EngineKnowledgeGraphConfig::Representation
       
@@ -6859,6 +6902,27 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :company_name, as: 'companyName'
+        end
+      end
+      
+      class GoogleCloudDiscoveryengineV1EngineFeaturePolicy
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :allowed_members, as: 'allowedMembers', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1EngineFeaturePolicyMember, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1EngineFeaturePolicyMember::Representation
+      
+          property :default_access, as: 'defaultAccess'
+          collection :denied_members, as: 'deniedMembers', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1EngineFeaturePolicyMember, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1EngineFeaturePolicyMember::Representation
+      
+        end
+      end
+      
+      class GoogleCloudDiscoveryengineV1EngineFeaturePolicyMember
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :display_name, as: 'displayName'
+          property :id, as: 'id'
+          property :type, as: 'type'
+          property :verification, as: 'verification'
         end
       end
       
@@ -7122,6 +7186,7 @@ module Google
           property :create_time, as: 'createTime'
           property :customer_provided_config, as: 'customerProvidedConfig', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1ProjectCustomerProvidedConfig, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1ProjectCustomerProvidedConfig::Representation
       
+          property :experience_state, as: 'experienceState'
           property :name, as: 'name'
           property :provision_completion_time, as: 'provisionCompletionTime'
           hash :service_terms_map, as: 'serviceTermsMap', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1ProjectServiceTerms, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1ProjectServiceTerms::Representation
@@ -7604,6 +7669,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           hash :action_params, as: 'actionParams'
           property :create_bap_connection, as: 'createBapConnection'
+          collection :customer_managed_scopes, as: 'customerManagedScopes'
           property :is_action_configured, as: 'isActionConfigured'
           property :json_action_params, as: 'jsonActionParams'
           property :service_name, as: 'serviceName'
@@ -8091,6 +8157,7 @@ module Google
           collection :replies, as: 'replies', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaAssistAnswerReply, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaAssistAnswerReply::Representation
       
           property :state, as: 'state'
+          hash :tool_display_names, as: 'toolDisplayNames'
         end
       end
       
@@ -9080,6 +9147,7 @@ module Google
           property :display_name, as: 'displayName'
           property :enabled, as: 'enabled'
           property :name, as: 'name'
+          property :readonly, as: 'readonly'
         end
       end
       
@@ -9116,9 +9184,14 @@ module Google
           hash :connector_tenant_info, as: 'connectorTenantInfo'
           property :create_time, as: 'createTime'
           collection :data_store_ids, as: 'dataStoreIds'
+          property :delayed_global_feature_toggle_state_allowed, as: 'delayedGlobalFeatureToggleStateAllowed'
           property :disable_analytics, as: 'disableAnalytics'
           property :display_name, as: 'displayName'
+          hash :effective_features, as: 'effectiveFeatures'
+          hash :feature_policies, as: 'featurePolicies', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicy, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicy::Representation
+      
           hash :features, as: 'features'
+          property :global_feature_toggle_state, as: 'globalFeatureToggleState'
           property :industry_vertical, as: 'industryVertical'
           property :knowledge_graph_config, as: 'knowledgeGraphConfig', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaEngineKnowledgeGraphConfig, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaEngineKnowledgeGraphConfig::Representation
       
@@ -9174,6 +9247,27 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :company_name, as: 'companyName'
+        end
+      end
+      
+      class GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicy
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :allowed_members, as: 'allowedMembers', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicyMember, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicyMember::Representation
+      
+          property :default_access, as: 'defaultAccess'
+          collection :denied_members, as: 'deniedMembers', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicyMember, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicyMember::Representation
+      
+        end
+      end
+      
+      class GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicyMember
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :display_name, as: 'displayName'
+          property :id, as: 'id'
+          property :type, as: 'type'
+          property :verification, as: 'verification'
         end
       end
       
@@ -9605,8 +9699,10 @@ module Google
       class GoogleCloudDiscoveryengineV1alphaObservabilityConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :artifact_gcs_bucket, as: 'artifactGcsBucket'
           property :observability_enabled, as: 'observabilityEnabled'
           property :sensitive_logging_enabled, as: 'sensitiveLoggingEnabled'
+          property :user_principal_logging_enabled, as: 'userPrincipalLoggingEnabled'
         end
       end
       
@@ -9651,6 +9747,7 @@ module Google
           property :create_time, as: 'createTime'
           property :customer_provided_config, as: 'customerProvidedConfig', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaProjectCustomerProvidedConfig, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaProjectCustomerProvidedConfig::Representation
       
+          property :experience_state, as: 'experienceState'
           property :name, as: 'name'
           property :provision_completion_time, as: 'provisionCompletionTime'
           hash :service_terms_map, as: 'serviceTermsMap', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaProjectServiceTerms, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaProjectServiceTerms::Representation
@@ -11375,6 +11472,7 @@ module Google
           collection :replies, as: 'replies', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaAssistAnswerReply, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaAssistAnswerReply::Representation
       
           property :state, as: 'state'
+          hash :tool_display_names, as: 'toolDisplayNames'
         end
       end
       
@@ -12668,9 +12766,14 @@ module Google
           hash :connector_tenant_info, as: 'connectorTenantInfo'
           property :create_time, as: 'createTime'
           collection :data_store_ids, as: 'dataStoreIds'
+          property :delayed_global_feature_toggle_state_allowed, as: 'delayedGlobalFeatureToggleStateAllowed'
           property :disable_analytics, as: 'disableAnalytics'
           property :display_name, as: 'displayName'
+          hash :effective_features, as: 'effectiveFeatures'
+          hash :feature_policies, as: 'featurePolicies', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaEngineFeaturePolicy, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaEngineFeaturePolicy::Representation
+      
           hash :features, as: 'features'
+          property :global_feature_toggle_state, as: 'globalFeatureToggleState'
           property :industry_vertical, as: 'industryVertical'
           property :knowledge_graph_config, as: 'knowledgeGraphConfig', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaEngineKnowledgeGraphConfig, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaEngineKnowledgeGraphConfig::Representation
       
@@ -12722,6 +12825,27 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :company_name, as: 'companyName'
+        end
+      end
+      
+      class GoogleCloudDiscoveryengineV1betaEngineFeaturePolicy
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :allowed_members, as: 'allowedMembers', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaEngineFeaturePolicyMember, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaEngineFeaturePolicyMember::Representation
+      
+          property :default_access, as: 'defaultAccess'
+          collection :denied_members, as: 'deniedMembers', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaEngineFeaturePolicyMember, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaEngineFeaturePolicyMember::Representation
+      
+        end
+      end
+      
+      class GoogleCloudDiscoveryengineV1betaEngineFeaturePolicyMember
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :display_name, as: 'displayName'
+          property :id, as: 'id'
+          property :type, as: 'type'
+          property :verification, as: 'verification'
         end
       end
       
@@ -13607,6 +13731,7 @@ module Google
           property :create_time, as: 'createTime'
           property :customer_provided_config, as: 'customerProvidedConfig', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaProjectCustomerProvidedConfig, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaProjectCustomerProvidedConfig::Representation
       
+          property :experience_state, as: 'experienceState'
           property :name, as: 'name'
           property :provision_completion_time, as: 'provisionCompletionTime'
           hash :service_terms_map, as: 'serviceTermsMap', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaProjectServiceTerms, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaProjectServiceTerms::Representation
@@ -13718,6 +13843,8 @@ module Google
           property :data_use_terms_version, as: 'dataUseTermsVersion'
           property :idp_config, as: 'idpConfig', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaIdpConfig, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaIdpConfig::Representation
       
+          property :pre_provision_mode, as: 'preProvisionMode'
+          property :provision_intent, as: 'provisionIntent'
           property :saas_params, as: 'saasParams', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaProvisionProjectRequestSaasParams, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaProvisionProjectRequestSaasParams::Representation
       
         end
