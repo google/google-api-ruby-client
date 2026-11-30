@@ -1,5 +1,10 @@
 # Release history for google-apis-servicecontrol_v1
 
+### v0.53.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20261107
+* Regenerated using generator version 0.19.3
+
 ### v0.52.0 (2026-11-01)
 
 * Regenerated from discovery document revision 20261015

@@ -136,8 +136,8 @@ module Google
         # @return [String]
         attr_accessor :source_location
       
-        # Optional. Name of the Cloud Build Custom Worker Pool that should be used to
-        # build the Cloud Run function. The format of this field is `projects/`project`/
+        # Optional. Name of the Cloud Build private pool that should be used to build
+        # the Cloud Run function. The format of this field is `projects/`project`/
         # locations/`region`/workerPools/`workerPool`` where ``project`` and ``region``
         # are the project id and region respectively where the worker pool is defined
         # and ``workerPool`` is the short name of the worker pool.
@@ -160,6 +160,109 @@ module Google
           @service_account = args[:service_account] if args.key?(:service_account)
           @source_location = args[:source_location] if args.key?(:source_location)
           @worker_pool = args[:worker_pool] if args.key?(:worker_pool)
+        end
+      end
+      
+      # Build configuration for a container.
+      class GoogleCloudRunV2BuildConfiguration
+        include Google::Apis::Core::Hashable
+      
+        # Buildpacks build configuration.
+        # Corresponds to the JSON property `buildpacksBuild`
+        # @return [Google::Apis::RunV2::GoogleCloudRunV2BuildConfigurationBuildpacksBuild]
+        attr_accessor :buildpacks_build
+      
+        # Docker build configuration.
+        # Corresponds to the JSON property `dockerBuild`
+        # @return [Google::Apis::RunV2::GoogleCloudRunV2BuildConfigurationDockerBuild]
+        attr_accessor :docker_build
+      
+        # Optional. Environment variables for the build.
+        # Corresponds to the JSON property `environmentVariables`
+        # @return [Array<Google::Apis::RunV2::GoogleCloudRunV2EnvVar>]
+        attr_accessor :environment_variables
+      
+        # Optional. Stores the built image in the given Artifact Registry repository.
+        # When not specified, Cloud Run will generate an Artifact Registry repository.
+        # The user is responsible for managing the repository, cleaning up images, and
+        # setting deletion policy.
+        # Corresponds to the JSON property `imageRepositoryUri`
+        # @return [String]
+        attr_accessor :image_repository_uri
+      
+        # Optional. The service account to use for the build. Its resource name in the
+        # format `projects/`project`/serviceAccounts/`email``.
+        # Corresponds to the JSON property `serviceAccount`
+        # @return [String]
+        attr_accessor :service_account
+      
+        # Optional. Tags to add to the build.
+        # Corresponds to the JSON property `tags`
+        # @return [Array<String>]
+        attr_accessor :tags
+      
+        # Configuration for the worker.
+        # Corresponds to the JSON property `workerConfiguration`
+        # @return [Google::Apis::RunV2::GoogleCloudRunV2WorkerConfiguration]
+        attr_accessor :worker_configuration
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @buildpacks_build = args[:buildpacks_build] if args.key?(:buildpacks_build)
+          @docker_build = args[:docker_build] if args.key?(:docker_build)
+          @environment_variables = args[:environment_variables] if args.key?(:environment_variables)
+          @image_repository_uri = args[:image_repository_uri] if args.key?(:image_repository_uri)
+          @service_account = args[:service_account] if args.key?(:service_account)
+          @tags = args[:tags] if args.key?(:tags)
+          @worker_configuration = args[:worker_configuration] if args.key?(:worker_configuration)
+        end
+      end
+      
+      # Buildpacks build configuration.
+      class GoogleCloudRunV2BuildConfigurationBuildpacksBuild
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Specify base image other than the default.
+        # Corresponds to the JSON property `buildBaseImageUri`
+        # @return [String]
+        attr_accessor :build_base_image_uri
+      
+        # Optional. Cache image URI.
+        # Corresponds to the JSON property `cacheImageUri`
+        # @return [String]
+        attr_accessor :cache_image_uri
+      
+        # Optional. Deprecated: Use environment_variables in BuildConfiguration instead.
+        # Corresponds to the JSON property `environmentVariables`
+        # @return [Hash<String,String>]
+        attr_accessor :environment_variables
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @build_base_image_uri = args[:build_base_image_uri] if args.key?(:build_base_image_uri)
+          @cache_image_uri = args[:cache_image_uri] if args.key?(:cache_image_uri)
+          @environment_variables = args[:environment_variables] if args.key?(:environment_variables)
+        end
+      end
+      
+      # Docker build configuration.
+      class GoogleCloudRunV2BuildConfigurationDockerBuild
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
         end
       end
       
@@ -186,6 +289,37 @@ module Google
         def update!(**args)
           @function_target = args[:function_target] if args.key?(:function_target)
           @source_location = args[:source_location] if args.key?(:source_location)
+        end
+      end
+      
+      # BuildStatus holds the status of a build.
+      class GoogleCloudRunV2BuildStatus
+        include Google::Apis::Core::Hashable
+      
+        # The log URL for the Cloud Build execution.
+        # Corresponds to the JSON property `cloudBuildLogUrl`
+        # @return [String]
+        attr_accessor :cloud_build_log_url
+      
+        # The message details of the build.
+        # Corresponds to the JSON property `message`
+        # @return [String]
+        attr_accessor :message
+      
+        # The status of the build.
+        # Corresponds to the JSON property `status`
+        # @return [String]
+        attr_accessor :status
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cloud_build_log_url = args[:cloud_build_log_url] if args.key?(:cloud_build_log_url)
+          @message = args[:message] if args.key?(:message)
+          @status = args[:status] if args.key?(:status)
         end
       end
       
@@ -281,6 +415,31 @@ module Google
         end
       end
       
+      # Configuration for Cloud Build worker.
+      class GoogleCloudRunV2CloudBuildWorkerConfiguration
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The machine type for the Cloud Build worker.
+        # Corresponds to the JSON property `machineType`
+        # @return [String]
+        attr_accessor :machine_type
+      
+        # Optional. The name of the Cloud Build worker pool.
+        # Corresponds to the JSON property `workerPool`
+        # @return [String]
+        attr_accessor :worker_pool
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @machine_type = args[:machine_type] if args.key?(:machine_type)
+          @worker_pool = args[:worker_pool] if args.key?(:worker_pool)
+        end
+      end
+      
       # Represents a set of Cloud SQL instances. Each one will be available under /
       # cloudsql/[instance]. Visit https://cloud.google.com/sql/docs/mysql/connect-run
       # for more information on how to connect Cloud SQL and Cloud Run.
@@ -356,12 +515,13 @@ module Google
         # @return [String]
         attr_accessor :instance_reason
       
-        # Last time the condition transitioned from one status to another.
+        # Output only. Last time the condition transitioned from one status to another.
         # Corresponds to the JSON property `lastTransitionTime`
         # @return [String]
         attr_accessor :last_transition_time
       
-        # Human readable message indicating details about the current status.
+        # Output only. Human readable message indicating details about the current
+        # status.
         # Corresponds to the JSON property `message`
         # @return [String]
         attr_accessor :message
@@ -376,20 +536,21 @@ module Google
         # @return [String]
         attr_accessor :revision_reason
       
-        # How to interpret failures of this condition, one of Error, Warning, Info
+        # Output only. How to interpret failures of this condition, one of Error,
+        # Warning, Info
         # Corresponds to the JSON property `severity`
         # @return [String]
         attr_accessor :severity
       
-        # State of the condition.
+        # Output only. State of the condition.
         # Corresponds to the JSON property `state`
         # @return [String]
         attr_accessor :state
       
-        # type is used to communicate the status of the reconciliation process. See also:
-        # https://github.com/knative/serving/blob/main/docs/spec/errors.md#error-
-        # conditions-and-reporting Types common to all resources include: * "Ready":
-        # True when the Resource is ready.
+        # Output only. type is used to communicate the status of the reconciliation
+        # process. See also: https://github.com/knative/serving/blob/main/docs/spec/
+        # errors.md#error-conditions-and-reporting Types common to all resources include:
+        # * "Ready": True when the Resource is ready.
         # Corresponds to the JSON property `type`
         # @return [String]
         attr_accessor :type
@@ -429,6 +590,11 @@ module Google
         # Corresponds to the JSON property `baseImageUri`
         # @return [String]
         attr_accessor :base_image_uri
+      
+        # Build configuration for a container.
+        # Corresponds to the JSON property `buildConfig`
+        # @return [Google::Apis::RunV2::GoogleCloudRunV2BuildConfiguration]
+        attr_accessor :build_config
       
         # Build information of the image.
         # Corresponds to the JSON property `buildInfo`
@@ -526,6 +692,7 @@ module Google
         def update!(**args)
           @args = args[:args] if args.key?(:args)
           @base_image_uri = args[:base_image_uri] if args.key?(:base_image_uri)
+          @build_config = args[:build_config] if args.key?(:build_config)
           @build_info = args[:build_info] if args.key?(:build_info)
           @command = args[:command] if args.key?(:command)
           @depends_on = args[:depends_on] if args.key?(:depends_on)
@@ -614,6 +781,11 @@ module Google
       class GoogleCloudRunV2ContainerStatus
         include Google::Apis::Core::Hashable
       
+        # BuildStatus holds the status of a build.
+        # Corresponds to the JSON property `buildStatus`
+        # @return [Google::Apis::RunV2::GoogleCloudRunV2BuildStatus]
+        attr_accessor :build_status
+      
         # ImageDigest holds the resolved digest for the image specified and resolved
         # during the creation of Revision. This field holds the digest value regardless
         # of whether a tag or digest was originally specified in the Container object.
@@ -632,8 +804,30 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @build_status = args[:build_status] if args.key?(:build_status)
           @image_digest = args[:image_digest] if args.key?(:image_digest)
           @name = args[:name] if args.key?(:name)
+        end
+      end
+      
+      # Represents CPU-related scaling settings.
+      class GoogleCloudRunV2CpuScaling
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Determines a threshold for CPU utilization before scaling begins.
+        # Accepted values are between `0.1` and `0.90` (inclusive) or `0.0` to disable
+        # CPU utilization as threshold for scaling.
+        # Corresponds to the JSON property `cpuUtilization`
+        # @return [Float]
+        attr_accessor :cpu_utilization
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cpu_utilization = args[:cpu_utilization] if args.key?(:cpu_utilization)
         end
       end
       
@@ -650,15 +844,15 @@ module Google
         end
       end
       
-      # In memory (tmpfs) ephemeral storage. It is ephemeral in the sense that when
-      # the sandbox is taken down, the data is destroyed with it (it does not persist
-      # across sandbox runs).
+      # Represents in-memory (tmpfs) or disk-backed ephemeral storage. It is ephemeral
+      # in the sense that when the sandbox is taken down, the data is destroyed with
+      # it (it does not persist across sandbox runs).
       class GoogleCloudRunV2EmptyDirVolumeSource
         include Google::Apis::Core::Hashable
       
-        # The medium on which the data is stored. Acceptable values today is only MEMORY
-        # or none. When none, the default will currently be backed by memory but could
-        # change over time. +optional
+        # The medium on which the data is stored. Acceptable values are `MEMORY`, `DISK`,
+        # or unset (`MEDIUM_UNSPECIFIED`). When unset, the default is currently memory-
+        # backed but could change over time.
         # Corresponds to the JSON property `medium`
         # @return [String]
         attr_accessor :medium
@@ -667,9 +861,10 @@ module Google
         # applicable for memory medium. The maximum usage on memory medium EmptyDir
         # would be the minimum value between the SizeLimit specified here and the sum of
         # memory limits of all containers. The default is nil which means that the limit
-        # is undefined. More info: https://cloud.google.com/run/docs/configuring/in-
-        # memory-volumes#configure-volume. Info in Kubernetes: https://kubernetes.io/
-        # docs/concepts/storage/volumes/#emptydir
+        # is undefined. For more information, see [Configure in-memory volume mounts](
+        # https://cloud.google.com/run/docs/configuring/in-memory-volumes#configure-
+        # volume) and the [Kubernetes `emptyDir` volume documentation](https://
+        # kubernetes.io/docs/concepts/storage/volumes/#emptydir).
         # Corresponds to the JSON property `sizeLimit`
         # @return [String]
         attr_accessor :size_limit
@@ -2455,6 +2650,12 @@ module Google
         # @return [Array<Google::Apis::RunV2::GoogleCloudRunV2Condition>]
         attr_accessor :conditions
       
+        # Output only. Status information for each of the specified containers. The
+        # status includes the resolved digest for specified images.
+        # Corresponds to the JSON property `containerStatuses`
+        # @return [Array<Google::Apis::RunV2::GoogleCloudRunV2ContainerStatus>]
+        attr_accessor :container_statuses
+      
         # Holds the list which define the units of execution for this Revision.
         # Corresponds to the JSON property `containers`
         # @return [Array<Google::Apis::RunV2::GoogleCloudRunV2Container>]
@@ -2668,6 +2869,7 @@ module Google
           @client = args[:client] if args.key?(:client)
           @client_version = args[:client_version] if args.key?(:client_version)
           @conditions = args[:conditions] if args.key?(:conditions)
+          @container_statuses = args[:container_statuses] if args.key?(:container_statuses)
           @containers = args[:containers] if args.key?(:containers)
           @create_time = args[:create_time] if args.key?(:create_time)
           @creator = args[:creator] if args.key?(:creator)
@@ -3749,8 +3951,8 @@ module Google
         # @return [Array<String>]
         attr_accessor :tags
       
-        # Optional. Name of the Cloud Build Custom Worker Pool that should be used to
-        # build the function. The format of this field is `projects/`project`/locations/`
+        # Optional. Name of the Cloud Build private pool that should be used to build
+        # the function. The format of this field is `projects/`project`/locations/`
         # region`/workerPools/`workerPool`` where ``project`` and ``region`` are the
         # project id and region respectively where the worker pool is defined and ``
         # workerPool`` is the short name of the worker pool.
@@ -4398,9 +4600,9 @@ module Google
         # @return [Google::Apis::RunV2::GoogleCloudRunV2CloudSqlInstance]
         attr_accessor :cloud_sql_instance
       
-        # In memory (tmpfs) ephemeral storage. It is ephemeral in the sense that when
-        # the sandbox is taken down, the data is destroyed with it (it does not persist
-        # across sandbox runs).
+        # Represents in-memory (tmpfs) or disk-backed ephemeral storage. It is ephemeral
+        # in the sense that when the sandbox is taken down, the data is destroyed with
+        # it (it does not persist across sandbox runs).
         # Corresponds to the JSON property `emptyDir`
         # @return [Google::Apis::RunV2::GoogleCloudRunV2EmptyDirVolumeSource]
         attr_accessor :empty_dir
@@ -4514,6 +4716,25 @@ module Google
           @connector = args[:connector] if args.key?(:connector)
           @egress = args[:egress] if args.key?(:egress)
           @network_interfaces = args[:network_interfaces] if args.key?(:network_interfaces)
+        end
+      end
+      
+      # Configuration for the worker.
+      class GoogleCloudRunV2WorkerConfiguration
+        include Google::Apis::Core::Hashable
+      
+        # Configuration for Cloud Build worker.
+        # Corresponds to the JSON property `cloudBuildWorkerConfiguration`
+        # @return [Google::Apis::RunV2::GoogleCloudRunV2CloudBuildWorkerConfiguration]
+        attr_accessor :cloud_build_worker_configuration
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cloud_build_worker_configuration = args[:cloud_build_worker_configuration] if args.key?(:cloud_build_worker_configuration)
         end
       end
       
@@ -4923,10 +5144,32 @@ module Google
       class GoogleCloudRunV2WorkerPoolScaling
         include Google::Apis::Core::Hashable
       
+        # Represents CPU-related scaling settings.
+        # Corresponds to the JSON property `cpuScaling`
+        # @return [Google::Apis::RunV2::GoogleCloudRunV2CpuScaling]
+        attr_accessor :cpu_scaling
+      
         # Optional. The total number of instances in manual scaling mode.
         # Corresponds to the JSON property `manualInstanceCount`
         # @return [Fixnum]
         attr_accessor :manual_instance_count
+      
+        # Optional. The maximum count of instances distributed among revisions based on
+        # the specified instance split percentages.
+        # Corresponds to the JSON property `maxInstanceCount`
+        # @return [Fixnum]
+        attr_accessor :max_instance_count
+      
+        # Optional. The minimum count of instances distributed among revisions based on
+        # the specified instance split percentages.
+        # Corresponds to the JSON property `minInstanceCount`
+        # @return [Fixnum]
+        attr_accessor :min_instance_count
+      
+        # Optional. The scaling mode for the worker pool.
+        # Corresponds to the JSON property `scalingMode`
+        # @return [String]
+        attr_accessor :scaling_mode
       
         def initialize(**args)
            update!(**args)
@@ -4934,7 +5177,11 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @cpu_scaling = args[:cpu_scaling] if args.key?(:cpu_scaling)
           @manual_instance_count = args[:manual_instance_count] if args.key?(:manual_instance_count)
+          @max_instance_count = args[:max_instance_count] if args.key?(:max_instance_count)
+          @min_instance_count = args[:min_instance_count] if args.key?(:min_instance_count)
+          @scaling_mode = args[:scaling_mode] if args.key?(:scaling_mode)
         end
       end
       
@@ -5540,11 +5787,8 @@ module Google
         # @return [String]
         attr_accessor :pubsub_topic
       
-        # Optional. Ranked list (earlier items have higher priority) of Machine Series
-        # to consider when provisioning Worker VMs. A concrete machine type will be
-        # selected based on machine availability in the given region. This field must be
-        # empty for the Build to be eligible to be paired with a pre-provisioned worker
-        # VM.
+        # Optional. Deprecated: Use PrivatePoolV1Config.WorkerConfig.
+        # ranked_machine_series instead. This field has no effect.
         # Corresponds to the JSON property `rankedMachineSeries`
         # @return [Array<String>]
         attr_accessor :ranked_machine_series
