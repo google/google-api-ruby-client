@@ -275,6 +275,11 @@ module Google
         attr_accessor :landing_page_device_info
       
         # 
+        # Corresponds to the JSON property `leadId`
+        # @return [String]
+        attr_accessor :lead_id
+      
+        # 
         # Corresponds to the JSON property `matchId`
         # @return [String]
         attr_accessor :match_id
@@ -316,6 +321,7 @@ module Google
           @gclid = args[:gclid] if args.key?(:gclid)
           @impression_id = args[:impression_id] if args.key?(:impression_id)
           @landing_page_device_info = args[:landing_page_device_info] if args.key?(:landing_page_device_info)
+          @lead_id = args[:lead_id] if args.key?(:lead_id)
           @match_id = args[:match_id] if args.key?(:match_id)
           @mobile_device_id = args[:mobile_device_id] if args.key?(:mobile_device_id)
           @ppid = args[:ppid] if args.key?(:ppid)
@@ -513,6 +519,25 @@ module Google
         def update!(**args)
           @baseline_location = args[:baseline_location] if args.key?(:baseline_location)
           @location_auto_detection_enabled = args[:location_auto_detection_enabled] if args.key?(:location_auto_detection_enabled)
+        end
+      end
+      
+      # 
+      class CallInfo
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `startTimestamp`
+        # @return [String]
+        attr_accessor :start_timestamp
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @start_timestamp = args[:start_timestamp] if args.key?(:start_timestamp)
         end
       end
       
@@ -938,6 +963,11 @@ module Google
         # @return [Fixnum]
         attr_accessor :record_count
       
+        # 
+        # Corresponds to the JSON property `recordIndices`
+        # @return [Array<Fixnum>]
+        attr_accessor :record_indices
+      
         def initialize(**args)
            update!(**args)
         end
@@ -946,6 +976,7 @@ module Google
         def update!(**args)
           @reason = args[:reason] if args.key?(:reason)
           @record_count = args[:record_count] if args.key?(:record_count)
+          @record_indices = args[:record_indices] if args.key?(:record_indices)
         end
       end
       
@@ -986,6 +1017,11 @@ module Google
         # Corresponds to the JSON property `appInstanceId`
         # @return [String]
         attr_accessor :app_instance_id
+      
+        # 
+        # Corresponds to the JSON property `callInfo`
+        # @return [Google::Apis::DatamanagerV1::CallInfo]
+        attr_accessor :call_info
       
         # 
         # Corresponds to the JSON property `cartData`
@@ -1096,6 +1132,7 @@ module Google
           @ad_identifiers = args[:ad_identifiers] if args.key?(:ad_identifiers)
           @additional_event_parameters = args[:additional_event_parameters] if args.key?(:additional_event_parameters)
           @app_instance_id = args[:app_instance_id] if args.key?(:app_instance_id)
+          @call_info = args[:call_info] if args.key?(:call_info)
           @cart_data = args[:cart_data] if args.key?(:cart_data)
           @client_id = args[:client_id] if args.key?(:client_id)
           @consent = args[:consent] if args.key?(:consent)
@@ -2308,6 +2345,37 @@ module Google
       end
       
       # 
+      class Money
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `currencyCode`
+        # @return [String]
+        attr_accessor :currency_code
+      
+        # 
+        # Corresponds to the JSON property `nanos`
+        # @return [Fixnum]
+        attr_accessor :nanos
+      
+        # 
+        # Corresponds to the JSON property `units`
+        # @return [Fixnum]
+        attr_accessor :units
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @currency_code = args[:currency_code] if args.key?(:currency_code)
+          @nanos = args[:nanos] if args.key?(:nanos)
+          @units = args[:units] if args.key?(:units)
+        end
+      end
+      
+      # 
       class PairData
         include Google::Apis::Core::Hashable
       
@@ -2496,6 +2564,198 @@ module Google
         # Update properties of this object
         def update!(**args)
           @implicit_accounts = args[:implicit_accounts] if args.key?(:implicit_accounts)
+        end
+      end
+      
+      # 
+      class PartnerMatchAdGroup
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `adGroupId`
+        # @return [Fixnum]
+        attr_accessor :ad_group_id
+      
+        # 
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @ad_group_id = args[:ad_group_id] if args.key?(:ad_group_id)
+          @display_name = args[:display_name] if args.key?(:display_name)
+        end
+      end
+      
+      # 
+      class PartnerMatchAdvertiserAccount
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `accountId`
+        # @return [String]
+        attr_accessor :account_id
+      
+        # 
+        # Corresponds to the JSON property `accountType`
+        # @return [String]
+        attr_accessor :account_type
+      
+        # 
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @account_id = args[:account_id] if args.key?(:account_id)
+          @account_type = args[:account_type] if args.key?(:account_type)
+          @display_name = args[:display_name] if args.key?(:display_name)
+        end
+      end
+      
+      # 
+      class PartnerMatchCampaign
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `campaignId`
+        # @return [Fixnum]
+        attr_accessor :campaign_id
+      
+        # 
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @campaign_id = args[:campaign_id] if args.key?(:campaign_id)
+          @display_name = args[:display_name] if args.key?(:display_name)
+        end
+      end
+      
+      # 
+      class PartnerMatchLineItem
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        # 
+        # Corresponds to the JSON property `lineItemId`
+        # @return [Fixnum]
+        attr_accessor :line_item_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @display_name = args[:display_name] if args.key?(:display_name)
+          @line_item_id = args[:line_item_id] if args.key?(:line_item_id)
+        end
+      end
+      
+      # 
+      class PartnerMatchReportEntry
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `adGroup`
+        # @return [Google::Apis::DatamanagerV1::PartnerMatchAdGroup]
+        attr_accessor :ad_group
+      
+        # 
+        # Corresponds to the JSON property `advertiserAccount`
+        # @return [Google::Apis::DatamanagerV1::PartnerMatchAdvertiserAccount]
+        attr_accessor :advertiser_account
+      
+        # 
+        # Corresponds to the JSON property `campaign`
+        # @return [Google::Apis::DatamanagerV1::PartnerMatchCampaign]
+        attr_accessor :campaign
+      
+        # 
+        # Corresponds to the JSON property `dataFees`
+        # @return [Google::Apis::DatamanagerV1::Money]
+        attr_accessor :data_fees
+      
+        # 
+        # Corresponds to the JSON property `impressionCount`
+        # @return [Fixnum]
+        attr_accessor :impression_count
+      
+        # 
+        # Corresponds to the JSON property `lineItem`
+        # @return [Google::Apis::DatamanagerV1::PartnerMatchLineItem]
+        attr_accessor :line_item
+      
+        # 
+        # Corresponds to the JSON property `mediaCost`
+        # @return [Google::Apis::DatamanagerV1::Money]
+        attr_accessor :media_cost
+      
+        # 
+        # Corresponds to the JSON property `userList`
+        # @return [Google::Apis::DatamanagerV1::PartnerMatchUserList]
+        attr_accessor :user_list
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @ad_group = args[:ad_group] if args.key?(:ad_group)
+          @advertiser_account = args[:advertiser_account] if args.key?(:advertiser_account)
+          @campaign = args[:campaign] if args.key?(:campaign)
+          @data_fees = args[:data_fees] if args.key?(:data_fees)
+          @impression_count = args[:impression_count] if args.key?(:impression_count)
+          @line_item = args[:line_item] if args.key?(:line_item)
+          @media_cost = args[:media_cost] if args.key?(:media_cost)
+          @user_list = args[:user_list] if args.key?(:user_list)
+        end
+      end
+      
+      # 
+      class PartnerMatchUserList
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        # 
+        # Corresponds to the JSON property `userListId`
+        # @return [Fixnum]
+        attr_accessor :user_list_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @display_name = args[:display_name] if args.key?(:display_name)
+          @user_list_id = args[:user_list_id] if args.key?(:user_list_id)
         end
       end
       
@@ -3146,6 +3406,31 @@ module Google
         # Update properties of this object
         def update!(**args)
           @marketing_data_insights = args[:marketing_data_insights] if args.key?(:marketing_data_insights)
+        end
+      end
+      
+      # 
+      class RetrievePartnerMatchReportResponse
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # 
+        # Corresponds to the JSON property `partnerMatchReportEntries`
+        # @return [Array<Google::Apis::DatamanagerV1::PartnerMatchReportEntry>]
+        attr_accessor :partner_match_report_entries
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @partner_match_report_entries = args[:partner_match_report_entries] if args.key?(:partner_match_report_entries)
         end
       end
       
@@ -3974,6 +4259,11 @@ module Google
         # @return [Fixnum]
         attr_accessor :record_count
       
+        # 
+        # Corresponds to the JSON property `recordIndices`
+        # @return [Array<Fixnum>]
+        attr_accessor :record_indices
+      
         def initialize(**args)
            update!(**args)
         end
@@ -3982,6 +4272,7 @@ module Google
         def update!(**args)
           @reason = args[:reason] if args.key?(:reason)
           @record_count = args[:record_count] if args.key?(:record_count)
+          @record_indices = args[:record_indices] if args.key?(:record_indices)
         end
       end
       

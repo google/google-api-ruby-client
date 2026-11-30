@@ -1,5 +1,10 @@
 # Release history for google-apis-androiddeviceprovisioning_v1
 
+### v0.34.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20261114
+* Regenerated using generator version 0.19.3
+
 ### v0.33.0 (2026-08-23)
 
 * Regenerated from discovery document revision 20260819
