@@ -160,6 +160,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class Status
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class TypicalFlightEmissions
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -348,6 +354,8 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :emissions_metadata, as: 'emissionsMetadata', class: Google::Apis::TravelimpactmodelV1::EmissionsMetadata, decorator: Google::Apis::TravelimpactmodelV1::EmissionsMetadata::Representation
       
+          collection :errors, as: 'errors', class: Google::Apis::TravelimpactmodelV1::Status, decorator: Google::Apis::TravelimpactmodelV1::Status::Representation
+      
           property :flight, as: 'flight', class: Google::Apis::TravelimpactmodelV1::Flight, decorator: Google::Apis::TravelimpactmodelV1::Flight::Representation
       
           property :flight_emissions_details, as: 'flightEmissionsDetails', class: Google::Apis::TravelimpactmodelV1::FlightEmissionsDetails, decorator: Google::Apis::TravelimpactmodelV1::FlightEmissionsDetails::Representation
@@ -362,6 +370,8 @@ module Google
           property :easa_label_metadata, as: 'easaLabelMetadata', class: Google::Apis::TravelimpactmodelV1::EasaLabelMetadata, decorator: Google::Apis::TravelimpactmodelV1::EasaLabelMetadata::Representation
       
           property :emissions_grams_per_pax, as: 'emissionsGramsPerPax', class: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax, decorator: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax::Representation
+      
+          collection :errors, as: 'errors', class: Google::Apis::TravelimpactmodelV1::Status, decorator: Google::Apis::TravelimpactmodelV1::Status::Representation
       
           property :flight, as: 'flight', class: Google::Apis::TravelimpactmodelV1::Flight, decorator: Google::Apis::TravelimpactmodelV1::Flight::Representation
       
@@ -415,10 +425,21 @@ module Google
         end
       end
       
+      class Status
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :code, as: 'code'
+          collection :details, as: 'details'
+          property :message, as: 'message'
+        end
+      end
+      
       class TypicalFlightEmissions
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :emissions_grams_per_pax, as: 'emissionsGramsPerPax', class: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax, decorator: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax::Representation
+      
+          collection :errors, as: 'errors', class: Google::Apis::TravelimpactmodelV1::Status, decorator: Google::Apis::TravelimpactmodelV1::Status::Representation
       
           property :market, as: 'market', class: Google::Apis::TravelimpactmodelV1::Market, decorator: Google::Apis::TravelimpactmodelV1::Market::Representation
       

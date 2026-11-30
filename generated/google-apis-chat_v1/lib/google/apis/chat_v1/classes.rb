@@ -1393,12 +1393,15 @@ module Google
       # addition to receiving events from user interactions, Chat apps can receive
       # events about changes to spaces, such as when a new member is added to a space.
       # To learn about space events, see [Work with events from Google Chat](https://
-      # developers.google.com/workspace/chat/events-overview). Note: This event is
-      # only used for [Chat interaction events](https://developers.google.com/
-      # workspace/chat/receive-respond-interactions). If your Chat app is built as a [
-      # Google Workspace add-on](https://developers.google.com/workspace/add-ons/chat/
-      # build), see [Chat event objects](https://developers.google.com/workspace/add-
-      # ons/concepts/event-objects#chat-event-object) in the add-ons documentation.
+      # developers.google.com/workspace/chat/events-overview). Warning: This event
+      # object is only used for [Chat apps that aren't add-ons](https://developers.
+      # google.com/workspace/chat/receive-respond-interactions#not-add-on-interaction-
+      # events). If your Chat app is built as a [Google Workspace add-on](https://
+      # developers.google.com/workspace/add-ons/chat/build), instead see [Add-on event
+      # objects](https://developers.google.com/workspace/add-ons/concepts/event-
+      # objects#chat-event-object) in the add-ons documentation. To confirm which type
+      # of event your app receives, see [Determine your event type](https://developers.
+      # google.com/workspace/chat/receive-respond-interactions#determine-event-type).
       class DeprecatedEvent
         include Google::Apis::Core::Hashable
       
@@ -2275,11 +2278,11 @@ module Google
         # The card's actions. Actions are added to the card's toolbar menu. Supports up
         # to 10 `CardAction` items. [Google Workspace add-ons](https://developers.google.
         # com/workspace/add-ons): For example, the following JSON constructs a card
-        # action menu with `Settings` and `Send Feedback` options: ``` "card_actions": [
-        # ` "actionLabel": "Settings", "onClick": ` "action": ` "functionName": "
-        # goToView", "parameters": [ ` "key": "viewType", "value": "SETTING" ` ], "
-        # loadIndicator": "LoadIndicator.SPINNER" ` ` `, ` "actionLabel": "Send Feedback"
-        # , "onClick": ` "openLink": ` "url": "https://example.com/feedback" ` ` ` ] ```
+        # action menu with `Settings` and `Send Feedback` options: ``` "cardActions": [ `
+        # "actionLabel": "Settings", "onClick": ` "action": ` "function": "goToView", "
+        # parameters": [ ` "key": "viewType", "value": "SETTING" ` ], "loadIndicator": "
+        # SPINNER" ` ` `, ` "actionLabel": "Send Feedback", "onClick": ` "openLink": ` "
+        # url": "https://example.com/feedback" ` ` ` ] ```
         # Corresponds to the JSON property `cardActions`
         # @return [Array<Google::Apis::ChatV1::GoogleAppsCardV1CardAction>]
         attr_accessor :card_actions
@@ -3214,8 +3217,8 @@ module Google
       # title": "A fine collection of items", "columnCount": 2, "borderStyle": ` "type"
       # : "STROKE", "cornerRadius": 4 `, "items": [ ` "image": ` "imageUri": "https://
       # www.example.com/image.png", "cropStyle": ` "type": "SQUARE" `, "borderStyle": `
-      # "type": "STROKE" ` `, "title": "An item", "textAlignment": "CENTER" ` ], "
-      # onClick": ` "openLink": ` "url": "https://www.example.com" ` ` ` ```
+      # "type": "STROKE" ` `, "title": "An item" ` ], "onClick": ` "openLink": ` "url"
+      # : "https://www.example.com" ` ` ` ```
       class GoogleAppsCardV1Grid
         include Google::Apis::Core::Hashable
       
@@ -4516,8 +4519,8 @@ module Google
         # title": "A fine collection of items", "columnCount": 2, "borderStyle": ` "type"
         # : "STROKE", "cornerRadius": 4 `, "items": [ ` "image": ` "imageUri": "https://
         # www.example.com/image.png", "cropStyle": ` "type": "SQUARE" `, "borderStyle": `
-        # "type": "STROKE" ` `, "title": "An item", "textAlignment": "CENTER" ` ], "
-        # onClick": ` "openLink": ` "url": "https://www.example.com" ` ` ` ```
+        # "type": "STROKE" ` `, "title": "An item" ` ], "onClick": ` "openLink": ` "url"
+        # : "https://www.example.com" ` ` ` ```
         # Corresponds to the JSON property `grid`
         # @return [Google::Apis::ChatV1::GoogleAppsCardV1Grid]
         attr_accessor :grid
@@ -5772,7 +5775,10 @@ module Google
         # @return [String]
         attr_accessor :last_update_time
       
-        # Optional. Specifies how the server interprets the message `text` field content.
+        # Optional. Specifies how the server interprets the message `text` field content
+        # when creating a message or updating the `text` field of a message. When
+        # calling `UpdateMessage`, set `markup_syntax` and `text` on the `Message`
+        # resource and include `text` (not `markup_syntax`) in `update_mask`.
         # Corresponds to the JSON property `markupSyntax`
         # @return [String]
         attr_accessor :markup_syntax
