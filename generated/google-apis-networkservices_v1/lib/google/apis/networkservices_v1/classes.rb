@@ -528,19 +528,19 @@ module Google
         attr_accessor :name
       
         # Required. The reference to the service that runs the extension. To configure a
-        # callout extension: For global AuthzExtension, `service` must be a fully-
+        # callout extension: For a global AuthzExtension, `service` must be a fully
         # qualified reference to a [backend service](https://cloud.google.com/compute/
         # docs/reference/rest/v1/backendServices) in the format: `https://www.googleapis.
         # com/compute/v1/projects/`project`/global/backendServices/`backendService``.
-        # For regional AuthzExtension, `service` must be a fully-qualified reference to
-        # one of the following: * a [backend service](https://cloud.google.com/compute/
-        # docs/reference/rest/v1/backendServices) in the format: `https://www.googleapis.
-        # com/compute/v1/projects/`project`/regions/`region`/backendServices/`
-        # backendService``. * a fully qualified domain name that can be resolved by the
-        # Google Cloud DNS. * `iap.googleapis.com` and it can only be referenced by an
-        # AuthzPolicy with the policyProfile set to REQUEST_AUTHZ. * `modelarmor..rep.
-        # googleapis.com` and it can only be referenced by an AuthzPolicy with the
-        # policyProfile set to CONTENT_AUTHZ.
+        # For a regional AuthzExtension, `service` must be a fully qualified reference
+        # to one of the following: * A [backend service](https://cloud.google.com/
+        # compute/docs/reference/rest/v1/backendServices) in the format: `https://www.
+        # googleapis.com/compute/v1/projects/`project`/regions/`region`/backendServices/`
+        # backendService``. * A fully qualified domain name that can be resolved by
+        # Cloud DNS. * `iap.googleapis.com` and can be referenced only by an `
+        # AuthzPolicy` with the `policyProfile` set to `REQUEST_AUTHZ`. * `modelarmor..
+        # rep.googleapis.com` and it can only be referenced by an `AuthzPolicy` with the
+        # `policyProfile` set to `CONTENT_AUTHZ`.
         # Corresponds to the JSON property `service`
         # @return [String]
         attr_accessor :service
@@ -1080,7 +1080,7 @@ module Google
         attr_accessor :etag
       
         # Optional. Determines the behavior of the extension binding when the call to
-        # the extension fails or times out. Default value is `FALSE`. When set to `TRUE`,
+        # the extension fails or times out. Default value is `false`. When set to `true`,
         # failures of the extension are silently ignored.
         # Corresponds to the JSON property `failOpen`
         # @return [Boolean]
@@ -1114,7 +1114,7 @@ module Google
         attr_accessor :priority
       
         # Required. The name of the extension that this binding should attach to target
-        # resources. Format: For Google-provided extensions, specify the service
+        # resources. Format: * For Google-provided extensions, specify the service
         # endpoint, for example `modelarmor.us-central1.rep.googleapis.com`.
         # Corresponds to the JSON property `producerExtension`
         # @return [String]
@@ -1215,7 +1215,7 @@ module Google
         attr_accessor :contains
       
         # Optional. The input string must match exactly the string specified here.
-        # Examples: * `abc` only matches the value `abc`.
+        # Examples: * `abc` matches only the value `abc`.
         # Corresponds to the JSON property `exact`
         # @return [String]
         attr_accessor :exact
@@ -1288,7 +1288,7 @@ module Google
         # @return [Google::Apis::NetworkservicesV1::ExtensionBindingMatchConditionToDestinationHeaderSet]
         attr_accessor :header_set
       
-        # Optional. A list of HTTP Hosts to match against. Limited to 10 hosts. If not
+        # Optional. A list of HTTP hosts to match against. Limited to 10 hosts. If not
         # specified, any host is allowed. If specified, a match occurs if any of the
         # hosts matches the host value in the request.
         # Corresponds to the JSON property `hosts`
@@ -1297,18 +1297,18 @@ module Google
       
         # Optional. A list of paths to match against. Limited to 10 paths. If not
         # specified, any path is allowed. Note that this path match includes the query
-        # parameters. For gRPC services, this should be a fully-qualified name of the
-        # form /package.service/method.
+        # parameters. For gRPC services, this should be a fully qualified name of the
+        # form `/package.service/method`.
         # Corresponds to the JSON property `paths`
         # @return [Array<Google::Apis::NetworkservicesV1::ExtensionBindingMatchConditionStringMatch>]
         attr_accessor :paths
       
         # Optional. A list of non-empty strings whose value is matched against the
-        # resource to which a request is sent (e.g., an Agent in AiApplication). If not
-        # specified, any resource is allowed. If specified, a match occurs if any of the
-        # resources matches the resource value in the request. Limited to 5 resources.
-        # When matching against resources in the AgentRegistry, use the URNs of the
-        # registry resources.
+        # resource to which a request is sent (for example, an `Agent` in `AiApplication`
+        # ). If not specified, any resource is allowed. If specified, a match occurs if
+        # any of the resources matches the resource value in the request. Limited to 5
+        # resources. When matching against resources in the Agent Registry, use the URNs
+        # of the registry resources.
         # Corresponds to the JSON property `resources`
         # @return [Array<Google::Apis::NetworkservicesV1::ExtensionBindingMatchConditionStringMatch>]
         attr_accessor :resources
@@ -1410,11 +1410,11 @@ module Google
       class ExtensionChain
         include Google::Apis::Core::Hashable
       
-        # Required. A set of extensions to execute for the matching request. At least
-        # one extension is required. Up to 3 extensions can be defined for each
-        # extension chain for `LbTrafficExtension` resource. `LbRouteExtension`, `
-        # LbEdgeExtension`, and `LbTcpExtension` chains are limited to 1 extension per
-        # extension chain.
+        # Required. A set of extensions to run for the matching request. Up to three
+        # extensions can be defined for each extension chain for the `LbTrafficExtension`
+        # resource. You can define a maximum of two extensions for each extension chain
+        # for the `CdnEdgeExtension` resource. `LbRouteExtension`, `LbEdgeExtension`,
+        # and `LbTcpExtension` chains are limited to one extension per extension chain.
         # Corresponds to the JSON property `extensions`
         # @return [Array<Google::Apis::NetworkservicesV1::ExtensionChainExtension>]
         attr_accessor :extensions
@@ -1554,7 +1554,7 @@ module Google
         attr_accessor :response_body_send_mode
       
         # Required. The reference to the service that runs the extension. To configure a
-        # callout extension, `service` must be a fully-qualified reference to a [backend
+        # callout extension, `service` must be a fully qualified reference to a [backend
         # service](https://cloud.google.com/compute/docs/reference/rest/v1/
         # backendServices) in the format: `https://www.googleapis.com/compute/v1/
         # projects/`project`/regions/`region`/backendServices/`backendService`` or `
@@ -1564,9 +1564,8 @@ module Google
         # service-extensions/docs/reference/rest/v1beta1/projects.locations.wasmPlugins)
         # in the format: `projects/`project`/locations/`location`/wasmPlugins/`plugin``
         # or `//networkservices.googleapis.com/projects/`project`/locations/`location`/
-        # wasmPlugins/`wasmPlugin``. Plugin extensions are currently supported for the `
-        # LbTrafficExtension`, the `LbRouteExtension`, and the `LbEdgeExtension`
-        # resources.
+        # wasmPlugins/`wasmPlugin``. Supports plugin extensions for `LbTrafficExtension`,
+        # `LbRouteExtension`, `LbEdgeExtension`, and `CdnEdgeExtension` resources.
         # Corresponds to the JSON property `service`
         # @return [String]
         attr_accessor :service
@@ -4643,14 +4642,6 @@ module Google
         # @return [String]
         attr_accessor :multicast_consumer_association
       
-        # Optional. The resource name of the multicast group created by the admin in the
-        # same zone as this multicast group consumer activation. Use the following
-        # format: `projects/*/locations/*/multicastGroups/*`. This field is deprecated.
-        # Use multicast_group_range_activation instead.
-        # Corresponds to the JSON property `multicastGroup`
-        # @return [String]
-        attr_accessor :multicast_group
-      
         # Required. The resource name of the multicast group range activation created by
         # the admin in the same zone as this multicast group consumer activation. Use
         # the following format: `projects/*/locations/*/multicastGroupRangeActivations/*`
@@ -4703,7 +4694,6 @@ module Google
           @labels = args[:labels] if args.key?(:labels)
           @log_config = args[:log_config] if args.key?(:log_config)
           @multicast_consumer_association = args[:multicast_consumer_association] if args.key?(:multicast_consumer_association)
-          @multicast_group = args[:multicast_group] if args.key?(:multicast_group)
           @multicast_group_range_activation = args[:multicast_group_range_activation] if args.key?(:multicast_group_range_activation)
           @name = args[:name] if args.key?(:name)
           @resource_state = args[:resource_state] if args.key?(:resource_state)
@@ -4968,8 +4958,8 @@ module Google
         end
       end
       
-      # `ProducerExtension` is a resource representing producer defined configuration
-      # for their service extension.
+      # `ProducerExtension` is a resource that represents a producer-defined
+      # configuration for its service extension.
       class ProducerExtension
         include Google::Apis::Core::Hashable
       
@@ -4983,9 +4973,9 @@ module Google
         # @return [String]
         attr_accessor :description
       
-        # Optional. Etag of the resource. If this is provided, it must match the server'
-        # s etag. If the provided etag does not match the server's etag, the request
-        # will fail with a 409 ABORTED error.
+        # Optional. ETag of the resource. If this is provided, it must match the server'
+        # s ETag. If the provided ETag doesn't match the server's ETag, then the request
+        # fails with a `409 ABORTED` error.
         # Corresponds to the JSON property `etag`
         # @return [String]
         attr_accessor :etag
@@ -5009,7 +4999,7 @@ module Google
         # @return [String]
         attr_accessor :name
       
-        # Required. The phase in which this `ProducerExtension` should execute.
+        # Required. The phase in which this `ProducerExtension` runs.
         # Corresponds to the JSON property `phase`
         # @return [String]
         attr_accessor :phase
@@ -5036,6 +5026,36 @@ module Google
         end
       end
       
+      # Specifies how the `ProducerExtension` acts on events. This information is
+      # required to parallelize the execution of `ProducerExtension` resources.
+      class ProducerExtensionExtensionBehavior
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Specifies how the `ProducerExtension` acts on the request body event.
+        # This can be used to determine whether the `ProducerExtension` can run in
+        # parallel with other extensions in the request direction.
+        # Corresponds to the JSON property `requestBodyAction`
+        # @return [String]
+        attr_accessor :request_body_action
+      
+        # Optional. Specifies how the `ProducerExtension` acts on the response body
+        # event. This can be used to determine whether the `ProducerExtension` can run
+        # in parallel with other extensions in the response direction.
+        # Corresponds to the JSON property `responseBodyAction`
+        # @return [String]
+        attr_accessor :response_body_action
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @request_body_action = args[:request_body_action] if args.key?(:request_body_action)
+          @response_body_action = args[:response_body_action] if args.key?(:response_body_action)
+        end
+      end
+      
       # The configuration for the service that this `ProducerExtension` offers.
       class ProducerExtensionExtensionSettings
         include Google::Apis::Core::Hashable
@@ -5045,13 +5065,19 @@ module Google
         # @return [String]
         attr_accessor :authority
       
+        # Specifies how the `ProducerExtension` acts on events. This information is
+        # required to parallelize the execution of `ProducerExtension` resources.
+        # Corresponds to the JSON property `extensionBehavior`
+        # @return [Google::Apis::NetworkservicesV1::ProducerExtensionExtensionBehavior]
+        attr_accessor :extension_behavior
+      
         # Optional. This field is not supported.
         # Corresponds to the JSON property `observabilityMode`
         # @return [Boolean]
         attr_accessor :observability_mode
         alias_method :observability_mode?, :observability_mode
       
-        # Required. URI of the PSC attachment.
+        # Required. The URI of the Private Service Connect (PSC) attachment.
         # Corresponds to the JSON property `service`
         # @return [String]
         attr_accessor :service
@@ -5068,6 +5094,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @authority = args[:authority] if args.key?(:authority)
+          @extension_behavior = args[:extension_behavior] if args.key?(:extension_behavior)
           @observability_mode = args[:observability_mode] if args.key?(:observability_mode)
           @service = args[:service] if args.key?(:service)
           @supported_events = args[:supported_events] if args.key?(:supported_events)
@@ -5159,12 +5186,12 @@ module Google
         end
       end
       
-      # ServiceLbPolicy holds global load balancing and traffic distribution
-      # configuration that can be applied to a BackendService.
+      # ServiceLbPolicy holds load balancing and traffic distribution configuration
+      # that can be applied to a global or regional BackendService.
       class ServiceLbPolicy
         include Google::Apis::Core::Hashable
       
-        # Option to specify if an unhealthy IG/NEG should be considered for global load
+        # Option to specify if an unhealthy IG/NEG should be considered for load
         # balancing and traffic routing.
         # Corresponds to the JSON property `autoCapacityDrain`
         # @return [Google::Apis::NetworkservicesV1::ServiceLbPolicyAutoCapacityDrain]
@@ -5231,7 +5258,7 @@ module Google
         end
       end
       
-      # Option to specify if an unhealthy IG/NEG should be considered for global load
+      # Option to specify if an unhealthy IG/NEG should be considered for load
       # balancing and traffic routing.
       class ServiceLbPolicyAutoCapacityDrain
         include Google::Apis::Core::Hashable
@@ -5884,6 +5911,35 @@ module Google
         # @return [String]
         attr_accessor :description
       
+        # Optional. The name of the customer-managed [CryptoKey](https://cloud.google.
+        # com/kms/docs/reference/rest/v1/projects.locations.keyRings.cryptoKeys) to be
+        # used to encrypt the `WasmPlugin` image (provided by image_uri) and
+        # configuration (provided by plugin_config_data or plugin_config_uri) that are
+        # stored by the `Service Extensions` product at rest. Format: `projects/`project`
+        # /locations/`location`/keyRings/`keyring`/cryptoKeys/`key`` By default, Google
+        # Cloud automatically encrypts all data at rest using Google-owned and Google-
+        # managed encryption keys. If you need ownership and control of the keys that
+        # protect your data at rest, you can specify a customer-managed encryption key (
+        # CMEK) to encrypt your `WasmPlugin` data. For more information, see [Using
+        # customer-managed encryption keys](https://cloud.google.com/service-extensions/
+        # docs/cmek).
+        # Corresponds to the JSON property `kmsKeyName`
+        # @return [String]
+        attr_accessor :kms_key_name
+      
+        # Output only. The name of the specific [CryptoKeyVersion](https://cloud.google.
+        # com/kms/docs/reference/rest/v1/projects.locations.keyRings.cryptoKeys.
+        # cryptoKeyVersions) used to encrypt the `WasmPlugin` data, if the kms_key_name
+        # field is set. Format: `projects/`project`/locations/`location`/keyRings/`
+        # keyring`/cryptoKeys/`key`/cryptoKeyVersions/`version`` This is a read-only
+        # field. `WasmPlugin` data is automatically encrypted using the most recent `
+        # CryptoKeyVersion` of the `CryptoKey` provided in the `kms_key_name` field. See
+        # [Cloud KMS resources](https://cloud.google.com/kms/docs/resource-hierarchy)
+        # for more information.
+        # Corresponds to the JSON property `kmsKeyVersion`
+        # @return [String]
+        attr_accessor :kms_key_version
+      
         # Optional. Set of labels associated with the `WasmPlugin` resource. The format
         # must comply with [the following requirements](/compute/docs/labeling-resources#
         # requirements).
@@ -5944,6 +6000,8 @@ module Google
         def update!(**args)
           @create_time = args[:create_time] if args.key?(:create_time)
           @description = args[:description] if args.key?(:description)
+          @kms_key_name = args[:kms_key_name] if args.key?(:kms_key_name)
+          @kms_key_version = args[:kms_key_version] if args.key?(:kms_key_version)
           @labels = args[:labels] if args.key?(:labels)
           @log_config = args[:log_config] if args.key?(:log_config)
           @main_version_id = args[:main_version_id] if args.key?(:main_version_id)

@@ -1334,6 +1334,10 @@ module Google
         # @param [String] name
         #   Required. The volume pool resource name, in the format `projects/`project`/
         #   locations/`location`/volumePools/`volume_pool``.
+        # @param [Boolean] force
+        #   Optional. If set to `true`, the volume pool is deleted even if it has volumes,
+        #   and its volumes are deleted with it. Otherwise, the request fails if the
+        #   volume pool has any volumes.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -1351,11 +1355,12 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def delete_project_location_volume_pool(name, fields: nil, quota_user: nil, options: nil, &block)
+        def delete_project_location_volume_pool(name, force: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:delete, 'v1beta1/{+name}', options)
           command.response_representation = Google::Apis::FileV1beta1::Operation::Representation
           command.response_class = Google::Apis::FileV1beta1::Operation
           command.params['name'] = name unless name.nil?
+          command.query['force'] = force unless force.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)
@@ -1574,80 +1579,6 @@ module Google
         # @raise [Google::Apis::AuthorizationError] Authorization is required
         def delete_project_location_volume_pool_volume(name, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:delete, 'v1beta1/{+name}', options)
-          command.response_representation = Google::Apis::FileV1beta1::Empty::Representation
-          command.response_class = Google::Apis::FileV1beta1::Empty
-          command.params['name'] = name unless name.nil?
-          command.query['fields'] = fields unless fields.nil?
-          command.query['quotaUser'] = quota_user unless quota_user.nil?
-          execute_or_queue_command(command, &block)
-        end
-        
-        # Creates a volume directly on the CLH, bypassing CCFE. This is a temporary PoC
-        # that will be used for testing and removed.
-        # @param [String] parent
-        #   Required. The parent volume pool path, in the format `projects/`project`/
-        #   locations/`location`/volumePools/`volume_pool``.
-        # @param [Google::Apis::FileV1beta1::Volume] volume_object
-        # @param [String] volume_id
-        #   Required. The ID to use for the volume. The ID must be unique within the
-        #   specified volume pool.
-        # @param [String] fields
-        #   Selector specifying which fields to include in a partial response.
-        # @param [String] quota_user
-        #   Available to use for quota purposes for server-side applications. Can be any
-        #   arbitrary string assigned to a user, but should not exceed 40 characters.
-        # @param [Google::Apis::RequestOptions] options
-        #   Request-specific options
-        #
-        # @yield [result, err] Result & error if block supplied
-        # @yieldparam result [Google::Apis::FileV1beta1::Volume] parsed result object
-        # @yieldparam err [StandardError] error object if request failed
-        #
-        # @return [Google::Apis::FileV1beta1::Volume]
-        #
-        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
-        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
-        # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def direct_project_location_volume_pool_volume_create(parent, volume_object = nil, volume_id: nil, fields: nil, quota_user: nil, options: nil, &block)
-          command = make_simple_command(:post, 'v1beta1/{+parent}/volumes:directCreate', options)
-          command.request_representation = Google::Apis::FileV1beta1::Volume::Representation
-          command.request_object = volume_object
-          command.response_representation = Google::Apis::FileV1beta1::Volume::Representation
-          command.response_class = Google::Apis::FileV1beta1::Volume
-          command.params['parent'] = parent unless parent.nil?
-          command.query['volumeId'] = volume_id unless volume_id.nil?
-          command.query['fields'] = fields unless fields.nil?
-          command.query['quotaUser'] = quota_user unless quota_user.nil?
-          execute_or_queue_command(command, &block)
-        end
-        
-        # Deletes a volume directly on the CLH, bypassing CCFE. This is a temporary PoC
-        # that will be used for testing and removed.
-        # @param [String] name
-        #   Required. The volume resource name, in the format `projects/`project`/
-        #   locations/`location`/volumePools/`volume_pool`/volumes/`volume``.
-        # @param [Google::Apis::FileV1beta1::DeleteVolumeRequest] delete_volume_request_object
-        # @param [String] fields
-        #   Selector specifying which fields to include in a partial response.
-        # @param [String] quota_user
-        #   Available to use for quota purposes for server-side applications. Can be any
-        #   arbitrary string assigned to a user, but should not exceed 40 characters.
-        # @param [Google::Apis::RequestOptions] options
-        #   Request-specific options
-        #
-        # @yield [result, err] Result & error if block supplied
-        # @yieldparam result [Google::Apis::FileV1beta1::Empty] parsed result object
-        # @yieldparam err [StandardError] error object if request failed
-        #
-        # @return [Google::Apis::FileV1beta1::Empty]
-        #
-        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
-        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
-        # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def direct_project_location_volume_pool_volume_delete(name, delete_volume_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
-          command = make_simple_command(:post, 'v1beta1/{+name}:directDelete', options)
-          command.request_representation = Google::Apis::FileV1beta1::DeleteVolumeRequest::Representation
-          command.request_object = delete_volume_request_object
           command.response_representation = Google::Apis::FileV1beta1::Empty::Representation
           command.response_class = Google::Apis::FileV1beta1::Empty
           command.params['name'] = name unless name.nil?

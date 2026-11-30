@@ -88,6 +88,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ListReportsResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class ListTraceScopesResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -118,7 +124,31 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class RenderingOptions
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class Report
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ReprovisionBucketRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Scope
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class SendReportRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -252,6 +282,15 @@ module Google
         end
       end
       
+      class ListReportsResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :next_page_token, as: 'nextPageToken'
+          collection :reports, as: 'reports', class: Google::Apis::ObservabilityV1::Report, decorator: Google::Apis::ObservabilityV1::Report::Representation
+      
+        end
+      end
+      
       class ListTraceScopesResponse
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -306,6 +345,42 @@ module Google
         end
       end
       
+      class RenderingOptions
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :collapsible_groups_expanded, as: 'collapsibleGroupsExpanded'
+          property :legends_included, as: 'legendsIncluded'
+        end
+      end
+      
+      class Report
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :create_time, as: 'createTime'
+          property :creator_username, as: 'creatorUsername'
+          property :dashboard, as: 'dashboard'
+          property :description, as: 'description'
+          property :display_name, as: 'displayName'
+          property :etag, as: 'etag'
+          property :latest_run_time, as: 'latestRunTime'
+          property :name, as: 'name'
+          collection :recipient_emails, as: 'recipientEmails'
+          property :rendering_options, as: 'renderingOptions', class: Google::Apis::ObservabilityV1::RenderingOptions, decorator: Google::Apis::ObservabilityV1::RenderingOptions::Representation
+      
+          property :report_type, as: 'reportType'
+          property :scheduling_job, as: 'schedulingJob'
+          property :time_window, as: 'timeWindow'
+          property :update_time, as: 'updateTime'
+          property :updater_username, as: 'updaterUsername'
+        end
+      end
+      
+      class ReprovisionBucketRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
       class Scope
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -313,6 +388,12 @@ module Google
           property :name, as: 'name'
           property :trace_scope, as: 'traceScope'
           property :update_time, as: 'updateTime'
+        end
+      end
+      
+      class SendReportRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
         end
       end
       
