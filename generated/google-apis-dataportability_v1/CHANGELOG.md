@@ -1,5 +1,10 @@
 # Release history for google-apis-dataportability_v1
 
+### v0.16.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20261119
+* Regenerated using generator version 0.19.3
+
 ### v0.15.0 (2026-07-26)
 
 * Regenerated from discovery document revision 20260719
