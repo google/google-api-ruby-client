@@ -539,8 +539,8 @@ module Google
         # @return [String]
         attr_accessor :email
       
-        # Identifier. Resource name of the member. Format: spaces/`space`/members/`
-        # member`
+        # Identifier. Resource name of the member. Format: `spaces/`space`/members/`
+        # member``
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name
@@ -1098,8 +1098,8 @@ module Google
         # @return [String]
         attr_accessor :language_code
       
-        # Output only. Resource name of the entry. Format: "conferenceRecords/`
-        # conference_record`/transcripts/`transcript`/entries/`entry`"
+        # Output only. Resource name of the entry. Format: `conferenceRecords/`
+        # conference_record`/transcripts/`transcript`/entries/`entry``
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name

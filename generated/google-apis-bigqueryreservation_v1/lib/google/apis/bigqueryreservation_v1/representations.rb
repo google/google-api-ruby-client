@@ -202,6 +202,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class UpgradeEditionRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class UpgradeEditionResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Assignment
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -500,6 +512,25 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :permissions, as: 'permissions'
+        end
+      end
+      
+      class UpgradeEditionRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :capacity_commitments, as: 'capacityCommitments'
+          collection :reservations, as: 'reservations'
+          property :target_edition, as: 'targetEdition'
+        end
+      end
+      
+      class UpgradeEditionResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :capacity_commitments, as: 'capacityCommitments', class: Google::Apis::BigqueryreservationV1::CapacityCommitment, decorator: Google::Apis::BigqueryreservationV1::CapacityCommitment::Representation
+      
+          collection :reservations, as: 'reservations', class: Google::Apis::BigqueryreservationV1::Reservation, decorator: Google::Apis::BigqueryreservationV1::Reservation::Representation
+      
         end
       end
     end

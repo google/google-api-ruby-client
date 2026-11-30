@@ -538,6 +538,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class EtcHostsEntry
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class EvictionGracePeriod
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -760,6 +766,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class KernelCommandlineOverrides
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class KernelOverrides
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class KubeletCertInfo
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -767,6 +785,12 @@ module Google
       end
       
       class KubernetesDashboard
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class LruGen
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1307,6 +1331,12 @@ module Google
       end
       
       class ReservedResourcesConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ResolvedConfEntry
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -2289,6 +2319,7 @@ module Google
           property :status, as: 'status'
           property :status_message, as: 'statusMessage'
           property :subnetwork, as: 'subnetwork'
+          property :target_node_version, as: 'targetNodeVersion'
           property :tpu_config, as: 'tpuConfig', class: Google::Apis::ContainerV1beta1::TpuConfig, decorator: Google::Apis::ContainerV1beta1::TpuConfig::Representation
       
           property :tpu_ipv4_cidr_block, as: 'tpuIpv4CidrBlock'
@@ -2872,6 +2903,14 @@ module Google
         end
       end
       
+      class EtcHostsEntry
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :host, as: 'host'
+          property :ip, as: 'ip'
+        end
+      end
+      
       class EvictionGracePeriod
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -3225,6 +3264,24 @@ module Google
         end
       end
       
+      class KernelCommandlineOverrides
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :init_on_alloc, as: 'initOnAlloc'
+          property :spec_rstack_overflow, as: 'specRstackOverflow'
+        end
+      end
+      
+      class KernelOverrides
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :kernel_commandline_overrides, as: 'kernelCommandlineOverrides', class: Google::Apis::ContainerV1beta1::KernelCommandlineOverrides, decorator: Google::Apis::ContainerV1beta1::KernelCommandlineOverrides::Representation
+      
+          property :lru_gen, as: 'lruGen', class: Google::Apis::ContainerV1beta1::LruGen, decorator: Google::Apis::ContainerV1beta1::LruGen::Representation
+      
+        end
+      end
+      
       class KubeletCertInfo
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -3240,6 +3297,14 @@ module Google
         end
       end
       
+      class LruGen
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :enabled, as: 'enabled'
+          property :min_ttl_ms, as: 'minTtlMs'
+        end
+      end
+      
       class LegacyAbac
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -3252,12 +3317,20 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :accurate_time_config, as: 'accurateTimeConfig', class: Google::Apis::ContainerV1beta1::AccurateTimeConfig, decorator: Google::Apis::ContainerV1beta1::AccurateTimeConfig::Representation
       
+          collection :additional_etc_hosts, as: 'additionalEtcHosts', class: Google::Apis::ContainerV1beta1::EtcHostsEntry, decorator: Google::Apis::ContainerV1beta1::EtcHostsEntry::Representation
+      
+          collection :additional_etc_resolv_conf, as: 'additionalEtcResolvConf', class: Google::Apis::ContainerV1beta1::ResolvedConfEntry, decorator: Google::Apis::ContainerV1beta1::ResolvedConfEntry::Representation
+      
+          collection :additional_etc_systemd_resolved_conf, as: 'additionalEtcSystemdResolvedConf', class: Google::Apis::ContainerV1beta1::ResolvedConfEntry, decorator: Google::Apis::ContainerV1beta1::ResolvedConfEntry::Representation
+      
           property :cgroup_mode, as: 'cgroupMode'
           property :custom_node_init, as: 'customNodeInit', class: Google::Apis::ContainerV1beta1::CustomNodeInit, decorator: Google::Apis::ContainerV1beta1::CustomNodeInit::Representation
       
           property :disk_io_scheduler, as: 'diskIoScheduler', class: Google::Apis::ContainerV1beta1::DiskIoScheduler, decorator: Google::Apis::ContainerV1beta1::DiskIoScheduler::Representation
       
           property :hugepages, as: 'hugepages', class: Google::Apis::ContainerV1beta1::HugepagesConfig, decorator: Google::Apis::ContainerV1beta1::HugepagesConfig::Representation
+      
+          property :kernel_overrides, as: 'kernelOverrides', class: Google::Apis::ContainerV1beta1::KernelOverrides, decorator: Google::Apis::ContainerV1beta1::KernelOverrides::Representation
       
           property :node_kernel_module_loading, as: 'nodeKernelModuleLoading', class: Google::Apis::ContainerV1beta1::NodeKernelModuleLoading, decorator: Google::Apis::ContainerV1beta1::NodeKernelModuleLoading::Representation
       
@@ -3266,6 +3339,7 @@ module Google
           property :swap_config, as: 'swapConfig', class: Google::Apis::ContainerV1beta1::SwapConfig, decorator: Google::Apis::ContainerV1beta1::SwapConfig::Representation
       
           hash :sysctls, as: 'sysctls'
+          property :time_zone, as: 'timeZone'
           property :transparent_hugepage_defrag, as: 'transparentHugepageDefrag'
           property :transparent_hugepage_enabled, as: 'transparentHugepageEnabled'
         end
@@ -4245,6 +4319,14 @@ module Google
           property :effective_cpu_reserved_millicore, :numeric_string => true, as: 'effectiveCpuReservedMillicore'
           property :effective_memory_reserved_mib, :numeric_string => true, as: 'effectiveMemoryReservedMib'
           property :memory_reserved_mib, :numeric_string => true, as: 'memoryReservedMib'
+        end
+      end
+      
+      class ResolvedConfEntry
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :key, as: 'key'
+          collection :value, as: 'value'
         end
       end
       

@@ -764,11 +764,11 @@ module Google
         # @param [String] update_mask
         #   Required. The updated field paths, comma separated if there are multiple. You
         #   can update the following fields for a space: `space_details`: Updates the
-        #   space's description and guidelines. You must pass both description and
-        #   guidelines in the update request as `SpaceDetails`. If you only want to update
-        #   one of the fields, pass the existing value for the other field. `display_name`:
-        #   Only supports updating the display name for spaces where `spaceType` field is
-        #   `SPACE`. If you receive the error message `ALREADY_EXISTS`, try a different
+        #   space's description and guidelines. You must pass description and guidelines
+        #   in the update request as `SpaceDetails`. If you only want to update one of the
+        #   fields, pass the existing value for the other field. `display_name`: Only
+        #   supports updating the display name for spaces where `spaceType` field is `
+        #   SPACE`. If you receive the error message `ALREADY_EXISTS`, try a different
         #   value. An existing space within the Google Workspace organization might
         #   already use this display name. `space_type`: Only supports changing a `
         #   GROUP_CHAT` space type to `SPACE`. Include `display_name` together with `
@@ -3182,6 +3182,55 @@ module Google
           command.response_representation = Google::Apis::ChatV1::ThreadReadState::Representation
           command.response_class = Google::Apis::ChatV1::ThreadReadState
           command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Updates a user's read state within a thread, used to identify read and unread
+        # messages. For an example, see [Update a user's thread read state](https://
+        # developers.google.com/workspace/chat/update-thread-read-state). Requires [user
+        # authentication](https://developers.google.com/workspace/chat/authenticate-
+        # authorize-chat-user) with the [authorization scope](https://developers.google.
+        # com/workspace/chat/authenticate-authorize#chat-api-scopes): - `https://www.
+        # googleapis.com/auth/chat.users.readstate`
+        # @param [String] name
+        #   Resource name of the thread read state. Format: `users/`user`/spaces/`space`/
+        #   threads/`thread`/threadReadState`
+        # @param [Google::Apis::ChatV1::ThreadReadState] thread_read_state_object
+        # @param [String] update_mask
+        #   Required. The field paths to update. Currently supported field paths: - `
+        #   last_read_time` When `last_read_time` is before the latest message create time,
+        #   the thread appears as unread in the UI. To mark the thread as read, set `
+        #   last_read_time` to a timestamp equal to or later than the latest message
+        #   create time. Future timestamps are coerced to the current request time.
+        #   Setting a negative timestamp (before `1970-01-01T00:00:00Z`) returns an `
+        #   INVALID_ARGUMENT` error.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ChatV1::ThreadReadState] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ChatV1::ThreadReadState]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def update_user_space_thread_thread_read_state(name, thread_read_state_object = nil, update_mask: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:patch, 'v1/{+name}', options)
+          command.request_representation = Google::Apis::ChatV1::ThreadReadState::Representation
+          command.request_object = thread_read_state_object
+          command.response_representation = Google::Apis::ChatV1::ThreadReadState::Representation
+          command.response_class = Google::Apis::ChatV1::ThreadReadState
+          command.params['name'] = name unless name.nil?
+          command.query['updateMask'] = update_mask unless update_mask.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)
