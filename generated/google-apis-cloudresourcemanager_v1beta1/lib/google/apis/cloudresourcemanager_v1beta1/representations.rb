@@ -673,6 +673,7 @@ module Google
           property :is_management_project, as: 'isManagementProject'
           hash :labels, as: 'labels'
           property :lifecycle_state, as: 'lifecycleState'
+          property :management_type, as: 'managementType'
           property :name, as: 'name'
           property :parent, as: 'parent', class: Google::Apis::CloudresourcemanagerV1beta1::ResourceId, decorator: Google::Apis::CloudresourcemanagerV1beta1::ResourceId::Representation
       

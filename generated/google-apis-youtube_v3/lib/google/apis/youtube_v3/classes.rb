@@ -1962,7 +1962,12 @@ module Google
         # @return [Fixnum]
         attr_accessor :video_count
       
-        # The number of times the channel has been viewed.
+        # The sum of the number of times all the videos in all formats have been viewed
+        # for a channel. For all video formats (long-form, Live, and Shorts) on a
+        # channel, `viewCount` counts views the moment a video begins to play (includes
+        # autoplay, hold the pointer over, and click/tap to play). For all video formats
+        # (long-form, Live, and Shorts) on a channel, `viewCount` includes co-views when
+        # multiple people watch together on a television screen.
         # Corresponds to the JSON property `viewCount`
         # @return [Fixnum]
         attr_accessor :view_count
@@ -7892,6 +7897,11 @@ module Google
         attr_accessor :qhd
       
         # A thumbnail is an image representing a YouTube resource.
+        # Corresponds to the JSON property `shortsAspectRatio`
+        # @return [Google::Apis::YoutubeV3::Thumbnail]
+        attr_accessor :shorts_aspect_ratio
+      
+        # A thumbnail is an image representing a YouTube resource.
         # Corresponds to the JSON property `standard`
         # @return [Google::Apis::YoutubeV3::Thumbnail]
         attr_accessor :standard
@@ -7913,6 +7923,7 @@ module Google
           @maxres = args[:maxres] if args.key?(:maxres)
           @medium = args[:medium] if args.key?(:medium)
           @qhd = args[:qhd] if args.key?(:qhd)
+          @shorts_aspect_ratio = args[:shorts_aspect_ratio] if args.key?(:shorts_aspect_ratio)
           @standard = args[:standard] if args.key?(:standard)
           @uhd = args[:uhd] if args.key?(:uhd)
         end
@@ -8928,12 +8939,17 @@ module Google
         # @return [DateTime]
         attr_accessor :actual_start_time
       
-        # The number of viewers currently watching the broadcast. The property and its
-        # value will be present if the broadcast has current viewers and the broadcast
-        # owner has not hidden the viewcount for the video. Note that YouTube stops
-        # tracking the number of concurrent viewers for a broadcast when the broadcast
-        # ends. So, this property would not identify the number of viewers watching an
-        # archived video of a live broadcast that already ended.
+        # The number of viewers watching the broadcast at the time of the request. This
+        # count includes co-viewers when multiple people watch together on a television
+        # screen. The property and its value will be present if the broadcast has
+        # current viewers and the broadcast owner has not hidden the viewcount for the
+        # video. Note that YouTube stops tracking the number of concurrent viewers for a
+        # broadcast when the broadcast ends. So, this property would not identify the
+        # number of viewers watching an archived video of a live broadcast that already
+        # ended. The concurrent viewer counts that the YouTube Data API returns might
+        # differ from the processed, despammed concurrent viewer counts available
+        # through YouTube Analytics. Learn more about live streaming metrics in the [
+        # YouTube Help Center](https://support.google.com/youtube/answer/2853833).
         # Corresponds to the JSON property `concurrentViewers`
         # @return [Fixnum]
         attr_accessor :concurrent_viewers
@@ -9426,7 +9442,11 @@ module Google
         # @return [Fixnum]
         attr_accessor :like_count
       
-        # The number of times the video has been viewed.
+        # The number of times the video has been viewed. For all video formats (long-
+        # form, Live, and Shorts), `viewCount` counts views the moment a video begins to
+        # play (includes autoplay, hold the pointer over, and click/tap to play). For
+        # all video formats (long-form, Live, and Shorts), `viewCount` includes co-views
+        # when multiple people watch together on a television screen.
         # Corresponds to the JSON property `viewCount`
         # @return [Fixnum]
         attr_accessor :view_count
@@ -9505,7 +9525,9 @@ module Google
         # @return [Fixnum]
         attr_accessor :like_count
       
-        # Output only. The number of times the video has been viewed.
+        # Output only. The number of times the video has been viewed. For all video
+        # formats (long-form, Live, and Shorts), `viewCount` includes co-views when
+        # multiple people watch together on a television screen.
         # Corresponds to the JSON property `viewCount`
         # @return [Fixnum]
         attr_accessor :view_count
@@ -9558,10 +9580,8 @@ module Google
       
         # The video's privacy status. In a `videos.insert` request, if you don't specify
         # a value for this property, the uploaded video's privacy status defaults to `
-        # public`. Certain uploads might default to `private` based on creator account
-        # settings, as explained in the [YouTube Help Center](https://support.google.com/
-        # youtube/answer/157177). Videos uploaded from unverified API projects are not
-        # restricted to private viewing mode.
+        # public`. Videos uploaded from unverified API projects are not restricted to
+        # private viewing mode.
         # Corresponds to the JSON property `privacyStatus`
         # @return [String]
         attr_accessor :privacy_status

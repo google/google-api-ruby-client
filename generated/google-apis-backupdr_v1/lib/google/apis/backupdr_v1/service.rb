@@ -362,8 +362,9 @@ module Google
         #   Required. The name of the policy to delete. Format: projects/`project`/
         #   locations/`location`/autoProtectionPolicies/`auto_protection_policy`
         # @param [String] etag
-        #   The current etag of the autoprotectionpolicy. If an etag is provided and does
-        #   not match the current etag of the connection, deletion will be blocked.
+        #   Optional. The current etag of the autoprotectionpolicy. If an etag is provided
+        #   and does not match the current etag of the connection, deletion will be
+        #   blocked.
         # @param [String] request_id
         #   Optional. An optional request ID to identify requests. Specify a unique
         #   request ID so that if you must retry your request, the server will know to
@@ -437,7 +438,21 @@ module Google
         #   Format: projects/`project`/locations/`location`
         # @param [String] filter
         #   Optional. A filter expression that filters resources listed in the response.
-        #   The following fields are filterable:
+        #   Filtering follows AIP-160 (https://google.aip.dev/160). The following fields
+        #   are filterable: * `name` * `description` * `state` * `create_time` * `
+        #   update_time` * `backup_plan_details.resource_type` * `backup_plan_details.
+        #   backup_plan` * `criteria.matching_conditions.label_condition.key` * `criteria.
+        #   matching_conditions.label_condition.values` * `binding_summary.project_count` *
+        #   `policy_evaluation_summary.matching_resource_count` * `
+        #   policy_evaluation_summary.protected_resource_count` * `
+        #   policy_evaluation_summary.failed_resource_count` Note: `backup_plan_details`
+        #   and `criteria.matching_conditions` are repeated fields, so filters on their
+        #   subfields must use the `:` (has) operator rather than `=` (for example, `
+        #   backup_plan_details.resource_type:"compute.googleapis.com/Disk"` or `criteria.
+        #   matching_conditions.label_condition.key:"env"`). Examples: * `state:ACTIVE` * `
+        #   backup_plan_details.resource_type:"compute.googleapis.com/Disk"` * `criteria.
+        #   matching_conditions.label_condition.key:"env"` * `policy_evaluation_summary.
+        #   protected_resource_count>0`
         # @param [String] order_by
         #   Optional. An expression that sorts the results in the response. The following
         #   fields are sortable:
@@ -3113,6 +3128,763 @@ module Google
           command.query['orderBy'] = order_by unless order_by.nil?
           command.query['pageSize'] = page_size unless page_size.nil?
           command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Creates a new RestoreTemplate in a given project and location.
+        # @param [String] parent
+        #   Required. The restore template project and location in the format 'projects/`
+        #   project_id`/locations/`location`'.
+        # @param [Google::Apis::BackupdrV1::RestoreTemplate] restore_template_object
+        # @param [String] request_id
+        #   Optional. An optional request ID to identify requests. Specify a unique
+        #   request ID so that if you must retry your request, the server will know to
+        #   ignore the request if it has already been completed. The request ID must be a
+        #   valid UUID with the exception that zero UUID is not supported (00000000-0000-
+        #   0000-0000-000000000000).
+        # @param [String] restore_template_id
+        #   Required. The ID of the restore template to create. The ID must be unique for
+        #   the specified project and location.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::BackupdrV1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::BackupdrV1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def create_project_location_restore_template(parent, restore_template_object = nil, request_id: nil, restore_template_id: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+parent}/restoreTemplates', options)
+          command.request_representation = Google::Apis::BackupdrV1::RestoreTemplate::Representation
+          command.request_object = restore_template_object
+          command.response_representation = Google::Apis::BackupdrV1::Operation::Representation
+          command.response_class = Google::Apis::BackupdrV1::Operation
+          command.params['parent'] = parent unless parent.nil?
+          command.query['requestId'] = request_id unless request_id.nil?
+          command.query['restoreTemplateId'] = restore_template_id unless restore_template_id.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Deletes a RestoreTemplate.
+        # @param [String] name
+        #   Required. The name of the restore template to delete. Format: 'projects/`
+        #   project_id`/locations/`location`/restoreTemplates/`restore_template_id`'
+        # @param [Boolean] force
+        #   Optional. If set to true, any child RestoreTemplateExecutions will also be
+        #   deleted. If false and the RestoreTemplate has any child executions, the
+        #   request will fail.
+        # @param [String] request_id
+        #   Optional. An optional request ID to identify requests. Specify a unique
+        #   request ID so that if you must retry your request, the server will know to
+        #   ignore the request if it has already been completed. The request ID must be a
+        #   valid UUID with the exception that zero UUID is not supported (00000000-0000-
+        #   0000-0000-000000000000).
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::BackupdrV1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::BackupdrV1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def delete_project_location_restore_template(name, force: nil, request_id: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:delete, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::BackupdrV1::Operation::Representation
+          command.response_class = Google::Apis::BackupdrV1::Operation
+          command.params['name'] = name unless name.nil?
+          command.query['force'] = force unless force.nil?
+          command.query['requestId'] = request_id unless request_id.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Gets details of a RestoreTemplate.
+        # @param [String] name
+        #   Required. The name of the restore template to retrieve. Format: 'projects/`
+        #   project_id`/locations/`location`/restoreTemplates/`restore_template_id`'
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::BackupdrV1::RestoreTemplate] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::BackupdrV1::RestoreTemplate]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def get_project_location_restore_template(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::BackupdrV1::RestoreTemplate::Representation
+          command.response_class = Google::Apis::BackupdrV1::RestoreTemplate
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Lists RestoreTemplates in a given project and location.
+        # @param [String] parent
+        #   Required. The project and location from which to list the restore templates.
+        #   Format: `projects/`project`/locations/`location``.
+        # @param [String] filter
+        #   Optional. Field match expression used to filter the results.
+        # @param [String] order_by
+        #   Optional. Field by which to sort the results.
+        # @param [Fixnum] page_size
+        #   Optional. The maximum number of items to return.
+        # @param [String] page_token
+        #   Optional. A page token, received from a previous `ListRestoreTemplates` call.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::BackupdrV1::ListRestoreTemplatesResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::BackupdrV1::ListRestoreTemplatesResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_project_location_restore_templates(parent, filter: nil, order_by: nil, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/restoreTemplates', options)
+          command.response_representation = Google::Apis::BackupdrV1::ListRestoreTemplatesResponse::Representation
+          command.response_class = Google::Apis::BackupdrV1::ListRestoreTemplatesResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['filter'] = filter unless filter.nil?
+          command.query['orderBy'] = order_by unless order_by.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Updates the settings of a RestoreTemplate.
+        # @param [String] name
+        #   Identifier. The resource name of the RestoreTemplate.
+        # @param [Google::Apis::BackupdrV1::RestoreTemplate] restore_template_object
+        # @param [String] request_id
+        #   Optional. An optional request ID to identify requests. Specify a unique
+        #   request ID so that if you must retry your request, the server will know to
+        #   ignore the request if it has already been completed. The request ID must be a
+        #   valid UUID with the exception that zero UUID is not supported (00000000-0000-
+        #   0000-0000-000000000000).
+        # @param [String] update_mask
+        #   Optional. The list of fields to update. Field mask is used to specify the
+        #   fields to be overwritten in the RestoreTemplate resource by the update. The
+        #   fields specified in the update_mask are relative to the resource, not the full
+        #   request. A field will be overwritten if it is in the mask.
+        # @param [Boolean] validate_only
+        #   Optional. Only validate the request, but do not perform mutations. The default
+        #   is 'false'.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::BackupdrV1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::BackupdrV1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def patch_project_location_restore_template(name, restore_template_object = nil, request_id: nil, update_mask: nil, validate_only: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:patch, 'v1/{+name}', options)
+          command.request_representation = Google::Apis::BackupdrV1::RestoreTemplate::Representation
+          command.request_object = restore_template_object
+          command.response_representation = Google::Apis::BackupdrV1::Operation::Representation
+          command.response_class = Google::Apis::BackupdrV1::Operation
+          command.params['name'] = name unless name.nil?
+          command.query['requestId'] = request_id unless request_id.nil?
+          command.query['updateMask'] = update_mask unless update_mask.nil?
+          command.query['validateOnly'] = validate_only unless validate_only.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Runs a RestoreTemplate.
+        # @param [String] name
+        #   Required. The name of the restore template to run. Format: 'projects/`
+        #   project_id`/locations/`location`/restoreTemplates/`restore_template_id`'
+        # @param [Google::Apis::BackupdrV1::RunRestoreTemplateRequest] run_restore_template_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::BackupdrV1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::BackupdrV1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def run_restore_template(name, run_restore_template_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+name}:run', options)
+          command.request_representation = Google::Apis::BackupdrV1::RunRestoreTemplateRequest::Representation
+          command.request_object = run_restore_template_request_object
+          command.response_representation = Google::Apis::BackupdrV1::Operation::Representation
+          command.response_class = Google::Apis::BackupdrV1::Operation
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Gets details of a RestoreTemplateExecution.
+        # @param [String] name
+        #   Required. The name of the restore template execution to retrieve. Format: '
+        #   projects/`project_id`/locations/`location`/restoreTemplates/`
+        #   restore_template_id`/executions/`execution_id`'
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::BackupdrV1::RestoreTemplateExecution] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::BackupdrV1::RestoreTemplateExecution]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def get_project_location_restore_template_execution(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::BackupdrV1::RestoreTemplateExecution::Representation
+          command.response_class = Google::Apis::BackupdrV1::RestoreTemplateExecution
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Lists RestoreTemplateExecutions in a given project, location and restore
+        # template.
+        # @param [String] parent
+        #   Required. The project, location, and restore template for which to retrieve
+        #   executions information. Format: `projects/`project`/locations/`location`/
+        #   restoreTemplates/`restore_template``.
+        # @param [String] filter
+        #   Optional. Filtering results.
+        # @param [String] order_by
+        #   Optional. Hint for how to order the results.
+        # @param [Fixnum] page_size
+        #   Optional. Requested page size.
+        # @param [String] page_token
+        #   Optional. A token identifying a page of results.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::BackupdrV1::ListRestoreTemplateExecutionsResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::BackupdrV1::ListRestoreTemplateExecutionsResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_project_location_restore_template_executions(parent, filter: nil, order_by: nil, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/executions', options)
+          command.response_representation = Google::Apis::BackupdrV1::ListRestoreTemplateExecutionsResponse::Representation
+          command.response_class = Google::Apis::BackupdrV1::ListRestoreTemplateExecutionsResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['filter'] = filter unless filter.nil?
+          command.query['orderBy'] = order_by unless order_by.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Triggers cleanup of restored resources created during execution.
+        # @param [String] name
+        #   Required. Name of the restore template execution. Format: 'projects/`
+        #   project_id`/locations/`location`/restoreTemplates/`restore_template_id`/
+        #   executions/`execution_id`'
+        # @param [Google::Apis::BackupdrV1::TriggerRestoreCleanupRequest] trigger_restore_cleanup_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::BackupdrV1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::BackupdrV1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def trigger_execution_restore_cleanup(name, trigger_restore_cleanup_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+name}:triggerRestoreCleanup', options)
+          command.request_representation = Google::Apis::BackupdrV1::TriggerRestoreCleanupRequest::Representation
+          command.request_object = trigger_restore_cleanup_request_object
+          command.response_representation = Google::Apis::BackupdrV1::Operation::Representation
+          command.response_class = Google::Apis::BackupdrV1::Operation
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Creates a new RestoreVerificationPlan in a given project and location.
+        # @param [String] parent
+        #   Required. The `RestoreVerificationPlan` project and location in the format `
+        #   projects/`project`/locations/`location``. In Google Cloud Backup and DR
+        #   locations map to Google Cloud regions, for example **us-central1**.
+        # @param [Google::Apis::BackupdrV1::RestoreVerificationPlan] restore_verification_plan_object
+        # @param [String] request_id
+        #   Optional. An optional request ID to identify requests. Specify a unique
+        #   request ID so that if you must retry your request, the server will know to
+        #   ignore the request if it has already been completed. The server will guarantee
+        #   that for at least 60 minutes since the first request. For example, consider a
+        #   situation where you make an initial request and the request times out. If you
+        #   make the request again with the same request ID, the server can check if
+        #   original operation with the same request ID was received, and if so, will
+        #   ignore the second request. This prevents clients from accidentally creating
+        #   duplicate commitments. The request ID must be a valid UUID with the exception
+        #   that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
+        # @param [String] restore_verification_plan_id
+        #   Required. The name of the `RestoreVerificationPlan` to create. The name must
+        #   be unique for the specified project and location. The name must start with a
+        #   lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens.
+        #   Pattern, `^[a-z]([-a-z0-9]*[a-z0-9])?$`.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::BackupdrV1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::BackupdrV1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def create_project_location_restore_verification_plan(parent, restore_verification_plan_object = nil, request_id: nil, restore_verification_plan_id: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+parent}/restoreVerificationPlans', options)
+          command.request_representation = Google::Apis::BackupdrV1::RestoreVerificationPlan::Representation
+          command.request_object = restore_verification_plan_object
+          command.response_representation = Google::Apis::BackupdrV1::Operation::Representation
+          command.response_class = Google::Apis::BackupdrV1::Operation
+          command.params['parent'] = parent unless parent.nil?
+          command.query['requestId'] = request_id unless request_id.nil?
+          command.query['restoreVerificationPlanId'] = restore_verification_plan_id unless restore_verification_plan_id.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Deletes a single RestoreVerificationPlan. If the `force` flag is set to `true`,
+        # any RestoreVerificationPlanAssociations linked to this
+        # RestoreVerificationPlan will also be deleted.
+        # @param [String] name
+        #   Required. The resource name of the `RestoreVerificationPlan` to delete. Format:
+        #   `projects/`project`/locations/`location`/restoreVerificationPlans/`
+        #   restoreVerificationPlan``
+        # @param [Boolean] force
+        #   Optional. If set to true, any RestoreVerificationPlanAssociations linked to
+        #   this RestoreVerificationPlan will also be deleted.
+        # @param [String] request_id
+        #   Optional. An optional request ID to identify requests. Specify a unique
+        #   request ID so that if you must retry your request, the server will know to
+        #   ignore the request if it has already been completed. The server will guarantee
+        #   that for at least 60 minutes after the first request. For example, consider a
+        #   situation where you make an initial request and the request times out. If you
+        #   make the request again with the same request ID, the server can check if
+        #   original operation with the same request ID was received, and if so, will
+        #   ignore the second request. This prevents clients from accidentally creating
+        #   duplicate commitments. The request ID must be a valid UUID with the exception
+        #   that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::BackupdrV1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::BackupdrV1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def delete_project_location_restore_verification_plan(name, force: nil, request_id: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:delete, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::BackupdrV1::Operation::Representation
+          command.response_class = Google::Apis::BackupdrV1::Operation
+          command.params['name'] = name unless name.nil?
+          command.query['force'] = force unless force.nil?
+          command.query['requestId'] = request_id unless request_id.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Gets details of a single RestoreVerificationPlan. Returns the requested
+        # RestoreVerificationPlan.
+        # @param [String] name
+        #   Required. The resource name of the `RestoreVerificationPlan` to retrieve.
+        #   Format: `projects/`project`/locations/`location`/restoreVerificationPlans/`
+        #   restoreVerificationPlan``
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::BackupdrV1::RestoreVerificationPlan] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::BackupdrV1::RestoreVerificationPlan]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def get_project_location_restore_verification_plan(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::BackupdrV1::RestoreVerificationPlan::Representation
+          command.response_class = Google::Apis::BackupdrV1::RestoreVerificationPlan
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Lists RestoreVerificationPlans in a given project and location.
+        # @param [String] parent
+        #   Required. The project and location for which to retrieve `
+        #   RestoreVerificationPlans` information. Format: `projects/`project`/locations/`
+        #   location``. In Google Cloud Backup and DR, locations map to Google Cloud
+        #   regions, for example **us-central1**. To retrieve restore verification plans
+        #   for all locations, use "-" for the ``location`` value.
+        # @param [String] filter
+        #   Optional. Field match expression used to filter the results.
+        # @param [String] order_by
+        #   Optional. Field by which to sort the results.
+        # @param [Fixnum] page_size
+        #   Optional. The maximum number of `RestoreVerificationPlans` to return in a
+        #   single response. If not specified, a default value will be chosen by the
+        #   service. Note that the response may include a partial list and a caller should
+        #   only rely on the response's next_page_token to determine if there are more
+        #   instances left to be queried.
+        # @param [String] page_token
+        #   Optional. The value of next_page_token received from a previous `
+        #   ListRestoreVerificationPlans` call. Provide this to retrieve the subsequent
+        #   page in a multi-page list of results. When paginating, all other parameters
+        #   provided to `ListRestoreVerificationPlans` must match the call that provided
+        #   the page token.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::BackupdrV1::ListRestoreVerificationPlansResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::BackupdrV1::ListRestoreVerificationPlansResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_project_location_restore_verification_plans(parent, filter: nil, order_by: nil, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/restoreVerificationPlans', options)
+          command.response_representation = Google::Apis::BackupdrV1::ListRestoreVerificationPlansResponse::Representation
+          command.response_class = Google::Apis::BackupdrV1::ListRestoreVerificationPlansResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['filter'] = filter unless filter.nil?
+          command.query['orderBy'] = order_by unless order_by.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Creates a new RestoreVerificationPlanAssociation in a given
+        # RestoreVerificationPlan.
+        # @param [String] parent
+        #   Required. The parent resource where this association will be created. Format: `
+        #   projects/`project`/locations/`location`/restoreVerificationPlans/`
+        #   restore_verification_plan``
+        # @param [Google::Apis::BackupdrV1::RestoreVerificationPlanAssociation] restore_verification_plan_association_object
+        # @param [String] request_id
+        #   Optional. An optional request ID to identify requests. Specify a unique
+        #   request ID so that if you must retry your request, the server will know that
+        #   the server has already received the duplicate request and can avoid responding
+        #   with an error. The request ID must be a valid UUID with the exception that
+        #   zero UUID is not supported (00000000-0000-0000-0000-000000000000).
+        # @param [String] restore_verification_plan_association_id
+        #   Required. The ID to use for the association, which will become the final
+        #   component of the association's resource name. This value should be 1-63
+        #   characters, and valid characters are /[a-z0-9_-]/.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::BackupdrV1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::BackupdrV1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def create_project_location_restore_verification_plan_association(parent, restore_verification_plan_association_object = nil, request_id: nil, restore_verification_plan_association_id: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+parent}/associations', options)
+          command.request_representation = Google::Apis::BackupdrV1::RestoreVerificationPlanAssociation::Representation
+          command.request_object = restore_verification_plan_association_object
+          command.response_representation = Google::Apis::BackupdrV1::Operation::Representation
+          command.response_class = Google::Apis::BackupdrV1::Operation
+          command.params['parent'] = parent unless parent.nil?
+          command.query['requestId'] = request_id unless request_id.nil?
+          command.query['restoreVerificationPlanAssociationId'] = restore_verification_plan_association_id unless restore_verification_plan_association_id.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Deletes a single RestoreVerificationPlanAssociation in a given
+        # RestoreVerificationPlan.
+        # @param [String] name
+        #   Required. The resource name of the RestoreVerificationPlanAssociation to
+        #   delete. Format: `projects/`project`/locations/`location`/
+        #   restoreVerificationPlans/`restore_verification_plan`/associations/`association`
+        #   `
+        # @param [String] request_id
+        #   Optional. An optional request ID to identify requests. Specify a unique
+        #   request ID so that if you must retry your request, the server will know that
+        #   the server has already received the duplicate request and can avoid responding
+        #   with an error. The request ID must be a valid UUID with the exception that
+        #   zero UUID is not supported (00000000-0000-0000-0000-000000000000).
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::BackupdrV1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::BackupdrV1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def delete_project_location_restore_verification_plan_association(name, request_id: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:delete, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::BackupdrV1::Operation::Representation
+          command.response_class = Google::Apis::BackupdrV1::Operation
+          command.params['name'] = name unless name.nil?
+          command.query['requestId'] = request_id unless request_id.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Gets details of a single RestoreVerificationPlanAssociation in a given
+        # RestoreVerificationPlan.
+        # @param [String] name
+        #   Required. The resource name of the RestoreVerificationPlanAssociation to
+        #   retrieve. Format: `projects/`project`/locations/`location`/
+        #   restoreVerificationPlans/`restore_verification_plan`/associations/`association`
+        #   `
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::BackupdrV1::RestoreVerificationPlanAssociation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::BackupdrV1::RestoreVerificationPlanAssociation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def get_project_location_restore_verification_plan_association(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::BackupdrV1::RestoreVerificationPlanAssociation::Representation
+          command.response_class = Google::Apis::BackupdrV1::RestoreVerificationPlanAssociation
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Lists RestoreVerificationPlanAssociations in a given RestoreVerificationPlan.
+        # @param [String] parent
+        #   Required. The parent RestoreVerificationPlan name. Format: `projects/`project`/
+        #   locations/`location`/restoreVerificationPlans/`restore_verification_plan``
+        # @param [String] filter
+        #   Optional. Filtering results.
+        # @param [String] order_by
+        #   Optional. Hint for how to order the results.
+        # @param [Fixnum] page_size
+        #   Optional. The maximum number of associations to return. The service may return
+        #   fewer than this value. If unspecified, at most 500 associations will be
+        #   returned. The maximum value is 1000; values above 1000 will be coerced to 1000.
+        # @param [String] page_token
+        #   Optional. A page token, received from a previous `
+        #   ListRestoreVerificationPlanAssociations` call. Provide this to retrieve the
+        #   subsequent page. When paginating, all other parameters provided to `
+        #   ListRestoreVerificationPlanAssociations` must match the call that provided the
+        #   page token.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::BackupdrV1::ListRestoreVerificationPlanAssociationsResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::BackupdrV1::ListRestoreVerificationPlanAssociationsResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_project_location_restore_verification_plan_associations(parent, filter: nil, order_by: nil, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/associations', options)
+          command.response_representation = Google::Apis::BackupdrV1::ListRestoreVerificationPlanAssociationsResponse::Representation
+          command.response_class = Google::Apis::BackupdrV1::ListRestoreVerificationPlanAssociationsResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['filter'] = filter unless filter.nil?
+          command.query['orderBy'] = order_by unless order_by.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Triggers a new Restore Verification for the association in a given
+        # RestoreVerificationPlan.
+        # @param [String] name
+        #   Required. The resource name of the RestoreVerificationPlanAssociation to
+        #   trigger. Format: `projects/`project`/locations/`location`/
+        #   restoreVerificationPlans/`restore_verification_plan`/associations/`association`
+        #   `
+        # @param [Google::Apis::BackupdrV1::TriggerRestoreVerificationRequest] trigger_restore_verification_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::BackupdrV1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::BackupdrV1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def trigger_association_restore_verification(name, trigger_restore_verification_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+name}:triggerRestoreVerification', options)
+          command.request_representation = Google::Apis::BackupdrV1::TriggerRestoreVerificationRequest::Representation
+          command.request_object = trigger_restore_verification_request_object
+          command.response_representation = Google::Apis::BackupdrV1::Operation::Representation
+          command.response_class = Google::Apis::BackupdrV1::Operation
+          command.params['name'] = name unless name.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)
