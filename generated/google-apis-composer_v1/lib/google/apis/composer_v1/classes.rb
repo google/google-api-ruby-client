@@ -880,6 +880,19 @@ module Google
         end
       end
       
+      # Request to hibernate a Composer environment.
+      class HibernateEnvironmentRequest
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
       # Configuration for controlling how IPs are allocated in the GKE cluster running
       # the Apache Airflow software.
       class IpAllocationPolicy
@@ -1893,6 +1906,19 @@ module Google
       
       # Restart Airflow web server.
       class RestartWebServerRequest
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
+      # Request to resume a Composer environment.
+      class ResumeEnvironmentRequest
         include Google::Apis::Core::Hashable
       
         def initialize(**args)

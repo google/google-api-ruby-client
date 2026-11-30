@@ -2616,6 +2616,16 @@ module Google
       class Job
         include Google::Apis::Core::Hashable
       
+        # Output only. Indicates whether [Auto VM Selection](https://cloud.google.com/
+        # dataflow/docs/guides/auto-vm-selection) is enabled for the job. Set to `true`
+        # on a best-effort basis once any worker pool of the job was created with Auto
+        # VM Selection. Populated for `ListJobs` and all `GetJob` views `SUMMARY` and
+        # higher.
+        # Corresponds to the JSON property `autoVmSelectionEnabled`
+        # @return [Boolean]
+        attr_accessor :auto_vm_selection_enabled
+        alias_method :auto_vm_selection_enabled?, :auto_vm_selection_enabled
+      
         # The client's unique identifier of the job, re-used across retried attempts. If
         # this field is set, the service will ensure its uniqueness. The request to
         # create a job will fail if the service has knowledge of a previously submitted
@@ -2669,8 +2679,8 @@ module Google
         # @return [String]
         attr_accessor :id
       
-        # Metadata available primarily for filtering jobs. Will be included in the
-        # ListJob response and Job SUMMARY view.
+        # Metadata available primarily for filtering jobs. Will be included in the `
+        # ListJobs` response and Job `SUMMARY` view.
         # Corresponds to the JSON property `jobMetadata`
         # @return [Google::Apis::DataflowV1b3::JobMetadata]
         attr_accessor :job_metadata
@@ -2785,7 +2795,7 @@ module Google
         attr_accessor :start_time
       
         # Exactly one of step or steps_location should be specified. The top-level steps
-        # that constitute the entire job. Only retrieved with JOB_VIEW_ALL.
+        # that constitute the entire job. Only retrieved with `JOB_VIEW_ALL`.
         # Corresponds to the JSON property `steps`
         # @return [Array<Google::Apis::DataflowV1b3::Step>]
         attr_accessor :steps
@@ -2821,6 +2831,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @auto_vm_selection_enabled = args[:auto_vm_selection_enabled] if args.key?(:auto_vm_selection_enabled)
           @client_request_id = args[:client_request_id] if args.key?(:client_request_id)
           @create_time = args[:create_time] if args.key?(:create_time)
           @created_from_snapshot_id = args[:created_from_snapshot_id] if args.key?(:created_from_snapshot_id)
@@ -2957,8 +2968,8 @@ module Google
         end
       end
       
-      # Metadata available primarily for filtering jobs. Will be included in the
-      # ListJob response and Job SUMMARY view.
+      # Metadata available primarily for filtering jobs. Will be included in the `
+      # ListJobs` response and Job `SUMMARY` view.
       class JobMetadata
         include Google::Apis::Core::Hashable
       
@@ -6412,7 +6423,7 @@ module Google
       
         # Named properties associated with the step. Each kind of predefined step has
         # its own required set of properties. Must be provided on Create. Only retrieved
-        # with JOB_VIEW_ALL.
+        # with `JOB_VIEW_ALL`.
         # Corresponds to the JSON property `properties`
         # @return [Hash<String,Object>]
         attr_accessor :properties
