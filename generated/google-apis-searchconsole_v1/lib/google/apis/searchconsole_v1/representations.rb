@@ -52,6 +52,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ApiDimensionFilterList
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class BlockedResource
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -248,9 +254,19 @@ module Google
       class ApiDimensionFilterGroup
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          collection :filter_lists, as: 'filterLists', class: Google::Apis::SearchconsoleV1::ApiDimensionFilterList, decorator: Google::Apis::SearchconsoleV1::ApiDimensionFilterList::Representation
+      
           collection :filters, as: 'filters', class: Google::Apis::SearchconsoleV1::ApiDimensionFilter, decorator: Google::Apis::SearchconsoleV1::ApiDimensionFilter::Representation
       
           property :group_type, as: 'groupType'
+        end
+      end
+      
+      class ApiDimensionFilterList
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :dimension, as: 'dimension'
+          collection :expressions, as: 'expressions'
         end
       end
       

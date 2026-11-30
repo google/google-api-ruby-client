@@ -342,16 +342,16 @@ module Google
         # @return [String]
         attr_accessor :error_code
       
-        # Output only. Location of Terraform error logs in Google Cloud Storage. Format:
-        # `gs://`bucket`/`object``.
+        # Output only. Location of actuation engine error logs in Google Cloud Storage.
+        # Format: `gs://`bucket`/`object``.
         # Corresponds to the JSON property `errorLogs`
         # @return [String]
         attr_accessor :error_logs
       
-        # By default, Infra Manager will return a failure when Terraform encounters a
-        # 409 code (resource conflict error) during actuation. If this flag is set to
-        # true, Infra Manager will instead attempt to automatically import the resource
-        # into the Terraform state (for supported resource types) and continue actuation.
+        # By default, Infra Manager will return a failure when the actuation engine
+        # encounters a 409 code (resource conflict error) during actuation. If this flag
+        # is set to true, Infra Manager will instead attempt to automatically import the
+        # resource into the state (for supported resource types) and continue actuation.
         # Not all resource types are supported, refer to documentation.
         # Corresponds to the JSON property `importExistingResources`
         # @return [Boolean]
@@ -385,9 +385,8 @@ module Google
         # @return [Google::Apis::ConfigV1::ProviderConfig]
         attr_accessor :provider_config
       
-        # Optional. Input to control quota checks for resources in terraform
-        # configuration files. There are limited resources on which quota validation
-        # applies.
+        # Optional. Input to control quota checks for resources in configuration files.
+        # There are limited resources on which quota validation applies.
         # Corresponds to the JSON property `quotaValidation`
         # @return [String]
         attr_accessor :quota_validation
@@ -1521,12 +1520,12 @@ module Google
         # @return [Fixnum]
         attr_accessor :lock_id
       
-        # Terraform operation, provided by the caller.
+        # Actuation engine operation, provided by the caller.
         # Corresponds to the JSON property `operation`
         # @return [String]
         attr_accessor :operation
       
-        # Terraform version
+        # Actuation engine version
         # Corresponds to the JSON property `version`
         # @return [String]
         attr_accessor :version
@@ -1831,9 +1830,8 @@ module Google
         # @return [String]
         attr_accessor :error_code
       
-        # Output only. Link to tf-error.ndjson file, which contains the full list of the
-        # errors encountered during a Terraform preview. Format: `gs://`bucket`/`object``
-        # .
+        # Output only. Link to the error log file, which contains the full list of the
+        # errors encountered during a preview. Format: `gs://`bucket`/`object``.
         # Corresponds to the JSON property `errorLogs`
         # @return [String]
         attr_accessor :error_logs
@@ -2484,17 +2482,18 @@ module Google
         # @return [String]
         attr_accessor :error_code
       
-        # Output only. Location of Terraform error logs in Google Cloud Storage. Format:
-        # `gs://`bucket`/`object``.
+        # Output only. Location of actuation engine error logs in Google Cloud Storage.
+        # Format: `gs://`bucket`/`object``.
         # Corresponds to the JSON property `errorLogs`
         # @return [String]
         attr_accessor :error_logs
       
-        # Output only. By default, Infra Manager will return a failure when Terraform
-        # encounters a 409 code (resource conflict error) during actuation. If this flag
-        # is set to true, Infra Manager will instead attempt to automatically import the
-        # resource into the Terraform state (for supported resource types) and continue
-        # actuation. Not all resource types are supported, refer to documentation.
+        # Output only. By default, Infra Manager will return a failure when the
+        # actuation engine encounters a 409 code (resource conflict error) during
+        # actuation. If this flag is set to true, Infra Manager will instead attempt to
+        # automatically import the resource into the state (for supported resource types)
+        # and continue actuation. Not all resource types are supported, refer to
+        # documentation.
         # Corresponds to the JSON property `importExistingResources`
         # @return [Boolean]
         attr_accessor :import_existing_resources
@@ -2517,9 +2516,8 @@ module Google
         # @return [Google::Apis::ConfigV1::ProviderConfig]
         attr_accessor :provider_config
       
-        # Optional. Input to control quota checks for resources in terraform
-        # configuration files. There are limited resources on which quota validation
-        # applies.
+        # Optional. Input to control quota checks for resources in configuration files.
+        # There are limited resources on which quota validation applies.
         # Corresponds to the JSON property `quotaValidation`
         # @return [String]
         attr_accessor :quota_validation
@@ -2555,7 +2553,7 @@ module Google
         attr_accessor :terraform_blueprint
       
         # Output only. Errors encountered when creating or updating this deployment.
-        # Errors are truncated to 10 entries, see `delete_results` and `error_logs` for
+        # Errors are truncated to 10 entries, see `apply_results` and `error_logs` for
         # full details.
         # Corresponds to the JSON property `tfErrors`
         # @return [Array<Google::Apis::ConfigV1::TerraformError>]
@@ -2669,7 +2667,7 @@ module Google
         end
       end
       
-      # Contains info about a Terraform state file
+      # Contains info about a state file.
       class Statefile
         include Google::Apis::Core::Hashable
       
@@ -2769,7 +2767,7 @@ module Google
         end
       end
       
-      # Errors encountered during actuation using Terraform
+      # Errors encountered during actuation using Terraform.
       class TerraformError
         include Google::Apis::Core::Hashable
       
