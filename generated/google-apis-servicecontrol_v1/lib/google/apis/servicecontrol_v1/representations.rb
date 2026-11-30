@@ -530,8 +530,6 @@ module Google
       class CallerAgent
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
-          property :authority, as: 'authority'
-          property :id, as: 'id'
         end
       end
       
