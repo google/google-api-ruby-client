@@ -7301,7 +7301,17 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Inserts a new studio creative asset.
+        # Inserts a new studio creative asset. Requests to upload an asset file must be
+        # sent to the upload URI using multipart media upload (or resumable media upload)
+        # . For [multipart uploads](https://developers.google.com/doubleclick-
+        # advertisers/upload#multipart) (`uploadType=multipart`), the request uses `
+        # multipart/related` and includes two parts: * **Metadata**: A JSON object
+        # representing DfareportingStudioCreativeAssetsInsertRequest with `
+        # studioAdvertiserId`, and optional `studioAccountId` and `studioCreativeId`. * *
+        # *Media**: The binary data of the asset file, specifying the `Content-Type` of
+        # the asset and a `Content-Disposition` header with `name="media"` and `filename=
+        # ""` (for example, `Content-Disposition: form-data; name="media"; filename="
+        # asset.jpg"`).
         # @param [Google::Apis::DfareportingV5::DfareportingStudioCreativeAssetsInsertRequest] dfareporting_studio_creative_assets_insert_request_object
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
