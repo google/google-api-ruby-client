@@ -192,7 +192,8 @@ module Google
         #   literal value must match the entire field. For example, to filter for
         #   instances that do not end with name "instance", you would use `name ne .*
         #   instance`. You cannot combine constraints on multiple fields using regular
-        #   expressions.
+        #   expressions. Note: For non-aggregated `list` requests, `filter` and `orderBy`
+        #   cannot be combined in the same request.
         # @param [Fixnum] max_results
         #   The maximum number of results per page that should be returned. If the number
         #   of available results is larger than `maxResults`, Compute Engine returns a `
@@ -205,7 +206,12 @@ module Google
         #   creationTimestamp desc"`. This sorts results based on the `creationTimestamp`
         #   field in reverse chronological order (newest result first). Use this to sort
         #   resources like operations so that the newest operation is returned first.
-        #   Currently, only sorting by `name` or `creationTimestamp desc` is supported.
+        #   Currently, only sorting by `name` (or `name asc`) and `creationTimestamp desc`
+        #   is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to
+        #   ascending order) is not supported. For `aggregatedList` requests, `orderBy`
+        #   sorts resources within each individual location (`zones/*`, `regions/*`, or `
+        #   global`) rather than across all locations. For non-aggregated `list` requests,
+        #   `orderBy` cannot be combined with `filter` in the same request.
         # @param [String] page_token
         #   Specifies a page token to use. Set `pageToken` to the `nextPageToken` returned
         #   by a previous list request to get the next page of results.
@@ -546,7 +552,8 @@ module Google
         #   literal value must match the entire field. For example, to filter for
         #   instances that do not end with name "instance", you would use `name ne .*
         #   instance`. You cannot combine constraints on multiple fields using regular
-        #   expressions.
+        #   expressions. Note: For non-aggregated `list` requests, `filter` and `orderBy`
+        #   cannot be combined in the same request.
         # @param [Fixnum] max_results
         #   The maximum number of results per page that should be returned. If the number
         #   of available results is larger than `maxResults`, Compute Engine returns a `
@@ -559,7 +566,12 @@ module Google
         #   creationTimestamp desc"`. This sorts results based on the `creationTimestamp`
         #   field in reverse chronological order (newest result first). Use this to sort
         #   resources like operations so that the newest operation is returned first.
-        #   Currently, only sorting by `name` or `creationTimestamp desc` is supported.
+        #   Currently, only sorting by `name` (or `name asc`) and `creationTimestamp desc`
+        #   is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to
+        #   ascending order) is not supported. For `aggregatedList` requests, `orderBy`
+        #   sorts resources within each individual location (`zones/*`, `regions/*`, or `
+        #   global`) rather than across all locations. For non-aggregated `list` requests,
+        #   `orderBy` cannot be combined with `filter` in the same request.
         # @param [String] page_token
         #   Specifies a page token to use. Set `pageToken` to the `nextPageToken` returned
         #   by a previous list request to get the next page of results.
@@ -894,7 +906,8 @@ module Google
         #   literal value must match the entire field. For example, to filter for
         #   instances that do not end with name "instance", you would use `name ne .*
         #   instance`. You cannot combine constraints on multiple fields using regular
-        #   expressions.
+        #   expressions. Note: For non-aggregated `list` requests, `filter` and `orderBy`
+        #   cannot be combined in the same request.
         # @param [Fixnum] max_results
         #   The maximum number of results per page that should be returned. If the number
         #   of available results is larger than `maxResults`, Compute Engine returns a `
@@ -907,7 +920,12 @@ module Google
         #   creationTimestamp desc"`. This sorts results based on the `creationTimestamp`
         #   field in reverse chronological order (newest result first). Use this to sort
         #   resources like operations so that the newest operation is returned first.
-        #   Currently, only sorting by `name` or `creationTimestamp desc` is supported.
+        #   Currently, only sorting by `name` (or `name asc`) and `creationTimestamp desc`
+        #   is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to
+        #   ascending order) is not supported. For `aggregatedList` requests, `orderBy`
+        #   sorts resources within each individual location (`zones/*`, `regions/*`, or `
+        #   global`) rather than across all locations. For non-aggregated `list` requests,
+        #   `orderBy` cannot be combined with `filter` in the same request.
         # @param [String] page_token
         #   Specifies a page token to use. Set `pageToken` to the `nextPageToken` returned
         #   by a previous list request to get the next page of results.
@@ -1012,7 +1030,8 @@ module Google
         #   literal value must match the entire field. For example, to filter for
         #   instances that do not end with name "instance", you would use `name ne .*
         #   instance`. You cannot combine constraints on multiple fields using regular
-        #   expressions.
+        #   expressions. Note: For non-aggregated `list` requests, `filter` and `orderBy`
+        #   cannot be combined in the same request.
         # @param [Fixnum] max_results
         #   The maximum number of results per page that should be returned. If the number
         #   of available results is larger than `maxResults`, Compute Engine returns a `
@@ -1025,7 +1044,12 @@ module Google
         #   creationTimestamp desc"`. This sorts results based on the `creationTimestamp`
         #   field in reverse chronological order (newest result first). Use this to sort
         #   resources like operations so that the newest operation is returned first.
-        #   Currently, only sorting by `name` or `creationTimestamp desc` is supported.
+        #   Currently, only sorting by `name` (or `name asc`) and `creationTimestamp desc`
+        #   is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to
+        #   ascending order) is not supported. For `aggregatedList` requests, `orderBy`
+        #   sorts resources within each individual location (`zones/*`, `regions/*`, or `
+        #   global`) rather than across all locations. For non-aggregated `list` requests,
+        #   `orderBy` cannot be combined with `filter` in the same request.
         # @param [String] page_token
         #   Specifies a page token to use. Set `pageToken` to the `nextPageToken` returned
         #   by a previous list request to get the next page of results.
@@ -1134,7 +1158,8 @@ module Google
         #   literal value must match the entire field. For example, to filter for
         #   instances that do not end with name "instance", you would use `name ne .*
         #   instance`. You cannot combine constraints on multiple fields using regular
-        #   expressions.
+        #   expressions. Note: For non-aggregated `list` requests, `filter` and `orderBy`
+        #   cannot be combined in the same request.
         # @param [Fixnum] max_results
         #   The maximum number of results per page that should be returned. If the number
         #   of available results is larger than `maxResults`, Compute Engine returns a `
@@ -1147,7 +1172,12 @@ module Google
         #   creationTimestamp desc"`. This sorts results based on the `creationTimestamp`
         #   field in reverse chronological order (newest result first). Use this to sort
         #   resources like operations so that the newest operation is returned first.
-        #   Currently, only sorting by `name` or `creationTimestamp desc` is supported.
+        #   Currently, only sorting by `name` (or `name asc`) and `creationTimestamp desc`
+        #   is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to
+        #   ascending order) is not supported. For `aggregatedList` requests, `orderBy`
+        #   sorts resources within each individual location (`zones/*`, `regions/*`, or `
+        #   global`) rather than across all locations. For non-aggregated `list` requests,
+        #   `orderBy` cannot be combined with `filter` in the same request.
         # @param [String] page_token
         #   Specifies a page token to use. Set `pageToken` to the `nextPageToken` returned
         #   by a previous list request to get the next page of results.
@@ -1360,7 +1390,8 @@ module Google
         #   literal value must match the entire field. For example, to filter for
         #   instances that do not end with name "instance", you would use `name ne .*
         #   instance`. You cannot combine constraints on multiple fields using regular
-        #   expressions.
+        #   expressions. Note: For non-aggregated `list` requests, `filter` and `orderBy`
+        #   cannot be combined in the same request.
         # @param [Fixnum] max_results
         #   The maximum number of results per page that should be returned. If the number
         #   of available results is larger than `maxResults`, Compute Engine returns a `
@@ -1373,7 +1404,12 @@ module Google
         #   creationTimestamp desc"`. This sorts results based on the `creationTimestamp`
         #   field in reverse chronological order (newest result first). Use this to sort
         #   resources like operations so that the newest operation is returned first.
-        #   Currently, only sorting by `name` or `creationTimestamp desc` is supported.
+        #   Currently, only sorting by `name` (or `name asc`) and `creationTimestamp desc`
+        #   is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to
+        #   ascending order) is not supported. For `aggregatedList` requests, `orderBy`
+        #   sorts resources within each individual location (`zones/*`, `regions/*`, or `
+        #   global`) rather than across all locations. For non-aggregated `list` requests,
+        #   `orderBy` cannot be combined with `filter` in the same request.
         # @param [String] page_token
         #   Specifies a page token to use. Set `pageToken` to the `nextPageToken` returned
         #   by a previous list request to get the next page of results.
@@ -1444,7 +1480,8 @@ module Google
         #   literal value must match the entire field. For example, to filter for
         #   instances that do not end with name "instance", you would use `name ne .*
         #   instance`. You cannot combine constraints on multiple fields using regular
-        #   expressions.
+        #   expressions. Note: For non-aggregated `list` requests, `filter` and `orderBy`
+        #   cannot be combined in the same request.
         # @param [Fixnum] max_results
         #   The maximum number of results per page that should be returned. If the number
         #   of available results is larger than `maxResults`, Compute Engine returns a `
@@ -1457,7 +1494,12 @@ module Google
         #   creationTimestamp desc"`. This sorts results based on the `creationTimestamp`
         #   field in reverse chronological order (newest result first). Use this to sort
         #   resources like operations so that the newest operation is returned first.
-        #   Currently, only sorting by `name` or `creationTimestamp desc` is supported.
+        #   Currently, only sorting by `name` (or `name asc`) and `creationTimestamp desc`
+        #   is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to
+        #   ascending order) is not supported. For `aggregatedList` requests, `orderBy`
+        #   sorts resources within each individual location (`zones/*`, `regions/*`, or `
+        #   global`) rather than across all locations. For non-aggregated `list` requests,
+        #   `orderBy` cannot be combined with `filter` in the same request.
         # @param [String] page_token
         #   Specifies a page token to use. Set `pageToken` to the `nextPageToken` returned
         #   by a previous list request to get the next page of results.
@@ -1603,7 +1645,8 @@ module Google
         #   literal value must match the entire field. For example, to filter for
         #   instances that do not end with name "instance", you would use `name ne .*
         #   instance`. You cannot combine constraints on multiple fields using regular
-        #   expressions.
+        #   expressions. Note: For non-aggregated `list` requests, `filter` and `orderBy`
+        #   cannot be combined in the same request.
         # @param [Fixnum] max_results
         #   The maximum number of results per page that should be returned. If the number
         #   of available results is larger than `maxResults`, Compute Engine returns a `
@@ -1616,7 +1659,12 @@ module Google
         #   creationTimestamp desc"`. This sorts results based on the `creationTimestamp`
         #   field in reverse chronological order (newest result first). Use this to sort
         #   resources like operations so that the newest operation is returned first.
-        #   Currently, only sorting by `name` or `creationTimestamp desc` is supported.
+        #   Currently, only sorting by `name` (or `name asc`) and `creationTimestamp desc`
+        #   is supported. Sorting by `name desc` or `creationTimestamp` (which defaults to
+        #   ascending order) is not supported. For `aggregatedList` requests, `orderBy`
+        #   sorts resources within each individual location (`zones/*`, `regions/*`, or `
+        #   global`) rather than across all locations. For non-aggregated `list` requests,
+        #   `orderBy` cannot be combined with `filter` in the same request.
         # @param [String] page_token
         #   Specifies a page token to use. Set `pageToken` to the `nextPageToken` returned
         #   by a previous list request to get the next page of results.

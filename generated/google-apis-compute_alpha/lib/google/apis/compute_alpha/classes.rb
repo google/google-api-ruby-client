@@ -6432,9 +6432,6 @@ module Google
         # Advertisement(RA) packet (IPv6).  Google Cloud immediately but
         # temporarily associates the forwarding rule IP address with that VM, and
         # both new and in-flight packets are quickly delivered to that VM.
-        # - HA_CONTROLLER: The Backend Service is managed by a High Availability
-        # Controller. Failover and leader election are exclusively managed by the
-        # HA Controller service.
         # Note the important properties of the Fast IP Move functionality:
         # 
         # - The GARP/RA-initiated re-routing stays active for approximately 20
@@ -9070,8 +9067,10 @@ module Google
       class CapacityAdviceRequestInstancePropertiesScheduling
         include Google::Apis::Core::Hashable
       
-        # The maximum time that instances can run before Compute Engine
-        # terminates them.
+        # Optional. The maximum time that instances can run before Compute Engine
+        # terminates them. If you set the `provisioning_model` to `FLEX_START`,
+        # then Compute Engine requires this duration, and the value must be
+        # between 10 minutes and 7 days.
         # Corresponds to the JSON property `maxRunDuration`
         # @return [String]
         attr_accessor :max_run_duration
@@ -9148,8 +9147,10 @@ module Google
         # @return [String]
         attr_accessor :estimated_uptime
       
-        # Output only. The likely maximum time that you will have to wait until
-        # Compute Engine provisions your instances.
+        # Output only. The estimated time you have to wait before Compute Engine
+        # provisions
+        # your instances. The value 999999999s indicates that the wait time is
+        # unknown or very long.
         # Corresponds to the JSON property `estimatedWaitDuration`
         # @return [String]
         attr_accessor :estimated_wait_duration
@@ -10847,6 +10848,8 @@ module Google
         attr_accessor :confidential_paravisor_config
       
         # Defines whether the instance should have confidential compute enabled.
+        # When enabled, the technology used defaults to
+        # AMD SEV unless confidentialInstanceType is specified.
         # Corresponds to the JSON property `enableConfidentialCompute`
         # @return [Boolean]
         attr_accessor :enable_confidential_compute
@@ -10868,12 +10871,12 @@ module Google
       class ConfidentialParavisorConfig
         include Google::Apis::Core::Hashable
       
-        # 
+        # Defines the type of TPM to use for the confidential instance.
         # Corresponds to the JSON property `confidentialTpmType`
         # @return [String]
         attr_accessor :confidential_tpm_type
       
-        # 
+        # Defines the IRQ mode to use for the confidential instance.
         # Corresponds to the JSON property `sevSnpIrqMode`
         # @return [String]
         attr_accessor :sev_snp_irq_mode
@@ -42117,14 +42120,16 @@ module Google
       class MachineImageParams
         include Google::Apis::Core::Hashable
       
-        # Input only. [Input Only] Specifies the list of disk device names that must be
-        # excluded from the new machine image.
+        # Input only. Specifies the list of disk device names that must be excluded from
+        # the
+        # new machine image.
         # Corresponds to the JSON property `excludedDisks`
         # @return [Array<String>]
         attr_accessor :excluded_disks
       
-        # Input only. [Input Only] Specifies the list of disk device names that must be
-        # included with the new machine image.
+        # Input only. Specifies the list of disk device names that must be included with
+        # the
+        # new machine image.
         # Corresponds to the JSON property `includedDisks`
         # @return [Array<String>]
         attr_accessor :included_disks
@@ -57520,7 +57525,8 @@ module Google
         # @return [String]
         attr_accessor :snapshot_group_name
       
-        # Indicates the type of the snapshot.
+        # Indicates the type of the snapshot. Valid values are ARCHIVE
+        # or STANDARD.
         # Corresponds to the JSON property `snapshotType`
         # @return [String]
         attr_accessor :snapshot_type
@@ -72818,7 +72824,8 @@ module Google
         # @return [String]
         attr_accessor :snapshot_group_name
       
-        # Indicates the type of the snapshot.
+        # Indicates the type of the snapshot. Valid values are ARCHIVE
+        # or STANDARD. The default is STANDARD.
         # Corresponds to the JSON property `snapshotType`
         # @return [String]
         attr_accessor :snapshot_type
@@ -79260,7 +79267,7 @@ module Google
         # 
         # - //certificatemanager.googleapis.com/projects/`project`/locations/`
         # location`/certificates/`resourceName`.
-        # - https://certificatemanager.googleapis.com/v1alpha1/projects/`project`/
+        # - https://certificatemanager.`universeDomain`/v1alpha1/projects/`project`/
         # locations/`location`/certificates/`resourceName`.
         # Corresponds to the JSON property `sslCertificates`
         # @return [Array<String>]
