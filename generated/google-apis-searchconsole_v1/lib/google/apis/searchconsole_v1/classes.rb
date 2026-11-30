@@ -198,7 +198,19 @@ module Google
       class ApiDimensionFilterGroup
         include Google::Apis::Core::Hashable
       
-        # Optional. A list of single-value filters in this group.
+        # Optional. Unlike the `filters` field which only supports a single value per
+        # entry, `filter_lists` allows matching against a list of values for a single
+        # dimension in one filter. `filter_lists` supports `COUNTRY` and `DEVICE`
+        # dimensions only. The maximum number of `expressions` allowed in a single
+        # filter list is 1000.
+        # Corresponds to the JSON property `filterLists`
+        # @return [Array<Google::Apis::SearchconsoleV1::ApiDimensionFilterList>]
+        attr_accessor :filter_lists
+      
+        # Optional. A list of single-value filters in this group. A list of multi-value
+        # dimension filters. A row matches if its value for the specified dimension
+        # matches any of the values in the filter list (implicit OR logic, e.g., `
+        # COUNTRY` is `'usa'` OR `'can'`).
         # Corresponds to the JSON property `filters`
         # @return [Array<Google::Apis::SearchconsoleV1::ApiDimensionFilter>]
         attr_accessor :filters
@@ -214,8 +226,40 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @filter_lists = args[:filter_lists] if args.key?(:filter_lists)
           @filters = args[:filters] if args.key?(:filters)
           @group_type = args[:group_type] if args.key?(:group_type)
+        end
+      end
+      
+      # A filter that allows specifying multiple values for a single dimension. The
+      # matching logic is an implicit OR of equality matches (e.g., `COUNTRY` is `'usa'
+      # ` OR `'can'`). Only supported for `COUNTRY` and `DEVICE`.
+      class ApiDimensionFilterList
+        include Google::Apis::Core::Hashable
+      
+        # Required. The dimension to filter by. Only supported for `COUNTRY` and `DEVICE`
+        # .
+        # Corresponds to the JSON property `dimension`
+        # @return [String]
+        attr_accessor :dimension
+      
+        # Required. The values to filter against. A row matches if its value for the
+        # specified `dimension` equals any of these `expressions` (implicit OR logic
+        # between the `expressions`). The maximum number of `expressions` allowed is
+        # 1000.
+        # Corresponds to the JSON property `expressions`
+        # @return [Array<String>]
+        attr_accessor :expressions
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @dimension = args[:dimension] if args.key?(:dimension)
+          @expressions = args[:expressions] if args.key?(:expressions)
         end
       end
       
