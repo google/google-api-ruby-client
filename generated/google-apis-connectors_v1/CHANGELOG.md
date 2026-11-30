@@ -1,5 +1,10 @@
 # Release history for google-apis-connectors_v1
 
+### v0.86.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20260617
+* Regenerated using generator version 0.19.3
+
 ### v0.85.0 (2026-06-14)
 
 * Regenerated using generator version 0.19.0

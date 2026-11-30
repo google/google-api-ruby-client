@@ -1,5 +1,10 @@
 # Release history for google-apis-games_v1
 
+### v0.37.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20261106
+* Regenerated using generator version 0.19.3
+
 ### v0.36.0 (2026-09-20)
 
 * Regenerated from discovery document revision 20260907
