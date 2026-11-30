@@ -350,12 +350,6 @@ module Google
         # @param [String] tasklist
         #   Task list identifier.
         # @param [Google::Apis::TasksV1::Task] task_object
-        # @param [Boolean] hidden
-        #   Optional. Flag indicating whether the task is created as 'hidden', as if it
-        #   had been completed and then cleared from the task list (see the "clear" method)
-        #   . Hidden tasks are not returned by default when retrieving all tasks for a
-        #   task list (see showHidden). Only completed tasks can be created as hidden, and
-        #   they can not be nested or positioned, so parent and previous must be empty.
         # @param [String] parent
         #   Optional. Parent task identifier. If the task is created at the top level,
         #   this parameter is omitted. An assigned task cannot be a parent task, nor can
@@ -381,14 +375,13 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def insert_task(tasklist, task_object = nil, hidden: nil, parent: nil, previous: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def insert_task(tasklist, task_object = nil, parent: nil, previous: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:post, 'tasks/v1/lists/{tasklist}/tasks', options)
           command.request_representation = Google::Apis::TasksV1::Task::Representation
           command.request_object = task_object
           command.response_representation = Google::Apis::TasksV1::Task::Representation
           command.response_class = Google::Apis::TasksV1::Task
           command.params['tasklist'] = tasklist unless tasklist.nil?
-          command.query['hidden'] = hidden unless hidden.nil?
           command.query['parent'] = parent unless parent.nil?
           command.query['previous'] = previous unless previous.nil?
           command.query['fields'] = fields unless fields.nil?
@@ -485,7 +478,7 @@ module Google
         # @param [String] destination_tasklist
         #   Optional. Destination task list identifier. If set, the task is moved from
         #   tasklist to the destinationTasklist list. Otherwise the task is moved within
-        #   its current list. Recurrent tasks cannot currently be moved between lists.
+        #   its current list.
         # @param [String] parent
         #   Optional. New parent task identifier. If the task is moved to the top level,
         #   this parameter is omitted. The task set as parent must exist in the task list
