@@ -1204,12 +1204,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleCloudContactcenterinsightsV1ListChartsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleCloudContactcenterinsightsV1ListConversationsResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -6128,15 +6122,6 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :auto_labeling_rules, as: 'autoLabelingRules', class: Google::Apis::ContactcenterinsightsV1::GoogleCloudContactcenterinsightsV1AutoLabelingRule, decorator: Google::Apis::ContactcenterinsightsV1::GoogleCloudContactcenterinsightsV1AutoLabelingRule::Representation
-      
-          property :next_page_token, as: 'nextPageToken'
-        end
-      end
-      
-      class GoogleCloudContactcenterinsightsV1ListChartsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :charts, as: 'charts', class: Google::Apis::ContactcenterinsightsV1::GoogleCloudContactcenterinsightsV1Chart, decorator: Google::Apis::ContactcenterinsightsV1::GoogleCloudContactcenterinsightsV1Chart::Representation
       
           property :next_page_token, as: 'nextPageToken'
         end
