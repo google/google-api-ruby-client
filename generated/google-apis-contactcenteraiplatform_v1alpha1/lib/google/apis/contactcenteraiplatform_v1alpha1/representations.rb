@@ -142,6 +142,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ListPhoneNumbersResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Location
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -161,6 +167,12 @@ module Google
       end
       
       class OperationMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class PhoneNumber
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -473,6 +485,15 @@ module Google
         end
       end
       
+      class ListPhoneNumbersResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :next_page_token, as: 'nextPageToken'
+          collection :phone_numbers, as: 'phoneNumbers', class: Google::Apis::ContactcenteraiplatformV1alpha1::PhoneNumber, decorator: Google::Apis::ContactcenteraiplatformV1alpha1::PhoneNumber::Representation
+      
+        end
+      end
+      
       class Location
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -514,6 +535,23 @@ module Google
           property :status_message, as: 'statusMessage'
           property :target, as: 'target'
           property :verb, as: 'verb'
+        end
+      end
+      
+      class PhoneNumber
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :assignment_state, as: 'assignmentState'
+          property :carrier, as: 'carrier'
+          property :compliance_state, as: 'complianceState'
+          property :country_code, as: 'countryCode'
+          property :create_time, as: 'createTime'
+          property :number_type, as: 'numberType'
+          property :phone_number, as: 'phoneNumber'
+          property :regulatory_bundle_id, as: 'regulatoryBundleId'
+          property :sms_state, as: 'smsState'
+          property :update_time, as: 'updateTime'
+          property :voice_enabled, as: 'voiceEnabled'
         end
       end
       

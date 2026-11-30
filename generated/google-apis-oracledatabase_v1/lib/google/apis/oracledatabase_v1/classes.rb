@@ -1648,6 +1648,16 @@ module Google
         # @return [Google::Apis::OracledatabaseV1::IdentityConnector]
         attr_accessor :identity_connector
       
+        # Optional. Input only. Immutable. If set to true, disables the automatic
+        # provisioning of the Workload Identity Connector during creation. If set to
+        # false or omitted, the Workload Identity Connector will be automatically
+        # provisioned by default. Note: Provisioning the Workload Identity Connector is
+        # a prerequisite for enabling Google Cloud CMEK.
+        # Corresponds to the JSON property `identityConnectorDisabled`
+        # @return [Boolean]
+        attr_accessor :identity_connector_disabled
+        alias_method :identity_connector_disabled?, :identity_connector_disabled
+      
         # Optional. Labels or tags associated with the VM Cluster.
         # Corresponds to the JSON property `labels`
         # @return [Hash<String,String>]
@@ -1707,6 +1717,7 @@ module Google
           @exascale_db_storage_vault = args[:exascale_db_storage_vault] if args.key?(:exascale_db_storage_vault)
           @gcp_oracle_zone = args[:gcp_oracle_zone] if args.key?(:gcp_oracle_zone)
           @identity_connector = args[:identity_connector] if args.key?(:identity_connector)
+          @identity_connector_disabled = args[:identity_connector_disabled] if args.key?(:identity_connector_disabled)
           @labels = args[:labels] if args.key?(:labels)
           @name = args[:name] if args.key?(:name)
           @network = args[:network] if args.key?(:network)
@@ -1977,6 +1988,43 @@ module Google
         def update!(**args)
           @name = args[:name] if args.key?(:name)
           @type = args[:type] if args.key?(:type)
+        end
+      end
+      
+      # Parameters detailing the compute performance for a specified DB system shape.
+      class ComputePerformance
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The number of compute servers for the DB system.
+        # Corresponds to the JSON property `computeCount`
+        # @return [Fixnum]
+        attr_accessor :compute_count
+      
+        # Output only. The compute model for Base Database Service.
+        # Corresponds to the JSON property `computeModel`
+        # @return [String]
+        attr_accessor :compute_model
+      
+        # Output only. The number of CPU cores available.
+        # Corresponds to the JSON property `cpuCoreCount`
+        # @return [Fixnum]
+        attr_accessor :cpu_core_count
+      
+        # Output only. The amount of memory allocated for the VMDB System in GBs.
+        # Corresponds to the JSON property `memoryInGbs`
+        # @return [Float]
+        attr_accessor :memory_in_gbs
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @compute_count = args[:compute_count] if args.key?(:compute_count)
+          @compute_model = args[:compute_model] if args.key?(:compute_model)
+          @cpu_core_count = args[:cpu_core_count] if args.key?(:cpu_core_count)
+          @memory_in_gbs = args[:memory_in_gbs] if args.key?(:memory_in_gbs)
         end
       end
       
@@ -2922,6 +2970,40 @@ module Google
         end
       end
       
+      # Details of the DbSystem compute performance resource.
+      class DbSystemComputePerformance
+        include Google::Apis::Core::Hashable
+      
+        # Output only. List of Compute performance details for the specified DB system
+        # shape.
+        # Corresponds to the JSON property `computePerformances`
+        # @return [Array<Google::Apis::OracledatabaseV1::ComputePerformance>]
+        attr_accessor :compute_performances
+      
+        # Identifier. The name of the DbSystemComputePerformance resource with the
+        # format: projects/`project`/locations/`location`/dbSystemComputePerformances/`
+        # db_system_compute_performance`
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Output only. The shape of the DB system.
+        # Corresponds to the JSON property `shape`
+        # @return [String]
+        attr_accessor :shape
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @compute_performances = args[:compute_performances] if args.key?(:compute_performances)
+          @name = args[:name] if args.key?(:name)
+          @shape = args[:shape] if args.key?(:shape)
+        end
+      end
+      
       # Summary of the DbSystem initial storage size.
       class DbSystemInitialStorageSize
         include Google::Apis::Core::Hashable
@@ -3399,11 +3481,63 @@ module Google
         end
       end
       
+      # The request for `CloudVmCluster.DisableCloudVmClusterIdentityConnector`.
+      class DisableCloudVmClusterIdentityConnectorRequest
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
+      # The request for `ExadbVmCluster.DisableExadbVmClusterIdentityConnector`.
+      class DisableExadbVmClusterIdentityConnectorRequest
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
       # A generic empty message that you can re-use to avoid defining duplicated empty
       # messages in your APIs. A typical example is to use it as the request or the
       # response type of an API method. For instance: service Foo ` rpc Bar(google.
       # protobuf.Empty) returns (google.protobuf.Empty); `
       class Empty
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
+      # The request for `CloudVmCluster.EnableCloudVmClusterIdentityConnector`.
+      class EnableCloudVmClusterIdentityConnectorRequest
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
+      # The request for `ExadbVmCluster.EnableExadbVmClusterIdentityConnector`.
+      class EnableExadbVmClusterIdentityConnectorRequest
         include Google::Apis::Core::Hashable
       
         def initialize(**args)
@@ -3551,6 +3685,16 @@ module Google
         # @return [Google::Apis::OracledatabaseV1::IdentityConnector]
         attr_accessor :identity_connector
       
+        # Optional. Input only. Immutable. If set to true, disables the automatic
+        # provisioning of the Workload Identity Connector during creation. If set to
+        # false or omitted, the Workload Identity Connector will be automatically
+        # provisioned by default. Note: Provisioning the Workload Identity Connector is
+        # a prerequisite for enabling Google Cloud CMEK.
+        # Corresponds to the JSON property `identityConnectorDisabled`
+        # @return [Boolean]
+        attr_accessor :identity_connector_disabled
+        alias_method :identity_connector_disabled?, :identity_connector_disabled
+      
         # Optional. The labels or tags associated with the ExadbVmCluster.
         # Corresponds to the JSON property `labels`
         # @return [Hash<String,String>]
@@ -3594,6 +3738,7 @@ module Google
           @entitlement_id = args[:entitlement_id] if args.key?(:entitlement_id)
           @gcp_oracle_zone = args[:gcp_oracle_zone] if args.key?(:gcp_oracle_zone)
           @identity_connector = args[:identity_connector] if args.key?(:identity_connector)
+          @identity_connector_disabled = args[:identity_connector_disabled] if args.key?(:identity_connector_disabled)
           @labels = args[:labels] if args.key?(:labels)
           @name = args[:name] if args.key?(:name)
           @odb_network = args[:odb_network] if args.key?(:odb_network)
@@ -4095,6 +4240,118 @@ module Google
         # Update properties of this object
         def update!(**args)
           @peer_autonomous_database = args[:peer_autonomous_database] if args.key?(:peer_autonomous_database)
+        end
+      end
+      
+      # Details of the Flex Component resource.
+      class FlexComponent
+        include Google::Apis::Core::Hashable
+      
+        # Identifier. Specifies the name of the Flex Component resource with the format:
+        # projects/`project`/locations/`region`/flexComponents/`flex_component`
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # The properties of the Flex Component.
+        # Corresponds to the JSON property `properties`
+        # @return [Google::Apis::OracledatabaseV1::FlexComponentProperties]
+        attr_accessor :properties
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @name = args[:name] if args.key?(:name)
+          @properties = args[:properties] if args.key?(:properties)
+        end
+      end
+      
+      # The properties of the Flex Component.
+      class FlexComponentProperties
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The maximum number of CPU cores that can be enabled on the DB
+        # system for this shape.
+        # Corresponds to the JSON property `availableCoreCount`
+        # @return [Fixnum]
+        attr_accessor :available_core_count
+      
+        # Output only. The maximum storage that can be enabled on the Storage Server for
+        # this Flex Component.
+        # Corresponds to the JSON property `availableDbNodeStoragePerNodeGb`
+        # @return [Fixnum]
+        attr_accessor :available_db_node_storage_per_node_gb
+      
+        # Output only. The maximum local storage that can be enabled on the DB Server
+        # for this Flex Component.
+        # Corresponds to the JSON property `availableLocalStorageGb`
+        # @return [Fixnum]
+        attr_accessor :available_local_storage_gb
+      
+        # Output only. The maximum memory size that can be enabled on the DB Server for
+        # this Flex Component.
+        # Corresponds to the JSON property `availableMemoryGb`
+        # @return [Fixnum]
+        attr_accessor :available_memory_gb
+      
+        # Output only. The compute model of the DB Server for this Flex Component.
+        # Corresponds to the JSON property `computeModel`
+        # @return [String]
+        attr_accessor :compute_model
+      
+        # Output only. The description summary for this Flex Component.
+        # Corresponds to the JSON property `descriptionSummary`
+        # @return [String]
+        attr_accessor :description_summary
+      
+        # Output only. The hardware type of the DB (Compute) or Storage (Cell) Server
+        # for this Flex Component.
+        # Corresponds to the JSON property `hardwareType`
+        # @return [String]
+        attr_accessor :hardware_type
+      
+        # Output only. The minimum number of CPU cores that can be enabled on the DB
+        # Server for this Flex Component.
+        # Corresponds to the JSON property `minimumCoreCount`
+        # @return [Fixnum]
+        attr_accessor :minimum_core_count
+      
+        # Output only. The name of the Flex Component used for the DB system.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Output only. The runtime minimum number of CPU cores that can be enabled for
+        # this Flex Component.
+        # Corresponds to the JSON property `runtimeMinimumCoreCount`
+        # @return [Fixnum]
+        attr_accessor :runtime_minimum_core_count
+      
+        # Output only. The name of the DB system shape for this Flex Component.
+        # Corresponds to the JSON property `shape`
+        # @return [String]
+        attr_accessor :shape
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @available_core_count = args[:available_core_count] if args.key?(:available_core_count)
+          @available_db_node_storage_per_node_gb = args[:available_db_node_storage_per_node_gb] if args.key?(:available_db_node_storage_per_node_gb)
+          @available_local_storage_gb = args[:available_local_storage_gb] if args.key?(:available_local_storage_gb)
+          @available_memory_gb = args[:available_memory_gb] if args.key?(:available_memory_gb)
+          @compute_model = args[:compute_model] if args.key?(:compute_model)
+          @description_summary = args[:description_summary] if args.key?(:description_summary)
+          @hardware_type = args[:hardware_type] if args.key?(:hardware_type)
+          @minimum_core_count = args[:minimum_core_count] if args.key?(:minimum_core_count)
+          @name = args[:name] if args.key?(:name)
+          @runtime_minimum_core_count = args[:runtime_minimum_core_count] if args.key?(:runtime_minimum_core_count)
+          @shape = args[:shape] if args.key?(:shape)
         end
       end
       
@@ -7712,12 +7969,33 @@ module Google
         # @return [String]
         attr_accessor :connection_state
       
+        # Output only. The unique partner identifier for the Identity Connector, used to
+        # establish secure cross-cloud access between Google Cloud and OCI. This
+        # corresponds directly to the ID of the OracleDbGcpIdentityConnector resource in
+        # Oracle Cloud Infrastructure (OCI).
+        # Corresponds to the JSON property `identityConnectorId`
+        # @return [String]
+        attr_accessor :identity_connector_id
+      
+        # Output only. Additional information about the current lifecycle state.
+        # Corresponds to the JSON property `lifecycleStateDetails`
+        # @return [String]
+        attr_accessor :lifecycle_state_details
+      
         # Output only. A google managed service account on which customers can grant
         # roles to access resources in the customer project. Example: `p176944527254-55-
         # 75119d87fd8f@gcp-sa-oci.iam.gserviceaccount.com`
         # Corresponds to the JSON property `serviceAgentEmail`
         # @return [String]
         attr_accessor :service_agent_email
+      
+        # Output only. The resource name of the Workload Identity Pool configured for
+        # identity federation with OCI. This exact pool name can be used to configure
+        # VPC Service Controls (VPC-SC) egress rules. Format: `projects/`project`/
+        # locations/global/workloadIdentityPools/`workload_identity_pool``
+        # Corresponds to the JSON property `workloadIdentityPool`
+        # @return [String]
+        attr_accessor :workload_identity_pool
       
         def initialize(**args)
            update!(**args)
@@ -7726,7 +8004,10 @@ module Google
         # Update properties of this object
         def update!(**args)
           @connection_state = args[:connection_state] if args.key?(:connection_state)
+          @identity_connector_id = args[:identity_connector_id] if args.key?(:identity_connector_id)
+          @lifecycle_state_details = args[:lifecycle_state_details] if args.key?(:lifecycle_state_details)
           @service_agent_email = args[:service_agent_email] if args.key?(:service_agent_email)
+          @workload_identity_pool = args[:workload_identity_pool] if args.key?(:workload_identity_pool)
         end
       end
       
@@ -8090,6 +8371,38 @@ module Google
         end
       end
       
+      # Message for response to listing DbSystemComputePerformances
+      class ListDbSystemComputePerformancesResponse
+        include Google::Apis::Core::Hashable
+      
+        # The list of DbSystemComputePerformance.
+        # Corresponds to the JSON property `dbSystemComputePerformances`
+        # @return [Array<Google::Apis::OracledatabaseV1::DbSystemComputePerformance>]
+        attr_accessor :db_system_compute_performances
+      
+        # A token, which can be sent as `page_token` to retrieve the next page. If this
+        # field is omitted, there are no subsequent pages.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # Unordered list. Locations that could not be reached.
+        # Corresponds to the JSON property `unreachable`
+        # @return [Array<String>]
+        attr_accessor :unreachable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @db_system_compute_performances = args[:db_system_compute_performances] if args.key?(:db_system_compute_performances)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @unreachable = args[:unreachable] if args.key?(:unreachable)
+        end
+      end
+      
       # The response for `DbSystemInitialStorageSizes.List`.
       class ListDbSystemInitialStorageSizesResponse
         include Google::Apis::Core::Hashable
@@ -8284,6 +8597,38 @@ module Google
         # Update properties of this object
         def update!(**args)
           @exascale_db_storage_vaults = args[:exascale_db_storage_vaults] if args.key?(:exascale_db_storage_vaults)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @unreachable = args[:unreachable] if args.key?(:unreachable)
+        end
+      end
+      
+      # Message for response to listing FlexComponents
+      class ListFlexComponentsResponse
+        include Google::Apis::Core::Hashable
+      
+        # The list of FlexComponent
+        # Corresponds to the JSON property `flexComponents`
+        # @return [Array<Google::Apis::OracledatabaseV1::FlexComponent>]
+        attr_accessor :flex_components
+      
+        # A token, which can be sent as `page_token` to retrieve the next page. If this
+        # field is omitted, there are no subsequent pages.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # Unordered list. Locations that could not be reached.
+        # Corresponds to the JSON property `unreachable`
+        # @return [Array<String>]
+        attr_accessor :unreachable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @flex_components = args[:flex_components] if args.key?(:flex_components)
           @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
           @unreachable = args[:unreachable] if args.key?(:unreachable)
         end
@@ -9034,8 +9379,9 @@ module Google
         # @return [String]
         attr_accessor :entitlement_id
       
-        # Optional. The GCP Oracle zone where OdbNetwork is hosted. Example: us-east4-b-
-        # r2. If not specified, the system will pick a zone based on availability.
+        # Optional. Immutable. The GCP Oracle zone where OdbNetwork is hosted. Example:
+        # us-east4-b-r2. If not specified, the system will pick a zone based on
+        # availability.
         # Corresponds to the JSON property `gcpOracleZone`
         # @return [String]
         attr_accessor :gcp_oracle_zone
@@ -9051,8 +9397,8 @@ module Google
         # @return [String]
         attr_accessor :name
       
-        # Required. The name of the VPC network in the following format: projects/`
-        # project`/global/networks/`network`
+        # Required. Immutable. The name of the VPC network in the following format:
+        # projects/`project`/global/networks/`network`
         # Corresponds to the JSON property `network`
         # @return [String]
         attr_accessor :network
