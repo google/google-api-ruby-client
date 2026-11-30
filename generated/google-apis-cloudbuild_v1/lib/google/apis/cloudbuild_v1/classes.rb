@@ -1015,11 +1015,8 @@ module Google
         # @return [String]
         attr_accessor :pubsub_topic
       
-        # Optional. Ranked list (earlier items have higher priority) of Machine Series
-        # to consider when provisioning Worker VMs. A concrete machine type will be
-        # selected based on machine availability in the given region. This field must be
-        # empty for the Build to be eligible to be paired with a pre-provisioned worker
-        # VM.
+        # Optional. Deprecated: Use PrivatePoolV1Config.WorkerConfig.
+        # ranked_machine_series instead. This field has no effect.
         # Corresponds to the JSON property `rankedMachineSeries`
         # @return [Array<String>]
         attr_accessor :ranked_machine_series
@@ -3284,7 +3281,8 @@ module Google
         # @return [Google::Apis::CloudbuildV1::NetworkConfig]
         attr_accessor :network_config
       
-        # Defines the Private Service Connect network configuration for the pool.
+        # Deprecated: Private Service Connect is no longer supported. Defines the
+        # Private Service Connect network configuration for the pool.
         # Corresponds to the JSON property `privateServiceConnect`
         # @return [Google::Apis::CloudbuildV1::PrivateServiceConnect]
         attr_accessor :private_service_connect
@@ -3306,7 +3304,8 @@ module Google
         end
       end
       
-      # Defines the Private Service Connect network configuration for the pool.
+      # Deprecated: Private Service Connect is no longer supported. Defines the
+      # Private Service Connect network configuration for the pool.
       class PrivateServiceConnect
         include Google::Apis::Core::Hashable
       
@@ -4607,8 +4606,10 @@ module Google
         attr_accessor :machine_type
       
         # Optional. Ranked list (earlier items have higher priority) of Machine Series
-        # to consider when provisioning Worker VMs. A concrete machine type will be
-        # selected based on machine availability in the given region.
+        # to consider when provisioning worker VMs. The pool's requirements will be
+        # matched to a [pre-sized machine type](/compute/docs/general-purpose-machines)
+        # which is available in the pool's region. If left blank, Cloud Build will use a
+        # sensible default.
         # Corresponds to the JSON property `rankedMachineSeries`
         # @return [Array<String>]
         attr_accessor :ranked_machine_series

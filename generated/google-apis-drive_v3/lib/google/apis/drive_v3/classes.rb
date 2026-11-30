@@ -590,6 +590,12 @@ module Google
         # @return [String]
         attr_accessor :approval_id
       
+        # The revision ID of the file when the approval completed successfully. This is
+        # only set when the approval status is APPROVED.
+        # Corresponds to the JSON property `approvedRevisionId`
+        # @return [String]
+        attr_accessor :approved_revision_id
+      
         # The time the approval was completed.
         # Corresponds to the JSON property `completeTime`
         # @return [String]
@@ -647,6 +653,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @approval_id = args[:approval_id] if args.key?(:approval_id)
+          @approved_revision_id = args[:approved_revision_id] if args.key?(:approved_revision_id)
           @complete_time = args[:complete_time] if args.key?(:complete_time)
           @create_time = args[:create_time] if args.key?(:create_time)
           @due_time = args[:due_time] if args.key?(:due_time)
