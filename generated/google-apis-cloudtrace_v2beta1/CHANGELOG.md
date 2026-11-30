@@ -1,5 +1,10 @@
 # Release history for google-apis-cloudtrace_v2beta1
 
+### v0.27.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20260612
+* Regenerated using generator version 0.19.3
+
 ### v0.26.0 (2026-06-14)
 
 * Regenerated from discovery document revision 20260601

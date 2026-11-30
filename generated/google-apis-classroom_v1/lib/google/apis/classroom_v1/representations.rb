@@ -542,6 +542,7 @@ module Google
       
           property :due_time, as: 'dueTime', class: Google::Apis::ClassroomV1::TimeOfDay, decorator: Google::Apis::ClassroomV1::TimeOfDay::Representation
       
+          property :grade_sync_enabled, as: 'gradeSyncEnabled'
           property :id, as: 'id'
           property :item_id, as: 'itemId'
           property :max_points, as: 'maxPoints'

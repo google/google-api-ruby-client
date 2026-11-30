@@ -1672,6 +1672,12 @@ module Google
         # @return [Google::Apis::DataprocV1::MetastoreConfig]
         attr_accessor :metastore_config
       
+        # Config for scheduling the request to create Compute Engine resources for the
+        # cluster, when available.
+        # Corresponds to the JSON property `schedulingConfig`
+        # @return [Google::Apis::DataprocV1::SchedulingConfig]
+        attr_accessor :scheduling_config
+      
         # The config settings for Compute Engine resources in an instance group, such as
         # a master or worker group.
         # Corresponds to the JSON property `secondaryWorkerConfig`
@@ -1745,6 +1751,7 @@ module Google
           @master_config = args[:master_config] if args.key?(:master_config)
           @master_flexible_config = args[:master_flexible_config] if args.key?(:master_flexible_config)
           @metastore_config = args[:metastore_config] if args.key?(:metastore_config)
+          @scheduling_config = args[:scheduling_config] if args.key?(:scheduling_config)
           @secondary_worker_config = args[:secondary_worker_config] if args.key?(:secondary_worker_config)
           @secondary_worker_flexible_config = args[:secondary_worker_flexible_config] if args.key?(:secondary_worker_flexible_config)
           @security_config = args[:security_config] if args.key?(:security_config)
@@ -7674,6 +7681,36 @@ module Google
           @endpoints = args[:endpoints] if args.key?(:endpoints)
           @output_uri = args[:output_uri] if args.key?(:output_uri)
           @properties_info = args[:properties_info] if args.key?(:properties_info)
+        end
+      end
+      
+      # Config for scheduling the request to create Compute Engine resources for the
+      # cluster, when available.
+      class SchedulingConfig
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Required lifetime of the resources, once provisioned. Min 10 mins,
+        # Max/Default 7 days . Note that the cluster can still be deleted before
+        # reaching this time. This time is a maximum amount of time before the cluster
+        # is forcibly deleted. Lower times are more likely to start running sooner.
+        # Corresponds to the JSON property `requestedRunDuration`
+        # @return [String]
+        attr_accessor :requested_run_duration
+      
+        # Optional. How long to wait for worker resources to be allocated before failing
+        # the cluster creation request. Max/Default value: 13 days
+        # Corresponds to the JSON property `schedulingTimeout`
+        # @return [String]
+        attr_accessor :scheduling_timeout
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @requested_run_duration = args[:requested_run_duration] if args.key?(:requested_run_duration)
+          @scheduling_timeout = args[:scheduling_timeout] if args.key?(:scheduling_timeout)
         end
       end
       
