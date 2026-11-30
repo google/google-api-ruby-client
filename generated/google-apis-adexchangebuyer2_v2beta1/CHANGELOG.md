@@ -1,5 +1,9 @@
 # Release history for google-apis-adexchangebuyer2_v2beta1
 
+### v0.31.0 (2026-11-29)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.30.0 (2026-06-10)
 
 * Regenerated from discovery document revision 20260602
