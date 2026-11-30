@@ -1941,6 +1941,7 @@ module Google
       class Job
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :auto_vm_selection_enabled, as: 'autoVmSelectionEnabled'
           property :client_request_id, as: 'clientRequestId'
           property :create_time, as: 'createTime'
           property :created_from_snapshot_id, as: 'createdFromSnapshotId'
