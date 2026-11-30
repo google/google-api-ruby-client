@@ -681,6 +681,11 @@ module Google
         # @return [Array<Google::Apis::ChromemanagementV1::GoogleChromeManagementV1ChromeAppPermission>]
         attr_accessor :permissions
       
+        # Risk assessment data about an extension/app.
+        # Corresponds to the JSON property `riskAssessment`
+        # @return [Google::Apis::ChromemanagementV1::GoogleChromeManagementV1RiskAssessmentData]
+        attr_accessor :risk_assessment
+      
         # Output only. Every permission giving access to domains or broad host patterns.
         # ( e.g. www.google.com). This includes the matches from content scripts as well
         # as hosts in the permissions node of the manifest. Version-specific field that
@@ -716,6 +721,7 @@ module Google
           @manifest_version = args[:manifest_version] if args.key?(:manifest_version)
           @min_user_count = args[:min_user_count] if args.key?(:min_user_count)
           @permissions = args[:permissions] if args.key?(:permissions)
+          @risk_assessment = args[:risk_assessment] if args.key?(:risk_assessment)
           @site_access = args[:site_access] if args.key?(:site_access)
           @support_enabled = args[:support_enabled] if args.key?(:support_enabled)
           @type = args[:type] if args.key?(:type)
@@ -4820,6 +4826,31 @@ module Google
         end
       end
       
+      # Information for annually recurring subscriptions/licenses.
+      class GoogleChromeManagementVersionsV1AnnualSubscriptionInfo
+        include Google::Apis::Core::Hashable
+      
+        # Resource counts for a specific license type.
+        # Corresponds to the JSON property `counts`
+        # @return [Google::Apis::ChromemanagementV1::GoogleChromeManagementVersionsV1LicenseCounts]
+        attr_accessor :counts
+      
+        # Output only. The date when the current subscription period ends.
+        # Corresponds to the JSON property `subscriptionEndTime`
+        # @return [String]
+        attr_accessor :subscription_end_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @counts = args[:counts] if args.key?(:counts)
+          @subscription_end_time = args[:subscription_end_time] if args.key?(:subscription_end_time)
+        end
+      end
+      
       # Information of public key associated with a Chrome browser profile.
       class GoogleChromeManagementVersionsV1AttestationCredential
         include Google::Apis::Core::Hashable
@@ -6530,6 +6561,37 @@ module Google
         end
       end
       
+      # Resource counts for a specific license type.
+      class GoogleChromeManagementVersionsV1LicenseCounts
+        include Google::Apis::Core::Hashable
+      
+        # Output only. Total number of licenses currently assigned to users or devices.
+        # Corresponds to the JSON property `assignedCount`
+        # @return [Fixnum]
+        attr_accessor :assigned_count
+      
+        # Output only. Total number of licenses purchased.
+        # Corresponds to the JSON property `totalPurchasedCount`
+        # @return [Fixnum]
+        attr_accessor :total_purchased_count
+      
+        # Output only. Total number of licenses available for assignment.
+        # Corresponds to the JSON property `unassignedCount`
+        # @return [Fixnum]
+        attr_accessor :unassigned_count
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @assigned_count = args[:assigned_count] if args.key?(:assigned_count)
+          @total_purchased_count = args[:total_purchased_count] if args.key?(:total_purchased_count)
+          @unassigned_count = args[:unassigned_count] if args.key?(:unassigned_count)
+        end
+      end
+      
       # Response to ListChromeBrowserProfileCommands method.
       class GoogleChromeManagementVersionsV1ListChromeBrowserProfileCommandsResponse
         include Google::Apis::Core::Hashable
@@ -6806,6 +6868,44 @@ module Google
           @api_key = args[:api_key] if args.key?(:api_key)
           @host = args[:host] if args.key?(:host)
           @reporting_settings = args[:reporting_settings] if args.key?(:reporting_settings)
+        end
+      end
+      
+      # Information for perpetual licenses.
+      class GoogleChromeManagementVersionsV1PerpetualLicenseInfo
+        include Google::Apis::Core::Hashable
+      
+        # Output only. Number of standalone perpetual upgrades that were previously
+        # enrolled and later unenrolled for RMA, warranty, or repair reasons, and are
+        # only available to be reused on a same model device. Conditionally available
+        # licenses are a subset of the Assigned total.
+        # Corresponds to the JSON property `conditionallyAvailableCount`
+        # @return [Fixnum]
+        attr_accessor :conditionally_available_count
+      
+        # Resource counts for a specific license type.
+        # Corresponds to the JSON property `counts`
+        # @return [Google::Apis::ChromemanagementV1::GoogleChromeManagementVersionsV1LicenseCounts]
+        attr_accessor :counts
+      
+        # Output only. Number of perpetual upgrades that were purchased but are no
+        # longer available for enrollment. These are perpetual upgrades that were
+        # enrolled to a device that has since been retired, and the upgrade cannot be
+        # transferred or re-used on a different device. Retired licenses are a subset of
+        # the Assigned total.
+        # Corresponds to the JSON property `retiredCount`
+        # @return [Fixnum]
+        attr_accessor :retired_count
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @conditionally_available_count = args[:conditionally_available_count] if args.key?(:conditionally_available_count)
+          @counts = args[:counts] if args.key?(:counts)
+          @retired_count = args[:retired_count] if args.key?(:retired_count)
         end
       end
       
@@ -7673,6 +7773,45 @@ module Google
         def update!(**args)
           @type = args[:type] if args.key?(:type)
           @value = args[:value] if args.key?(:value)
+        end
+      end
+      
+      # Singleton resource representing the subscription and license information for a
+      # given customer.
+      class GoogleChromeManagementVersionsV1SubscriptionInfo
+        include Google::Apis::Core::Hashable
+      
+        # Information for annually recurring subscriptions/licenses.
+        # Corresponds to the JSON property `chromeEnterpriseUpgradeAnnual`
+        # @return [Google::Apis::ChromemanagementV1::GoogleChromeManagementVersionsV1AnnualSubscriptionInfo]
+        attr_accessor :chrome_enterprise_upgrade_annual
+      
+        # Information for perpetual licenses.
+        # Corresponds to the JSON property `chromePerpetualUpgrade`
+        # @return [Google::Apis::ChromemanagementV1::GoogleChromeManagementVersionsV1PerpetualLicenseInfo]
+        attr_accessor :chrome_perpetual_upgrade
+      
+        # Information for annually recurring subscriptions/licenses.
+        # Corresponds to the JSON property `kioskSignageUpgradeAnnual`
+        # @return [Google::Apis::ChromemanagementV1::GoogleChromeManagementVersionsV1AnnualSubscriptionInfo]
+        attr_accessor :kiosk_signage_upgrade_annual
+      
+        # Identifier. The resource name of the customer subscription info. Format:
+        # customers/`customer`/subscriptionInfo
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @chrome_enterprise_upgrade_annual = args[:chrome_enterprise_upgrade_annual] if args.key?(:chrome_enterprise_upgrade_annual)
+          @chrome_perpetual_upgrade = args[:chrome_perpetual_upgrade] if args.key?(:chrome_perpetual_upgrade)
+          @kiosk_signage_upgrade_annual = args[:kiosk_signage_upgrade_annual] if args.key?(:kiosk_signage_upgrade_annual)
+          @name = args[:name] if args.key?(:name)
         end
       end
       
