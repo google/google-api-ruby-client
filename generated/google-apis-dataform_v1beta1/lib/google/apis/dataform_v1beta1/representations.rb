@@ -1585,6 +1585,7 @@ module Google
       class InvocationConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :concurrent_actions_limit, as: 'concurrentActionsLimit'
           property :end_user_auth_config, as: 'endUserAuthConfig', class: Google::Apis::DataformV1beta1::EndUserAuthenticationConfig, decorator: Google::Apis::DataformV1beta1::EndUserAuthenticationConfig::Representation
       
           property :execution_mode, as: 'executionMode'
