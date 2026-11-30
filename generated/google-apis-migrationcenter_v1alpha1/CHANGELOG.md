@@ -1,5 +1,9 @@
 # Release history for google-apis-migrationcenter_v1alpha1
 
+### v0.62.0 (2026-11-29)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.61.0 (2026-08-09)
 
 * Regenerated from discovery document revision 20260730

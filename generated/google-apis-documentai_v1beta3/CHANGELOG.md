@@ -1,5 +1,9 @@
 # Release history for google-apis-documentai_v1beta3
 
+### v0.130.0 (2026-11-29)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.129.0 (2026-10-21)
 
 * Regenerated from discovery document revision 20260929
