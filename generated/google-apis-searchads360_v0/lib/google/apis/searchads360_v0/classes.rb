@@ -2368,6 +2368,19 @@ module Google
         # @return [String]
         attr_accessor :vertical_ads_listing_region
       
+        # Integer value specifying the user rating of the vertical ads listing as a
+        # number from 1 to 5, where 5 is the best. The value will always be within this
+        # range.
+        # Corresponds to the JSON property `verticalAdsListingUserRating`
+        # @return [Fixnum]
+        attr_accessor :vertical_ads_listing_user_rating
+      
+        # The name of the venue for the vertical ads listing, for example, the venue for
+        # a concert event.
+        # Corresponds to the JSON property `verticalAdsListingVenue`
+        # @return [String]
+        attr_accessor :vertical_ads_listing_venue
+      
         # A specific partner account within a Partner Center (for example, Hotel Center)
         # that supplies inventory feed data for Vertical Ads.
         # Corresponds to the JSON property `verticalAdsPartnerAccount`
@@ -2467,6 +2480,8 @@ module Google
           @vertical_ads_listing_city = args[:vertical_ads_listing_city] if args.key?(:vertical_ads_listing_city)
           @vertical_ads_listing_country = args[:vertical_ads_listing_country] if args.key?(:vertical_ads_listing_country)
           @vertical_ads_listing_region = args[:vertical_ads_listing_region] if args.key?(:vertical_ads_listing_region)
+          @vertical_ads_listing_user_rating = args[:vertical_ads_listing_user_rating] if args.key?(:vertical_ads_listing_user_rating)
+          @vertical_ads_listing_venue = args[:vertical_ads_listing_venue] if args.key?(:vertical_ads_listing_venue)
           @vertical_ads_partner_account = args[:vertical_ads_partner_account] if args.key?(:vertical_ads_partner_account)
           @vertical_ads_vertical = args[:vertical_ads_vertical] if args.key?(:vertical_ads_vertical)
           @week = args[:week] if args.key?(:week)
@@ -2483,7 +2498,8 @@ module Google
         # @return [String]
         attr_accessor :source
       
-        # Indicates whether the content is considered synthetic by this source.
+        # Indicates the attestation status for whether the content should be labeled as
+        # created or edited with AI by this source.
         # Corresponds to the JSON property `status`
         # @return [String]
         attr_accessor :status
@@ -3881,8 +3897,8 @@ module Google
         # contain a maximum of 20 characters including uppercase letters, numbers,
         # hyphens, and underscores. If you previously used the deprecated `sales_country`
         # in the two-letter country code (`XX`) format, the `feed_label` field should
-        # be used instead. For more information see the [feed label](//support.google.
-        # com/merchants/answer/12453549) support article.
+        # be used instead. For more information see the [feed label](https://support.
+        # google.com/merchants/answer/12453549) support article.
         # Corresponds to the JSON property `feedLabel`
         # @return [String]
         attr_accessor :feed_label
@@ -5829,6 +5845,13 @@ module Google
       class GoogleAdsSearchads360V0ResourcesBiddingStrategy
         include Google::Apis::Core::Hashable
       
+        # Immutable. Whether Google Ads auction-time bidding is enabled for this bidding
+        # strategy. This field does not cover Microsoft Advertising auction-time bidding.
+        # Corresponds to the JSON property `auctionTimeBiddingEnabled`
+        # @return [Boolean]
+        attr_accessor :auction_time_bidding_enabled
+        alias_method :auction_time_bidding_enabled?, :auction_time_bidding_enabled
+      
         # Output only. The number of campaigns attached to this bidding strategy. This
         # field is read-only.
         # Corresponds to the JSON property `campaignCount`
@@ -5892,6 +5915,13 @@ module Google
         # @return [Fixnum]
         attr_accessor :non_removed_campaign_count
       
+        # Immutable. Whether this bidding strategy is a Search Ads 360 portfolio group.
+        # A portfolio group is the parent strategy of a multi-target portfolio.
+        # Corresponds to the JSON property `portfolioGroupEnabled`
+        # @return [Boolean]
+        attr_accessor :portfolio_group_enabled
+        alias_method :portfolio_group_enabled?, :portfolio_group_enabled
+      
         # Immutable. The resource name of the bidding strategy. Bidding strategy
         # resource names have the form: `customers/`customer_id`/biddingStrategies/`
         # bidding_strategy_id``
@@ -5947,6 +5977,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @auction_time_bidding_enabled = args[:auction_time_bidding_enabled] if args.key?(:auction_time_bidding_enabled)
           @campaign_count = args[:campaign_count] if args.key?(:campaign_count)
           @currency_code = args[:currency_code] if args.key?(:currency_code)
           @effective_currency_code = args[:effective_currency_code] if args.key?(:effective_currency_code)
@@ -5956,6 +5987,7 @@ module Google
           @maximize_conversions = args[:maximize_conversions] if args.key?(:maximize_conversions)
           @name = args[:name] if args.key?(:name)
           @non_removed_campaign_count = args[:non_removed_campaign_count] if args.key?(:non_removed_campaign_count)
+          @portfolio_group_enabled = args[:portfolio_group_enabled] if args.key?(:portfolio_group_enabled)
           @resource_name = args[:resource_name] if args.key?(:resource_name)
           @status = args[:status] if args.key?(:status)
           @target_cpa = args[:target_cpa] if args.key?(:target_cpa)
@@ -8085,6 +8117,34 @@ module Google
         end
       end
       
+      # Search Ads 360 settings for a bidding strategy.
+      class GoogleAdsSearchads360V0ResourcesSearchAds360BiddingStrategy
+        include Google::Apis::Core::Hashable
+      
+        # The resource name of the portfolio group bidding strategy that this sub-
+        # strategy belongs to.
+        # Corresponds to the JSON property `portfolioGroupBiddingStrategy`
+        # @return [String]
+        attr_accessor :portfolio_group_bidding_strategy
+      
+        # Immutable. The resource name of the Search Ads 360 bidding strategy. Search
+        # Ads 360 bidding strategy resource names have the form: `customers/`customer_id`
+        # /searchAds360BiddingStrategies/`bidding_strategy_id``
+        # Corresponds to the JSON property `resourceName`
+        # @return [String]
+        attr_accessor :resource_name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @portfolio_group_bidding_strategy = args[:portfolio_group_bidding_strategy] if args.key?(:portfolio_group_bidding_strategy)
+          @resource_name = args[:resource_name] if args.key?(:resource_name)
+        end
+      end
+      
       # A field or resource (artifact) used by SearchAds360Service.
       class GoogleAdsSearchads360V0ResourcesSearchAds360Field
         include Google::Apis::Core::Hashable
@@ -8938,6 +8998,11 @@ module Google
         # @return [Google::Apis::Searchads360V0::GoogleAdsSearchads360V0ResourcesProductGroupView]
         attr_accessor :product_group_view
       
+        # Search Ads 360 settings for a bidding strategy.
+        # Corresponds to the JSON property `searchAds360BiddingStrategy`
+        # @return [Google::Apis::Searchads360V0::GoogleAdsSearchads360V0ResourcesSearchAds360BiddingStrategy]
+        attr_accessor :search_ads360_bidding_strategy
+      
         # Segment only fields.
         # Corresponds to the JSON property `segments`
         # @return [Google::Apis::Searchads360V0::GoogleAdsSearchads360V0CommonSegments]
@@ -9047,6 +9112,7 @@ module Google
           @metrics = args[:metrics] if args.key?(:metrics)
           @product_bidding_category_constant = args[:product_bidding_category_constant] if args.key?(:product_bidding_category_constant)
           @product_group_view = args[:product_group_view] if args.key?(:product_group_view)
+          @search_ads360_bidding_strategy = args[:search_ads360_bidding_strategy] if args.key?(:search_ads360_bidding_strategy)
           @segments = args[:segments] if args.key?(:segments)
           @shopping_performance_view = args[:shopping_performance_view] if args.key?(:shopping_performance_view)
           @user_list = args[:user_list] if args.key?(:user_list)
