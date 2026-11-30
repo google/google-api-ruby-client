@@ -1,5 +1,9 @@
 # Release history for google-apis-appengine_v1beta
 
+### v0.72.0 (2026-11-29)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.71.0 (2026-06-14)
 
 * Regenerated using generator version 0.19.0

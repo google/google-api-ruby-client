@@ -6762,92 +6762,6 @@ module Google
         end
       end
       
-      # Request to start executing a captured workload on a replay instance (the Cloud
-      # SQL instance where the recorded SQL queries are executed).
-      class SqlWorkloadCapturesStartReplayRequest
-        include Google::Apis::Core::Hashable
-      
-        # The context for the `StartWorkloadReplay` operation, which contains details
-        # about starting the execution of a captured workload (recorded read and write
-        # SQL queries) on a replay instance (the Cloud SQL instance where the recorded
-        # SQL queries are executed).
-        # Corresponds to the JSON property `startWorkloadReplayContext`
-        # @return [Google::Apis::SqladminV1::StartWorkloadReplayContext]
-        attr_accessor :start_workload_replay_context
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-          @start_workload_replay_context = args[:start_workload_replay_context] if args.key?(:start_workload_replay_context)
-        end
-      end
-      
-      # Request to start recording traffic from the primary instance (captured
-      # workload).
-      class SqlWorkloadCapturesStartRequest
-        include Google::Apis::Core::Hashable
-      
-        # The context for the `StartWorkloadCapture` operation, which contains details
-        # to start recording the workload (SQL queries) on a Cloud SQL instance.
-        # Corresponds to the JSON property `startWorkloadCaptureContext`
-        # @return [Google::Apis::SqladminV1::StartWorkloadCaptureContext]
-        attr_accessor :start_workload_capture_context
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-          @start_workload_capture_context = args[:start_workload_capture_context] if args.key?(:start_workload_capture_context)
-        end
-      end
-      
-      # Request to stop an active workload replay on a target Cloud SQL replay
-      # instance.
-      class SqlWorkloadCapturesStopReplayRequest
-        include Google::Apis::Core::Hashable
-      
-        # The context for the `StopWorkloadReplay` operation, which represents an
-        # operation that stops an active workload replay on a target Cloud SQL replay
-        # instance.
-        # Corresponds to the JSON property `stopWorkloadReplayContext`
-        # @return [Google::Apis::SqladminV1::StopWorkloadReplayContext]
-        attr_accessor :stop_workload_replay_context
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-          @stop_workload_replay_context = args[:stop_workload_replay_context] if args.key?(:stop_workload_replay_context)
-        end
-      end
-      
-      # Request to stop recording traffic from the primary instance.
-      class SqlWorkloadCapturesStopRequest
-        include Google::Apis::Core::Hashable
-      
-        # The context for the `StopWorkloadCapture` operation, which contains details to
-        # stop recording the workload (SQL queries) on a Cloud SQL instance.
-        # Corresponds to the JSON property `stopWorkloadCaptureContext`
-        # @return [Google::Apis::SqladminV1::StopWorkloadCaptureContext]
-        attr_accessor :stop_workload_capture_context
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-          @stop_workload_capture_context = args[:stop_workload_capture_context] if args.key?(:stop_workload_capture_context)
-        end
-      end
-      
       # SslCerts Resource
       class SslCert
         include Google::Apis::Core::Hashable
@@ -7659,7 +7573,7 @@ module Google
         end
       end
       
-      # 
+      # Instance list captured workloads response.
       class WorkloadCapturesListResponse
         include Google::Apis::Core::Hashable
       
@@ -7681,6 +7595,92 @@ module Google
         def update!(**args)
           @kind = args[:kind] if args.key?(:kind)
           @workload_captures = args[:workload_captures] if args.key?(:workload_captures)
+        end
+      end
+      
+      # Request to start executing a captured workload on a replay instance (the Cloud
+      # SQL instance where the recorded SQL queries are executed).
+      class WorkloadCapturesStartReplayRequest
+        include Google::Apis::Core::Hashable
+      
+        # The context for the `StartWorkloadReplay` operation, which contains details
+        # about starting the execution of a captured workload (recorded read and write
+        # SQL queries) on a replay instance (the Cloud SQL instance where the recorded
+        # SQL queries are executed).
+        # Corresponds to the JSON property `startWorkloadReplayContext`
+        # @return [Google::Apis::SqladminV1::StartWorkloadReplayContext]
+        attr_accessor :start_workload_replay_context
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @start_workload_replay_context = args[:start_workload_replay_context] if args.key?(:start_workload_replay_context)
+        end
+      end
+      
+      # Request to start recording traffic from the primary instance (captured
+      # workload).
+      class WorkloadCapturesStartRequest
+        include Google::Apis::Core::Hashable
+      
+        # The context for the `StartWorkloadCapture` operation, which contains details
+        # to start recording the workload (SQL queries) on a Cloud SQL instance.
+        # Corresponds to the JSON property `startWorkloadCaptureContext`
+        # @return [Google::Apis::SqladminV1::StartWorkloadCaptureContext]
+        attr_accessor :start_workload_capture_context
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @start_workload_capture_context = args[:start_workload_capture_context] if args.key?(:start_workload_capture_context)
+        end
+      end
+      
+      # Request to stop an active workload replay on a target Cloud SQL replay
+      # instance.
+      class WorkloadCapturesStopReplayRequest
+        include Google::Apis::Core::Hashable
+      
+        # The context for the `StopWorkloadReplay` operation, which represents an
+        # operation that stops an active workload replay on a target Cloud SQL replay
+        # instance.
+        # Corresponds to the JSON property `stopWorkloadReplayContext`
+        # @return [Google::Apis::SqladminV1::StopWorkloadReplayContext]
+        attr_accessor :stop_workload_replay_context
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @stop_workload_replay_context = args[:stop_workload_replay_context] if args.key?(:stop_workload_replay_context)
+        end
+      end
+      
+      # Request to stop recording traffic from the primary instance.
+      class WorkloadCapturesStopRequest
+        include Google::Apis::Core::Hashable
+      
+        # The context for the `StopWorkloadCapture` operation, which contains details to
+        # stop recording the workload (SQL queries) on a Cloud SQL instance.
+        # Corresponds to the JSON property `stopWorkloadCaptureContext`
+        # @return [Google::Apis::SqladminV1::StopWorkloadCaptureContext]
+        attr_accessor :stop_workload_capture_context
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @stop_workload_capture_context = args[:stop_workload_capture_context] if args.key?(:stop_workload_capture_context)
         end
       end
     end
