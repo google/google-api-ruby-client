@@ -5584,6 +5584,13 @@ module Google
         # @return [String]
         attr_accessor :network
       
+        # Optional. The URL of the network attachment that this resource
+        # belongs to.projects/`project`/regions/`region_name`/networkAttachments/`
+        # network_attachment_name`.
+        # Corresponds to the JSON property `networkAttachment`
+        # @return [String]
+        attr_accessor :network_attachment
+      
         # Configures traffic steering properties of internal passthrough Network
         # Load Balancers.
         # networkPassThroughLbTrafficPolicy cannot be specified with haPolicy.
@@ -5671,6 +5678,15 @@ module Google
         # Corresponds to the JSON property `serviceBindings`
         # @return [Array<String>]
         attr_accessor :service_bindings
+      
+        # Optional. The service class ID associated with this resource.
+        # Producer Service's Service class ID for the region of this backend
+        # service. Can only be used with network_attachment. It is not possible to
+        # use on its own; however, network_attachment can be used without
+        # service_class_id.
+        # Corresponds to the JSON property `serviceClassId`
+        # @return [String]
+        attr_accessor :service_class_id
       
         # URL to networkservices.ServiceLbPolicy resource.
         # Can only be set if load balancing scheme is EXTERNAL_MANAGED,
@@ -5773,6 +5789,7 @@ module Google
           @metadatas = args[:metadatas] if args.key?(:metadatas)
           @name = args[:name] if args.key?(:name)
           @network = args[:network] if args.key?(:network)
+          @network_attachment = args[:network_attachment] if args.key?(:network_attachment)
           @network_pass_through_lb_traffic_policy = args[:network_pass_through_lb_traffic_policy] if args.key?(:network_pass_through_lb_traffic_policy)
           @orchestration_info = args[:orchestration_info] if args.key?(:orchestration_info)
           @outlier_detection = args[:outlier_detection] if args.key?(:outlier_detection)
@@ -5785,6 +5802,7 @@ module Google
           @security_settings = args[:security_settings] if args.key?(:security_settings)
           @self_link = args[:self_link] if args.key?(:self_link)
           @service_bindings = args[:service_bindings] if args.key?(:service_bindings)
+          @service_class_id = args[:service_class_id] if args.key?(:service_class_id)
           @service_lb_policy = args[:service_lb_policy] if args.key?(:service_lb_policy)
           @session_affinity = args[:session_affinity] if args.key?(:session_affinity)
           @strong_session_affinity_cookie = args[:strong_session_affinity_cookie] if args.key?(:strong_session_affinity_cookie)
@@ -10408,7 +10426,14 @@ module Google
         # @return [String]
         attr_accessor :confidential_instance_type
       
+        # A set of Confidential Paravisor (SVSM) options.
+        # Corresponds to the JSON property `confidentialParavisorConfig`
+        # @return [Google::Apis::ComputePreview::ConfidentialParavisorConfig]
+        attr_accessor :confidential_paravisor_config
+      
         # Defines whether the instance should have confidential compute enabled.
+        # When enabled, the technology used defaults to
+        # AMD SEV unless confidentialInstanceType is specified.
         # Corresponds to the JSON property `enableConfidentialCompute`
         # @return [Boolean]
         attr_accessor :enable_confidential_compute
@@ -10421,7 +10446,33 @@ module Google
         # Update properties of this object
         def update!(**args)
           @confidential_instance_type = args[:confidential_instance_type] if args.key?(:confidential_instance_type)
+          @confidential_paravisor_config = args[:confidential_paravisor_config] if args.key?(:confidential_paravisor_config)
           @enable_confidential_compute = args[:enable_confidential_compute] if args.key?(:enable_confidential_compute)
+        end
+      end
+      
+      # A set of Confidential Paravisor (SVSM) options.
+      class ConfidentialParavisorConfig
+        include Google::Apis::Core::Hashable
+      
+        # Defines the type of TPM to use for the confidential instance.
+        # Corresponds to the JSON property `confidentialTpmType`
+        # @return [String]
+        attr_accessor :confidential_tpm_type
+      
+        # Defines the IRQ mode to use for the confidential instance.
+        # Corresponds to the JSON property `sevSnpIrqMode`
+        # @return [String]
+        attr_accessor :sev_snp_irq_mode
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @confidential_tpm_type = args[:confidential_tpm_type] if args.key?(:confidential_tpm_type)
+          @sev_snp_irq_mode = args[:sev_snp_irq_mode] if args.key?(:sev_snp_irq_mode)
         end
       end
       
@@ -15100,6 +15151,137 @@ module Google
       end
       
       # 
+      class FolderRolloutsListResponse
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `etag`
+        # @return [String]
+        attr_accessor :etag
+      
+        # [Output Only] Unique identifier for the resource; defined by the server.
+        # Corresponds to the JSON property `id`
+        # @return [String]
+        attr_accessor :id
+      
+        # A list of Rollout resources.
+        # Corresponds to the JSON property `items`
+        # @return [Array<Google::Apis::ComputePreview::Rollout>]
+        attr_accessor :items
+      
+        # [Output Only] This token allows you to get the next page of results for
+        # list requests. If the number of results is larger thanmaxResults, use the
+        # nextPageToken as a value for
+        # the query parameter pageToken in the next list request.
+        # Subsequent list requests will have their own nextPageToken to
+        # continue paging through the results.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # Output only. [Output Only] Server-defined URL for this resource.
+        # Corresponds to the JSON property `selfLink`
+        # @return [String]
+        attr_accessor :self_link
+      
+        # Output only. [Output Only] Unreachable resources.
+        # end_interface: MixerListResponseWithEtagBuilder
+        # Corresponds to the JSON property `unreachables`
+        # @return [Array<String>]
+        attr_accessor :unreachables
+      
+        # [Output Only] Informational warning message.
+        # Corresponds to the JSON property `warning`
+        # @return [Google::Apis::ComputePreview::FolderRolloutsListResponse::Warning]
+        attr_accessor :warning
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @etag = args[:etag] if args.key?(:etag)
+          @id = args[:id] if args.key?(:id)
+          @items = args[:items] if args.key?(:items)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @self_link = args[:self_link] if args.key?(:self_link)
+          @unreachables = args[:unreachables] if args.key?(:unreachables)
+          @warning = args[:warning] if args.key?(:warning)
+        end
+        
+        # [Output Only] Informational warning message.
+        class Warning
+          include Google::Apis::Core::Hashable
+        
+          # [Output Only] A warning code, if applicable. For example, Compute
+          # Engine returns NO_RESULTS_ON_PAGE if there
+          # are no results in the response.
+          # Corresponds to the JSON property `code`
+          # @return [String]
+          attr_accessor :code
+        
+          # [Output Only] Metadata about this warning in key:
+          # value format. For example:
+          # "data": [
+          # `
+          # "key": "scope",
+          # "value": "zones/us-east1-d"
+          # `]
+          # Corresponds to the JSON property `data`
+          # @return [Array<Google::Apis::ComputePreview::FolderRolloutsListResponse::Warning::Datum>]
+          attr_accessor :data
+        
+          # [Output Only] A human-readable description of the warning code.
+          # Corresponds to the JSON property `message`
+          # @return [String]
+          attr_accessor :message
+        
+          def initialize(**args)
+             update!(**args)
+          end
+        
+          # Update properties of this object
+          def update!(**args)
+            @code = args[:code] if args.key?(:code)
+            @data = args[:data] if args.key?(:data)
+            @message = args[:message] if args.key?(:message)
+          end
+          
+          # 
+          class Datum
+            include Google::Apis::Core::Hashable
+          
+            # [Output Only] A key that provides more detail on the warning being
+            # returned. For example, for warnings where there are no results in a list
+            # request for a particular zone, this key might be scope and
+            # the key value might be the zone name. Other examples might be a key
+            # indicating a deprecated resource and a suggested replacement, or a
+            # warning about invalid network settings (for example, if an instance
+            # attempts to perform IP forwarding but is not enabled for IP forwarding).
+            # Corresponds to the JSON property `key`
+            # @return [String]
+            attr_accessor :key
+          
+            # [Output Only] A warning data value corresponding to the key.
+            # Corresponds to the JSON property `value`
+            # @return [String]
+            attr_accessor :value
+          
+            def initialize(**args)
+               update!(**args)
+            end
+          
+            # Update properties of this object
+            def update!(**args)
+              @key = args[:key] if args.key?(:key)
+              @value = args[:value] if args.key?(:value)
+            end
+          end
+        end
+      end
+      
+      # 
       class FolderVmExtensionPolicyAggregatedListResponse
         include Google::Apis::Core::Hashable
       
@@ -15558,6 +15740,13 @@ module Google
         # @return [String]
         attr_accessor :network
       
+        # Optional. The URL of the network attachment that this resource
+        # belongs to.projects/`project`/regions/`region_name`/networkAttachments/`
+        # network_attachment_name`.
+        # Corresponds to the JSON property `networkAttachment`
+        # @return [String]
+        attr_accessor :network_attachment
+      
         # This signifies the networking tier used for configuring
         # this load balancer and can only take the following values:PREMIUM, STANDARD.
         # For regional ForwardingRule, the valid values are PREMIUM andSTANDARD. For
@@ -15657,6 +15846,14 @@ module Google
         # Corresponds to the JSON property `selfLinkWithId`
         # @return [String]
         attr_accessor :self_link_with_id
+      
+        # Optional. Producer Service's Service class ID for the region of this
+        # forwarding rule.
+        # Can only be used with network_attachment. It is not possible to use on its
+        # own; however, network_attachment can be used without service_class_id.
+        # Corresponds to the JSON property `serviceClassId`
+        # @return [String]
+        attr_accessor :service_class_id
       
         # Service Directory resources to register this forwarding rule with.
         # Currently, only supports a single Service Directory resource.
@@ -15768,6 +15965,7 @@ module Google
           @metadata_filters = args[:metadata_filters] if args.key?(:metadata_filters)
           @name = args[:name] if args.key?(:name)
           @network = args[:network] if args.key?(:network)
+          @network_attachment = args[:network_attachment] if args.key?(:network_attachment)
           @network_tier = args[:network_tier] if args.key?(:network_tier)
           @no_automate_dns_zone = args[:no_automate_dns_zone] if args.key?(:no_automate_dns_zone)
           @port_range = args[:port_range] if args.key?(:port_range)
@@ -15777,6 +15975,7 @@ module Google
           @region = args[:region] if args.key?(:region)
           @self_link = args[:self_link] if args.key?(:self_link)
           @self_link_with_id = args[:self_link_with_id] if args.key?(:self_link_with_id)
+          @service_class_id = args[:service_class_id] if args.key?(:service_class_id)
           @service_directory_registrations = args[:service_directory_registrations] if args.key?(:service_directory_registrations)
           @service_label = args[:service_label] if args.key?(:service_label)
           @service_name = args[:service_name] if args.key?(:service_name)
@@ -25914,6 +26113,13 @@ module Google
         # @return [Array<String>]
         attr_accessor :machine_types
       
+        # Metadata key/value pairs assigned to instances created from this
+        # selection. Key/value pairs specified here override keys specified in the
+        # instance properties on a key-by-key basis.
+        # Corresponds to the JSON property `metadataOverrides`
+        # @return [Array<Google::Apis::ComputePreview::InstanceFlexibilityPolicyInstanceSelection::MetadataOverride>]
+        attr_accessor :metadata_overrides
+      
         # Name of the minimum CPU platform to be used by this instance selection.
         # e.g. 'Intel Ice Lake'.
         # Corresponds to the JSON property `minCpuPlatform`
@@ -25936,8 +26142,41 @@ module Google
         def update!(**args)
           @disks = args[:disks] if args.key?(:disks)
           @machine_types = args[:machine_types] if args.key?(:machine_types)
+          @metadata_overrides = args[:metadata_overrides] if args.key?(:metadata_overrides)
           @min_cpu_platform = args[:min_cpu_platform] if args.key?(:min_cpu_platform)
           @rank = args[:rank] if args.key?(:rank)
+        end
+        
+        # Metadata
+        class MetadataOverride
+          include Google::Apis::Core::Hashable
+        
+          # Key for the metadata entry. Keys must conform to the following
+          # regexp: [a-zA-Z0-9-_]+, and be less than 128 bytes in length.
+          # This is reflected as part of a URL in the metadata server. Additionally, to
+          # avoid ambiguity, keys must not conflict with any other metadata keys
+          # for the project.
+          # Corresponds to the JSON property `key`
+          # @return [String]
+          attr_accessor :key
+        
+          # Value for the metadata entry. These are free-form strings, and only
+          # have meaning as interpreted by the image running in the instance. The
+          # only restriction placed on values is that their size must be less than
+          # or equal to 262144 bytes (256 KiB).
+          # Corresponds to the JSON property `value`
+          # @return [String]
+          attr_accessor :value
+        
+          def initialize(**args)
+             update!(**args)
+          end
+        
+          # Update properties of this object
+          def update!(**args)
+            @key = args[:key] if args.key?(:key)
+            @value = args[:value] if args.key?(:value)
+          end
         end
       end
       
@@ -28480,6 +28719,11 @@ module Google
       class InstanceGroupManagerUpdatePolicy
         include Google::Apis::Core::Hashable
       
+        # Actions that are allowed to update instances within MIG.
+        # Corresponds to the JSON property `allowedActions`
+        # @return [Array<String>]
+        attr_accessor :allowed_actions
+      
         # The
         # instance redistribution policy for regional managed instance groups.
         # Valid values are:
@@ -28552,6 +28796,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @allowed_actions = args[:allowed_actions] if args.key?(:allowed_actions)
           @instance_redistribution_type = args[:instance_redistribution_type] if args.key?(:instance_redistribution_type)
           @max_surge = args[:max_surge] if args.key?(:max_surge)
           @max_unavailable = args[:max_unavailable] if args.key?(:max_unavailable)
@@ -28633,6 +28878,11 @@ module Google
         attr_accessor :all_instances
         alias_method :all_instances?, :all_instances
       
+        # Actions that are allowed to update instances within MIG.
+        # Corresponds to the JSON property `allowedActions`
+        # @return [Array<String>]
+        attr_accessor :allowed_actions
+      
         # The list of URLs of one or more instances for which you want to apply
         # updates. Each URL can be a full URL or a partial URL, such aszones/[ZONE]/
         # instances/[INSTANCE_NAME].
@@ -28683,6 +28933,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @all_instances = args[:all_instances] if args.key?(:all_instances)
+          @allowed_actions = args[:allowed_actions] if args.key?(:allowed_actions)
           @instances = args[:instances] if args.key?(:instances)
           @minimal_action = args[:minimal_action] if args.key?(:minimal_action)
           @most_disruptive_allowed_action = args[:most_disruptive_allowed_action] if args.key?(:most_disruptive_allowed_action)
@@ -30014,6 +30265,12 @@ module Google
         # @return [Google::Apis::ComputePreview::ConfidentialInstanceConfig]
         attr_accessor :confidential_instance_config
       
+        # Whether the resource should be protected against deletion.
+        # Corresponds to the JSON property `deletionProtection`
+        # @return [Boolean]
+        attr_accessor :deletion_protection
+        alias_method :deletion_protection?, :deletion_protection
+      
         # An optional text description for the instances that are created from these
         # properties.
         # Corresponds to the JSON property `description`
@@ -30152,6 +30409,7 @@ module Google
           @advanced_machine_features = args[:advanced_machine_features] if args.key?(:advanced_machine_features)
           @can_ip_forward = args[:can_ip_forward] if args.key?(:can_ip_forward)
           @confidential_instance_config = args[:confidential_instance_config] if args.key?(:confidential_instance_config)
+          @deletion_protection = args[:deletion_protection] if args.key?(:deletion_protection)
           @description = args[:description] if args.key?(:description)
           @disks = args[:disks] if args.key?(:disks)
           @guest_accelerators = args[:guest_accelerators] if args.key?(:guest_accelerators)
@@ -39699,6 +39957,13 @@ module Google
         # @return [String]
         attr_accessor :network_firewall_policy_enforcement_order
       
+        # Output only. [Output Only] List of server-defined fully-qualified URLs of
+        # regional
+        # network location bindings in this VPC network.
+        # Corresponds to the JSON property `networkLocationBindings`
+        # @return [Array<String>]
+        attr_accessor :network_location_bindings
+      
         # A full or partial URL of the network profile to apply to this network.
         # This field can be set only at resource creation time. For example, the
         # following are valid URLs:
@@ -39763,6 +40028,7 @@ module Google
           @mtu = args[:mtu] if args.key?(:mtu)
           @name = args[:name] if args.key?(:name)
           @network_firewall_policy_enforcement_order = args[:network_firewall_policy_enforcement_order] if args.key?(:network_firewall_policy_enforcement_order)
+          @network_location_bindings = args[:network_location_bindings] if args.key?(:network_location_bindings)
           @network_profile = args[:network_profile] if args.key?(:network_profile)
           @params = args[:params] if args.key?(:params)
           @peerings = args[:peerings] if args.key?(:peerings)
@@ -42194,6 +42460,289 @@ module Google
               @value = args[:value] if args.key?(:value)
             end
           end
+        end
+      end
+      
+      # A regional, read-only resource that reflects the physical location(s) (i.e.
+      # clusters) to which a special-purpose VPC network is bound, across the zones
+      # of a region. Its lifecycle is managed by the service: it is created when a
+      # network using a network profile that requires location binding is created,
+      # and deleted when that network is deleted.
+      class NetworkLocationBinding
+        include Google::Apis::Core::Hashable
+      
+        # Output only. [Output Only] Creation timestamp inRFC3339
+        # text format.
+        # Corresponds to the JSON property `creationTimestamp`
+        # @return [String]
+        attr_accessor :creation_timestamp
+      
+        # Output only. [Output Only] An optional textual description of the resource.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Output only. [Output Only] The unique identifier for the resource type. The
+        # server
+        # generates this identifier.
+        # Corresponds to the JSON property `id`
+        # @return [Fixnum]
+        attr_accessor :id
+      
+        # Output only. [Output Only] Type of the resource. Alwayscompute#
+        # networkLocationBinding for network location bindings.
+        # Corresponds to the JSON property `kind`
+        # @return [String]
+        attr_accessor :kind
+      
+        # Output only. [Output Only] Name of the resource. The name is generated by the
+        # server
+        # when the associated network is created.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Output only. [Output Only] The network this network location binding belongs
+        # to.
+        # Corresponds to the JSON property `network`
+        # @return [String]
+        attr_accessor :network
+      
+        # Output only. [Output Only] URL of the region where the network location
+        # binding
+        # resides. You must specify this field as part of the HTTP request URL. It
+        # is not settable as a field in the request body.
+        # Corresponds to the JSON property `region`
+        # @return [String]
+        attr_accessor :region
+      
+        # Output only. [Output Only] Server-defined URL for the resource.
+        # Corresponds to the JSON property `selfLink`
+        # @return [String]
+        attr_accessor :self_link
+      
+        # Output only. [Output Only] Server-defined URL for this resource with the
+        # resource id.
+        # Corresponds to the JSON property `selfLinkWithId`
+        # @return [String]
+        attr_accessor :self_link_with_id
+      
+        # Output only. [Output Only] State of the binding.
+        # Corresponds to the JSON property `state`
+        # @return [String]
+        attr_accessor :state
+      
+        # Status and derived information about the network location binding.
+        # Corresponds to the JSON property `status`
+        # @return [Google::Apis::ComputePreview::NetworkLocationBindingStatus]
+        attr_accessor :status
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @creation_timestamp = args[:creation_timestamp] if args.key?(:creation_timestamp)
+          @description = args[:description] if args.key?(:description)
+          @id = args[:id] if args.key?(:id)
+          @kind = args[:kind] if args.key?(:kind)
+          @name = args[:name] if args.key?(:name)
+          @network = args[:network] if args.key?(:network)
+          @region = args[:region] if args.key?(:region)
+          @self_link = args[:self_link] if args.key?(:self_link)
+          @self_link_with_id = args[:self_link_with_id] if args.key?(:self_link_with_id)
+          @state = args[:state] if args.key?(:state)
+          @status = args[:status] if args.key?(:status)
+        end
+      end
+      
+      # Response message for NetworkLocationBindings.List.
+      class NetworkLocationBindingList
+        include Google::Apis::Core::Hashable
+      
+        # Server-defined ETag for optimistic concurrency control.
+        # Corresponds to the JSON property `etag`
+        # @return [String]
+        attr_accessor :etag
+      
+        # [Output Only] Unique identifier for the resource; defined by the server.
+        # Corresponds to the JSON property `id`
+        # @return [String]
+        attr_accessor :id
+      
+        # A list of NetworkLocationBinding resources.
+        # Corresponds to the JSON property `items`
+        # @return [Array<Google::Apis::ComputePreview::NetworkLocationBinding>]
+        attr_accessor :items
+      
+        # Output only. [Output Only] Type of the resource. Alwayscompute#
+        # networkLocationBindingList for a list of network
+        # location bindings.
+        # Corresponds to the JSON property `kind`
+        # @return [String]
+        attr_accessor :kind
+      
+        # [Output Only] This token allows you to get the next page of results for
+        # list requests. If the number of results is larger thanmaxResults, use the
+        # nextPageToken as a value for
+        # the query parameter pageToken in the next list request.
+        # Subsequent list requests will have their own nextPageToken to
+        # continue paging through the results.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # [Output Only] Server-defined URL for this resource.
+        # Corresponds to the JSON property `selfLink`
+        # @return [String]
+        attr_accessor :self_link
+      
+        # Output only. [Output Only] Unreachable resources.
+        # end_interface: MixerListResponseWithEtagBuilder
+        # Corresponds to the JSON property `unreachables`
+        # @return [Array<String>]
+        attr_accessor :unreachables
+      
+        # [Output Only] Informational warning message.
+        # Corresponds to the JSON property `warning`
+        # @return [Google::Apis::ComputePreview::NetworkLocationBindingList::Warning]
+        attr_accessor :warning
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @etag = args[:etag] if args.key?(:etag)
+          @id = args[:id] if args.key?(:id)
+          @items = args[:items] if args.key?(:items)
+          @kind = args[:kind] if args.key?(:kind)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @self_link = args[:self_link] if args.key?(:self_link)
+          @unreachables = args[:unreachables] if args.key?(:unreachables)
+          @warning = args[:warning] if args.key?(:warning)
+        end
+        
+        # [Output Only] Informational warning message.
+        class Warning
+          include Google::Apis::Core::Hashable
+        
+          # [Output Only] A warning code, if applicable. For example, Compute
+          # Engine returns NO_RESULTS_ON_PAGE if there
+          # are no results in the response.
+          # Corresponds to the JSON property `code`
+          # @return [String]
+          attr_accessor :code
+        
+          # [Output Only] Metadata about this warning in key:
+          # value format. For example:
+          # "data": [
+          # `
+          # "key": "scope",
+          # "value": "zones/us-east1-d"
+          # `]
+          # Corresponds to the JSON property `data`
+          # @return [Array<Google::Apis::ComputePreview::NetworkLocationBindingList::Warning::Datum>]
+          attr_accessor :data
+        
+          # [Output Only] A human-readable description of the warning code.
+          # Corresponds to the JSON property `message`
+          # @return [String]
+          attr_accessor :message
+        
+          def initialize(**args)
+             update!(**args)
+          end
+        
+          # Update properties of this object
+          def update!(**args)
+            @code = args[:code] if args.key?(:code)
+            @data = args[:data] if args.key?(:data)
+            @message = args[:message] if args.key?(:message)
+          end
+          
+          # 
+          class Datum
+            include Google::Apis::Core::Hashable
+          
+            # [Output Only] A key that provides more detail on the warning being
+            # returned. For example, for warnings where there are no results in a list
+            # request for a particular zone, this key might be scope and
+            # the key value might be the zone name. Other examples might be a key
+            # indicating a deprecated resource and a suggested replacement, or a
+            # warning about invalid network settings (for example, if an instance
+            # attempts to perform IP forwarding but is not enabled for IP forwarding).
+            # Corresponds to the JSON property `key`
+            # @return [String]
+            attr_accessor :key
+          
+            # [Output Only] A warning data value corresponding to the key.
+            # Corresponds to the JSON property `value`
+            # @return [String]
+            attr_accessor :value
+          
+            def initialize(**args)
+               update!(**args)
+            end
+          
+            # Update properties of this object
+            def update!(**args)
+              @key = args[:key] if args.key?(:key)
+              @value = args[:value] if args.key?(:value)
+            end
+          end
+        end
+      end
+      
+      # Status and derived information about the network location binding.
+      class NetworkLocationBindingStatus
+        include Google::Apis::Core::Hashable
+      
+        # Output only. [Output Only] Indicates whether a single cluster, specific
+        # clusters, or
+        # all clusters are allowed for instance creation.
+        # Corresponds to the JSON property `bindingType`
+        # @return [String]
+        attr_accessor :binding_type
+      
+        # Output only. [Output Only] The mapping of zones to their binding information,
+        # keyed
+        # by the zone, e.g. zones/us-central1-a.
+        # Corresponds to the JSON property `zonalBindings`
+        # @return [Hash<String,Google::Apis::ComputePreview::NetworkLocationBindingZonalBinding>]
+        attr_accessor :zonal_bindings
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @binding_type = args[:binding_type] if args.key?(:binding_type)
+          @zonal_bindings = args[:zonal_bindings] if args.key?(:zonal_bindings)
+        end
+      end
+      
+      # Binding information for a single zone.
+      class NetworkLocationBindingZonalBinding
+        include Google::Apis::Core::Hashable
+      
+        # Output only. [Output Only] Prod cluster names in the zone that this network
+        # could
+        # schedule instances in.
+        # Corresponds to the JSON property `prodClusters`
+        # @return [Array<String>]
+        attr_accessor :prod_clusters
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @prod_clusters = args[:prod_clusters] if args.key?(:prod_clusters)
         end
       end
       
@@ -51130,6 +51679,11 @@ module Google
         attr_accessor :all_instances
         alias_method :all_instances?, :all_instances
       
+        # Actions that are allowed to update instances within MIG.
+        # Corresponds to the JSON property `allowedActions`
+        # @return [Array<String>]
+        attr_accessor :allowed_actions
+      
         # The list of URLs of one or more instances for which you want to apply
         # updates. Each URL can be a full URL or a partial URL, such aszones/[ZONE]/
         # instances/[INSTANCE_NAME].
@@ -51180,6 +51734,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @all_instances = args[:all_instances] if args.key?(:all_instances)
+          @allowed_actions = args[:allowed_actions] if args.key?(:allowed_actions)
           @instances = args[:instances] if args.key?(:instances)
           @minimal_action = args[:minimal_action] if args.key?(:minimal_action)
           @most_disruptive_allowed_action = args[:most_disruptive_allowed_action] if args.key?(:most_disruptive_allowed_action)
@@ -62493,6 +63048,11 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :metadata
       
+        # Optional. The connection mode of the service attachment.
+        # Corresponds to the JSON property `mode`
+        # @return [String]
+        attr_accessor :mode
+      
         # Name of the resource. Provided by the client when the resource is created.
         # The name must be 1-63 characters long, and comply withRFC1035.
         # Specifically, the name must be 1-63 characters long and match the regular
@@ -62598,6 +63158,7 @@ module Google
           @id = args[:id] if args.key?(:id)
           @kind = args[:kind] if args.key?(:kind)
           @metadata = args[:metadata] if args.key?(:metadata)
+          @mode = args[:mode] if args.key?(:mode)
           @name = args[:name] if args.key?(:name)
           @nat_ips_per_endpoint = args[:nat_ips_per_endpoint] if args.key?(:nat_ips_per_endpoint)
           @nat_subnets = args[:nat_subnets] if args.key?(:nat_subnets)
@@ -63528,7 +64089,8 @@ module Google
         # @return [String]
         attr_accessor :snapshot_group_name
       
-        # Indicates the type of the snapshot.
+        # Indicates the type of the snapshot. Valid values are ARCHIVE
+        # or STANDARD. The default is STANDARD.
         # Corresponds to the JSON property `snapshotType`
         # @return [String]
         attr_accessor :snapshot_type
@@ -69173,7 +69735,7 @@ module Google
         # 
         # - //certificatemanager.googleapis.com/projects/`project`/locations/`
         # location`/certificates/`resourceName`.
-        # - https://certificatemanager.googleapis.com/v1alpha1/projects/`project`/
+        # - https://certificatemanager.`universeDomain`/v1alpha1/projects/`project`/
         # locations/`location`/certificates/`resourceName`.
         # Corresponds to the JSON property `sslCertificates`
         # @return [Array<String>]

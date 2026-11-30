@@ -130,6 +130,84 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ExpressLink
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ExpressLinkAuthenticationMethod
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ExpressLinkCloudRunSecurityInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ExpressLinkCloudRunSourceInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ExpressLinkCloudRunSourceInfoWorkloadInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ExpressLinkConnectionStatus
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ExpressLinkConnectionStatusHostnameInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ExpressLinkDestination
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ExpressLinkForwardingRuleInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ExpressLinkMatch
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ExpressLinkPscEndpointInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ExpressLinkPscEndpointInfoPscEndpoint
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ExpressLinkSource
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class ExtensionBinding
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -454,6 +532,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ListExpressLinksResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class ListExtensionBindingsResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -592,6 +676,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class LoggingConfiguration
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Mesh
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -635,6 +725,12 @@ module Google
       end
       
       class ProducerExtension
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ProducerExtensionExtensionBehavior
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1014,6 +1110,136 @@ module Google
       
           property :type, as: 'type'
           property :update_time, as: 'updateTime'
+        end
+      end
+      
+      class ExpressLink
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :cloud_run_security_info, as: 'cloudRunSecurityInfo', class: Google::Apis::NetworkservicesV1beta1::ExpressLinkCloudRunSecurityInfo, decorator: Google::Apis::NetworkservicesV1beta1::ExpressLinkCloudRunSecurityInfo::Representation
+      
+          property :cloud_run_source_info, as: 'cloudRunSourceInfo', class: Google::Apis::NetworkservicesV1beta1::ExpressLinkCloudRunSourceInfo, decorator: Google::Apis::NetworkservicesV1beta1::ExpressLinkCloudRunSourceInfo::Representation
+      
+          collection :connection_status, as: 'connectionStatus', class: Google::Apis::NetworkservicesV1beta1::ExpressLinkConnectionStatus, decorator: Google::Apis::NetworkservicesV1beta1::ExpressLinkConnectionStatus::Representation
+      
+          property :create_time, as: 'createTime'
+          property :description, as: 'description'
+          property :destination, as: 'destination', class: Google::Apis::NetworkservicesV1beta1::ExpressLinkDestination, decorator: Google::Apis::NetworkservicesV1beta1::ExpressLinkDestination::Representation
+      
+          property :etag, as: 'etag'
+          property :forwarding_rule_info, as: 'forwardingRuleInfo', class: Google::Apis::NetworkservicesV1beta1::ExpressLinkForwardingRuleInfo, decorator: Google::Apis::NetworkservicesV1beta1::ExpressLinkForwardingRuleInfo::Representation
+      
+          hash :labels, as: 'labels'
+          collection :matches, as: 'matches', class: Google::Apis::NetworkservicesV1beta1::ExpressLinkMatch, decorator: Google::Apis::NetworkservicesV1beta1::ExpressLinkMatch::Representation
+      
+          property :name, as: 'name'
+          property :psc_endpoint_info, as: 'pscEndpointInfo', class: Google::Apis::NetworkservicesV1beta1::ExpressLinkPscEndpointInfo, decorator: Google::Apis::NetworkservicesV1beta1::ExpressLinkPscEndpointInfo::Representation
+      
+          property :source, as: 'source', class: Google::Apis::NetworkservicesV1beta1::ExpressLinkSource, decorator: Google::Apis::NetworkservicesV1beta1::ExpressLinkSource::Representation
+      
+          property :update_time, as: 'updateTime'
+        end
+      end
+      
+      class ExpressLinkAuthenticationMethod
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :credential_type, as: 'credentialType'
+          property :identity_type, as: 'identityType'
+        end
+      end
+      
+      class ExpressLinkCloudRunSecurityInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :mtls_tier, as: 'mtlsTier'
+          collection :server_authentication_methods, as: 'serverAuthenticationMethods', class: Google::Apis::NetworkservicesV1beta1::ExpressLinkAuthenticationMethod, decorator: Google::Apis::NetworkservicesV1beta1::ExpressLinkAuthenticationMethod::Representation
+      
+        end
+      end
+      
+      class ExpressLinkCloudRunSourceInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :workloads, as: 'workloads', class: Google::Apis::NetworkservicesV1beta1::ExpressLinkCloudRunSourceInfoWorkloadInfo, decorator: Google::Apis::NetworkservicesV1beta1::ExpressLinkCloudRunSourceInfoWorkloadInfo::Representation
+      
+        end
+      end
+      
+      class ExpressLinkCloudRunSourceInfoWorkloadInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :client_authentication_methods, as: 'clientAuthenticationMethods', class: Google::Apis::NetworkservicesV1beta1::ExpressLinkAuthenticationMethod, decorator: Google::Apis::NetworkservicesV1beta1::ExpressLinkAuthenticationMethod::Representation
+      
+          property :vpc_network, as: 'vpcNetwork'
+          property :workload_uri, as: 'workloadUri'
+        end
+      end
+      
+      class ExpressLinkConnectionStatus
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :credential_type, as: 'credentialType'
+          property :error, as: 'error'
+          property :error_message, as: 'errorMessage'
+          collection :hostnames, as: 'hostnames', class: Google::Apis::NetworkservicesV1beta1::ExpressLinkConnectionStatusHostnameInfo, decorator: Google::Apis::NetworkservicesV1beta1::ExpressLinkConnectionStatusHostnameInfo::Representation
+      
+          property :route_type, as: 'routeType'
+          property :workload_uri, as: 'workloadUri'
+        end
+      end
+      
+      class ExpressLinkConnectionStatusHostnameInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :hostname, as: 'hostname'
+        end
+      end
+      
+      class ExpressLinkDestination
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :services, as: 'services'
+        end
+      end
+      
+      class ExpressLinkForwardingRuleInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :ip_address, as: 'ipAddress'
+          property :port, as: 'port'
+        end
+      end
+      
+      class ExpressLinkMatch
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :hostname, as: 'hostname'
+        end
+      end
+      
+      class ExpressLinkPscEndpointInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :psc_endpoints, as: 'pscEndpoints', class: Google::Apis::NetworkservicesV1beta1::ExpressLinkPscEndpointInfoPscEndpoint, decorator: Google::Apis::NetworkservicesV1beta1::ExpressLinkPscEndpointInfoPscEndpoint::Representation
+      
+        end
+      end
+      
+      class ExpressLinkPscEndpointInfoPscEndpoint
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :allow_global_access, as: 'allowGlobalAccess'
+          property :forwarding_rule, as: 'forwardingRule'
+          property :psc_endpoint_address, as: 'pscEndpointAddress'
+          property :vpc_network, as: 'vpcNetwork'
+        end
+      end
+      
+      class ExpressLinkSource
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :services, as: 'services'
         end
       end
       
@@ -1641,6 +1867,16 @@ module Google
         end
       end
       
+      class ListExpressLinksResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :express_links, as: 'expressLinks', class: Google::Apis::NetworkservicesV1beta1::ExpressLink, decorator: Google::Apis::NetworkservicesV1beta1::ExpressLink::Representation
+      
+          property :next_page_token, as: 'nextPageToken'
+          collection :unreachable, as: 'unreachable'
+        end
+      end
+      
       class ListExtensionBindingsResponse
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1868,6 +2104,18 @@ module Google
         end
       end
       
+      class LoggingConfiguration
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :enable, as: 'enable'
+          collection :logging_http_request_headers, as: 'loggingHttpRequestHeaders'
+          collection :logging_http_response_headers, as: 'loggingHttpResponseHeaders'
+          collection :optional_fields, as: 'optionalFields'
+          property :optional_mode, as: 'optionalMode'
+          property :sample_rate, as: 'sampleRate'
+        end
+      end
+      
       class Mesh
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1957,10 +2205,20 @@ module Google
         end
       end
       
+      class ProducerExtensionExtensionBehavior
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :request_body_action, as: 'requestBodyAction'
+          property :response_body_action, as: 'responseBodyAction'
+        end
+      end
+      
       class ProducerExtensionExtensionSettings
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :authority, as: 'authority'
+          property :extension_behavior, as: 'extensionBehavior', class: Google::Apis::NetworkservicesV1beta1::ProducerExtensionExtensionBehavior, decorator: Google::Apis::NetworkservicesV1beta1::ProducerExtensionExtensionBehavior::Representation
+      
           property :observability_mode, as: 'observabilityMode'
           property :service, as: 'service'
           collection :supported_events, as: 'supportedEvents'
@@ -2097,6 +2355,8 @@ module Google
           property :display_name, as: 'displayName'
           property :etag, as: 'etag'
           hash :labels, as: 'labels'
+          property :logging_configuration, as: 'loggingConfiguration', class: Google::Apis::NetworkservicesV1beta1::LoggingConfiguration, decorator: Google::Apis::NetworkservicesV1beta1::LoggingConfiguration::Representation
+      
           property :metrics_configuration, as: 'metricsConfiguration', class: Google::Apis::NetworkservicesV1beta1::MetricsConfiguration, decorator: Google::Apis::NetworkservicesV1beta1::MetricsConfiguration::Representation
       
           property :name, as: 'name'
