@@ -571,7 +571,7 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Returns permissions that a caller has on the specified Project. There are no
+        # Returns permissions that a caller has on the specified Instance. There are no
         # permissions required for making this API call.
         # @param [String] resource
         #   REQUIRED: The resource for which the policy detail is being requested. See [
