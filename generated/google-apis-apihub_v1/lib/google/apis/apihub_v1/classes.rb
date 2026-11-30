@@ -2608,6 +2608,165 @@ module Google
         end
       end
       
+      # Request for GenerateSpec.
+      class GoogleCloudApihubV1GenerateSpecRequest
+        include Google::Apis::Core::Hashable
+      
+        # Represents a time interval, encoded as a Timestamp start (inclusive) and a
+        # Timestamp end (exclusive). The start must be less than or equal to the end.
+        # When the start equals the end, the interval is empty (matches no time). When
+        # both start and end are unspecified, the interval matches any time.
+        # Corresponds to the JSON property `observationWindow`
+        # @return [Google::Apis::ApihubV1::GoogleTypeInterval]
+        attr_accessor :observation_window
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @observation_window = args[:observation_window] if args.key?(:observation_window)
+        end
+      end
+      
+      # Response for GenerateSpec.
+      class GoogleCloudApihubV1GenerateSpecResponse
+        include Google::Apis::Core::Hashable
+      
+        # The spec contents.
+        # Corresponds to the JSON property `generatedSpec`
+        # @return [Google::Apis::ApihubV1::GoogleCloudApihubV1SpecContents]
+        attr_accessor :generated_spec
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @generated_spec = args[:generated_spec] if args.key?(:generated_spec)
+        end
+      end
+      
+      # An API the pipeline is tracking for spec generation.
+      class GoogleCloudApihubV1GeneratedSpecApi
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The full resource name of the associated catalog API. Format: `
+        # projects/`project`/locations/`location`/apis/`api``
+        # Corresponds to the JSON property `api`
+        # @return [String]
+        attr_accessor :api
+      
+        # Output only. The time at which the resource was created.
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # Output only. The full resource name of the associated catalog Deployment.
+        # Format: `projects/`project`/locations/`location`/deployments/`deployment``
+        # Corresponds to the JSON property `deployment`
+        # @return [String]
+        attr_accessor :deployment
+      
+        # Output only. Human-readable display name; server-derived.
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        # Output only. The time at which the most recent spec was generated. Unset while
+        # `state == SPEC_API_REGISTERED`.
+        # Corresponds to the JSON property `lastSpecGeneratedTime`
+        # @return [String]
+        attr_accessor :last_spec_generated_time
+      
+        # Identifier. The full resource name. The trailing segment is the pipeline-
+        # generated identifier. Format: `projects/`project`/locations/`location`/
+        # generatedSpecApis/`generated_spec_api``
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # User-facing collapse of the source-side identity tuple.
+        # Corresponds to the JSON property `source`
+        # @return [Google::Apis::ApihubV1::GoogleCloudApihubV1GeneratedSpecApiSource]
+        attr_accessor :source
+      
+        # Output only. The full resource name of the associated catalog Spec; populated
+        # only when `state == SPEC_ASSOCIATED`. Format: `projects/`project`/locations/`
+        # location`/apis/`api`/versions/`version`/specs/`spec``
+        # Corresponds to the JSON property `spec`
+        # @return [String]
+        attr_accessor :spec
+      
+        # Output only. The current lifecycle state.
+        # Corresponds to the JSON property `state`
+        # @return [String]
+        attr_accessor :state
+      
+        # Output only. The time at which the resource was last updated.
+        # Corresponds to the JSON property `updateTime`
+        # @return [String]
+        attr_accessor :update_time
+      
+        # Output only. The full resource name of the associated catalog Version. Format:
+        # `projects/`project`/locations/`location`/apis/`api`/versions/`version``
+        # Corresponds to the JSON property `version`
+        # @return [String]
+        attr_accessor :version
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @api = args[:api] if args.key?(:api)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @deployment = args[:deployment] if args.key?(:deployment)
+          @display_name = args[:display_name] if args.key?(:display_name)
+          @last_spec_generated_time = args[:last_spec_generated_time] if args.key?(:last_spec_generated_time)
+          @name = args[:name] if args.key?(:name)
+          @source = args[:source] if args.key?(:source)
+          @spec = args[:spec] if args.key?(:spec)
+          @state = args[:state] if args.key?(:state)
+          @update_time = args[:update_time] if args.key?(:update_time)
+          @version = args[:version] if args.key?(:version)
+        end
+      end
+      
+      # User-facing collapse of the source-side identity tuple.
+      class GoogleCloudApihubV1GeneratedSpecApiSource
+        include Google::Apis::Core::Hashable
+      
+        # Output only. Per-source instance label (e.g. "/" for Apigee X).
+        # Corresponds to the JSON property `sourceDisplayName`
+        # @return [String]
+        attr_accessor :source_display_name
+      
+        # Output only. The source type.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        # Output only. Server-supplied label (e.g. "Apigee X").
+        # Corresponds to the JSON property `typeDisplayName`
+        # @return [String]
+        attr_accessor :type_display_name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @source_display_name = args[:source_display_name] if args.key?(:source_display_name)
+          @type = args[:type] if args.key?(:type)
+          @type_display_name = args[:type_display_name] if args.key?(:type_display_name)
+        end
+      end
+      
       # Config for Google service account authentication.
       class GoogleCloudApihubV1GoogleServiceAccountConfig
         include Google::Apis::Core::Hashable
@@ -3280,6 +3439,32 @@ module Google
         # Update properties of this object
         def update!(**args)
           @external_apis = args[:external_apis] if args.key?(:external_apis)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+        end
+      end
+      
+      # Response for ListGeneratedSpecApis.
+      class GoogleCloudApihubV1ListGeneratedSpecApisResponse
+        include Google::Apis::Core::Hashable
+      
+        # The tracked APIs for the requested parent, ordered by `update_time desc`.
+        # Corresponds to the JSON property `generatedSpecApis`
+        # @return [Array<Google::Apis::ApihubV1::GoogleCloudApihubV1GeneratedSpecApi>]
+        attr_accessor :generated_spec_apis
+      
+        # A token to retrieve the next page of results; empty when there are no more
+        # results.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @generated_spec_apis = args[:generated_spec_apis] if args.key?(:generated_spec_apis)
           @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
         end
       end
@@ -4944,7 +5129,9 @@ module Google
       class GoogleCloudApihubV1SpecContents
         include Google::Apis::Core::Hashable
       
-        # Required. The contents of the spec.
+        # Required. The contents of the spec. The contents should be base64 encoded
+        # while calling the OnePlatform APIs like CreateSpec, UpdateSpec and
+        # CollectApiData.
         # Corresponds to the JSON property `contents`
         # NOTE: Values are automatically base64 encoded/decoded in the client library.
         # @return [String]
@@ -5685,6 +5872,36 @@ module Google
           @code = args[:code] if args.key?(:code)
           @details = args[:details] if args.key?(:details)
           @message = args[:message] if args.key?(:message)
+        end
+      end
+      
+      # Represents a time interval, encoded as a Timestamp start (inclusive) and a
+      # Timestamp end (exclusive). The start must be less than or equal to the end.
+      # When the start equals the end, the interval is empty (matches no time). When
+      # both start and end are unspecified, the interval matches any time.
+      class GoogleTypeInterval
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Exclusive end of the interval. If specified, a Timestamp matching
+        # this interval will have to be before the end.
+        # Corresponds to the JSON property `endTime`
+        # @return [String]
+        attr_accessor :end_time
+      
+        # Optional. Inclusive start of the interval. If specified, a Timestamp matching
+        # this interval will have to be the same or after the start.
+        # Corresponds to the JSON property `startTime`
+        # @return [String]
+        attr_accessor :start_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @end_time = args[:end_time] if args.key?(:end_time)
+          @start_time = args[:start_time] if args.key?(:start_time)
         end
       end
     end

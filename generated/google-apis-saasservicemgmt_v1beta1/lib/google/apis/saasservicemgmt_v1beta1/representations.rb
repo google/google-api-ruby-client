@@ -892,6 +892,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :name, as: 'name'
+          property :type, as: 'type'
         end
       end
       
@@ -993,6 +994,7 @@ module Google
       
           property :etag, as: 'etag'
           hash :labels, as: 'labels'
+          property :location_type, as: 'locationType'
           property :name, as: 'name'
           property :rollout_orchestration_strategy, as: 'rolloutOrchestrationStrategy'
           property :uid, as: 'uid'
@@ -1113,6 +1115,8 @@ module Google
           collection :dependencies, as: 'dependencies', class: Google::Apis::SaasservicemgmtV1beta1::UnitDependency, decorator: Google::Apis::SaasservicemgmtV1beta1::UnitDependency::Representation
       
           collection :dependents, as: 'dependents', class: Google::Apis::SaasservicemgmtV1beta1::UnitDependency, decorator: Google::Apis::SaasservicemgmtV1beta1::UnitDependency::Representation
+      
+          property :deployment_location, as: 'deploymentLocation', class: Google::Apis::SaasservicemgmtV1beta1::Location, decorator: Google::Apis::SaasservicemgmtV1beta1::Location::Representation
       
           property :engine, as: 'engine', class: Google::Apis::SaasservicemgmtV1beta1::Engine, decorator: Google::Apis::SaasservicemgmtV1beta1::Engine::Representation
       
@@ -1235,6 +1239,8 @@ module Google
           property :duration_limits, as: 'durationLimits', class: Google::Apis::SaasservicemgmtV1beta1::DurationLimits, decorator: Google::Apis::SaasservicemgmtV1beta1::DurationLimits::Representation
       
           property :engine_state, as: 'engineState'
+          property :error, as: 'error', class: Google::Apis::SaasservicemgmtV1beta1::Status, decorator: Google::Apis::SaasservicemgmtV1beta1::Status::Representation
+      
           property :error_category, as: 'errorCategory'
           property :etag, as: 'etag'
           property :flag_update, as: 'flagUpdate', class: Google::Apis::SaasservicemgmtV1beta1::FlagUpdate, decorator: Google::Apis::SaasservicemgmtV1beta1::FlagUpdate::Representation

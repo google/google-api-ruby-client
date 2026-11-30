@@ -109,6 +109,14 @@ module Google
         # @return [String]
         attr_accessor :identity
       
+        # Output only. The email address of the Google-owned service account that
+        # represents the connection's identity. Grant IAM roles to this service account,
+        # for example, to let the connection resolve the Service Directory service in `
+        # AwsProperties.service_directory_service`.
+        # Corresponds to the JSON property `serviceAccountId`
+        # @return [String]
+        attr_accessor :service_account_id
+      
         def initialize(**args)
            update!(**args)
         end
@@ -117,6 +125,7 @@ module Google
         def update!(**args)
           @iam_role_id = args[:iam_role_id] if args.key?(:iam_role_id)
           @identity = args[:identity] if args.key?(:identity)
+          @service_account_id = args[:service_account_id] if args.key?(:service_account_id)
         end
       end
       
@@ -135,6 +144,15 @@ module Google
         # @return [Google::Apis::BigqueryconnectionV1::CrossCloudCacheOptions]
         attr_accessor :cross_cloud_cache_options
       
+        # Optional. The Service Directory resource name for routing traffic to AWS over
+        # a private network connection through Cross-Cloud Interconnect, in the format `
+        # projects/`project_id`/locations/`location`/namespaces/`namespace_id`/services/`
+        # service_id``. If both this field and `s3_service_directory_service` are set,
+        # this field takes precedence.
+        # Corresponds to the JSON property `serviceDirectoryService`
+        # @return [String]
+        attr_accessor :service_directory_service
+      
         def initialize(**args)
            update!(**args)
         end
@@ -143,6 +161,7 @@ module Google
         def update!(**args)
           @access_role = args[:access_role] if args.key?(:access_role)
           @cross_cloud_cache_options = args[:cross_cloud_cache_options] if args.key?(:cross_cloud_cache_options)
+          @service_directory_service = args[:service_directory_service] if args.key?(:service_directory_service)
         end
       end
       
@@ -194,6 +213,22 @@ module Google
         # @return [String]
         attr_accessor :redirect_uri
       
+        # Output only. The email address of the Google-owned service account that
+        # represents the connection's identity. Grant IAM roles to this service account,
+        # for example, to let the connection resolve the Service Directory service in `
+        # AzureProperties.service_directory_service`.
+        # Corresponds to the JSON property `serviceAccountId`
+        # @return [String]
+        attr_accessor :service_account_id
+      
+        # Optional. The service directory resource name for routing traffic over a
+        # private network connection through Cross-Cloud Interconnect, in the format `
+        # projects/`project_id`/locations/`location`/namespaces/`namespace_id`/services/`
+        # service_id``.
+        # Corresponds to the JSON property `serviceDirectoryService`
+        # @return [String]
+        attr_accessor :service_directory_service
+      
         def initialize(**args)
            update!(**args)
         end
@@ -208,6 +243,8 @@ module Google
           @identity = args[:identity] if args.key?(:identity)
           @object_id_prop = args[:object_id_prop] if args.key?(:object_id_prop)
           @redirect_uri = args[:redirect_uri] if args.key?(:redirect_uri)
+          @service_account_id = args[:service_account_id] if args.key?(:service_account_id)
+          @service_directory_service = args[:service_directory_service] if args.key?(:service_directory_service)
         end
       end
       

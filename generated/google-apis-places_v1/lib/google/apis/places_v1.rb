@@ -21,9 +21,10 @@ module Google
   module Apis
     # Places API (New)
     #
-    # 
+    # The Places API allows developers to access a variety of search and retrieval
+    # endpoints for a Place.
     #
-    # @see https://mapsplatform.google.com/maps-products/#places-section
+    # @see https://developers.google.com/maps/documentation/places/web-service
     module PlacesV1
       # Version of the Places API (New) this client connects to.
       # This is NOT the gem version.
