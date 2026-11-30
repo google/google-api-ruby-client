@@ -520,6 +520,31 @@ module Google
         end
       end
       
+      # Estimated wall-clock duration range for a review run.
+      class DurationRange
+        include Google::Apis::Core::Hashable
+      
+        # Output only. Upper bound of the estimated review duration.
+        # Corresponds to the JSON property `maxDuration`
+        # @return [String]
+        attr_accessor :max_duration
+      
+        # Output only. Lower bound of the estimated review duration.
+        # Corresponds to the JSON property `minDuration`
+        # @return [String]
+        attr_accessor :min_duration
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @max_duration = args[:max_duration] if args.key?(:max_duration)
+          @min_duration = args[:min_duration] if args.key?(:min_duration)
+        end
+      end
+      
       # A generic empty message that you can re-use to avoid defining duplicated empty
       # messages in your APIs. A typical example is to use it as the request or the
       # response type of an API method. For instance: service Foo ` rpc Bar(google.
@@ -555,11 +580,39 @@ module Google
         end
       end
       
-      # Response message for estimating what a review would cost. When the cost can't
-      # be estimated, for example because too few past reviews used the same model,
-      # depth, and thinking level, the costs are unset and `past_review_count` is 0.
+      # Response message for estimating what a review would cost and how long it will
+      # take on the caller's Gemini API key. Structural guidance fields (`
+      # document_token_count`, `estimated_model_calls`, `paid_tier1_estimated_duration`
+      # , `paid_tier2_plus_estimated_duration`, and `explicit_caching_supported`) are
+      # populated whenever the document can be measured and PAT is configured, even
+      # when too few past reviews exist (or the model has no listed price) to compute
+      # USD cost percentiles. When USD cost can't be estimated, `low_cost`, `
+      # median_cost`, and `high_cost` are unset and `past_review_count` is 0.
       class EstimateReviewCostResponse
         include Google::Apis::Core::Hashable
+      
+        # Output only. Estimated size of the document in tokens (matching the stored `
+        # Document.estimated_tokens` used by submission gates when available).
+        # Corresponds to the JSON property `documentTokenCount`
+        # @return [Fixnum]
+        attr_accessor :document_token_count
+      
+        # Output only. Planned PAT workflow topology model call budget for the
+        # configured depth and enabled modules (including dynamic prompt-writer calls
+        # when enabled and 3 progress slots for citation checking; actual citation
+        # verification runs additional per-reference lookups).
+        # Corresponds to the JSON property `estimatedModelCalls`
+        # @return [Fixnum]
+        attr_accessor :estimated_model_calls
+      
+        # Output only. Whether explicit context caching applies on Paid Tier Gemini API
+        # keys for the configured model and document size, and is reflected in the cost
+        # estimate (false when post-launch BYOK analytics show explicit caching is
+        # falling back inline; Free-Tier keys do not create explicit caches).
+        # Corresponds to the JSON property `explicitCachingSupported`
+        # @return [Boolean]
+        attr_accessor :explicit_caching_supported
+        alias_method :explicit_caching_supported?, :explicit_caching_supported
       
         # Represents an amount of money with its currency type.
         # Corresponds to the JSON property `highCost`
@@ -576,6 +629,16 @@ module Google
         # @return [Google::Apis::DeepreviewV1::Money]
         attr_accessor :median_cost
       
+        # Estimated wall-clock duration range for a review run.
+        # Corresponds to the JSON property `paidTier1EstimatedDuration`
+        # @return [Google::Apis::DeepreviewV1::DurationRange]
+        attr_accessor :paid_tier1_estimated_duration
+      
+        # Estimated wall-clock duration range for a review run.
+        # Corresponds to the JSON property `paidTier2PlusEstimatedDuration`
+        # @return [Google::Apis::DeepreviewV1::DurationRange]
+        attr_accessor :paid_tier2_plus_estimated_duration
+      
         # Number of past reviews the estimate is based on.
         # Corresponds to the JSON property `pastReviewCount`
         # @return [Fixnum]
@@ -587,9 +650,14 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @document_token_count = args[:document_token_count] if args.key?(:document_token_count)
+          @estimated_model_calls = args[:estimated_model_calls] if args.key?(:estimated_model_calls)
+          @explicit_caching_supported = args[:explicit_caching_supported] if args.key?(:explicit_caching_supported)
           @high_cost = args[:high_cost] if args.key?(:high_cost)
           @low_cost = args[:low_cost] if args.key?(:low_cost)
           @median_cost = args[:median_cost] if args.key?(:median_cost)
+          @paid_tier1_estimated_duration = args[:paid_tier1_estimated_duration] if args.key?(:paid_tier1_estimated_duration)
+          @paid_tier2_plus_estimated_duration = args[:paid_tier2_plus_estimated_duration] if args.key?(:paid_tier2_plus_estimated_duration)
           @past_review_count = args[:past_review_count] if args.key?(:past_review_count)
         end
       end
@@ -1121,10 +1189,17 @@ module Google
         end
       end
       
-      # Singleton resource representing the authenticated caller's review quota limits
-      # and sliding-window usage.
+      # Singleton resource representing the authenticated caller's review quota limits,
+      # sliding-window usage, and non-expiring bonus credits.
       class UserQuota
         include Google::Apis::Core::Hashable
+      
+        # Output only. Remaining non-expiring bonus free-tier review credits. Bonus
+        # credits are consumed only after the rolling 7-day weekly allowance is
+        # exhausted and are included in `remaining_review_count`.
+        # Corresponds to the JSON property `bonusReviewCount`
+        # @return [Fixnum]
+        attr_accessor :bonus_review_count
       
         # Output only. Whether a custom per-user quota override is active for this user.
         # Corresponds to the JSON property `customLimitEnabled`
@@ -1148,8 +1223,10 @@ module Google
         # @return [String]
         attr_accessor :next_available_time
       
-        # Output only. Remaining free-tier reviews available in the current rolling 7-
-        # day window (`max(0, max_review_count_per_week - used_review_count)`).
+        # Output only. Total remaining free-tier reviews currently available, combining
+        # the remaining rolling 7-day weekly allowance and any non-expiring bonus
+        # credits (`max(0, max_review_count_per_week - used_review_count) +
+        # bonus_review_count`).
         # Corresponds to the JSON property `remainingReviewCount`
         # @return [Fixnum]
         attr_accessor :remaining_review_count
@@ -1165,6 +1242,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @bonus_review_count = args[:bonus_review_count] if args.key?(:bonus_review_count)
           @custom_limit_enabled = args[:custom_limit_enabled] if args.key?(:custom_limit_enabled)
           @max_review_count_per_week = args[:max_review_count_per_week] if args.key?(:max_review_count_per_week)
           @name = args[:name] if args.key?(:name)
