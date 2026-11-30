@@ -1,5 +1,9 @@
 # Release history for google-apis-cloudsupport_v2beta
 
+### v0.57.0 (2026-11-29)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.56.0 (2026-10-04)
 
 * Regenerated from discovery document revision 20260927
