@@ -1,0 +1,7 @@
+{
+    "api_id": "merchantapi:reports_v1",
+    "name_pretty": "Merchant API",
+    "distribution_name": "google-apis-merchantapi_reports_v1",
+    "language": "ruby",
+    "library_type": "REST"
+}

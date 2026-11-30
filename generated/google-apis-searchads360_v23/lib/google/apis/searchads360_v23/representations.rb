@@ -94,12 +94,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23CommonLineupAttributeMetadataSampleChannel
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23CommonPolicyTopicConstraintCountryConstraint
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -244,12 +238,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23CommonAdditionalApplicationInfo
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23CommonAddressInfo
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -346,42 +334,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23CommonAudienceInsightsAttribute
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadata
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadataGroup
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonAudienceInsightsCategory
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonAudienceInsightsEntity
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonAudienceInsightsLineup
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23CommonAudienceSegment
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -472,12 +424,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23CommonCallFeedItem
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23CommonCallToActionAsset
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -485,12 +431,6 @@ module Google
       end
       
       class GoogleAdsSearchads360V23CommonCalloutAsset
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonCalloutFeedItem
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -563,12 +503,6 @@ module Google
       end
       
       class GoogleAdsSearchads360V23CommonCommission
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonConceptGroup
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -826,18 +760,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23CommonEventAttribute
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonEventItemAttribute
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23CommonExclusionSegment
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -911,12 +833,6 @@ module Google
       end
       
       class GoogleAdsSearchads360V23CommonGeoPointInfo
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonHistoricalMetricsOptions
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1042,25 +958,7 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23CommonItemAttribute
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23CommonKeyword
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonKeywordAnnotations
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonKeywordConcept
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1072,37 +970,7 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23CommonKeywordPlanAggregateMetricResults
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonKeywordPlanAggregateMetrics
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonKeywordPlanDeviceSearches
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonKeywordPlanHistoricalMetrics
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23CommonKeywordThemeInfo
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonKnowledgeGraphAttributeMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1174,12 +1042,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23CommonLineupAttributeMetadata
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23CommonListingDimensionInfo
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1223,12 +1085,6 @@ module Google
       end
       
       class GoogleAdsSearchads360V23CommonLocationAsset
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonLocationAttributeMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1361,12 +1217,6 @@ module Google
       end
       
       class GoogleAdsSearchads360V23CommonMoney
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonMonthlySearchVolume
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1660,12 +1510,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23CommonShoppingLoyalty
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23CommonShoppingProductAdInfo
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1690,19 +1534,7 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23CommonSitelinkFeedItem
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23CommonSmartCampaignAdInfo
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonStoreAttribute
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1864,12 +1696,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23CommonTransactionAttribute
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23CommonTravelAdInfo
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1918,25 +1744,7 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23CommonUserAttribute
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonUserData
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23CommonUserIdentifier
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonUserInterestAttributeMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1955,12 +1763,6 @@ module Google
       end
       
       class GoogleAdsSearchads360V23CommonUserListActionInfo
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonUserListAttributeMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -2080,31 +1882,7 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23CommonYearMonth
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonYearMonthRange
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonYouTubeChannelAttributeMetadata
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23CommonYouTubeChannelInfo
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23CommonYouTubeVideoAttributeMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -2597,42 +2375,6 @@ module Google
       end
       
       class GoogleAdsSearchads360V23ResourcesExperimentArmAssetGroupInfo
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ResourcesInvoiceAccountBudgetSummary
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ResourcesInvoiceAccountSummary
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ResourcesInvoiceAdjustmentSummary
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ResourcesInvoiceCampaignSummary
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ResourcesInvoiceInvalidActivitySummary
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ResourcesInvoiceRegulatoryCostSummary
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -3964,12 +3706,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ResourcesInvoice
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ResourcesKeywordPlan
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -4258,12 +3994,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ResourcesPaymentsAccount
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ResourcesPerStoreView
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -4337,6 +4067,12 @@ module Google
       end
       
       class GoogleAdsSearchads360V23ResourcesResidency
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V23ResourcesSearchAds360BiddingStrategy
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -4498,241 +4234,13 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationAdAssetApplyParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCallAssetParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCallExtensionParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCalloutAssetParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCalloutExtensionParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCampaignBudgetParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationForecastingSetTargetCpaParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationForecastingSetTargetRoasParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationKeywordParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationLeadFormAssetParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationLowerTargetRoasParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationMoveUnusedBudgetParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationRaiseTargetCpaBidTooLowParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationRaiseTargetCpaParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationResponsiveSearchAdAssetParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationResponsiveSearchAdImproveAdStrengthParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationResponsiveSearchAdParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationSitelinkAssetParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationSitelinkExtensionParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationTargetCpaOptInParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationTargetRoasOptInParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationTextAdParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationUseBroadMatchKeywordParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCampaignToForecastCampaignBiddingStrategy
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesCartDataItem
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesDismissRecommendationRequestDismissRecommendationOperation
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesDismissRecommendationResponseDismissRecommendationResult
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestAdGroupInfo
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestAssetGroupInfo
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestBiddingInfo
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestBudgetInfo
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestSeedInfo
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestTargetImpressionShareInfo
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesIncentiveRequirementSpend
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesIncentiveRequirement
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesMetricAttributesAttribute
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesProductFilterMarketingObjectiveList
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesProductFilterProductList
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSmartCampaignSuggestionInfoBusinessContext
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSmartCampaignSuggestionInfoLocationList
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -4745,36 +4253,6 @@ module Google
       end
       
       class GoogleAdsSearchads360V23ServicesSuggestGeoTargetConstantsRequestLocationNames
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSuggestKeywordThemesResponseKeywordTheme
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSuggestSmartCampaignBudgetOptionsResponseBudgetOption
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSuggestSmartCampaignBudgetOptionsResponseMetrics
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesAccountBudgetProposalOperation
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesAccountLinkOperation
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -4834,12 +4312,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesAdGroupKeywordSuggestion
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesAdGroupLabelOperation
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -4876,24 +4348,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesAddOfflineUserDataJobOperationsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesAddOfflineUserDataJobOperationsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesAdvancedProductTargeting
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesAppendLeadConversationRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -4901,42 +4355,6 @@ module Google
       end
       
       class GoogleAdsSearchads360V23ServicesAppendLeadConversationResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyIncentiveRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyIncentiveResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperation
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationResult
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -4990,49 +4408,7 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesAudienceCompositionAttribute
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesAudienceCompositionAttributeCluster
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesAudienceCompositionMetrics
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesAudienceCompositionSection
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesAudienceInsightsDimensions
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesAudienceOperation
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesAudienceOverlapItem
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesAudienceTargeting
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -5045,36 +4421,6 @@ module Google
       end
       
       class GoogleAdsSearchads360V23ServicesBatchJobResult
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesBenchmarksLocation
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesBenchmarksProductMetadata
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesBenchmarksSource
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesBenchmarksSourceMetadata
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesBiddableKeyword
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -5093,12 +4439,6 @@ module Google
       end
       
       class GoogleAdsSearchads360V23ServicesBiddingStrategyOperation
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesBillingSetupOperation
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -5176,12 +4516,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesCampaignDuration
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesCampaignGoalConfigOperation
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -5213,12 +4547,6 @@ module Google
       end
       
       class GoogleAdsSearchads360V23ServicesCampaignSharedSetOperation
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCampaignToForecast
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -5332,12 +4660,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesConversionRateSuggestion
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesConversionValueRuleOperation
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -5350,18 +4672,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesCreateAccountLinkRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCreateAccountLinkResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesCreateCustomerClientRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -5369,60 +4679,6 @@ module Google
       end
       
       class GoogleAdsSearchads360V23ServicesCreateCustomerClientResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCreateDataLinkRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCreateDataLinkResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCreateOfflineUserDataJobRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCreateOfflineUserDataJobResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCreateProductLinkInvitationRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCreateProductLinkInvitationResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCreateProductLinkRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCreateProductLinkResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCriterionBidModifier
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -5524,55 +4780,7 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesCustomerUserAccessInvitationOperation
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCustomerUserAccessOperation
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesCustomizerAttributeOperation
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCyoIncentives
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesDimensionOverlapResult
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesDismissRecommendationRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesDismissRecommendationResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesEffectiveFrequencyBreakdown
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesEffectiveFrequencyLimit
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -5626,235 +4834,13 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesFetchIncentiveResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesForecast
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesForecastAdGroup
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesForecastMetricOptions
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesFrequencyCap
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesGclidDateTimePair
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesGenerateAdGroupThemesRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateAdGroupThemesResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateAudienceCompositionInsightsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateAudienceCompositionInsightsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateAudienceDefinitionRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateAudienceDefinitionResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateAudienceOverlapInsightsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateAudienceOverlapInsightsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateBenchmarksMetricsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateBenchmarksMetricsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateConversionRatesRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateConversionRatesResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateInsightsFinderReportRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateInsightsFinderReportResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateKeywordForecastMetricsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateKeywordForecastMetricsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateKeywordHistoricalMetricsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateKeywordHistoricalMetricsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateKeywordHistoricalMetricsResult
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateKeywordIdeaResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateKeywordIdeaResult
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateKeywordIdeasRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateReachForecastRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateReachForecastResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateRecommendationsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateSuggestedTargetingInsightsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateSuggestedTargetingInsightsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateTargetingSuggestionMetricsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateTargetingSuggestionMetricsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesGeoTargetConstantSuggestion
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGetIdentityVerificationResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGetSmartCampaignStatusResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -5890,114 +4876,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesIdentityVerification
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesIdentityVerificationProgress
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesIdentityVerificationRequirement
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesIncentive
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesIncentiveOffer
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesIndustryVerticalInfo
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesInsightsAudience
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesInsightsAudienceAttributeGroup
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesInsightsAudienceDefinition
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesInsightsAudienceDescription
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesKeywordAndUrlSeed
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesKeywordForecastMetrics
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesKeywordPlanAdGroupKeywordOperation
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesKeywordPlanAdGroupOperation
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesKeywordPlanCampaignKeywordOperation
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesKeywordPlanCampaignOperation
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesKeywordPlanOperation
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesKeywordSeed
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesLabelOperation
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -6010,67 +4888,7 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesListAudienceInsightsAttributesRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListAudienceInsightsAttributesResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesListBatchJobResultsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListBenchmarksAvailableDatesRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListBenchmarksAvailableDatesResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListBenchmarksLocationsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListBenchmarksLocationsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListBenchmarksProductsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListBenchmarksProductsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListBenchmarksSourcesRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListBenchmarksSourcesResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -6094,103 +4912,7 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesListInsightsEligibleDatesRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListInsightsEligibleDatesResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListInvoicesResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListPaymentsAccountsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListPlannableLocationsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListPlannableLocationsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListPlannableProductsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListPlannableProductsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListPlannableUserInterestsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListPlannableUserInterestsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListPlannableUserListsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListPlannableUserListsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesManualCpcBiddingStrategy
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMaximizeClicksBiddingStrategy
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMaximizeConversionsBiddingStrategy
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesMetricAttributes
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMetrics
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -6203,42 +4925,6 @@ module Google
       end
       
       class GoogleAdsSearchads360V23ServicesMoveManagerLinkResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateAccountBudgetProposalRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateAccountBudgetProposalResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateAccountBudgetProposalResult
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateAccountLinkRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateAccountLinkResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateAccountLinkResult
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -6689,24 +5375,6 @@ module Google
       end
       
       class GoogleAdsSearchads360V23ServicesMutateBiddingStrategyResult
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateBillingSetupRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateBillingSetupResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateBillingSetupResult
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -7270,42 +5938,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesMutateCustomerUserAccessInvitationRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateCustomerUserAccessInvitationResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateCustomerUserAccessInvitationResult
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateCustomerUserAccessRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateCustomerUserAccessResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateCustomerUserAccessResult
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesMutateCustomizerAttributeResult
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -7378,96 +6010,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupKeywordResult
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupKeywordsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupKeywordsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupResult
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignKeywordResult
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignKeywordsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignKeywordsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignResult
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlansRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlansResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlansResult
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesMutateLabelResult
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -7529,6 +6071,12 @@ module Google
       end
       
       class GoogleAdsSearchads360V23ServicesMutateRemarketingActionsResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V23ServicesMutateSearchAds360BiddingStrategyResult
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -7600,24 +6148,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingResult
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesMutateUserListCustomerTypeResult
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -7654,78 +6184,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesOfflineUserDataJobOperation
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesOnTargetAudienceMetrics
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesPlannableLocation
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesPlannableTargeting
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesPlannableUserInterest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesPlannableUserList
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesPlannableUserListMetadata
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesPlannedProduct
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesPlannedProductForecast
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesPlannedProductReachForecast
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesProductFilter
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesProductMetadata
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesPromoteCampaignDraftRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -7756,12 +6214,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesRateMetrics
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesRawEventConversionDimensionHeader
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -7774,31 +6226,7 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesReachCurve
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesReachForecast
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesRecommendationSubscriptionOperation
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesRegenerateShareableLinkIdRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesRegenerateShareableLinkIdResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -7834,42 +6262,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesRemoveDataLinkRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesRemoveDataLinkResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesRemoveProductLinkInvitationRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesRemoveProductLinkInvitationResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesRemoveProductLinkRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesRemoveProductLinkResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesRestatementValue
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -7882,12 +6274,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesRunOfflineUserDataJobRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesScheduleExperimentMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -7895,6 +6281,12 @@ module Google
       end
       
       class GoogleAdsSearchads360V23ServicesScheduleExperimentRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V23ServicesSearchAds360BiddingStrategyOperation
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -7966,60 +6358,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesSiteSeed
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSmartCampaignEligibleDetails
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSmartCampaignEndedDetails
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSmartCampaignNotEligibleDetails
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSmartCampaignPausedDetails
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSmartCampaignRemovedDetails
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSmartCampaignSettingOperation
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSmartCampaignSuggestionInfo
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesStartIdentityVerificationRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesSuggestGeoTargetConstantsRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -8027,54 +6365,6 @@ module Google
       end
       
       class GoogleAdsSearchads360V23ServicesSuggestGeoTargetConstantsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSuggestKeywordThemeConstantsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSuggestKeywordThemeConstantsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSuggestKeywordThemesRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSuggestKeywordThemesResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSuggestSmartCampaignAdRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSuggestSmartCampaignAdResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSuggestSmartCampaignBudgetOptionsRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSuggestSmartCampaignBudgetOptionsResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -8092,18 +6382,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesSurfaceTargeting
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSurfaceTargetingCombinations
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesSurveyDissatisfied
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -8111,54 +6389,6 @@ module Google
       end
       
       class GoogleAdsSearchads360V23ServicesSurveySatisfied
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesTargetFrequencySettings
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesTargeting
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesTargetingSuggestionMetrics
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesUnusableAdGroup
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesUpdateDataLinkRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesUpdateDataLinkResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesUpdateProductLinkInvitationRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesUpdateProductLinkInvitationResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -8200,30 +6430,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleAdsSearchads360V23ServicesUploadUserDataRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesUploadUserDataResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesUrlSeed
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesUserDataOperation
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleAdsSearchads360V23ServicesUserListCustomerTypeOperation
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -8231,18 +6437,6 @@ module Google
       end
       
       class GoogleAdsSearchads360V23ServicesUserListOperation
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesYouTubeSelectLineUp
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleAdsSearchads360V23ServicesYouTubeSelectSettings
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -8261,12 +6455,6 @@ module Google
       end
       
       class GoogleRpcStatus
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleTypeMoney
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -8393,17 +6581,6 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :value_settings, as: 'valueSettings', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonCustomerLifecycleOptimizationValueSettings, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonCustomerLifecycleOptimizationValueSettings::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonLineupAttributeMetadataSampleChannel
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :display_name, as: 'displayName'
-          property :youtube_channel, as: 'youtubeChannel', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonYouTubeChannelInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonYouTubeChannelInfo::Representation
-      
-          property :youtube_channel_metadata, as: 'youtubeChannelMetadata', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonYouTubeChannelAttributeMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonYouTubeChannelAttributeMetadata::Representation
       
         end
       end
@@ -8595,14 +6772,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23CommonAdditionalApplicationInfo
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :application_id, as: 'applicationId'
-          property :application_instance, as: 'applicationInstance'
-        end
-      end
-      
       class GoogleAdsSearchads360V23CommonAddressInfo
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -8766,95 +6935,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23CommonAudienceInsightsAttribute
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :age_range, as: 'ageRange', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAgeRangeInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAgeRangeInfo::Representation
-      
-          property :category, as: 'category', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsCategory, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsCategory::Representation
-      
-          property :device, as: 'device', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonDeviceInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonDeviceInfo::Representation
-      
-          property :entity, as: 'entity', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsEntity, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsEntity::Representation
-      
-          property :gender, as: 'gender', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonGenderInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonGenderInfo::Representation
-      
-          property :income_range, as: 'incomeRange', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonIncomeRangeInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonIncomeRangeInfo::Representation
-      
-          property :lineup, as: 'lineup', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsLineup, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsLineup::Representation
-      
-          property :location, as: 'location', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo::Representation
-      
-          property :parental_status, as: 'parentalStatus', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonParentalStatusInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonParentalStatusInfo::Representation
-      
-          property :user_interest, as: 'userInterest', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserInterestInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserInterestInfo::Representation
-      
-          property :user_list, as: 'userList', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserListInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserListInfo::Representation
-      
-          property :youtube_channel, as: 'youtubeChannel', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonYouTubeChannelInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonYouTubeChannelInfo::Representation
-      
-          property :youtube_video, as: 'youtubeVideo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonYouTubeVideoInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonYouTubeVideoInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadata
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :attribute, as: 'attribute', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttribute, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttribute::Representation
-      
-          property :dimension, as: 'dimension'
-          property :display_info, as: 'displayInfo'
-          property :display_name, as: 'displayName'
-          property :knowledge_graph_attribute_metadata, as: 'knowledgeGraphAttributeMetadata', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKnowledgeGraphAttributeMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKnowledgeGraphAttributeMetadata::Representation
-      
-          property :lineup_attribute_metadata, as: 'lineupAttributeMetadata', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLineupAttributeMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLineupAttributeMetadata::Representation
-      
-          property :location_attribute_metadata, as: 'locationAttributeMetadata', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationAttributeMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationAttributeMetadata::Representation
-      
-          property :potential_youtube_reach, :numeric_string => true, as: 'potentialYoutubeReach'
-          property :subscriber_share, as: 'subscriberShare'
-          property :user_interest_attribute_metadata, as: 'userInterestAttributeMetadata', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserInterestAttributeMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserInterestAttributeMetadata::Representation
-      
-          property :user_list_attribute_metadata, as: 'userListAttributeMetadata', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserListAttributeMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserListAttributeMetadata::Representation
-      
-          property :viewer_share, as: 'viewerShare'
-          property :youtube_channel_metadata, as: 'youtubeChannelMetadata', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonYouTubeChannelAttributeMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonYouTubeChannelAttributeMetadata::Representation
-      
-          property :youtube_video_metadata, as: 'youtubeVideoMetadata', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonYouTubeVideoAttributeMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonYouTubeVideoAttributeMetadata::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadataGroup
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :attributes, as: 'attributes', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadata::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonAudienceInsightsCategory
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :category_id, as: 'categoryId'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonAudienceInsightsEntity
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :knowledge_graph_machine_id, as: 'knowledgeGraphMachineId'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonAudienceInsightsLineup
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :lineup_id, as: 'lineupId'
-        end
-      end
-      
       class GoogleAdsSearchads360V23CommonAudienceSegment
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -9007,18 +7087,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23CommonCallFeedItem
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :call_conversion_action, as: 'callConversionAction'
-          property :call_conversion_reporting_state, as: 'callConversionReportingState'
-          property :call_conversion_tracking_disabled, as: 'callConversionTrackingDisabled'
-          property :call_tracking_enabled, as: 'callTrackingEnabled'
-          property :country_code, as: 'countryCode'
-          property :phone_number, as: 'phoneNumber'
-        end
-      end
-      
       class GoogleAdsSearchads360V23CommonCallToActionAsset
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -9034,13 +7102,6 @@ module Google
           property :callout_text, as: 'calloutText'
           property :end_date, as: 'endDate'
           property :start_date, as: 'startDate'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonCalloutFeedItem
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :callout_text, as: 'calloutText'
         end
       end
       
@@ -9151,14 +7212,6 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :commission_rate_micros, :numeric_string => true, as: 'commissionRateMicros'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonConceptGroup
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :name, as: 'name'
-          property :type, as: 'type'
         end
       end
       
@@ -9673,23 +7726,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23CommonEventAttribute
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :event, as: 'event'
-          property :event_date_time, as: 'eventDateTime'
-          collection :item_attribute, as: 'itemAttribute', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonEventItemAttribute, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonEventItemAttribute::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonEventItemAttribute
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :item_id, as: 'itemId'
-        end
-      end
-      
       class GoogleAdsSearchads360V23CommonExclusionSegment
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -9800,15 +7836,6 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :latitude_in_micro_degrees, as: 'latitudeInMicroDegrees'
           property :longitude_in_micro_degrees, as: 'longitudeInMicroDegrees'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonHistoricalMetricsOptions
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :include_average_cpc, as: 'includeAverageCpc'
-          property :year_month_range, as: 'yearMonthRange', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonYearMonthRange, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonYearMonthRange::Representation
-      
         end
       end
       
@@ -9975,40 +8002,12 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23CommonItemAttribute
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :country_code, as: 'countryCode'
-          property :item_id, as: 'itemId'
-          property :language_code, as: 'languageCode'
-          property :merchant_id, :numeric_string => true, as: 'merchantId'
-          property :quantity, :numeric_string => true, as: 'quantity'
-        end
-      end
-      
       class GoogleAdsSearchads360V23CommonKeyword
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :ad_group_criterion, as: 'adGroupCriterion'
           property :info, as: 'info', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordInfo::Representation
       
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonKeywordAnnotations
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :concepts, as: 'concepts', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordConcept, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordConcept::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonKeywordConcept
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :concept_group, as: 'conceptGroup', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonConceptGroup, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonConceptGroup::Representation
-      
-          property :name, as: 'name'
         end
       end
       
@@ -10020,57 +8019,11 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23CommonKeywordPlanAggregateMetricResults
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :device_searches, as: 'deviceSearches', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordPlanDeviceSearches, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordPlanDeviceSearches::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonKeywordPlanAggregateMetrics
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :aggregate_metric_types, as: 'aggregateMetricTypes'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonKeywordPlanDeviceSearches
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :device, as: 'device'
-          property :search_count, :numeric_string => true, as: 'searchCount'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonKeywordPlanHistoricalMetrics
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :average_cpc_micros, :numeric_string => true, as: 'averageCpcMicros'
-          property :avg_monthly_searches, :numeric_string => true, as: 'avgMonthlySearches'
-          property :competition, as: 'competition'
-          property :competition_index, :numeric_string => true, as: 'competitionIndex'
-          property :high_top_of_page_bid_micros, :numeric_string => true, as: 'highTopOfPageBidMicros'
-          property :low_top_of_page_bid_micros, :numeric_string => true, as: 'lowTopOfPageBidMicros'
-          collection :monthly_search_volumes, as: 'monthlySearchVolumes', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonMonthlySearchVolume, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonMonthlySearchVolume::Representation
-      
-        end
-      end
-      
       class GoogleAdsSearchads360V23CommonKeywordThemeInfo
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :free_form_keyword_theme, as: 'freeFormKeywordTheme'
           property :keyword_theme_constant, as: 'keywordThemeConstant'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonKnowledgeGraphAttributeMetadata
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :entity_capabilities, as: 'entityCapabilities'
-          collection :related_categories, as: 'relatedCategories', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadata::Representation
-      
         end
       end
       
@@ -10191,19 +8144,6 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :high_lifetime_value, as: 'highLifetimeValue'
           property :value, as: 'value'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonLineupAttributeMetadata
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :channel_count_lower_bound, :numeric_string => true, as: 'channelCountLowerBound'
-          property :channel_count_upper_bound, :numeric_string => true, as: 'channelCountUpperBound'
-          property :inventory_country, as: 'inventoryCountry', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo::Representation
-      
-          property :median_monthly_inventory, :numeric_string => true, as: 'medianMonthlyInventory'
-          collection :sample_channels, as: 'sampleChannels', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLineupAttributeMetadataSampleChannel, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLineupAttributeMetadataSampleChannel::Representation
-      
         end
       end
       
@@ -10328,14 +8268,6 @@ module Google
       
           property :location_ownership_type, as: 'locationOwnershipType'
           property :place_id, as: 'placeId'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonLocationAttributeMetadata
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :country_location, as: 'countryLocation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo::Representation
-      
         end
       end
       
@@ -10615,15 +8547,6 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :amount_micros, :numeric_string => true, as: 'amountMicros'
           property :currency_code, as: 'currencyCode'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonMonthlySearchVolume
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :month, as: 'month'
-          property :monthly_searches, :numeric_string => true, as: 'monthlySearches'
-          property :year, :numeric_string => true, as: 'year'
         end
       end
       
@@ -11163,6 +9086,8 @@ module Google
           property :vertical_ads_listing_city, as: 'verticalAdsListingCity'
           property :vertical_ads_listing_country, as: 'verticalAdsListingCountry'
           property :vertical_ads_listing_region, as: 'verticalAdsListingRegion'
+          property :vertical_ads_listing_user_rating, :numeric_string => true, as: 'verticalAdsListingUserRating'
+          property :vertical_ads_listing_venue, as: 'verticalAdsListingVenue'
           property :vertical_ads_partner_account, :numeric_string => true, as: 'verticalAdsPartnerAccount'
           property :vertical_ads_vertical, as: 'verticalAdsVertical'
           property :week, as: 'week'
@@ -11174,13 +9099,6 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :headline, as: 'headline'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonShoppingLoyalty
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :loyalty_tier, as: 'loyaltyTier'
         end
       end
       
@@ -11216,21 +9134,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23CommonSitelinkFeedItem
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :final_mobile_urls, as: 'finalMobileUrls'
-          property :final_url_suffix, as: 'finalUrlSuffix'
-          collection :final_urls, as: 'finalUrls'
-          property :line1, as: 'line1'
-          property :line2, as: 'line2'
-          property :link_text, as: 'linkText'
-          property :tracking_url_template, as: 'trackingUrlTemplate'
-          collection :url_custom_parameters, as: 'urlCustomParameters', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonCustomParameter, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonCustomParameter::Representation
-      
-        end
-      end
-      
       class GoogleAdsSearchads360V23CommonSmartCampaignAdInfo
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -11238,13 +9141,6 @@ module Google
       
           collection :headlines, as: 'headlines', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdTextAsset, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdTextAsset::Representation
       
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonStoreAttribute
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :store_code, as: 'storeCode'
         end
       end
       
@@ -11495,22 +9391,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23CommonTransactionAttribute
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :conversion_action, as: 'conversionAction'
-          property :currency_code, as: 'currencyCode'
-          property :custom_value, as: 'customValue'
-          property :item_attribute, as: 'itemAttribute', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonItemAttribute, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonItemAttribute::Representation
-      
-          property :order_id, as: 'orderId'
-          property :store_attribute, as: 'storeAttribute', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonStoreAttribute, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonStoreAttribute::Representation
-      
-          property :transaction_amount_micros, as: 'transactionAmountMicros'
-          property :transaction_date_time, as: 'transactionDateTime'
-        end
-      end
-      
       class GoogleAdsSearchads360V23CommonTravelAdInfo
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -11596,38 +9476,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23CommonUserAttribute
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :acquisition_date_time, as: 'acquisitionDateTime'
-          property :average_purchase_count, as: 'averagePurchaseCount'
-          property :average_purchase_value_micros, :numeric_string => true, as: 'averagePurchaseValueMicros'
-          collection :event_attribute, as: 'eventAttribute', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonEventAttribute, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonEventAttribute::Representation
-      
-          property :first_purchase_date_time, as: 'firstPurchaseDateTime'
-          property :last_purchase_date_time, as: 'lastPurchaseDateTime'
-          property :lifecycle_stage, as: 'lifecycleStage'
-          property :lifetime_value_bucket, as: 'lifetimeValueBucket'
-          property :lifetime_value_micros, :numeric_string => true, as: 'lifetimeValueMicros'
-          property :shopping_loyalty, as: 'shoppingLoyalty', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonShoppingLoyalty, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonShoppingLoyalty::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonUserData
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :consent, as: 'consent', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonConsent, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonConsent::Representation
-      
-          property :transaction_attribute, as: 'transactionAttribute', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonTransactionAttribute, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonTransactionAttribute::Representation
-      
-          property :user_attribute, as: 'userAttribute', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserAttribute, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserAttribute::Representation
-      
-          collection :user_identifiers, as: 'userIdentifiers', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserIdentifier, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserIdentifier::Representation
-      
-        end
-      end
-      
       class GoogleAdsSearchads360V23CommonUserIdentifier
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -11638,13 +9486,6 @@ module Google
           property :mobile_id, as: 'mobileId'
           property :third_party_user_id, as: 'thirdPartyUserId'
           property :user_identifier_source, as: 'userIdentifierSource'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonUserInterestAttributeMetadata
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :user_interest_description, as: 'userInterestDescription'
         end
       end
       
@@ -11667,13 +9508,6 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :conversion_action, as: 'conversionAction'
           property :remarketing_action, as: 'remarketingAction'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonUserListAttributeMetadata
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :user_list_type, as: 'userListType'
         end
       end
       
@@ -11843,48 +9677,10 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23CommonYearMonth
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :month, as: 'month'
-          property :year, :numeric_string => true, as: 'year'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonYearMonthRange
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :end, as: 'end', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonYearMonth, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonYearMonth::Representation
-      
-          property :start, as: 'start', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonYearMonth, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonYearMonth::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonYouTubeChannelAttributeMetadata
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :subscriber_count, :numeric_string => true, as: 'subscriberCount'
-        end
-      end
-      
       class GoogleAdsSearchads360V23CommonYouTubeChannelInfo
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :channel_id, as: 'channelId'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23CommonYouTubeVideoAttributeMetadata
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :comments_count, :numeric_string => true, as: 'commentsCount'
-          property :likes_count, :numeric_string => true, as: 'likesCount'
-          property :publish_date, as: 'publishDate'
-          property :thumbnail_url, as: 'thumbnailUrl'
-          collection :video_properties, as: 'videoProperties'
-          property :video_url, as: 'videoUrl'
-          property :views_count, :numeric_string => true, as: 'viewsCount'
         end
       end
       
@@ -12828,97 +10624,6 @@ module Google
           property :asset_group, as: 'assetGroup'
           collection :asset_group_assets, as: 'assetGroupAssets', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesExperimentArmAssetGroupAssetInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesExperimentArmAssetGroupAssetInfo::Representation
       
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ResourcesInvoiceAccountBudgetSummary
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :account_budget, as: 'accountBudget'
-          property :account_budget_name, as: 'accountBudgetName'
-          property :billable_activity_date_range, as: 'billableActivityDateRange', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonDateRange, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonDateRange::Representation
-      
-          property :billed_amount_micros, :numeric_string => true, as: 'billedAmountMicros'
-          collection :campaign_summaries, as: 'campaignSummaries', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesInvoiceCampaignSummary, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesInvoiceCampaignSummary::Representation
-      
-          property :customer, as: 'customer'
-          property :customer_descriptive_name, as: 'customerDescriptiveName'
-          property :invalid_activity_amount_micros, :numeric_string => true, as: 'invalidActivityAmountMicros'
-          collection :invalid_activity_summaries, as: 'invalidActivitySummaries', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesInvoiceInvalidActivitySummary, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesInvoiceInvalidActivitySummary::Representation
-      
-          property :overdelivery_amount_micros, :numeric_string => true, as: 'overdeliveryAmountMicros'
-          property :purchase_order_number, as: 'purchaseOrderNumber'
-          property :served_amount_micros, :numeric_string => true, as: 'servedAmountMicros'
-          property :subtotal_amount_micros, :numeric_string => true, as: 'subtotalAmountMicros'
-          property :tax_amount_micros, :numeric_string => true, as: 'taxAmountMicros'
-          property :total_amount_micros, :numeric_string => true, as: 'totalAmountMicros'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ResourcesInvoiceAccountSummary
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :adjustment_summaries, as: 'adjustmentSummaries', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesInvoiceAdjustmentSummary, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesInvoiceAdjustmentSummary::Representation
-      
-          property :billing_correction_subtotal_amount_micros, :numeric_string => true, as: 'billingCorrectionSubtotalAmountMicros'
-          property :billing_correction_tax_amount_micros, :numeric_string => true, as: 'billingCorrectionTaxAmountMicros'
-          property :billing_correction_total_amount_micros, :numeric_string => true, as: 'billingCorrectionTotalAmountMicros'
-          property :coupon_adjustment_subtotal_amount_micros, :numeric_string => true, as: 'couponAdjustmentSubtotalAmountMicros'
-          property :coupon_adjustment_tax_amount_micros, :numeric_string => true, as: 'couponAdjustmentTaxAmountMicros'
-          property :coupon_adjustment_total_amount_micros, :numeric_string => true, as: 'couponAdjustmentTotalAmountMicros'
-          property :customer, as: 'customer'
-          property :excess_credit_adjustment_subtotal_amount_micros, :numeric_string => true, as: 'excessCreditAdjustmentSubtotalAmountMicros'
-          property :excess_credit_adjustment_tax_amount_micros, :numeric_string => true, as: 'excessCreditAdjustmentTaxAmountMicros'
-          property :excess_credit_adjustment_total_amount_micros, :numeric_string => true, as: 'excessCreditAdjustmentTotalAmountMicros'
-          property :export_charge_subtotal_amount_micros, :numeric_string => true, as: 'exportChargeSubtotalAmountMicros'
-          property :export_charge_tax_amount_micros, :numeric_string => true, as: 'exportChargeTaxAmountMicros'
-          property :export_charge_total_amount_micros, :numeric_string => true, as: 'exportChargeTotalAmountMicros'
-          collection :regulatory_cost_summaries, as: 'regulatoryCostSummaries', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesInvoiceRegulatoryCostSummary, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesInvoiceRegulatoryCostSummary::Representation
-      
-          property :regulatory_costs_subtotal_amount_micros, :numeric_string => true, as: 'regulatoryCostsSubtotalAmountMicros'
-          property :regulatory_costs_tax_amount_micros, :numeric_string => true, as: 'regulatoryCostsTaxAmountMicros'
-          property :regulatory_costs_total_amount_micros, :numeric_string => true, as: 'regulatoryCostsTotalAmountMicros'
-          property :subtotal_amount_micros, :numeric_string => true, as: 'subtotalAmountMicros'
-          property :tax_amount_micros, :numeric_string => true, as: 'taxAmountMicros'
-          property :total_amount_micros, :numeric_string => true, as: 'totalAmountMicros'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ResourcesInvoiceAdjustmentSummary
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :adjustment_description, as: 'adjustmentDescription'
-          property :amount_micros, :numeric_string => true, as: 'amountMicros'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ResourcesInvoiceCampaignSummary
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :amount_micros, :numeric_string => true, as: 'amountMicros'
-          property :campaign_description, as: 'campaignDescription'
-          property :quantity, :numeric_string => true, as: 'quantity'
-          property :unit_of_measure, as: 'unitOfMeasure'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ResourcesInvoiceInvalidActivitySummary
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :amount_micros, :numeric_string => true, as: 'amountMicros'
-          property :original_account_budget_name, as: 'originalAccountBudgetName'
-          property :original_invoice_id, as: 'originalInvoiceId'
-          property :original_month_of_service, as: 'originalMonthOfService'
-          property :original_purchase_order_number, as: 'originalPurchaseOrderNumber'
-          property :original_year_of_service, as: 'originalYearOfService'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ResourcesInvoiceRegulatoryCostSummary
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :amount_micros, :numeric_string => true, as: 'amountMicros'
-          property :regulatory_fee_type, as: 'regulatoryFeeType'
         end
       end
       
@@ -14514,6 +12219,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :aligned_campaign_budget_id, :numeric_string => true, as: 'alignedCampaignBudgetId'
+          property :auction_time_bidding_enabled, as: 'auctionTimeBiddingEnabled'
           property :campaign_count, :numeric_string => true, as: 'campaignCount'
           property :currency_code, as: 'currencyCode'
           property :effective_currency_code, as: 'effectiveCurrencyCode'
@@ -14526,6 +12232,7 @@ module Google
       
           property :name, as: 'name'
           property :non_removed_campaign_count, :numeric_string => true, as: 'nonRemovedCampaignCount'
+          property :portfolio_group_enabled, as: 'portfolioGroupEnabled'
           property :resource_name, as: 'resourceName'
           property :status, as: 'status'
           property :target_cpa, as: 'targetCpa', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonTargetCpa, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonTargetCpa::Representation
@@ -15961,42 +13668,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ResourcesInvoice
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :account_budget_summaries, as: 'accountBudgetSummaries', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesInvoiceAccountBudgetSummary, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesInvoiceAccountBudgetSummary::Representation
-      
-          collection :account_summaries, as: 'accountSummaries', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesInvoiceAccountSummary, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesInvoiceAccountSummary::Representation
-      
-          property :adjustments_subtotal_amount_micros, :numeric_string => true, as: 'adjustmentsSubtotalAmountMicros'
-          property :adjustments_tax_amount_micros, :numeric_string => true, as: 'adjustmentsTaxAmountMicros'
-          property :adjustments_total_amount_micros, :numeric_string => true, as: 'adjustmentsTotalAmountMicros'
-          property :billing_setup, as: 'billingSetup'
-          property :corrected_invoice, as: 'correctedInvoice'
-          property :currency_code, as: 'currencyCode'
-          property :due_date, as: 'dueDate'
-          property :export_charge_subtotal_amount_micros, :numeric_string => true, as: 'exportChargeSubtotalAmountMicros'
-          property :export_charge_tax_amount_micros, :numeric_string => true, as: 'exportChargeTaxAmountMicros'
-          property :export_charge_total_amount_micros, :numeric_string => true, as: 'exportChargeTotalAmountMicros'
-          property :id, as: 'id'
-          property :issue_date, as: 'issueDate'
-          property :payments_account_id, as: 'paymentsAccountId'
-          property :payments_profile_id, as: 'paymentsProfileId'
-          property :pdf_url, as: 'pdfUrl'
-          property :regulatory_costs_subtotal_amount_micros, :numeric_string => true, as: 'regulatoryCostsSubtotalAmountMicros'
-          property :regulatory_costs_tax_amount_micros, :numeric_string => true, as: 'regulatoryCostsTaxAmountMicros'
-          property :regulatory_costs_total_amount_micros, :numeric_string => true, as: 'regulatoryCostsTotalAmountMicros'
-          collection :replaced_invoices, as: 'replacedInvoices'
-          property :resource_name, as: 'resourceName'
-          property :service_date_range, as: 'serviceDateRange', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonDateRange, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonDateRange::Representation
-      
-          property :subtotal_amount_micros, :numeric_string => true, as: 'subtotalAmountMicros'
-          property :tax_amount_micros, :numeric_string => true, as: 'taxAmountMicros'
-          property :total_amount_micros, :numeric_string => true, as: 'totalAmountMicros'
-          property :type, as: 'type'
-        end
-      end
-      
       class GoogleAdsSearchads360V23ResourcesKeywordPlan
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -16563,19 +14234,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ResourcesPaymentsAccount
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :currency_code, as: 'currencyCode'
-          property :name, as: 'name'
-          property :paying_manager_customer, as: 'payingManagerCustomer'
-          property :payments_account_id, as: 'paymentsAccountId'
-          property :payments_profile_id, as: 'paymentsProfileId'
-          property :resource_name, as: 'resourceName'
-          property :secondary_payments_profile_id, as: 'secondaryPaymentsProfileId'
-        end
-      end
-      
       class GoogleAdsSearchads360V23ResourcesPerStoreView
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -16831,6 +14489,14 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :completion_year, as: 'completionYear'
           property :institution_name, as: 'institutionName'
+        end
+      end
+      
+      class GoogleAdsSearchads360V23ResourcesSearchAds360BiddingStrategy
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :portfolio_group_bidding_strategy, as: 'portfolioGroupBiddingStrategy'
+          property :resource_name, as: 'resourceName'
         end
       end
       
@@ -17177,200 +14843,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationAdAssetApplyParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :existing_assets, as: 'existingAssets'
-          collection :new_assets, as: 'newAssets', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesAsset, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesAsset::Representation
-      
-          property :scope, as: 'scope'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCallAssetParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :ad_asset_apply_parameters, as: 'adAssetApplyParameters', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationAdAssetApplyParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationAdAssetApplyParameters::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCallExtensionParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :call_extensions, as: 'callExtensions', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonCallFeedItem, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonCallFeedItem::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCalloutAssetParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :ad_asset_apply_parameters, as: 'adAssetApplyParameters', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationAdAssetApplyParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationAdAssetApplyParameters::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCalloutExtensionParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :callout_extensions, as: 'calloutExtensions', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonCalloutFeedItem, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonCalloutFeedItem::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCampaignBudgetParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :new_budget_amount_micros, :numeric_string => true, as: 'newBudgetAmountMicros'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationForecastingSetTargetCpaParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :campaign_budget_amount_micros, :numeric_string => true, as: 'campaignBudgetAmountMicros'
-          property :target_cpa_micros, :numeric_string => true, as: 'targetCpaMicros'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationForecastingSetTargetRoasParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :campaign_budget_amount_micros, :numeric_string => true, as: 'campaignBudgetAmountMicros'
-          property :target_roas, as: 'targetRoas'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationKeywordParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :ad_group, as: 'adGroup'
-          property :cpc_bid_micros, :numeric_string => true, as: 'cpcBidMicros'
-          property :match_type, as: 'matchType'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationLeadFormAssetParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :ad_asset_apply_parameters, as: 'adAssetApplyParameters', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationAdAssetApplyParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationAdAssetApplyParameters::Representation
-      
-          property :set_submit_lead_form_asset_campaign_goal, as: 'setSubmitLeadFormAssetCampaignGoal'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationLowerTargetRoasParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :target_roas_multiplier, as: 'targetRoasMultiplier'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationMoveUnusedBudgetParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :budget_micros_to_move, :numeric_string => true, as: 'budgetMicrosToMove'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationRaiseTargetCpaBidTooLowParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :target_multiplier, as: 'targetMultiplier'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationRaiseTargetCpaParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :target_cpa_multiplier, as: 'targetCpaMultiplier'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationResponsiveSearchAdAssetParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :updated_ad, as: 'updatedAd', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesAd, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesAd::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationResponsiveSearchAdImproveAdStrengthParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :updated_ad, as: 'updatedAd', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesAd, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesAd::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationResponsiveSearchAdParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :ad, as: 'ad', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesAd, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesAd::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationSitelinkAssetParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :ad_asset_apply_parameters, as: 'adAssetApplyParameters', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationAdAssetApplyParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationAdAssetApplyParameters::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationSitelinkExtensionParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :sitelink_extensions, as: 'sitelinkExtensions', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonSitelinkFeedItem, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonSitelinkFeedItem::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationTargetCpaOptInParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :new_campaign_budget_amount_micros, :numeric_string => true, as: 'newCampaignBudgetAmountMicros'
-          property :target_cpa_micros, :numeric_string => true, as: 'targetCpaMicros'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationTargetRoasOptInParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :new_campaign_budget_amount_micros, :numeric_string => true, as: 'newCampaignBudgetAmountMicros'
-          property :target_roas, as: 'targetRoas'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationTextAdParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :ad, as: 'ad', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesAd, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesAd::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationUseBroadMatchKeywordParameters
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :new_budget_amount_micros, :numeric_string => true, as: 'newBudgetAmountMicros'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCampaignToForecastCampaignBiddingStrategy
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :manual_cpc_bidding_strategy, as: 'manualCpcBiddingStrategy', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesManualCpcBiddingStrategy, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesManualCpcBiddingStrategy::Representation
-      
-          property :maximize_clicks_bidding_strategy, as: 'maximizeClicksBiddingStrategy', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMaximizeClicksBiddingStrategy, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMaximizeClicksBiddingStrategy::Representation
-      
-          property :maximize_conversions_bidding_strategy, as: 'maximizeConversionsBiddingStrategy', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMaximizeConversionsBiddingStrategy, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMaximizeConversionsBiddingStrategy::Representation
-      
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesCartDataItem
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -17380,125 +14852,11 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesDismissRecommendationRequestDismissRecommendationOperation
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesDismissRecommendationResponseDismissRecommendationResult
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestAdGroupInfo
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :ad_group_type, as: 'adGroupType'
-          collection :keywords, as: 'keywords', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestAssetGroupInfo
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :description, as: 'description'
-          property :final_url, as: 'finalUrl'
-          collection :headline, as: 'headline'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestBiddingInfo
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :bidding_strategy_type, as: 'biddingStrategyType'
-          property :target_cpa_micros, :numeric_string => true, as: 'targetCpaMicros'
-          property :target_impression_share_info, as: 'targetImpressionShareInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestTargetImpressionShareInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestTargetImpressionShareInfo::Representation
-      
-          property :target_roas, as: 'targetRoas'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestBudgetInfo
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :current_budget, :numeric_string => true, as: 'currentBudget'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestSeedInfo
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :keyword_seeds, as: 'keywordSeeds'
-          property :url_seed, as: 'urlSeed'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestTargetImpressionShareInfo
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :location, as: 'location'
-          property :max_cpc_bid_ceiling, :numeric_string => true, as: 'maxCpcBidCeiling'
-          property :target_impression_share_micros, :numeric_string => true, as: 'targetImpressionShareMicros'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesIncentiveRequirementSpend
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :award_amount, as: 'awardAmount', class: Google::Apis::Searchads360V23::GoogleTypeMoney, decorator: Google::Apis::Searchads360V23::GoogleTypeMoney::Representation
-      
-          property :required_amount, as: 'requiredAmount', class: Google::Apis::Searchads360V23::GoogleTypeMoney, decorator: Google::Apis::Searchads360V23::GoogleTypeMoney::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesIncentiveRequirement
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :spend, as: 'spend', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesIncentiveRequirementSpend, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesIncentiveRequirementSpend::Representation
-      
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesMetricAttributesAttribute
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :key, as: 'key'
           property :value, as: 'value'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesProductFilterMarketingObjectiveList
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :marketing_objectives, as: 'marketingObjectives'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesProductFilterProductList
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :product_codes, as: 'productCodes'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSmartCampaignSuggestionInfoBusinessContext
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :business_name, as: 'businessName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSmartCampaignSuggestionInfoLocationList
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :locations, as: 'locations', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo::Representation
-      
         end
       end
       
@@ -17513,52 +14871,6 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :names, as: 'names'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSuggestKeywordThemesResponseKeywordTheme
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :free_form_keyword_theme, as: 'freeFormKeywordTheme'
-          property :keyword_theme_constant, as: 'keywordThemeConstant', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordThemeConstant, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordThemeConstant::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSuggestSmartCampaignBudgetOptionsResponseBudgetOption
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :daily_amount_micros, :numeric_string => true, as: 'dailyAmountMicros'
-          property :metrics, as: 'metrics', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSuggestSmartCampaignBudgetOptionsResponseMetrics, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSuggestSmartCampaignBudgetOptionsResponseMetrics::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSuggestSmartCampaignBudgetOptionsResponseMetrics
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :max_daily_clicks, :numeric_string => true, as: 'maxDailyClicks'
-          property :min_daily_clicks, :numeric_string => true, as: 'minDailyClicks'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesAccountBudgetProposalOperation
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :create, as: 'create', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesAccountBudgetProposal, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesAccountBudgetProposal::Representation
-      
-          property :remove, as: 'remove'
-          property :update_mask, as: 'updateMask'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesAccountLinkOperation
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :remove, as: 'remove'
-          property :update, as: 'update', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesAccountLink, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesAccountLink::Representation
-      
-          property :update_mask, as: 'updateMask'
         end
       end
       
@@ -17659,17 +14971,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesAdGroupKeywordSuggestion
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :keyword_text, as: 'keywordText'
-          property :suggested_ad_group, as: 'suggestedAdGroup'
-          property :suggested_campaign, as: 'suggestedCampaign'
-          property :suggested_keyword_text, as: 'suggestedKeywordText'
-          property :suggested_match_type, as: 'suggestedMatchType'
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesAdGroupLabelOperation
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -17731,39 +15032,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesAddOfflineUserDataJobOperationsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :enable_partial_failure, as: 'enablePartialFailure'
-          property :enable_warnings, as: 'enableWarnings'
-          collection :operations, as: 'operations', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesOfflineUserDataJobOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesOfflineUserDataJobOperation::Representation
-      
-          property :validate_only, as: 'validateOnly'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesAddOfflineUserDataJobOperationsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :partial_failure_error, as: 'partialFailureError', class: Google::Apis::Searchads360V23::GoogleRpcStatus, decorator: Google::Apis::Searchads360V23::GoogleRpcStatus::Representation
-      
-          property :warning, as: 'warning', class: Google::Apis::Searchads360V23::GoogleRpcStatus, decorator: Google::Apis::Searchads360V23::GoogleRpcStatus::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesAdvancedProductTargeting
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :surface_targeting_settings, as: 'surfaceTargetingSettings', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSurfaceTargeting, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSurfaceTargeting::Representation
-      
-          property :target_frequency_settings, as: 'targetFrequencySettings', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesTargetFrequencySettings, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesTargetFrequencySettings::Representation
-      
-          property :youtube_select_settings, as: 'youtubeSelectSettings', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesYouTubeSelectSettings, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesYouTubeSelectSettings::Representation
-      
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesAppendLeadConversationRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -17777,102 +15045,6 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :responses, as: 'responses', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesConversationOrError, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesConversationOrError::Representation
       
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyIncentiveRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :country_code, as: 'countryCode'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyIncentiveResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :coupon_code, as: 'couponCode'
-          property :creation_time, as: 'creationTime'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationOperation
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :call_asset, as: 'callAsset', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCallAssetParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCallAssetParameters::Representation
-      
-          property :call_extension, as: 'callExtension', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCallExtensionParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCallExtensionParameters::Representation
-      
-          property :callout_asset, as: 'calloutAsset', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCalloutAssetParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCalloutAssetParameters::Representation
-      
-          property :callout_extension, as: 'calloutExtension', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCalloutExtensionParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCalloutExtensionParameters::Representation
-      
-          property :campaign_budget, as: 'campaignBudget', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCampaignBudgetParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCampaignBudgetParameters::Representation
-      
-          property :forecasting_set_target_cpa, as: 'forecastingSetTargetCpa', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationForecastingSetTargetCpaParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationForecastingSetTargetCpaParameters::Representation
-      
-          property :forecasting_set_target_roas, as: 'forecastingSetTargetRoas', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationForecastingSetTargetRoasParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationForecastingSetTargetRoasParameters::Representation
-      
-          property :keyword, as: 'keyword', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationKeywordParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationKeywordParameters::Representation
-      
-          property :lead_form_asset, as: 'leadFormAsset', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationLeadFormAssetParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationLeadFormAssetParameters::Representation
-      
-          property :lower_target_roas, as: 'lowerTargetRoas', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationLowerTargetRoasParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationLowerTargetRoasParameters::Representation
-      
-          property :move_unused_budget, as: 'moveUnusedBudget', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationMoveUnusedBudgetParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationMoveUnusedBudgetParameters::Representation
-      
-          property :raise_target_cpa, as: 'raiseTargetCpa', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationRaiseTargetCpaParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationRaiseTargetCpaParameters::Representation
-      
-          property :raise_target_cpa_bid_too_low, as: 'raiseTargetCpaBidTooLow', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationRaiseTargetCpaBidTooLowParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationRaiseTargetCpaBidTooLowParameters::Representation
-      
-          property :resource_name, as: 'resourceName'
-          property :responsive_search_ad, as: 'responsiveSearchAd', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationResponsiveSearchAdParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationResponsiveSearchAdParameters::Representation
-      
-          property :responsive_search_ad_asset, as: 'responsiveSearchAdAsset', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationResponsiveSearchAdAssetParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationResponsiveSearchAdAssetParameters::Representation
-      
-          property :responsive_search_ad_improve_ad_strength, as: 'responsiveSearchAdImproveAdStrength', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationResponsiveSearchAdImproveAdStrengthParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationResponsiveSearchAdImproveAdStrengthParameters::Representation
-      
-          property :set_target_cpa, as: 'setTargetCpa', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationForecastingSetTargetCpaParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationForecastingSetTargetCpaParameters::Representation
-      
-          property :set_target_roas, as: 'setTargetRoas', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationForecastingSetTargetRoasParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationForecastingSetTargetRoasParameters::Representation
-      
-          property :sitelink_asset, as: 'sitelinkAsset', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationSitelinkAssetParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationSitelinkAssetParameters::Representation
-      
-          property :sitelink_extension, as: 'sitelinkExtension', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationSitelinkExtensionParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationSitelinkExtensionParameters::Representation
-      
-          property :target_cpa_opt_in, as: 'targetCpaOptIn', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationTargetCpaOptInParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationTargetCpaOptInParameters::Representation
-      
-          property :target_roas_opt_in, as: 'targetRoasOptIn', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationTargetRoasOptInParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationTargetRoasOptInParameters::Representation
-      
-          property :text_ad, as: 'textAd', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationTextAdParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationTextAdParameters::Representation
-      
-          property :use_broad_match_keyword, as: 'useBroadMatchKeyword', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationUseBroadMatchKeywordParameters, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperationUseBroadMatchKeywordParameters::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :operations, as: 'operations', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationOperation::Representation
-      
-          property :partial_failure, as: 'partialFailure'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :partial_failure_error, as: 'partialFailureError', class: Google::Apis::Searchads360V23::GoogleRpcStatus, decorator: Google::Apis::Searchads360V23::GoogleRpcStatus::Representation
-      
-          collection :results, as: 'results', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesApplyRecommendationResult::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesApplyRecommendationResult
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
         end
       end
       
@@ -17963,55 +15135,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesAudienceCompositionAttribute
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :attribute_metadata, as: 'attributeMetadata', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadata::Representation
-      
-          property :metrics, as: 'metrics', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAudienceCompositionMetrics, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAudienceCompositionMetrics::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesAudienceCompositionAttributeCluster
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :attributes, as: 'attributes', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAudienceCompositionAttribute, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAudienceCompositionAttribute::Representation
-      
-          property :cluster_display_name, as: 'clusterDisplayName'
-          property :cluster_metrics, as: 'clusterMetrics', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAudienceCompositionMetrics, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAudienceCompositionMetrics::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesAudienceCompositionMetrics
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :audience_share, as: 'audienceShare'
-          property :baseline_audience_share, as: 'baselineAudienceShare'
-          property :index, as: 'index'
-          property :score, as: 'score'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesAudienceCompositionSection
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :clustered_attributes, as: 'clusteredAttributes', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAudienceCompositionAttributeCluster, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAudienceCompositionAttributeCluster::Representation
-      
-          property :dimension, as: 'dimension'
-          collection :top_attributes, as: 'topAttributes', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAudienceCompositionAttribute, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAudienceCompositionAttribute::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesAudienceInsightsDimensions
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :dimensions, as: 'dimensions'
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesAudienceOperation
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -18020,25 +15143,6 @@ module Google
           property :update, as: 'update', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesAudience, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesAudience::Representation
       
           property :update_mask, as: 'updateMask'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesAudienceOverlapItem
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :attribute_metadata, as: 'attributeMetadata', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadata::Representation
-      
-          property :potential_youtube_reach_intersection, :numeric_string => true, as: 'potentialYoutubeReachIntersection'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesAudienceTargeting
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :user_interest, as: 'userInterest', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserInterestInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserInterestInfo::Representation
-      
-          collection :user_lists, as: 'userLists', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserListInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserListInfo::Representation
-      
         end
       end
       
@@ -18059,50 +15163,6 @@ module Google
           property :operation_index, :numeric_string => true, as: 'operationIndex'
           property :status, as: 'status', class: Google::Apis::Searchads360V23::GoogleRpcStatus, decorator: Google::Apis::Searchads360V23::GoogleRpcStatus::Representation
       
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesBenchmarksLocation
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :location_info, as: 'locationInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo::Representation
-      
-          property :location_name, as: 'locationName'
-          property :location_type, as: 'locationType'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesBenchmarksProductMetadata
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :marketing_objective, as: 'marketingObjective'
-          property :product_code, as: 'productCode'
-          property :product_name, as: 'productName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesBenchmarksSource
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :industry_vertical_id, :numeric_string => true, as: 'industryVerticalId'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesBenchmarksSourceMetadata
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :benchmarks_source_type, as: 'benchmarksSourceType'
-          property :industry_vertical_info, as: 'industryVerticalInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesIndustryVerticalInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesIndustryVerticalInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesBiddableKeyword
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :keyword, as: 'keyword', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordInfo::Representation
-      
-          property :max_cpc_bid_micros, :numeric_string => true, as: 'maxCpcBidMicros'
         end
       end
       
@@ -18139,15 +15199,6 @@ module Google
           property :update, as: 'update', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesBiddingStrategy, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesBiddingStrategy::Representation
       
           property :update_mask, as: 'updateMask'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesBillingSetupOperation
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :create, as: 'create', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesBillingSetup, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesBillingSetup::Representation
-      
-          property :remove, as: 'remove'
         end
       end
       
@@ -18281,15 +15332,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesCampaignDuration
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :date_range, as: 'dateRange', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonDateRange, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonDateRange::Representation
-      
-          property :duration_in_days, as: 'durationInDays'
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesCampaignGoalConfigOperation
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -18352,23 +15394,6 @@ module Google
           property :create, as: 'create', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesCampaignSharedSet, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesCampaignSharedSet::Representation
       
           property :remove, as: 'remove'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCampaignToForecast
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :ad_groups, as: 'adGroups', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesForecastAdGroup, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesForecastAdGroup::Representation
-      
-          property :bidding_strategy, as: 'biddingStrategy', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesCampaignToForecastCampaignBiddingStrategy, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesCampaignToForecastCampaignBiddingStrategy::Representation
-      
-          property :conversion_rate, as: 'conversionRate'
-          collection :geo_modifiers, as: 'geoModifiers', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesCriterionBidModifier, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesCriterionBidModifier::Representation
-      
-          property :keyword_plan_network, as: 'keywordPlanNetwork'
-          collection :language_constants, as: 'languageConstants'
-          collection :negative_keywords, as: 'negativeKeywords', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordInfo::Representation
-      
         end
       end
       
@@ -18569,17 +15594,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesConversionRateSuggestion
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :conversion_rate, as: 'conversionRate'
-          property :conversion_rate_model, as: 'conversionRateModel'
-          property :plannable_product_code, as: 'plannableProductCode'
-          property :surface_targeting, as: 'surfaceTargeting', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSurfaceTargeting, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSurfaceTargeting::Representation
-      
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesConversionValueRuleOperation
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -18604,21 +15618,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesCreateAccountLinkRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :account_link, as: 'accountLink', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesAccountLink, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesAccountLink::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCreateAccountLinkResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesCreateCustomerClientRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -18635,76 +15634,6 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :invitation_link, as: 'invitationLink'
           property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCreateDataLinkRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :data_link, as: 'dataLink', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesDataLink, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesDataLink::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCreateDataLinkResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCreateOfflineUserDataJobRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :enable_match_rate_range_preview, as: 'enableMatchRateRangePreview'
-          property :job, as: 'job', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesOfflineUserDataJob, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesOfflineUserDataJob::Representation
-      
-          property :validate_only, as: 'validateOnly'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCreateOfflineUserDataJobResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCreateProductLinkInvitationRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :product_link_invitation, as: 'productLinkInvitation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesProductLinkInvitation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesProductLinkInvitation::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCreateProductLinkInvitationResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCreateProductLinkRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :product_link, as: 'productLink', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesProductLink, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesProductLink::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCreateProductLinkResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCriterionBidModifier
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :bid_modifier, as: 'bidModifier'
-          property :geo_target_constant, as: 'geoTargetConstant'
         end
       end
       
@@ -18865,25 +15794,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesCustomerUserAccessInvitationOperation
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :create, as: 'create', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesCustomerUserAccessInvitation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesCustomerUserAccessInvitation::Representation
-      
-          property :remove, as: 'remove'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCustomerUserAccessOperation
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :remove, as: 'remove'
-          property :update, as: 'update', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesCustomerUserAccess, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesCustomerUserAccess::Representation
-      
-          property :update_mask, as: 'updateMask'
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesCustomizerAttributeOperation
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -18891,64 +15801,6 @@ module Google
       
           property :remove, as: 'remove'
           property :update_mask, as: 'updateMask'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesCyoIncentives
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :high_offer, as: 'highOffer', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesIncentive, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesIncentive::Representation
-      
-          property :low_offer, as: 'lowOffer', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesIncentive, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesIncentive::Representation
-      
-          property :medium_offer, as: 'mediumOffer', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesIncentive, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesIncentive::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesDimensionOverlapResult
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :dimension, as: 'dimension'
-          collection :items, as: 'items', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAudienceOverlapItem, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAudienceOverlapItem::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesDismissRecommendationRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :operations, as: 'operations', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesDismissRecommendationRequestDismissRecommendationOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesDismissRecommendationRequestDismissRecommendationOperation::Representation
-      
-          property :partial_failure, as: 'partialFailure'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesDismissRecommendationResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :partial_failure_error, as: 'partialFailureError', class: Google::Apis::Searchads360V23::GoogleRpcStatus, decorator: Google::Apis::Searchads360V23::GoogleRpcStatus::Representation
-      
-          collection :results, as: 'results', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesDismissRecommendationResponseDismissRecommendationResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesDismissRecommendationResponseDismissRecommendationResult::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesEffectiveFrequencyBreakdown
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :effective_coview_reach, :numeric_string => true, as: 'effectiveCoviewReach'
-          property :effective_frequency, as: 'effectiveFrequency'
-          property :on_target_effective_coview_reach, :numeric_string => true, as: 'onTargetEffectiveCoviewReach'
-          property :on_target_reach, :numeric_string => true, as: 'onTargetReach'
-          property :total_reach, :numeric_string => true, as: 'totalReach'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesEffectiveFrequencyLimit
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :effective_frequency_breakdown_limit, as: 'effectiveFrequencyBreakdownLimit'
         end
       end
       
@@ -19030,431 +15882,11 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesFetchIncentiveResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :incentive_offer, as: 'incentiveOffer', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesIncentiveOffer, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesIncentiveOffer::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesForecast
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :conversions, as: 'conversions'
-          collection :effective_frequency_breakdowns, as: 'effectiveFrequencyBreakdowns', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesEffectiveFrequencyBreakdown, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesEffectiveFrequencyBreakdown::Representation
-      
-          property :on_target_coview_impressions, :numeric_string => true, as: 'onTargetCoviewImpressions'
-          property :on_target_coview_reach, :numeric_string => true, as: 'onTargetCoviewReach'
-          property :on_target_impressions, :numeric_string => true, as: 'onTargetImpressions'
-          property :on_target_reach, :numeric_string => true, as: 'onTargetReach'
-          property :total_coview_impressions, :numeric_string => true, as: 'totalCoviewImpressions'
-          property :total_coview_reach, :numeric_string => true, as: 'totalCoviewReach'
-          property :total_impressions, :numeric_string => true, as: 'totalImpressions'
-          property :total_reach, :numeric_string => true, as: 'totalReach'
-          property :trueview_views, :numeric_string => true, as: 'trueviewViews'
-          property :viewable_impressions, :numeric_string => true, as: 'viewableImpressions'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesForecastAdGroup
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :biddable_keywords, as: 'biddableKeywords', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesBiddableKeyword, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesBiddableKeyword::Representation
-      
-          property :max_cpc_bid_micros, :numeric_string => true, as: 'maxCpcBidMicros'
-          collection :negative_keywords, as: 'negativeKeywords', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesForecastMetricOptions
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :include_coview, as: 'includeCoview'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesFrequencyCap
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :impressions, as: 'impressions'
-          property :time_unit, as: 'timeUnit'
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesGclidDateTimePair
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :conversion_date_time, as: 'conversionDateTime'
           property :gclid, as: 'gclid'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateAdGroupThemesRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :ad_groups, as: 'adGroups'
-          collection :keywords, as: 'keywords'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateAdGroupThemesResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :ad_group_keyword_suggestions, as: 'adGroupKeywordSuggestions', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAdGroupKeywordSuggestion, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAdGroupKeywordSuggestion::Representation
-      
-          collection :unusable_ad_groups, as: 'unusableAdGroups', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesUnusableAdGroup, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesUnusableAdGroup::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateAudienceCompositionInsightsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :audience, as: 'audience', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudience, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudience::Representation
-      
-          property :baseline_audience, as: 'baselineAudience', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudience, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudience::Representation
-      
-          property :customer_insights_group, as: 'customerInsightsGroup'
-          property :data_month, as: 'dataMonth'
-          collection :dimensions, as: 'dimensions'
-          property :insights_application_info, as: 'insightsApplicationInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateAudienceCompositionInsightsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :sections, as: 'sections', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAudienceCompositionSection, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAudienceCompositionSection::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateAudienceDefinitionRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :audience_description, as: 'audienceDescription', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudienceDescription, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudienceDescription::Representation
-      
-          property :customer_insights_group, as: 'customerInsightsGroup'
-          property :insights_application_info, as: 'insightsApplicationInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateAudienceDefinitionResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :high_relevance_attributes, as: 'highRelevanceAttributes', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadata::Representation
-      
-          collection :medium_relevance_attributes, as: 'mediumRelevanceAttributes', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadata::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateAudienceOverlapInsightsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :country_location, as: 'countryLocation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo::Representation
-      
-          property :customer_insights_group, as: 'customerInsightsGroup'
-          collection :dimensions, as: 'dimensions'
-          property :insights_application_info, as: 'insightsApplicationInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo::Representation
-      
-          property :primary_attribute, as: 'primaryAttribute', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttribute, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttribute::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateAudienceOverlapInsightsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :dimension_results, as: 'dimensionResults', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesDimensionOverlapResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesDimensionOverlapResult::Representation
-      
-          property :primary_attribute_metadata, as: 'primaryAttributeMetadata', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadata::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateBenchmarksMetricsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :application_info, as: 'applicationInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo::Representation
-      
-          property :benchmarks_source, as: 'benchmarksSource', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesBenchmarksSource, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesBenchmarksSource::Representation
-      
-          property :currency_code, as: 'currencyCode'
-          property :customer_benchmarks_group, as: 'customerBenchmarksGroup'
-          property :date_range, as: 'dateRange', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonDateRange, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonDateRange::Representation
-      
-          property :location, as: 'location', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo::Representation
-      
-          property :product_filter, as: 'productFilter', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesProductFilter, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesProductFilter::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateBenchmarksMetricsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :average_benchmarks_metrics, as: 'averageBenchmarksMetrics', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMetrics, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMetrics::Representation
-      
-          property :customer_metrics, as: 'customerMetrics', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMetrics, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMetrics::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateConversionRatesRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :customer_id, as: 'customerId'
-          property :customer_reach_group, as: 'customerReachGroup'
-          property :reach_application_info, as: 'reachApplicationInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateConversionRatesResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :conversion_rate_suggestions, as: 'conversionRateSuggestions', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesConversionRateSuggestion, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesConversionRateSuggestion::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateInsightsFinderReportRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :baseline_audience, as: 'baselineAudience', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudience, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudience::Representation
-      
-          property :customer_insights_group, as: 'customerInsightsGroup'
-          property :insights_application_info, as: 'insightsApplicationInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo::Representation
-      
-          property :specific_audience, as: 'specificAudience', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudience, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudience::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateInsightsFinderReportResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :saved_report_url, as: 'savedReportUrl'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateKeywordForecastMetricsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :campaign, as: 'campaign', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesCampaignToForecast, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesCampaignToForecast::Representation
-      
-          property :currency_code, as: 'currencyCode'
-          property :forecast_period, as: 'forecastPeriod', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonDateRange, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonDateRange::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateKeywordForecastMetricsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :campaign_forecast_metrics, as: 'campaignForecastMetrics', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordForecastMetrics, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordForecastMetrics::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateKeywordHistoricalMetricsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :aggregate_metrics, as: 'aggregateMetrics', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordPlanAggregateMetrics, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordPlanAggregateMetrics::Representation
-      
-          collection :geo_target_constants, as: 'geoTargetConstants'
-          property :historical_metrics_options, as: 'historicalMetricsOptions', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonHistoricalMetricsOptions, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonHistoricalMetricsOptions::Representation
-      
-          property :include_adult_keywords, as: 'includeAdultKeywords'
-          property :keyword_plan_network, as: 'keywordPlanNetwork'
-          collection :keywords, as: 'keywords'
-          property :language, as: 'language'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateKeywordHistoricalMetricsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :aggregate_metric_results, as: 'aggregateMetricResults', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordPlanAggregateMetricResults, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordPlanAggregateMetricResults::Representation
-      
-          collection :results, as: 'results', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesGenerateKeywordHistoricalMetricsResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesGenerateKeywordHistoricalMetricsResult::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateKeywordHistoricalMetricsResult
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :close_variants, as: 'closeVariants'
-          property :keyword_metrics, as: 'keywordMetrics', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordPlanHistoricalMetrics, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordPlanHistoricalMetrics::Representation
-      
-          property :text, as: 'text'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateKeywordIdeaResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :aggregate_metric_results, as: 'aggregateMetricResults', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordPlanAggregateMetricResults, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordPlanAggregateMetricResults::Representation
-      
-          property :next_page_token, as: 'nextPageToken'
-          collection :results, as: 'results', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesGenerateKeywordIdeaResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesGenerateKeywordIdeaResult::Representation
-      
-          property :total_size, :numeric_string => true, as: 'totalSize'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateKeywordIdeaResult
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :close_variants, as: 'closeVariants'
-          property :keyword_annotations, as: 'keywordAnnotations', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordAnnotations, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordAnnotations::Representation
-      
-          property :keyword_idea_metrics, as: 'keywordIdeaMetrics', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordPlanHistoricalMetrics, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordPlanHistoricalMetrics::Representation
-      
-          property :text, as: 'text'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateKeywordIdeasRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :aggregate_metrics, as: 'aggregateMetrics', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordPlanAggregateMetrics, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordPlanAggregateMetrics::Representation
-      
-          collection :geo_target_constants, as: 'geoTargetConstants'
-          property :historical_metrics_options, as: 'historicalMetricsOptions', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonHistoricalMetricsOptions, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonHistoricalMetricsOptions::Representation
-      
-          property :include_adult_keywords, as: 'includeAdultKeywords'
-          property :keyword_and_url_seed, as: 'keywordAndUrlSeed', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordAndUrlSeed, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordAndUrlSeed::Representation
-      
-          collection :keyword_annotation, as: 'keywordAnnotation'
-          property :keyword_plan_network, as: 'keywordPlanNetwork'
-          property :keyword_seed, as: 'keywordSeed', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordSeed, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordSeed::Representation
-      
-          property :language, as: 'language'
-          property :page_size, as: 'pageSize'
-          property :page_token, as: 'pageToken'
-          property :site_seed, as: 'siteSeed', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSiteSeed, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSiteSeed::Representation
-      
-          property :url_seed, as: 'urlSeed', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesUrlSeed, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesUrlSeed::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateReachForecastRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :campaign_duration, as: 'campaignDuration', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesCampaignDuration, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesCampaignDuration::Representation
-      
-          property :cookie_frequency_cap, as: 'cookieFrequencyCap'
-          property :cookie_frequency_cap_setting, as: 'cookieFrequencyCapSetting', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesFrequencyCap, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesFrequencyCap::Representation
-      
-          property :currency_code, as: 'currencyCode'
-          property :customer_reach_group, as: 'customerReachGroup'
-          property :effective_frequency_limit, as: 'effectiveFrequencyLimit', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesEffectiveFrequencyLimit, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesEffectiveFrequencyLimit::Representation
-      
-          property :forecast_metric_options, as: 'forecastMetricOptions', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesForecastMetricOptions, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesForecastMetricOptions::Representation
-      
-          property :min_effective_frequency, as: 'minEffectiveFrequency'
-          collection :planned_products, as: 'plannedProducts', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesPlannedProduct, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesPlannedProduct::Representation
-      
-          property :reach_application_info, as: 'reachApplicationInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo::Representation
-      
-          property :targeting, as: 'targeting', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesTargeting, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesTargeting::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateReachForecastResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :on_target_audience_metrics, as: 'onTargetAudienceMetrics', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesOnTargetAudienceMetrics, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesOnTargetAudienceMetrics::Representation
-      
-          property :reach_curve, as: 'reachCurve', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesReachCurve, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesReachCurve::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :ad_group_info, as: 'adGroupInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestAdGroupInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestAdGroupInfo::Representation
-      
-          property :advertising_channel_type, as: 'advertisingChannelType'
-          collection :asset_group_info, as: 'assetGroupInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestAssetGroupInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestAssetGroupInfo::Representation
-      
-          property :bidding_info, as: 'biddingInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestBiddingInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestBiddingInfo::Representation
-      
-          property :budget_info, as: 'budgetInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestBudgetInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestBudgetInfo::Representation
-      
-          property :campaign_call_asset_count, as: 'campaignCallAssetCount'
-          property :campaign_image_asset_count, as: 'campaignImageAssetCount'
-          property :campaign_sitelink_count, as: 'campaignSitelinkCount'
-          property :conversion_tracking_status, as: 'conversionTrackingStatus'
-          collection :country_codes, as: 'countryCodes'
-          property :is_new_customer, as: 'isNewCustomer'
-          collection :language_codes, as: 'languageCodes'
-          property :merchant_center_account_id, :numeric_string => true, as: 'merchantCenterAccountId'
-          collection :negative_locations_ids, as: 'negativeLocationsIds'
-          collection :positive_locations_ids, as: 'positiveLocationsIds'
-          collection :recommendation_types, as: 'recommendationTypes'
-          property :seed_info, as: 'seedInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestSeedInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestSeedInfo::Representation
-      
-          property :target_content_network, as: 'targetContentNetwork'
-          property :target_partner_search_network, as: 'targetPartnerSearchNetwork'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateRecommendationsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :recommendations, as: 'recommendations', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesRecommendation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesRecommendation::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateSuggestedTargetingInsightsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :audience_definition, as: 'audienceDefinition', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudienceDefinition, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudienceDefinition::Representation
-      
-          property :audience_description, as: 'audienceDescription', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudienceDescription, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudienceDescription::Representation
-      
-          property :customer_insights_group, as: 'customerInsightsGroup'
-          property :insights_application_info, as: 'insightsApplicationInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateSuggestedTargetingInsightsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :suggestions, as: 'suggestions', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesTargetingSuggestionMetrics, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesTargetingSuggestionMetrics::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateTargetingSuggestionMetricsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :audiences, as: 'audiences', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudience, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudience::Representation
-      
-          property :customer_insights_group, as: 'customerInsightsGroup'
-          property :insights_application_info, as: 'insightsApplicationInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGenerateTargetingSuggestionMetricsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :suggestions, as: 'suggestions', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesTargetingSuggestionMetrics, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesTargetingSuggestionMetrics::Representation
-      
         end
       end
       
@@ -19468,31 +15900,6 @@ module Google
           property :locale, as: 'locale'
           property :reach, :numeric_string => true, as: 'reach'
           property :search_term, as: 'searchTerm'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGetIdentityVerificationResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :identity_verification, as: 'identityVerification', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesIdentityVerification, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesIdentityVerification::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesGetSmartCampaignStatusResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :eligible_details, as: 'eligibleDetails', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignEligibleDetails, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignEligibleDetails::Representation
-      
-          property :ended_details, as: 'endedDetails', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignEndedDetails, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignEndedDetails::Representation
-      
-          property :not_eligible_details, as: 'notEligibleDetails', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignNotEligibleDetails, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignNotEligibleDetails::Representation
-      
-          property :paused_details, as: 'pausedDetails', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignPausedDetails, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignPausedDetails::Representation
-      
-          property :removed_details, as: 'removedDetails', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignRemovedDetails, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignRemovedDetails::Representation
-      
-          property :smart_campaign_status, as: 'smartCampaignStatus'
         end
       end
       
@@ -19547,208 +15954,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesIdentityVerification
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :identity_verification_requirement, as: 'identityVerificationRequirement', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesIdentityVerificationRequirement, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesIdentityVerificationRequirement::Representation
-      
-          property :verification_program, as: 'verificationProgram'
-          property :verification_progress, as: 'verificationProgress', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesIdentityVerificationProgress, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesIdentityVerificationProgress::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesIdentityVerificationProgress
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :action_url, as: 'actionUrl'
-          property :invitation_link_expiration_time, as: 'invitationLinkExpirationTime'
-          property :program_status, as: 'programStatus'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesIdentityVerificationRequirement
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :verification_completion_deadline_time, as: 'verificationCompletionDeadlineTime'
-          property :verification_start_deadline_time, as: 'verificationStartDeadlineTime'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesIncentive
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :incentive_id, :numeric_string => true, as: 'incentiveId'
-          property :incentive_terms_and_conditions_url, as: 'incentiveTermsAndConditionsUrl'
-          property :requirement, as: 'requirement', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesIncentiveRequirement, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesIncentiveRequirement::Representation
-      
-          property :type, as: 'type'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesIncentiveOffer
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :consolidated_terms_and_conditions_url, as: 'consolidatedTermsAndConditionsUrl'
-          property :cyo_incentives, as: 'cyoIncentives', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesCyoIncentives, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesCyoIncentives::Representation
-      
-          property :type, as: 'type'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesIndustryVerticalInfo
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :industry_vertical_id, :numeric_string => true, as: 'industryVerticalId'
-          property :industry_vertical_name, as: 'industryVerticalName'
-          property :parent_industry_vertical_id, :numeric_string => true, as: 'parentIndustryVerticalId'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesInsightsAudience
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :age_ranges, as: 'ageRanges', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAgeRangeInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAgeRangeInfo::Representation
-      
-          collection :country_locations, as: 'countryLocations', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo::Representation
-      
-          property :gender, as: 'gender', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonGenderInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonGenderInfo::Representation
-      
-          collection :income_ranges, as: 'incomeRanges', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonIncomeRangeInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonIncomeRangeInfo::Representation
-      
-          collection :lineups, as: 'lineups', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsLineup, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsLineup::Representation
-      
-          property :parental_status, as: 'parentalStatus', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonParentalStatusInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonParentalStatusInfo::Representation
-      
-          collection :sub_country_locations, as: 'subCountryLocations', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo::Representation
-      
-          collection :topic_audience_combinations, as: 'topicAudienceCombinations', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudienceAttributeGroup, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudienceAttributeGroup::Representation
-      
-          property :user_list, as: 'userList', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserListInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserListInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesInsightsAudienceAttributeGroup
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :attributes, as: 'attributes', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttribute, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttribute::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesInsightsAudienceDefinition
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :audience, as: 'audience', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudience, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudience::Representation
-      
-          property :baseline_audience, as: 'baselineAudience', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudience, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesInsightsAudience::Representation
-      
-          property :data_month, as: 'dataMonth'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesInsightsAudienceDescription
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :audience_description, as: 'audienceDescription'
-          property :audience_dimensions, as: 'audienceDimensions', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAudienceInsightsDimensions, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAudienceInsightsDimensions::Representation
-      
-          collection :country_locations, as: 'countryLocations', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo::Representation
-      
-          property :marketing_objective, as: 'marketingObjective'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesKeywordAndUrlSeed
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :keywords, as: 'keywords'
-          property :url, as: 'url'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesKeywordForecastMetrics
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :average_cpa_micros, :numeric_string => true, as: 'averageCpaMicros'
-          property :average_cpc_micros, :numeric_string => true, as: 'averageCpcMicros'
-          property :click_through_rate, as: 'clickThroughRate'
-          property :clicks, as: 'clicks'
-          property :conversion_rate, as: 'conversionRate'
-          property :conversions, as: 'conversions'
-          property :cost_micros, :numeric_string => true, as: 'costMicros'
-          property :impressions, as: 'impressions'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesKeywordPlanAdGroupKeywordOperation
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :create, as: 'create', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordPlanAdGroupKeyword, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordPlanAdGroupKeyword::Representation
-      
-          property :remove, as: 'remove'
-          property :update, as: 'update', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordPlanAdGroupKeyword, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordPlanAdGroupKeyword::Representation
-      
-          property :update_mask, as: 'updateMask'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesKeywordPlanAdGroupOperation
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :create, as: 'create', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordPlanAdGroup, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordPlanAdGroup::Representation
-      
-          property :remove, as: 'remove'
-          property :update, as: 'update', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordPlanAdGroup, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordPlanAdGroup::Representation
-      
-          property :update_mask, as: 'updateMask'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesKeywordPlanCampaignKeywordOperation
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :create, as: 'create', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordPlanCampaignKeyword, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordPlanCampaignKeyword::Representation
-      
-          property :remove, as: 'remove'
-          property :update, as: 'update', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordPlanCampaignKeyword, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordPlanCampaignKeyword::Representation
-      
-          property :update_mask, as: 'updateMask'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesKeywordPlanCampaignOperation
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :create, as: 'create', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordPlanCampaign, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordPlanCampaign::Representation
-      
-          property :remove, as: 'remove'
-          property :update, as: 'update', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordPlanCampaign, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordPlanCampaign::Representation
-      
-          property :update_mask, as: 'updateMask'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesKeywordPlanOperation
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :create, as: 'create', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordPlan, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordPlan::Representation
-      
-          property :remove, as: 'remove'
-          property :update, as: 'update', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordPlan, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordPlan::Representation
-      
-          property :update_mask, as: 'updateMask'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesKeywordSeed
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :keywords, as: 'keywords'
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesLabelOperation
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -19768,99 +15973,11 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesListAudienceInsightsAttributesRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :customer_insights_group, as: 'customerInsightsGroup'
-          collection :dimensions, as: 'dimensions'
-          property :insights_application_info, as: 'insightsApplicationInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo::Representation
-      
-          collection :location_country_filters, as: 'locationCountryFilters', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo::Representation
-      
-          property :query_text, as: 'queryText'
-          property :youtube_reach_location, as: 'youtubeReachLocation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonLocationInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListAudienceInsightsAttributesResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :attributes, as: 'attributes', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadata::Representation
-      
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesListBatchJobResultsResponse
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :next_page_token, as: 'nextPageToken'
           collection :results, as: 'results', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesBatchJobResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesBatchJobResult::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListBenchmarksAvailableDatesRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :application_info, as: 'applicationInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListBenchmarksAvailableDatesResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :supported_dates, as: 'supportedDates', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonDateRange, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonDateRange::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListBenchmarksLocationsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :application_info, as: 'applicationInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListBenchmarksLocationsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :benchmarks_locations, as: 'benchmarksLocations', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesBenchmarksLocation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesBenchmarksLocation::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListBenchmarksProductsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :application_info, as: 'applicationInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListBenchmarksProductsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :benchmarks_products, as: 'benchmarksProducts', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesBenchmarksProductMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesBenchmarksProductMetadata::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListBenchmarksSourcesRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :application_info, as: 'applicationInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo::Representation
-      
-          collection :benchmarks_sources, as: 'benchmarksSources'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListBenchmarksSourcesResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :benchmarks_sources, as: 'benchmarksSources', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesBenchmarksSourceMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesBenchmarksSourceMetadata::Representation
       
         end
       end
@@ -19891,147 +16008,12 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesListInsightsEligibleDatesRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :insights_application_info, as: 'insightsApplicationInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListInsightsEligibleDatesResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :data_months, as: 'dataMonths'
-          property :last_thirty_days, as: 'lastThirtyDays', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonDateRange, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonDateRange::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListInvoicesResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :invoices, as: 'invoices', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesInvoice, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesInvoice::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListPaymentsAccountsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :payments_accounts, as: 'paymentsAccounts', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesPaymentsAccount, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesPaymentsAccount::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListPlannableLocationsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :reach_application_info, as: 'reachApplicationInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListPlannableLocationsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :plannable_locations, as: 'plannableLocations', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesPlannableLocation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesPlannableLocation::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListPlannableProductsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :plannable_location_id, as: 'plannableLocationId'
-          property :reach_application_info, as: 'reachApplicationInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListPlannableProductsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :product_metadata, as: 'productMetadata', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesProductMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesProductMetadata::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListPlannableUserInterestsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :customer_id, as: 'customerId'
-          property :name_query, as: 'nameQuery'
-          property :path_query, as: 'pathQuery'
-          property :reach_application_info, as: 'reachApplicationInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo::Representation
-      
-          collection :user_interest_taxonomy_types, as: 'userInterestTaxonomyTypes'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListPlannableUserInterestsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :plannable_user_interests, as: 'plannableUserInterests', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesPlannableUserInterest, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesPlannableUserInterest::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListPlannableUserListsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :customer_id, as: 'customerId'
-          property :customer_reach_group, as: 'customerReachGroup'
-          property :reach_application_info, as: 'reachApplicationInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdditionalApplicationInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesListPlannableUserListsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :plannable_user_lists, as: 'plannableUserLists', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesPlannableUserList, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesPlannableUserList::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesManualCpcBiddingStrategy
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :daily_budget_micros, :numeric_string => true, as: 'dailyBudgetMicros'
-          property :max_cpc_bid_micros, :numeric_string => true, as: 'maxCpcBidMicros'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMaximizeClicksBiddingStrategy
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :daily_target_spend_micros, :numeric_string => true, as: 'dailyTargetSpendMicros'
-          property :max_cpc_bid_ceiling_micros, :numeric_string => true, as: 'maxCpcBidCeilingMicros'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMaximizeConversionsBiddingStrategy
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :daily_target_spend_micros, :numeric_string => true, as: 'dailyTargetSpendMicros'
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesMetricAttributes
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :attributes, as: 'attributes', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMetricAttributesAttribute, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMetricAttributesAttribute::Representation
       
           property :name, as: 'name'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMetrics
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :average_rate_metrics, as: 'averageRateMetrics', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesRateMetrics, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesRateMetrics::Representation
-      
         end
       end
       
@@ -20045,57 +16027,6 @@ module Google
       end
       
       class GoogleAdsSearchads360V23ServicesMoveManagerLinkResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateAccountBudgetProposalRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :operation, as: 'operation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAccountBudgetProposalOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAccountBudgetProposalOperation::Representation
-      
-          property :validate_only, as: 'validateOnly'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateAccountBudgetProposalResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :result, as: 'result', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateAccountBudgetProposalResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateAccountBudgetProposalResult::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateAccountBudgetProposalResult
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateAccountLinkRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :operation, as: 'operation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAccountLinkOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAccountLinkOperation::Representation
-      
-          property :partial_failure, as: 'partialFailure'
-          property :validate_only, as: 'validateOnly'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateAccountLinkResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :partial_failure_error, as: 'partialFailureError', class: Google::Apis::Searchads360V23::GoogleRpcStatus, decorator: Google::Apis::Searchads360V23::GoogleRpcStatus::Representation
-      
-          property :result, as: 'result', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateAccountLinkResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateAccountLinkResult::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateAccountLinkResult
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :resource_name, as: 'resourceName'
@@ -20822,29 +16753,6 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :bidding_strategy, as: 'biddingStrategy', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesBiddingStrategy, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesBiddingStrategy::Representation
       
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateBillingSetupRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :operation, as: 'operation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesBillingSetupOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesBillingSetupOperation::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateBillingSetupResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :result, as: 'result', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateBillingSetupResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateBillingSetupResult::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateBillingSetupResult
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
           property :resource_name, as: 'resourceName'
         end
       end
@@ -21723,52 +17631,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesMutateCustomerUserAccessInvitationRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :operation, as: 'operation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesCustomerUserAccessInvitationOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesCustomerUserAccessInvitationOperation::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateCustomerUserAccessInvitationResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :result, as: 'result', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateCustomerUserAccessInvitationResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateCustomerUserAccessInvitationResult::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateCustomerUserAccessInvitationResult
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateCustomerUserAccessRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :operation, as: 'operation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesCustomerUserAccessOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesCustomerUserAccessOperation::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateCustomerUserAccessResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :result, as: 'result', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateCustomerUserAccessResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateCustomerUserAccessResult::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateCustomerUserAccessResult
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesMutateCustomizerAttributeResult
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -21880,141 +17742,6 @@ module Google
       
           collection :results, as: 'results', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateGoalResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateGoalResult::Representation
       
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupKeywordResult
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupKeywordsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :operations, as: 'operations', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordPlanAdGroupKeywordOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordPlanAdGroupKeywordOperation::Representation
-      
-          property :partial_failure, as: 'partialFailure'
-          property :validate_only, as: 'validateOnly'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupKeywordsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :partial_failure_error, as: 'partialFailureError', class: Google::Apis::Searchads360V23::GoogleRpcStatus, decorator: Google::Apis::Searchads360V23::GoogleRpcStatus::Representation
-      
-          collection :results, as: 'results', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupKeywordResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupKeywordResult::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupResult
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :operations, as: 'operations', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordPlanAdGroupOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordPlanAdGroupOperation::Representation
-      
-          property :partial_failure, as: 'partialFailure'
-          property :validate_only, as: 'validateOnly'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :partial_failure_error, as: 'partialFailureError', class: Google::Apis::Searchads360V23::GoogleRpcStatus, decorator: Google::Apis::Searchads360V23::GoogleRpcStatus::Representation
-      
-          collection :results, as: 'results', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupResult::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignKeywordResult
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignKeywordsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :operations, as: 'operations', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordPlanCampaignKeywordOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordPlanCampaignKeywordOperation::Representation
-      
-          property :partial_failure, as: 'partialFailure'
-          property :validate_only, as: 'validateOnly'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignKeywordsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :partial_failure_error, as: 'partialFailureError', class: Google::Apis::Searchads360V23::GoogleRpcStatus, decorator: Google::Apis::Searchads360V23::GoogleRpcStatus::Representation
-      
-          collection :results, as: 'results', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignKeywordResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignKeywordResult::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignResult
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :operations, as: 'operations', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordPlanCampaignOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordPlanCampaignOperation::Representation
-      
-          property :partial_failure, as: 'partialFailure'
-          property :validate_only, as: 'validateOnly'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :partial_failure_error, as: 'partialFailureError', class: Google::Apis::Searchads360V23::GoogleRpcStatus, decorator: Google::Apis::Searchads360V23::GoogleRpcStatus::Representation
-      
-          collection :results, as: 'results', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignResult::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlansRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :operations, as: 'operations', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordPlanOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordPlanOperation::Representation
-      
-          property :partial_failure, as: 'partialFailure'
-          property :validate_only, as: 'validateOnly'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlansResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :partial_failure_error, as: 'partialFailureError', class: Google::Apis::Searchads360V23::GoogleRpcStatus, decorator: Google::Apis::Searchads360V23::GoogleRpcStatus::Representation
-      
-          collection :results, as: 'results', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateKeywordPlansResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateKeywordPlansResult::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateKeywordPlansResult
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
         end
       end
       
@@ -22153,29 +17880,19 @@ module Google
       
           property :experiment_operation, as: 'experimentOperation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesExperimentOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesExperimentOperation::Representation
       
-          property :keyword_plan_ad_group_keyword_operation, as: 'keywordPlanAdGroupKeywordOperation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordPlanAdGroupKeywordOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordPlanAdGroupKeywordOperation::Representation
-      
-          property :keyword_plan_ad_group_operation, as: 'keywordPlanAdGroupOperation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordPlanAdGroupOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordPlanAdGroupOperation::Representation
-      
-          property :keyword_plan_campaign_keyword_operation, as: 'keywordPlanCampaignKeywordOperation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordPlanCampaignKeywordOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordPlanCampaignKeywordOperation::Representation
-      
-          property :keyword_plan_campaign_operation, as: 'keywordPlanCampaignOperation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordPlanCampaignOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordPlanCampaignOperation::Representation
-      
-          property :keyword_plan_operation, as: 'keywordPlanOperation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordPlanOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesKeywordPlanOperation::Representation
-      
           property :label_operation, as: 'labelOperation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesLabelOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesLabelOperation::Representation
       
           property :recommendation_subscription_operation, as: 'recommendationSubscriptionOperation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesRecommendationSubscriptionOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesRecommendationSubscriptionOperation::Representation
       
           property :remarketing_action_operation, as: 'remarketingActionOperation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesRemarketingActionOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesRemarketingActionOperation::Representation
       
+          property :search_ads360_bidding_strategy_operation, as: 'searchAds360BiddingStrategyOperation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSearchAds360BiddingStrategyOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSearchAds360BiddingStrategyOperation::Representation
+      
           property :search_ads360_campaign_operation, as: 'searchAds360CampaignOperation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSearchAds360CampaignOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSearchAds360CampaignOperation::Representation
       
           property :shared_criterion_operation, as: 'sharedCriterionOperation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSharedCriterionOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSharedCriterionOperation::Representation
       
           property :shared_set_operation, as: 'sharedSetOperation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSharedSetOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSharedSetOperation::Representation
-      
-          property :smart_campaign_setting_operation, as: 'smartCampaignSettingOperation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignSettingOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignSettingOperation::Representation
       
           property :user_list_operation, as: 'userListOperation', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesUserListOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesUserListOperation::Representation
       
@@ -22287,29 +18004,19 @@ module Google
       
           property :experiment_result, as: 'experimentResult', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateExperimentResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateExperimentResult::Representation
       
-          property :keyword_plan_ad_group_keyword_result, as: 'keywordPlanAdGroupKeywordResult', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupKeywordResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupKeywordResult::Representation
-      
-          property :keyword_plan_ad_group_result, as: 'keywordPlanAdGroupResult', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupResult::Representation
-      
-          property :keyword_plan_campaign_keyword_result, as: 'keywordPlanCampaignKeywordResult', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignKeywordResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignKeywordResult::Representation
-      
-          property :keyword_plan_campaign_result, as: 'keywordPlanCampaignResult', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignResult::Representation
-      
-          property :keyword_plan_result, as: 'keywordPlanResult', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateKeywordPlansResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateKeywordPlansResult::Representation
-      
           property :label_result, as: 'labelResult', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateLabelResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateLabelResult::Representation
       
           property :recommendation_subscription_result, as: 'recommendationSubscriptionResult', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateRecommendationSubscriptionResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateRecommendationSubscriptionResult::Representation
       
           property :remarketing_action_result, as: 'remarketingActionResult', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateRemarketingActionResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateRemarketingActionResult::Representation
       
+          property :search_ads360_bidding_strategy_result, as: 'searchAds360BiddingStrategyResult', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateSearchAds360BiddingStrategyResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateSearchAds360BiddingStrategyResult::Representation
+      
           property :search_ads360_campaign_result, as: 'searchAds360CampaignResult', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateSearchAds360CampaignResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateSearchAds360CampaignResult::Representation
       
           property :shared_criterion_result, as: 'sharedCriterionResult', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateSharedCriterionResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateSharedCriterionResult::Representation
       
           property :shared_set_result, as: 'sharedSetResult', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateSharedSetResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateSharedSetResult::Representation
-      
-          property :smart_campaign_setting_result, as: 'smartCampaignSettingResult', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingResult::Representation
       
           property :user_list_result, as: 'userListResult', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateUserListResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateUserListResult::Representation
       
@@ -22369,6 +18076,15 @@ module Google
           property :partial_failure_error, as: 'partialFailureError', class: Google::Apis::Searchads360V23::GoogleRpcStatus, decorator: Google::Apis::Searchads360V23::GoogleRpcStatus::Representation
       
           collection :results, as: 'results', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateRemarketingActionResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateRemarketingActionResult::Representation
+      
+        end
+      end
+      
+      class GoogleAdsSearchads360V23ServicesMutateSearchAds360BiddingStrategyResult
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :resource_name, as: 'resourceName'
+          property :search_ads360_bidding_strategy, as: 'searchAds360BiddingStrategy', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesSearchAds360BiddingStrategy, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesSearchAds360BiddingStrategy::Representation
       
         end
       end
@@ -22482,36 +18198,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingResult
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-          property :smart_campaign_setting, as: 'smartCampaignSetting', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesSmartCampaignSetting, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesSmartCampaignSetting::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :operations, as: 'operations', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignSettingOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignSettingOperation::Representation
-      
-          property :partial_failure, as: 'partialFailure'
-          property :response_content_type, as: 'responseContentType'
-          property :validate_only, as: 'validateOnly'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :partial_failure_error, as: 'partialFailureError', class: Google::Apis::Searchads360V23::GoogleRpcStatus, decorator: Google::Apis::Searchads360V23::GoogleRpcStatus::Representation
-      
-          collection :results, as: 'results', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingResult, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingResult::Representation
-      
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesMutateUserListCustomerTypeResult
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -22566,142 +18252,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesOfflineUserDataJobOperation
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :create, as: 'create', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserData, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserData::Representation
-      
-          property :remove, as: 'remove', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserData, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserData::Representation
-      
-          property :remove_all, as: 'removeAll'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesOnTargetAudienceMetrics
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :census_audience_size, :numeric_string => true, as: 'censusAudienceSize'
-          property :youtube_audience_size, :numeric_string => true, as: 'youtubeAudienceSize'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesPlannableLocation
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :country_code, as: 'countryCode'
-          property :id, as: 'id'
-          property :location_type, as: 'locationType'
-          property :name, as: 'name'
-          property :parent_country_id, :numeric_string => true, as: 'parentCountryId'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesPlannableTargeting
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :age_ranges, as: 'ageRanges'
-          collection :devices, as: 'devices', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonDeviceInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonDeviceInfo::Representation
-      
-          collection :genders, as: 'genders', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonGenderInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonGenderInfo::Representation
-      
-          collection :networks, as: 'networks'
-          property :surface_targeting, as: 'surfaceTargeting', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSurfaceTargetingCombinations, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSurfaceTargetingCombinations::Representation
-      
-          collection :youtube_select_lineups, as: 'youtubeSelectLineups', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesYouTubeSelectLineUp, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesYouTubeSelectLineUp::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesPlannableUserInterest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :user_interest, as: 'userInterest', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserInterestInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserInterestInfo::Representation
-      
-          property :user_interest_display_name, as: 'userInterestDisplayName'
-          property :user_interest_path, as: 'userInterestPath'
-          property :user_interest_type, as: 'userInterestType'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesPlannableUserList
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :display_name, as: 'displayName'
-          property :plannable_status, as: 'plannableStatus'
-          property :plannable_user_list_metadata, as: 'plannableUserListMetadata', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesPlannableUserListMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesPlannableUserListMetadata::Representation
-      
-          property :user_list_info, as: 'userListInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserListInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserListInfo::Representation
-      
-          property :user_list_type, as: 'userListType'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesPlannableUserListMetadata
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :user_list_crm_data_source_type, as: 'userListCrmDataSourceType'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesPlannedProduct
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :advanced_product_targeting, as: 'advancedProductTargeting', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAdvancedProductTargeting, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAdvancedProductTargeting::Representation
-      
-          property :budget_micros, :numeric_string => true, as: 'budgetMicros'
-          property :conversion_rate, as: 'conversionRate'
-          property :plannable_product_code, as: 'plannableProductCode'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesPlannedProductForecast
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :average_frequency, as: 'averageFrequency'
-          property :conversions, as: 'conversions'
-          property :on_target_coview_impressions, :numeric_string => true, as: 'onTargetCoviewImpressions'
-          property :on_target_coview_reach, :numeric_string => true, as: 'onTargetCoviewReach'
-          property :on_target_impressions, :numeric_string => true, as: 'onTargetImpressions'
-          property :on_target_reach, :numeric_string => true, as: 'onTargetReach'
-          property :total_coview_impressions, :numeric_string => true, as: 'totalCoviewImpressions'
-          property :total_coview_reach, :numeric_string => true, as: 'totalCoviewReach'
-          property :total_impressions, :numeric_string => true, as: 'totalImpressions'
-          property :total_reach, :numeric_string => true, as: 'totalReach'
-          property :trueview_views, :numeric_string => true, as: 'trueviewViews'
-          property :viewable_impressions, :numeric_string => true, as: 'viewableImpressions'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesPlannedProductReachForecast
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :cost_micros, :numeric_string => true, as: 'costMicros'
-          property :plannable_product_code, as: 'plannableProductCode'
-          property :planned_product_forecast, as: 'plannedProductForecast', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesPlannedProductForecast, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesPlannedProductForecast::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesProductFilter
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :marketing_objective_list, as: 'marketingObjectiveList', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesProductFilterMarketingObjectiveList, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesProductFilterMarketingObjectiveList::Representation
-      
-          property :product_list, as: 'productList', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesProductFilterProductList, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesProductFilterProductList::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesProductMetadata
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :plannable_product_code, as: 'plannableProductCode'
-          property :plannable_product_name, as: 'plannableProductName'
-          property :plannable_targeting, as: 'plannableTargeting', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesPlannableTargeting, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesPlannableTargeting::Representation
-      
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesPromoteCampaignDraftRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -22741,27 +18291,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesRateMetrics
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :active_view_viewability, as: 'activeViewViewability'
-          property :average_active_view_cpm, as: 'averageActiveViewCpm'
-          property :average_cpc, as: 'averageCpc'
-          property :average_cpe, as: 'averageCpe'
-          property :average_cpi, as: 'averageCpi'
-          property :average_cpm, as: 'averageCpm'
-          property :click_through_rate, as: 'clickThroughRate'
-          property :engagement_rate, as: 'engagementRate'
-          property :interaction_rate, as: 'interactionRate'
-          property :trueview_average_cpv, as: 'trueviewAverageCpv'
-          property :trueview_view_rate, as: 'trueviewViewRate'
-          property :video_completion_p100_rate, as: 'videoCompletionP100Rate'
-          property :video_completion_p25_rate, as: 'videoCompletionP25Rate'
-          property :video_completion_p50_rate, as: 'videoCompletionP50Rate'
-          property :video_completion_p75_rate, as: 'videoCompletionP75Rate'
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesRawEventConversionDimensionHeader
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -22778,25 +18307,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesReachCurve
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :reach_forecasts, as: 'reachForecasts', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesReachForecast, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesReachForecast::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesReachForecast
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :cost_micros, :numeric_string => true, as: 'costMicros'
-          property :forecast, as: 'forecast', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesForecast, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesForecast::Representation
-      
-          collection :planned_product_reach_forecasts, as: 'plannedProductReachForecasts', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesPlannedProductReachForecast, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesPlannedProductReachForecast::Representation
-      
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesRecommendationSubscriptionOperation
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -22805,18 +18315,6 @@ module Google
           property :update, as: 'update', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesRecommendationSubscription, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesRecommendationSubscription::Representation
       
           property :update_mask, as: 'updateMask'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesRegenerateShareableLinkIdRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesRegenerateShareableLinkIdResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
         end
       end
       
@@ -22865,49 +18363,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesRemoveDataLinkRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesRemoveDataLinkResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesRemoveProductLinkInvitationRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesRemoveProductLinkInvitationResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesRemoveProductLinkRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-          property :validate_only, as: 'validateOnly'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesRemoveProductLinkResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesRestatementValue
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -22922,13 +18377,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesRunOfflineUserDataJobRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :validate_only, as: 'validateOnly'
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesScheduleExperimentMetadata
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -22940,6 +18388,15 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :validate_only, as: 'validateOnly'
+        end
+      end
+      
+      class GoogleAdsSearchads360V23ServicesSearchAds360BiddingStrategyOperation
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :update, as: 'update', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesSearchAds360BiddingStrategy, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesSearchAds360BiddingStrategy::Representation
+      
+          property :update_mask, as: 'updateMask'
         end
       end
       
@@ -23281,6 +18738,8 @@ module Google
       
           property :remarketing_action, as: 'remarketingAction', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesRemarketingAction, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesRemarketingAction::Representation
       
+          property :search_ads360_bidding_strategy, as: 'searchAds360BiddingStrategy', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesSearchAds360BiddingStrategy, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesSearchAds360BiddingStrategy::Representation
+      
           property :search_ads360_campaign, as: 'searchAds360Campaign', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesSearchAds360Campaign, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesSearchAds360Campaign::Representation
       
           property :search_term_view, as: 'searchTermView', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesSearchTermView, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesSearchTermView::Representation
@@ -23431,84 +18890,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesSiteSeed
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :site, as: 'site'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSmartCampaignEligibleDetails
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :end_date_time, as: 'endDateTime'
-          property :last_impression_date_time, as: 'lastImpressionDateTime'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSmartCampaignEndedDetails
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :end_date_time, as: 'endDateTime'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSmartCampaignNotEligibleDetails
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :not_eligible_reason, as: 'notEligibleReason'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSmartCampaignPausedDetails
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :paused_date_time, as: 'pausedDateTime'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSmartCampaignRemovedDetails
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :removed_date_time, as: 'removedDateTime'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSmartCampaignSettingOperation
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :update, as: 'update', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesSmartCampaignSetting, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesSmartCampaignSetting::Representation
-      
-          property :update_mask, as: 'updateMask'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSmartCampaignSuggestionInfo
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :ad_schedules, as: 'adSchedules', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdScheduleInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAdScheduleInfo::Representation
-      
-          property :business_context, as: 'businessContext', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignSuggestionInfoBusinessContext, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignSuggestionInfoBusinessContext::Representation
-      
-          property :business_profile_location, as: 'businessProfileLocation'
-          property :final_url, as: 'finalUrl'
-          collection :keyword_themes, as: 'keywordThemes', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordThemeInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeywordThemeInfo::Representation
-      
-          property :language_code, as: 'languageCode'
-          property :location_list, as: 'locationList', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignSuggestionInfoLocationList, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignSuggestionInfoLocationList::Representation
-      
-          property :proximity, as: 'proximity', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonProximityInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonProximityInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesStartIdentityVerificationRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :verification_program, as: 'verificationProgram'
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesSuggestGeoTargetConstantsRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -23529,76 +18910,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesSuggestKeywordThemeConstantsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :country_code, as: 'countryCode'
-          property :language_code, as: 'languageCode'
-          property :query_text, as: 'queryText'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSuggestKeywordThemeConstantsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :keyword_theme_constants, as: 'keywordThemeConstants', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordThemeConstant, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesKeywordThemeConstant::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSuggestKeywordThemesRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :suggestion_info, as: 'suggestionInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignSuggestionInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignSuggestionInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSuggestKeywordThemesResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :keyword_themes, as: 'keywordThemes', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSuggestKeywordThemesResponseKeywordTheme, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSuggestKeywordThemesResponseKeywordTheme::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSuggestSmartCampaignAdRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :suggestion_info, as: 'suggestionInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignSuggestionInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignSuggestionInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSuggestSmartCampaignAdResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :ad_info, as: 'adInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonSmartCampaignAdInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonSmartCampaignAdInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSuggestSmartCampaignBudgetOptionsRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :campaign, as: 'campaign'
-          property :suggestion_info, as: 'suggestionInfo', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignSuggestionInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSmartCampaignSuggestionInfo::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSuggestSmartCampaignBudgetOptionsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :high, as: 'high', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSuggestSmartCampaignBudgetOptionsResponseBudgetOption, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSuggestSmartCampaignBudgetOptionsResponseBudgetOption::Representation
-      
-          property :low, as: 'low', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSuggestSmartCampaignBudgetOptionsResponseBudgetOption, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSuggestSmartCampaignBudgetOptionsResponseBudgetOption::Representation
-      
-          property :recommended, as: 'recommended', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSuggestSmartCampaignBudgetOptionsResponseBudgetOption, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSuggestSmartCampaignBudgetOptionsResponseBudgetOption::Representation
-      
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesSuggestTravelAssetsRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -23611,23 +18922,6 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :hotel_asset_suggestions, as: 'hotelAssetSuggestions', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesHotelAssetSuggestion, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesHotelAssetSuggestion::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSurfaceTargeting
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :surfaces, as: 'surfaces'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesSurfaceTargetingCombinations
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :available_targeting_combinations, as: 'availableTargetingCombinations', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSurfaceTargeting, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSurfaceTargeting::Representation
-      
-          property :default_targeting, as: 'defaultTargeting', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSurfaceTargeting, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesSurfaceTargeting::Representation
       
         end
       end
@@ -23645,87 +18939,6 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :other_reason_comment, as: 'otherReasonComment'
           property :survey_satisfied_reason, as: 'surveySatisfiedReason'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesTargetFrequencySettings
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :target_frequency, as: 'targetFrequency'
-          property :time_unit, as: 'timeUnit'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesTargeting
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :age_range, as: 'ageRange'
-          property :audience_targeting, as: 'audienceTargeting', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAudienceTargeting, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesAudienceTargeting::Representation
-      
-          collection :devices, as: 'devices', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonDeviceInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonDeviceInfo::Representation
-      
-          collection :genders, as: 'genders', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonGenderInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonGenderInfo::Representation
-      
-          property :network, as: 'network'
-          property :plannable_location_id, as: 'plannableLocationId'
-          collection :plannable_location_ids, as: 'plannableLocationIds'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesTargetingSuggestionMetrics
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :age_ranges, as: 'ageRanges', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAgeRangeInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAgeRangeInfo::Representation
-      
-          property :coverage, as: 'coverage'
-          property :gender, as: 'gender', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonGenderInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonGenderInfo::Representation
-      
-          property :index, as: 'index'
-          collection :locations, as: 'locations', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadata::Representation
-      
-          property :parental_status, as: 'parentalStatus', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonParentalStatusInfo, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonParentalStatusInfo::Representation
-      
-          property :potential_youtube_reach, :numeric_string => true, as: 'potentialYoutubeReach'
-          collection :user_interests, as: 'userInterests', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadataGroup, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadataGroup::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesUnusableAdGroup
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :ad_group, as: 'adGroup'
-          property :campaign, as: 'campaign'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesUpdateDataLinkRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :data_link_status, as: 'dataLinkStatus'
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesUpdateDataLinkResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesUpdateProductLinkInvitationRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :product_link_invitation_status, as: 'productLinkInvitationStatus'
-          property :resource_name, as: 'resourceName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesUpdateProductLinkInvitationResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :resource_name, as: 'resourceName'
         end
       end
       
@@ -23793,41 +19006,6 @@ module Google
         end
       end
       
-      class GoogleAdsSearchads360V23ServicesUploadUserDataRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :customer_match_user_list_metadata, as: 'customerMatchUserListMetadata', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonCustomerMatchUserListMetadata, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonCustomerMatchUserListMetadata::Representation
-      
-          collection :operations, as: 'operations', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesUserDataOperation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ServicesUserDataOperation::Representation
-      
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesUploadUserDataResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :received_operations_count, as: 'receivedOperationsCount'
-          property :upload_date_time, as: 'uploadDateTime'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesUrlSeed
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :url, as: 'url'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesUserDataOperation
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :create, as: 'create', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserData, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserData::Representation
-      
-          property :remove, as: 'remove', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserData, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonUserData::Representation
-      
-        end
-      end
-      
       class GoogleAdsSearchads360V23ServicesUserListCustomerTypeOperation
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -23846,21 +19024,6 @@ module Google
           property :update, as: 'update', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesUserList, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesUserList::Representation
       
           property :update_mask, as: 'updateMask'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesYouTubeSelectLineUp
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :lineup_id, :numeric_string => true, as: 'lineupId'
-          property :lineup_name, as: 'lineupName'
-        end
-      end
-      
-      class GoogleAdsSearchads360V23ServicesYouTubeSelectSettings
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :lineup_id, :numeric_string => true, as: 'lineupId'
         end
       end
       
@@ -23888,15 +19051,6 @@ module Google
           property :code, as: 'code'
           collection :details, as: 'details'
           property :message, as: 'message'
-        end
-      end
-      
-      class GoogleTypeMoney
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :currency_code, as: 'currencyCode'
-          property :nanos, as: 'nanos'
-          property :units, :numeric_string => true, as: 'units'
         end
       end
     end

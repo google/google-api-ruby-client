@@ -50,7 +50,7 @@ module Google
         # @return [String]
         attr_accessor :managed_service
       
-        # Output only. Resource name of the API. Format: projects/`project`/locations/
+        # Identifier. Resource name of the API. Format: projects/`project`/locations/
         # global/apis/`api`
         # Corresponds to the JSON property `name`
         # @return [String]
@@ -132,7 +132,7 @@ module Google
         # @return [Array<Google::Apis::ApigatewayV1::ApigatewayApiConfigFile>]
         attr_accessor :managed_service_configs
       
-        # Output only. Resource name of the API Config. Format: projects/`project`/
+        # Identifier. Resource name of the API Config. Format: projects/`project`/
         # locations/global/apis/`api`/configs/`api_config`
         # Corresponds to the JSON property `name`
         # @return [String]
@@ -534,8 +534,8 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :labels
       
-        # Output only. Resource name of the Gateway. Format: projects/`project`/
-        # locations/`location`/gateways/`gateway`
+        # Identifier. Resource name of the Gateway. Format: projects/`project`/locations/
+        # `location`/gateways/`gateway`
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name
