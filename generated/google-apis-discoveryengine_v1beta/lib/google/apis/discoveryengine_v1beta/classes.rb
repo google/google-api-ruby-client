@@ -862,6 +862,16 @@ module Google
         attr_accessor :create_bap_connection
         alias_method :create_bap_connection?, :create_bap_connection
       
+        # Optional. Customer-supplied OAuth scopes for connectors that opt into customer-
+        # managed scopes via ConnectorSource.enable_customer_managed_scopes. When non-
+        # empty on an opted-in connector, this list **replaces** the connector's built-
+        # in per-tool scopes: the OAuth authorization URL requests exactly these scopes
+        # for every operation, and the built-in scopes are never merged in. Ignored for
+        # connectors that do not opt in.
+        # Corresponds to the JSON property `customerManagedScopes`
+        # @return [Array<String>]
+        attr_accessor :customer_managed_scopes
+      
         # Output only. The connector contains the necessary parameters and is configured
         # to support actions.
         # Corresponds to the JSON property `isActionConfigured`
@@ -903,6 +913,7 @@ module Google
         def update!(**args)
           @action_params = args[:action_params] if args.key?(:action_params)
           @create_bap_connection = args[:create_bap_connection] if args.key?(:create_bap_connection)
+          @customer_managed_scopes = args[:customer_managed_scopes] if args.key?(:customer_managed_scopes)
           @is_action_configured = args[:is_action_configured] if args.key?(:is_action_configured)
           @json_action_params = args[:json_action_params] if args.key?(:json_action_params)
           @service_name = args[:service_name] if args.key?(:service_name)
@@ -2686,8 +2697,7 @@ module Google
         include Google::Apis::Core::Hashable
       
         # Optional. The party that authored the connector, e.g. "Google" or a third-
-        # party provider name. Lets end users see who authored a connector (future:
-        # third-party-authored connectors).
+        # party provider name. Lets end users see who authored a connector.
         # Corresponds to the JSON property `author`
         # @return [String]
         attr_accessor :author
@@ -3381,9 +3391,9 @@ module Google
         # @return [String]
         attr_accessor :app_name
       
-        # Optional. The instance name identifying the 3P app, e.g., "vaissptbots-my".
-        # This is different from the instance_uri which is the full URL of the 3P app e.
-        # g., "https://vaissptbots-my.sharepoint.com".
+        # Optional. The instance name identifying the 3P app, e.g., "-my". This is
+        # different from the instance_uri which is the full URL of the 3P app e.g., "
+        # https://-my.sharepoint.com".
         # Corresponds to the JSON property `instanceName`
         # @return [String]
         attr_accessor :instance_name
@@ -4007,6 +4017,13 @@ module Google
         # @return [String]
         attr_accessor :name
       
+        # Optional. Indicates whether the tool is read-only and does not perform write
+        # operations.
+        # Corresponds to the JSON property `readonly`
+        # @return [Boolean]
+        attr_accessor :readonly
+        alias_method :readonly?, :readonly
+      
         def initialize(**args)
            update!(**args)
         end
@@ -4017,6 +4034,7 @@ module Google
           @display_name = args[:display_name] if args.key?(:display_name)
           @enabled = args[:enabled] if args.key?(:enabled)
           @name = args[:name] if args.key?(:name)
+          @readonly = args[:readonly] if args.key?(:readonly)
         end
       end
       
@@ -4134,6 +4152,13 @@ module Google
         # @return [Array<String>]
         attr_accessor :data_store_ids
       
+        # Output only. Whether the project is allowed to set `
+        # global_feature_toggle_state` to `DELAYED`.
+        # Corresponds to the JSON property `delayedGlobalFeatureToggleStateAllowed`
+        # @return [Boolean]
+        attr_accessor :delayed_global_feature_toggle_state_allowed
+        alias_method :delayed_global_feature_toggle_state_allowed?, :delayed_global_feature_toggle_state_allowed
+      
         # Optional. Whether to disable analytics for searches performed on this engine.
         # Corresponds to the JSON property `disableAnalytics`
         # @return [Boolean]
@@ -4146,6 +4171,21 @@ module Google
         # @return [String]
         attr_accessor :display_name
       
+        # Output only. The complete, server-resolved state of every known feature toggle.
+        # Unlike `features`, which stores only explicit admin overrides, this map
+        # always contains an entry for every toggle. Clients should read toggle state
+        # from this field.
+        # Corresponds to the JSON property `effectiveFeatures`
+        # @return [Hash<String,String>]
+        attr_accessor :effective_features
+      
+        # Optional. Per-feature access policies, keyed by feature toggle name (see `
+        # features`). A feature with no entry is available to every user when it is on.
+        # Only features that support access policies are accepted.
+        # Corresponds to the JSON property `featurePolicies`
+        # @return [Hash<String,Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1EngineFeaturePolicy>]
+        attr_accessor :feature_policies
+      
         # Optional. Feature config for the engine to opt in or opt out of features.
         # Supported keys: * `*`: all features, if it's present, all other feature state
         # settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-
@@ -4153,17 +4193,24 @@ module Google
         # org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-
         # sharing` * `personalization-memory` * `personalization-suggested-highlights` *
         # `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `
-        # disable-video-generation` * `disable-onedrive-upload` * `disable-talk-to-
-        # content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-
-        # canvas` * `canvas-workspace` * `canvas-app-builder` * `skills` * `skill-
-        # sharing` * `skill-sharing-without-admin-approval` * `disable-projects` * `sobi`
-        # * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `
-        # multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` *
-        # `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-
-        # badge`
+        # disable-video-generation` * `music-generation` * `speech-generation` * `
+        # disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-
+        # upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `
+        # canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-
+        # admin-approval` * `skill-security-scan` * `disable-projects` * `sobi` * `
+        # enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-
+        # agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-
+        # app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `
+        # canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-
+        # agents` * `plugins`
         # Corresponds to the JSON property `features`
         # @return [Hash<String,String>]
         attr_accessor :features
+      
+        # Optional. Controls the global feature toggle state for the engine.
+        # Corresponds to the JSON property `globalFeatureToggleState`
+        # @return [String]
+        attr_accessor :global_feature_toggle_state
       
         # Optional. The industry vertical that the engine registers. The restriction of
         # the Engine industry vertical is based on DataStore: Vertical on Engine has to
@@ -4254,9 +4301,13 @@ module Google
           @connector_tenant_info = args[:connector_tenant_info] if args.key?(:connector_tenant_info)
           @create_time = args[:create_time] if args.key?(:create_time)
           @data_store_ids = args[:data_store_ids] if args.key?(:data_store_ids)
+          @delayed_global_feature_toggle_state_allowed = args[:delayed_global_feature_toggle_state_allowed] if args.key?(:delayed_global_feature_toggle_state_allowed)
           @disable_analytics = args[:disable_analytics] if args.key?(:disable_analytics)
           @display_name = args[:display_name] if args.key?(:display_name)
+          @effective_features = args[:effective_features] if args.key?(:effective_features)
+          @feature_policies = args[:feature_policies] if args.key?(:feature_policies)
           @features = args[:features] if args.key?(:features)
+          @global_feature_toggle_state = args[:global_feature_toggle_state] if args.key?(:global_feature_toggle_state)
           @industry_vertical = args[:industry_vertical] if args.key?(:industry_vertical)
           @knowledge_graph_config = args[:knowledge_graph_config] if args.key?(:knowledge_graph_config)
           @marketplace_agent_visibility = args[:marketplace_agent_visibility] if args.key?(:marketplace_agent_visibility)
@@ -4403,6 +4454,82 @@ module Google
         # Update properties of this object
         def update!(**args)
           @company_name = args[:company_name] if args.key?(:company_name)
+        end
+      end
+      
+      # Restricts which users may use a feature that is turned on in `features`.
+      class GoogleCloudDiscoveryengineV1EngineFeaturePolicy
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Members who may use the feature.
+        # Corresponds to the JSON property `allowedMembers`
+        # @return [Array<Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1EngineFeaturePolicyMember>]
+        attr_accessor :allowed_members
+      
+        # Optional. Access for users who match neither list.
+        # Corresponds to the JSON property `defaultAccess`
+        # @return [String]
+        attr_accessor :default_access
+      
+        # Optional. Members who may not use the feature. Takes precedence over `
+        # allowed_members`.
+        # Corresponds to the JSON property `deniedMembers`
+        # @return [Array<Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1EngineFeaturePolicyMember>]
+        attr_accessor :denied_members
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @allowed_members = args[:allowed_members] if args.key?(:allowed_members)
+          @default_access = args[:default_access] if args.key?(:default_access)
+          @denied_members = args[:denied_members] if args.key?(:denied_members)
+        end
+      end
+      
+      # A user or group the policy refers to.
+      class GoogleCloudDiscoveryengineV1EngineFeaturePolicyMember
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Label shown in the console. Never used for evaluation.
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        # Required. Identifier evaluated at serving time. Its format depends on the
+        # project's identity provider: * Google identity (`GSUITE`): the group or user
+        # email. For groups, the server resolves the email to a group ID on write and
+        # returns the email on read. * Workforce Identity Federation (`THIRD_PARTY`),
+        # groups: the value the provider emits in `google.groups`. With SCIM this is the
+        # SCIM group ID; without SCIM and with the default Microsoft Entra mapping it is
+        # the Entra group object ID. * Workforce Identity Federation, users: the user's
+        # workforce identity subject.
+        # Corresponds to the JSON property `id`
+        # @return [String]
+        attr_accessor :id
+      
+        # Required. Kind of member.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        # Output only. Result of the server's directory check when the member was saved.
+        # Corresponds to the JSON property `verification`
+        # @return [String]
+        attr_accessor :verification
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @display_name = args[:display_name] if args.key?(:display_name)
+          @id = args[:id] if args.key?(:id)
+          @type = args[:type] if args.key?(:type)
+          @verification = args[:verification] if args.key?(:verification)
         end
       end
       
@@ -5173,8 +5300,7 @@ module Google
         alias_method :auto_renew?, :auto_renew
       
         # Output only. Indication of whether the subscription is terminated earlier than
-        # the expiration date. This is usually terminated by pipeline once the
-        # subscription gets terminated from subsv3.
+        # the expiration date.
         # Corresponds to the JSON property `earlyTerminated`
         # @return [Boolean]
         attr_accessor :early_terminated
@@ -5361,6 +5487,11 @@ module Google
         # @return [Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1ProjectCustomerProvidedConfig]
         attr_accessor :customer_provided_config
       
+        # Output only. The current experience state of the project.
+        # Corresponds to the JSON property `experienceState`
+        # @return [String]
+        attr_accessor :experience_state
+      
         # Output only. Full resource name of the project, for example `projects/`project`
         # `. Note that when making requests, project number and project id are both
         # acceptable, but the server will always respond in project number.
@@ -5388,6 +5519,7 @@ module Google
           @configurable_billing_status = args[:configurable_billing_status] if args.key?(:configurable_billing_status)
           @create_time = args[:create_time] if args.key?(:create_time)
           @customer_provided_config = args[:customer_provided_config] if args.key?(:customer_provided_config)
+          @experience_state = args[:experience_state] if args.key?(:experience_state)
           @name = args[:name] if args.key?(:name)
           @provision_completion_time = args[:provision_completion_time] if args.key?(:provision_completion_time)
           @service_terms_map = args[:service_terms_map] if args.key?(:service_terms_map)
@@ -7320,6 +7452,16 @@ module Google
         attr_accessor :create_bap_connection
         alias_method :create_bap_connection?, :create_bap_connection
       
+        # Optional. Customer-supplied OAuth scopes for connectors that opt into customer-
+        # managed scopes via ConnectorSource.enable_customer_managed_scopes. When non-
+        # empty on an opted-in connector, this list **replaces** the connector's built-
+        # in per-tool scopes: the OAuth authorization URL requests exactly these scopes
+        # for every operation, and the built-in scopes are never merged in. Ignored for
+        # connectors that do not opt in.
+        # Corresponds to the JSON property `customerManagedScopes`
+        # @return [Array<String>]
+        attr_accessor :customer_managed_scopes
+      
         # Output only. The connector contains the necessary parameters and is configured
         # to support actions.
         # Corresponds to the JSON property `isActionConfigured`
@@ -7361,6 +7503,7 @@ module Google
         def update!(**args)
           @action_params = args[:action_params] if args.key?(:action_params)
           @create_bap_connection = args[:create_bap_connection] if args.key?(:create_bap_connection)
+          @customer_managed_scopes = args[:customer_managed_scopes] if args.key?(:customer_managed_scopes)
           @is_action_configured = args[:is_action_configured] if args.key?(:is_action_configured)
           @json_action_params = args[:json_action_params] if args.key?(:json_action_params)
           @service_name = args[:service_name] if args.key?(:service_name)
@@ -8977,6 +9120,16 @@ module Google
         # @return [String]
         attr_accessor :state
       
+        # Output only. Maps a tool name (for example, `Internal-KB-Search` or `
+        # custom_mcp__agent__Internal-KB-Search`) to its human-readable display title (
+        # for example, `@Internal-KB Search`), populated from MCP tool `title` or `
+        # annotations.title` metadata so user-facing surfaces can display the tool title
+        # instead of the raw function declaration identifier. Empty when no tool display
+        # titles are present.
+        # Corresponds to the JSON property `toolDisplayNames`
+        # @return [Hash<String,String>]
+        attr_accessor :tool_display_names
+      
         def initialize(**args)
            update!(**args)
         end
@@ -8989,6 +9142,7 @@ module Google
           @name = args[:name] if args.key?(:name)
           @replies = args[:replies] if args.key?(:replies)
           @state = args[:state] if args.key?(:state)
+          @tool_display_names = args[:tool_display_names] if args.key?(:tool_display_names)
         end
       end
       
@@ -11140,8 +11294,7 @@ module Google
         include Google::Apis::Core::Hashable
       
         # Optional. The party that authored the connector, e.g. "Google" or a third-
-        # party provider name. Lets end users see who authored a connector (future:
-        # third-party-authored connectors).
+        # party provider name. Lets end users see who authored a connector.
         # Corresponds to the JSON property `author`
         # @return [String]
         attr_accessor :author
@@ -11858,9 +12011,9 @@ module Google
         # @return [String]
         attr_accessor :app_name
       
-        # Optional. The instance name identifying the 3P app, e.g., "vaissptbots-my".
-        # This is different from the instance_uri which is the full URL of the 3P app e.
-        # g., "https://vaissptbots-my.sharepoint.com".
+        # Optional. The instance name identifying the 3P app, e.g., "-my". This is
+        # different from the instance_uri which is the full URL of the 3P app e.g., "
+        # https://-my.sharepoint.com".
         # Corresponds to the JSON property `instanceName`
         # @return [String]
         attr_accessor :instance_name
@@ -12632,6 +12785,13 @@ module Google
         # @return [String]
         attr_accessor :name
       
+        # Optional. Indicates whether the tool is read-only and does not perform write
+        # operations.
+        # Corresponds to the JSON property `readonly`
+        # @return [Boolean]
+        attr_accessor :readonly
+        alias_method :readonly?, :readonly
+      
         def initialize(**args)
            update!(**args)
         end
@@ -12642,6 +12802,7 @@ module Google
           @display_name = args[:display_name] if args.key?(:display_name)
           @enabled = args[:enabled] if args.key?(:enabled)
           @name = args[:name] if args.key?(:name)
+          @readonly = args[:readonly] if args.key?(:readonly)
         end
       end
       
@@ -12759,6 +12920,13 @@ module Google
         # @return [Array<String>]
         attr_accessor :data_store_ids
       
+        # Output only. Whether the project is allowed to set `
+        # global_feature_toggle_state` to `DELAYED`.
+        # Corresponds to the JSON property `delayedGlobalFeatureToggleStateAllowed`
+        # @return [Boolean]
+        attr_accessor :delayed_global_feature_toggle_state_allowed
+        alias_method :delayed_global_feature_toggle_state_allowed?, :delayed_global_feature_toggle_state_allowed
+      
         # Optional. Whether to disable analytics for searches performed on this engine.
         # Corresponds to the JSON property `disableAnalytics`
         # @return [Boolean]
@@ -12771,6 +12939,21 @@ module Google
         # @return [String]
         attr_accessor :display_name
       
+        # Output only. The complete, server-resolved state of every known feature toggle.
+        # Unlike `features`, which stores only explicit admin overrides, this map
+        # always contains an entry for every toggle. Clients should read toggle state
+        # from this field.
+        # Corresponds to the JSON property `effectiveFeatures`
+        # @return [Hash<String,String>]
+        attr_accessor :effective_features
+      
+        # Optional. Per-feature access policies, keyed by feature toggle name (see `
+        # features`). A feature with no entry is available to every user when it is on.
+        # Only features that support access policies are accepted.
+        # Corresponds to the JSON property `featurePolicies`
+        # @return [Hash<String,Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicy>]
+        attr_accessor :feature_policies
+      
         # Optional. Feature config for the engine to opt in or opt out of features.
         # Supported keys: * `*`: all features, if it's present, all other feature state
         # settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-
@@ -12778,17 +12961,24 @@ module Google
         # org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-
         # sharing` * `personalization-memory` * `personalization-suggested-highlights` *
         # `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `
-        # disable-video-generation` * `disable-onedrive-upload` * `disable-talk-to-
-        # content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-
-        # canvas` * `canvas-workspace` * `canvas-app-builder` * `skills` * `skill-
-        # sharing` * `skill-sharing-without-admin-approval` * `disable-projects` * `sobi`
-        # * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `
-        # multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` *
-        # `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-
-        # badge`
+        # disable-video-generation` * `music-generation` * `speech-generation` * `
+        # disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-
+        # upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `
+        # canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-
+        # admin-approval` * `skill-security-scan` * `disable-projects` * `sobi` * `
+        # enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-
+        # agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-
+        # app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `
+        # canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-
+        # agents` * `plugins`
         # Corresponds to the JSON property `features`
         # @return [Hash<String,String>]
         attr_accessor :features
+      
+        # Optional. Controls the global feature toggle state for the engine.
+        # Corresponds to the JSON property `globalFeatureToggleState`
+        # @return [String]
+        attr_accessor :global_feature_toggle_state
       
         # Optional. The industry vertical that the engine registers. The restriction of
         # the Engine industry vertical is based on DataStore: Vertical on Engine has to
@@ -12889,9 +13079,13 @@ module Google
           @connector_tenant_info = args[:connector_tenant_info] if args.key?(:connector_tenant_info)
           @create_time = args[:create_time] if args.key?(:create_time)
           @data_store_ids = args[:data_store_ids] if args.key?(:data_store_ids)
+          @delayed_global_feature_toggle_state_allowed = args[:delayed_global_feature_toggle_state_allowed] if args.key?(:delayed_global_feature_toggle_state_allowed)
           @disable_analytics = args[:disable_analytics] if args.key?(:disable_analytics)
           @display_name = args[:display_name] if args.key?(:display_name)
+          @effective_features = args[:effective_features] if args.key?(:effective_features)
+          @feature_policies = args[:feature_policies] if args.key?(:feature_policies)
           @features = args[:features] if args.key?(:features)
+          @global_feature_toggle_state = args[:global_feature_toggle_state] if args.key?(:global_feature_toggle_state)
           @industry_vertical = args[:industry_vertical] if args.key?(:industry_vertical)
           @knowledge_graph_config = args[:knowledge_graph_config] if args.key?(:knowledge_graph_config)
           @marketplace_agent_visibility = args[:marketplace_agent_visibility] if args.key?(:marketplace_agent_visibility)
@@ -13040,6 +13234,82 @@ module Google
         # Update properties of this object
         def update!(**args)
           @company_name = args[:company_name] if args.key?(:company_name)
+        end
+      end
+      
+      # Restricts which users may use a feature that is turned on in `features`.
+      class GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicy
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Members who may use the feature.
+        # Corresponds to the JSON property `allowedMembers`
+        # @return [Array<Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicyMember>]
+        attr_accessor :allowed_members
+      
+        # Optional. Access for users who match neither list.
+        # Corresponds to the JSON property `defaultAccess`
+        # @return [String]
+        attr_accessor :default_access
+      
+        # Optional. Members who may not use the feature. Takes precedence over `
+        # allowed_members`.
+        # Corresponds to the JSON property `deniedMembers`
+        # @return [Array<Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicyMember>]
+        attr_accessor :denied_members
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @allowed_members = args[:allowed_members] if args.key?(:allowed_members)
+          @default_access = args[:default_access] if args.key?(:default_access)
+          @denied_members = args[:denied_members] if args.key?(:denied_members)
+        end
+      end
+      
+      # A user or group the policy refers to.
+      class GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicyMember
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Label shown in the console. Never used for evaluation.
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        # Required. Identifier evaluated at serving time. Its format depends on the
+        # project's identity provider: * Google identity (`GSUITE`): the group or user
+        # email. For groups, the server resolves the email to a group ID on write and
+        # returns the email on read. * Workforce Identity Federation (`THIRD_PARTY`),
+        # groups: the value the provider emits in `google.groups`. With SCIM this is the
+        # SCIM group ID; without SCIM and with the default Microsoft Entra mapping it is
+        # the Entra group object ID. * Workforce Identity Federation, users: the user's
+        # workforce identity subject.
+        # Corresponds to the JSON property `id`
+        # @return [String]
+        attr_accessor :id
+      
+        # Required. Kind of member.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        # Output only. Result of the server's directory check when the member was saved.
+        # Corresponds to the JSON property `verification`
+        # @return [String]
+        attr_accessor :verification
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @display_name = args[:display_name] if args.key?(:display_name)
+          @id = args[:id] if args.key?(:id)
+          @type = args[:type] if args.key?(:type)
+          @verification = args[:verification] if args.key?(:verification)
         end
       end
       
@@ -14476,8 +14746,7 @@ module Google
         attr_accessor :billing_account_license_config
       
         # Output only. Indication of whether the subscription is terminated earlier than
-        # the expiration date. This is usually terminated by pipeline once the
-        # subscription gets terminated from subsv3.
+        # the expiration date.
         # Corresponds to the JSON property `earlyTerminated`
         # @return [Boolean]
         attr_accessor :early_terminated
@@ -14697,6 +14966,23 @@ module Google
       class GoogleCloudDiscoveryengineV1alphaObservabilityConfig
         include Google::Apis::Core::Hashable
       
+        # Optional. The Cloud Storage bucket that agent artifacts are written to.
+        # Artifacts are the multi-modal content (e.g. generated images and files) that
+        # an agent produces while handling an invocation. Persisting them makes them
+        # available for inspection alongside the observability traces and logs emitted
+        # for the same invocation. This must be a bucket URI without an object path.
+        # Example value: `gs://my-observability-bucket`. The bucket must be owned by the
+        # same project as the resource, and the Gemini Enterprise service agent must be
+        # able to write to it. Otherwise an `INVALID_ARGUMENT` or `PERMISSION_DENIED`
+        # error is returned. If unset, artifacts are only held for the duration of the
+        # invocation and are not persisted. This field has no effect when set on a
+        # Project; setting it there returns an `INVALID_ARGUMENT` error. Configure it on
+        # an Engine or an Agent instead. When set on both, the agent-level value takes
+        # precedence.
+        # Corresponds to the JSON property `artifactGcsBucket`
+        # @return [String]
+        attr_accessor :artifact_gcs_bucket
+      
         # Optional. Enables observability. If `false`, all other flags are ignored.
         # Corresponds to the JSON property `observabilityEnabled`
         # @return [Boolean]
@@ -14711,14 +14997,26 @@ module Google
         attr_accessor :sensitive_logging_enabled
         alias_method :sensitive_logging_enabled?, :sensitive_logging_enabled
       
+        # Optional. Logs the end user's identity on activity log entries even when `
+        # sensitive_logging_enabled` is `false`. Prompt and response content stays
+        # redacted. Has no effect when `sensitive_logging_enabled` is `true`. Setting
+        # this field on a Project returns an `INVALID_ARGUMENT` error. Configure it on
+        # an Engine or an Agent instead.
+        # Corresponds to the JSON property `userPrincipalLoggingEnabled`
+        # @return [Boolean]
+        attr_accessor :user_principal_logging_enabled
+        alias_method :user_principal_logging_enabled?, :user_principal_logging_enabled
+      
         def initialize(**args)
            update!(**args)
         end
       
         # Update properties of this object
         def update!(**args)
+          @artifact_gcs_bucket = args[:artifact_gcs_bucket] if args.key?(:artifact_gcs_bucket)
           @observability_enabled = args[:observability_enabled] if args.key?(:observability_enabled)
           @sensitive_logging_enabled = args[:sensitive_logging_enabled] if args.key?(:sensitive_logging_enabled)
+          @user_principal_logging_enabled = args[:user_principal_logging_enabled] if args.key?(:user_principal_logging_enabled)
         end
       end
       
@@ -14864,6 +15162,11 @@ module Google
         # @return [Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaProjectCustomerProvidedConfig]
         attr_accessor :customer_provided_config
       
+        # Output only. The current experience state of the project.
+        # Corresponds to the JSON property `experienceState`
+        # @return [String]
+        attr_accessor :experience_state
+      
         # Output only. Full resource name of the project, for example `projects/`project`
         # `. Note that when making requests, project number and project id are both
         # acceptable, but the server will always respond in project number.
@@ -14891,6 +15194,7 @@ module Google
           @configurable_billing_status = args[:configurable_billing_status] if args.key?(:configurable_billing_status)
           @create_time = args[:create_time] if args.key?(:create_time)
           @customer_provided_config = args[:customer_provided_config] if args.key?(:customer_provided_config)
+          @experience_state = args[:experience_state] if args.key?(:experience_state)
           @name = args[:name] if args.key?(:name)
           @provision_completion_time = args[:provision_completion_time] if args.key?(:provision_completion_time)
           @service_terms_map = args[:service_terms_map] if args.key?(:service_terms_map)
@@ -21420,6 +21724,16 @@ module Google
         # @return [String]
         attr_accessor :state
       
+        # Output only. Maps a tool name (for example, `Internal-KB-Search` or `
+        # custom_mcp__agent__Internal-KB-Search`) to its human-readable display title (
+        # for example, `@Internal-KB Search`), populated from MCP tool `title` or `
+        # annotations.title` metadata so user-facing surfaces can display the tool title
+        # instead of the raw function declaration identifier. Empty when no tool display
+        # titles are present.
+        # Corresponds to the JSON property `toolDisplayNames`
+        # @return [Hash<String,String>]
+        attr_accessor :tool_display_names
+      
         def initialize(**args)
            update!(**args)
         end
@@ -21432,6 +21746,7 @@ module Google
           @name = args[:name] if args.key?(:name)
           @replies = args[:replies] if args.key?(:replies)
           @state = args[:state] if args.key?(:state)
+          @tool_display_names = args[:tool_display_names] if args.key?(:tool_display_names)
         end
       end
       
@@ -24982,9 +25297,9 @@ module Google
         # @return [String]
         attr_accessor :app_name
       
-        # Optional. The instance name identifying the 3P app, e.g., "vaissptbots-my".
-        # This is different from the instance_uri which is the full URL of the 3P app e.
-        # g., "https://vaissptbots-my.sharepoint.com".
+        # Optional. The instance name identifying the 3P app, e.g., "-my". This is
+        # different from the instance_uri which is the full URL of the 3P app e.g., "
+        # https://-my.sharepoint.com".
         # Corresponds to the JSON property `instanceName`
         # @return [String]
         attr_accessor :instance_name
@@ -26035,6 +26350,13 @@ module Google
         # @return [Array<String>]
         attr_accessor :data_store_ids
       
+        # Output only. Whether the project is allowed to set `
+        # global_feature_toggle_state` to `DELAYED`.
+        # Corresponds to the JSON property `delayedGlobalFeatureToggleStateAllowed`
+        # @return [Boolean]
+        attr_accessor :delayed_global_feature_toggle_state_allowed
+        alias_method :delayed_global_feature_toggle_state_allowed?, :delayed_global_feature_toggle_state_allowed
+      
         # Optional. Whether to disable analytics for searches performed on this engine.
         # Corresponds to the JSON property `disableAnalytics`
         # @return [Boolean]
@@ -26047,6 +26369,21 @@ module Google
         # @return [String]
         attr_accessor :display_name
       
+        # Output only. The complete, server-resolved state of every known feature toggle.
+        # Unlike `features`, which stores only explicit admin overrides, this map
+        # always contains an entry for every toggle. Clients should read toggle state
+        # from this field.
+        # Corresponds to the JSON property `effectiveFeatures`
+        # @return [Hash<String,String>]
+        attr_accessor :effective_features
+      
+        # Optional. Per-feature access policies, keyed by feature toggle name (see `
+        # features`). A feature with no entry is available to every user when it is on.
+        # Only features that support access policies are accepted.
+        # Corresponds to the JSON property `featurePolicies`
+        # @return [Hash<String,Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaEngineFeaturePolicy>]
+        attr_accessor :feature_policies
+      
         # Optional. Feature config for the engine to opt in or opt out of features.
         # Supported keys: * `*`: all features, if it's present, all other feature state
         # settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-
@@ -26054,17 +26391,24 @@ module Google
         # org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-
         # sharing` * `personalization-memory` * `personalization-suggested-highlights` *
         # `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `
-        # disable-video-generation` * `disable-onedrive-upload` * `disable-talk-to-
-        # content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-
-        # canvas` * `canvas-workspace` * `canvas-app-builder` * `skills` * `skill-
-        # sharing` * `skill-sharing-without-admin-approval` * `disable-projects` * `sobi`
-        # * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `
-        # multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` *
-        # `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-
-        # badge`
+        # disable-video-generation` * `music-generation` * `speech-generation` * `
+        # disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-
+        # upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `
+        # canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-
+        # admin-approval` * `skill-security-scan` * `disable-projects` * `sobi` * `
+        # enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-
+        # agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-
+        # app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `
+        # canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-
+        # agents` * `plugins`
         # Corresponds to the JSON property `features`
         # @return [Hash<String,String>]
         attr_accessor :features
+      
+        # Optional. Controls the global feature toggle state for the engine.
+        # Corresponds to the JSON property `globalFeatureToggleState`
+        # @return [String]
+        attr_accessor :global_feature_toggle_state
       
         # Optional. The industry vertical that the engine registers. The restriction of
         # the Engine industry vertical is based on DataStore: Vertical on Engine has to
@@ -26155,9 +26499,13 @@ module Google
           @connector_tenant_info = args[:connector_tenant_info] if args.key?(:connector_tenant_info)
           @create_time = args[:create_time] if args.key?(:create_time)
           @data_store_ids = args[:data_store_ids] if args.key?(:data_store_ids)
+          @delayed_global_feature_toggle_state_allowed = args[:delayed_global_feature_toggle_state_allowed] if args.key?(:delayed_global_feature_toggle_state_allowed)
           @disable_analytics = args[:disable_analytics] if args.key?(:disable_analytics)
           @display_name = args[:display_name] if args.key?(:display_name)
+          @effective_features = args[:effective_features] if args.key?(:effective_features)
+          @feature_policies = args[:feature_policies] if args.key?(:feature_policies)
           @features = args[:features] if args.key?(:features)
+          @global_feature_toggle_state = args[:global_feature_toggle_state] if args.key?(:global_feature_toggle_state)
           @industry_vertical = args[:industry_vertical] if args.key?(:industry_vertical)
           @knowledge_graph_config = args[:knowledge_graph_config] if args.key?(:knowledge_graph_config)
           @marketplace_agent_visibility = args[:marketplace_agent_visibility] if args.key?(:marketplace_agent_visibility)
@@ -26304,6 +26652,82 @@ module Google
         # Update properties of this object
         def update!(**args)
           @company_name = args[:company_name] if args.key?(:company_name)
+        end
+      end
+      
+      # Restricts which users may use a feature that is turned on in `features`.
+      class GoogleCloudDiscoveryengineV1betaEngineFeaturePolicy
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Members who may use the feature.
+        # Corresponds to the JSON property `allowedMembers`
+        # @return [Array<Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaEngineFeaturePolicyMember>]
+        attr_accessor :allowed_members
+      
+        # Optional. Access for users who match neither list.
+        # Corresponds to the JSON property `defaultAccess`
+        # @return [String]
+        attr_accessor :default_access
+      
+        # Optional. Members who may not use the feature. Takes precedence over `
+        # allowed_members`.
+        # Corresponds to the JSON property `deniedMembers`
+        # @return [Array<Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaEngineFeaturePolicyMember>]
+        attr_accessor :denied_members
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @allowed_members = args[:allowed_members] if args.key?(:allowed_members)
+          @default_access = args[:default_access] if args.key?(:default_access)
+          @denied_members = args[:denied_members] if args.key?(:denied_members)
+        end
+      end
+      
+      # A user or group the policy refers to.
+      class GoogleCloudDiscoveryengineV1betaEngineFeaturePolicyMember
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Label shown in the console. Never used for evaluation.
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        # Required. Identifier evaluated at serving time. Its format depends on the
+        # project's identity provider: * Google identity (`GSUITE`): the group or user
+        # email. For groups, the server resolves the email to a group ID on write and
+        # returns the email on read. * Workforce Identity Federation (`THIRD_PARTY`),
+        # groups: the value the provider emits in `google.groups`. With SCIM this is the
+        # SCIM group ID; without SCIM and with the default Microsoft Entra mapping it is
+        # the Entra group object ID. * Workforce Identity Federation, users: the user's
+        # workforce identity subject.
+        # Corresponds to the JSON property `id`
+        # @return [String]
+        attr_accessor :id
+      
+        # Required. Kind of member.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        # Output only. Result of the server's directory check when the member was saved.
+        # Corresponds to the JSON property `verification`
+        # @return [String]
+        attr_accessor :verification
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @display_name = args[:display_name] if args.key?(:display_name)
+          @id = args[:id] if args.key?(:id)
+          @type = args[:type] if args.key?(:type)
+          @verification = args[:verification] if args.key?(:verification)
         end
       end
       
@@ -28242,8 +28666,7 @@ module Google
         alias_method :auto_renew?, :auto_renew
       
         # Output only. Indication of whether the subscription is terminated earlier than
-        # the expiration date. This is usually terminated by pipeline once the
-        # subscription gets terminated from subsv3.
+        # the expiration date.
         # Corresponds to the JSON property `earlyTerminated`
         # @return [Boolean]
         attr_accessor :early_terminated
@@ -29287,6 +29710,11 @@ module Google
         # @return [Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaProjectCustomerProvidedConfig]
         attr_accessor :customer_provided_config
       
+        # Output only. The current experience state of the project.
+        # Corresponds to the JSON property `experienceState`
+        # @return [String]
+        attr_accessor :experience_state
+      
         # Output only. Full resource name of the project, for example `projects/`project`
         # `. Note that when making requests, project number and project id are both
         # acceptable, but the server will always respond in project number.
@@ -29314,6 +29742,7 @@ module Google
           @configurable_billing_status = args[:configurable_billing_status] if args.key?(:configurable_billing_status)
           @create_time = args[:create_time] if args.key?(:create_time)
           @customer_provided_config = args[:customer_provided_config] if args.key?(:customer_provided_config)
+          @experience_state = args[:experience_state] if args.key?(:experience_state)
           @name = args[:name] if args.key?(:name)
           @provision_completion_time = args[:provision_completion_time] if args.key?(:provision_completion_time)
           @service_terms_map = args[:service_terms_map] if args.key?(:service_terms_map)
@@ -29733,6 +30162,26 @@ module Google
         # @return [Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaIdpConfig]
         attr_accessor :idp_config
       
+        # Optional. Runs only the common project-level pre-provisioning steps (service
+        # agents, agent identity pools, project-scoped extension bindings, App Hub
+        # registry, Sobi agent default identity, and Sobi default Model Armor template)
+        # without reading or writing the Customer, Collection, or UserStore tables,
+        # CapabilityConfig, tenant project, default engine, or trial licenses when `true`
+        # . Assumes no customer exists yet. Customer-level or non-SOBI fields (`
+        # accept_data_use_terms`, `data_use_terms_version`, `saas_params`, `idp_config`,
+        # and `PROVISION_INTENT_LEGACY`) are rejected with `INVALID_ARGUMENT`, and the
+        # returned completed `Operation` has an empty response.
+        # Corresponds to the JSON property `preProvisionMode`
+        # @return [Boolean]
+        attr_accessor :pre_provision_mode
+        alias_method :pre_provision_mode?, :pre_provision_mode
+      
+        # Optional. The caller states whether the provisioning is for the new or the
+        # classic Gemini Enterprise experience.
+        # Corresponds to the JSON property `provisionIntent`
+        # @return [String]
+        attr_accessor :provision_intent
+      
         # Parameters for Agentspace.
         # Corresponds to the JSON property `saasParams`
         # @return [Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaProvisionProjectRequestSaasParams]
@@ -29747,6 +30196,8 @@ module Google
           @accept_data_use_terms = args[:accept_data_use_terms] if args.key?(:accept_data_use_terms)
           @data_use_terms_version = args[:data_use_terms_version] if args.key?(:data_use_terms_version)
           @idp_config = args[:idp_config] if args.key?(:idp_config)
+          @pre_provision_mode = args[:pre_provision_mode] if args.key?(:pre_provision_mode)
+          @provision_intent = args[:provision_intent] if args.key?(:provision_intent)
           @saas_params = args[:saas_params] if args.key?(:saas_params)
         end
       end
