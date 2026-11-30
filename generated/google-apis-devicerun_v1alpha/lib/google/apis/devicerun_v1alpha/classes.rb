@@ -1034,6 +1034,32 @@ module Google
         end
       end
       
+      # Information about the client which invoked the session.
+      class ClientInfo
+        include Google::Apis::Core::Hashable
+      
+        # Required. Client name, such as gcloud. Maximum string size is 64 bytes (UTF-8
+        # encoded).
+        # Corresponds to the JSON property `client`
+        # @return [String]
+        attr_accessor :client
+      
+        # Optional. Client version. Maximum string size is 64 bytes (UTF-8 encoded).
+        # Corresponds to the JSON property `version`
+        # @return [String]
+        attr_accessor :version
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @client = args[:client] if args.key?(:client)
+          @version = args[:version] if args.key?(:version)
+        end
+      end
+      
       # Represents a whole or partial calendar date, such as a birthday. The time of
       # day and time zone are either specified elsewhere or are insignificant. The
       # date is relative to the Gregorian Calendar. This can represent one of the
@@ -2336,6 +2362,11 @@ module Google
       class SessionConfig
         include Google::Apis::Core::Hashable
       
+        # Information about the client which invoked the session.
+        # Corresponds to the JSON property `clientInfo`
+        # @return [Google::Apis::DevicerunV1alpha::ClientInfo]
+        attr_accessor :client_info
+      
         # Optional. User-settable, human-readable name for the session. Maximum size is
         # 63 bytes when encoded as UTF-8. If set, must match regex: `^A-Za-z0-9*$`.
         # Corresponds to the JSON property `displayName`
@@ -2363,6 +2394,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @client_info = args[:client_info] if args.key?(:client_info)
           @display_name = args[:display_name] if args.key?(:display_name)
           @job_configs = args[:job_configs] if args.key?(:job_configs)
           @notification_config = args[:notification_config] if args.key?(:notification_config)
@@ -2376,7 +2408,14 @@ module Google
       
         # Optional. The Pub/Sub topics to which session events are published. Format: `
         # projects/`project`/topics/`topic``. See https://cloud.google.com/pubsub/docs/
-        # admin#topic_and_subscription_name_restrictions
+        # admin#topic_and_subscription_name_restrictions Each published Pub/Sub message
+        # includes the following attributes: - `eventType`: The type of event (`
+        # JOB_ENDED` or `SESSION_ENDED`). - `payloadFormat`: The format of the `data`
+        # field (`JSON`). - `sessionName`: The resource name of the session, in the
+        # format `projects/`project`/locations/`location`/sessions/`session``, where ``
+        # project`` is the project number. The `data` field contains a UTF-8 JSON
+        # payload corresponding to `eventType`: - `JOB_ENDED`: UTF-8 JSON representation
+        # of JobReport. - `SESSION_ENDED`: UTF-8 JSON representation of SessionReport.
         # Corresponds to the JSON property `pubsubTopic`
         # @return [Array<String>]
         attr_accessor :pubsub_topic
