@@ -224,6 +224,16 @@ module Google
         # @return [String]
         attr_accessor :time_zone
       
+        # Represents the information about the user's working hours. Only available for
+        # primary calendars of Google Workspace users. To update the working hours, the
+        # entire working hours object must be passed. If not specified (or passed as
+        # null or an empty object), the existing working hours remain unchanged. To
+        # disable working hours or clear the schedule, set workingHoursEnabled to false (
+        # and omit availableTimes or pass an empty list).
+        # Corresponds to the JSON property `workingHours`
+        # @return [Google::Apis::CalendarV3::Calendar::WorkingHours]
+        attr_accessor :working_hours
+      
         def initialize(**args)
            update!(**args)
         end
@@ -241,6 +251,78 @@ module Google
           @location = args[:location] if args.key?(:location)
           @summary = args[:summary] if args.key?(:summary)
           @time_zone = args[:time_zone] if args.key?(:time_zone)
+          @working_hours = args[:working_hours] if args.key?(:working_hours)
+        end
+        
+        # Represents the information about the user's working hours. Only available for
+        # primary calendars of Google Workspace users. To update the working hours, the
+        # entire working hours object must be passed. If not specified (or passed as
+        # null or an empty object), the existing working hours remain unchanged. To
+        # disable working hours or clear the schedule, set workingHoursEnabled to false (
+        # and omit availableTimes or pass an empty list).
+        class WorkingHours
+          include Google::Apis::Core::Hashable
+        
+          # Working hours. Each availability period represents the user's working hours
+          # block during one day.
+          # Corresponds to the JSON property `availableTimes`
+          # @return [Array<Google::Apis::CalendarV3::Calendar::WorkingHours::AvailableTime>]
+          attr_accessor :available_times
+        
+          # Whether the working hours are enabled for this calendar. Cannot be set to true
+          # when availableTimes is empty.
+          # Corresponds to the JSON property `workingHoursEnabled`
+          # @return [Boolean]
+          attr_accessor :working_hours_enabled
+          alias_method :working_hours_enabled?, :working_hours_enabled
+        
+          def initialize(**args)
+             update!(**args)
+          end
+        
+          # Update properties of this object
+          def update!(**args)
+            @available_times = args[:available_times] if args.key?(:available_times)
+            @working_hours_enabled = args[:working_hours_enabled] if args.key?(:working_hours_enabled)
+          end
+          
+          # 
+          class AvailableTime
+            include Google::Apis::Core::Hashable
+          
+            # Day of the week. Required. Possible values are:
+            # - "monday"
+            # - "tuesday"
+            # - "wednesday"
+            # - "thursday"
+            # - "friday"
+            # - "saturday"
+            # - "sunday"
+            # Corresponds to the JSON property `dayOfWeek`
+            # @return [String]
+            attr_accessor :day_of_week
+          
+            # Period end, in minutes from the start of the day, exclusive. Required.
+            # Corresponds to the JSON property `periodEnd`
+            # @return [Fixnum]
+            attr_accessor :period_end
+          
+            # Period start, in minutes from the start of the day, inclusive. Required.
+            # Corresponds to the JSON property `periodStart`
+            # @return [Fixnum]
+            attr_accessor :period_start
+          
+            def initialize(**args)
+               update!(**args)
+            end
+          
+            # Update properties of this object
+            def update!(**args)
+              @day_of_week = args[:day_of_week] if args.key?(:day_of_week)
+              @period_end = args[:period_end] if args.key?(:period_end)
+              @period_start = args[:period_start] if args.key?(:period_start)
+            end
+          end
         end
       end
       
