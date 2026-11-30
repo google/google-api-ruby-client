@@ -501,11 +501,11 @@ module Google
       
         # Optional. Indicates whether to respect the message-level interruption settings
         # configured in the Dialogflow agent. * If false: all response messages from the
-        # Dialogflow agent follow the app-level barge-in settings. * If true: only
-        # response messages with [`allow_playback_interruption`](https://docs.cloud.
-        # google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#text)
-        # set to true will be interruptable, all other messages follow the app-level
-        # barge-in settings.
+        # Dialogflow agent follow the app-level barge-in settings. * If true: response
+        # messages with [`allow_playback_interruption`](https://docs.cloud.google.com/
+        # dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#text) set to
+        # false will not be interruptable regardless of the app-level barge-in settings,
+        # all other messages follow the app-level barge-in settings.
         # Corresponds to the JSON property `respectResponseInterruptionSettings`
         # @return [Boolean]
         attr_accessor :respect_response_interruption_settings
@@ -1129,7 +1129,7 @@ module Google
       # A streamed fragment of a document artifact (e.g. a markdown TDD) that the
       # assistant is generating. Content deltas stream while the document is being
       # written so clients can render a live preview; the FINALIZED chunk carries the
-      # GCS URI once the file has been persisted.
+      # Cloud Storage URI once the file has been persisted.
       class ArtifactChunk
         include Google::Apis::Core::Hashable
       
@@ -1150,7 +1150,8 @@ module Google
         # @return [String]
         attr_accessor :display_name
       
-        # The GCS object the artifact was persisted to. Set on FINALIZED chunks.
+        # The Cloud Storage object the artifact was persisted to. Set on FINALIZED
+        # chunks.
         # Corresponds to the JSON property `gcsUri`
         # @return [String]
         attr_accessor :gcs_uri
@@ -1165,6 +1166,12 @@ module Google
         # @return [String]
         attr_accessor :state
       
+        # Output only. The app this artifact was produced for, when it was produced for
+        # one. Format: `projects/`project`/locations/`location`/apps/`app``
+        # Corresponds to the JSON property `targetApp`
+        # @return [String]
+        attr_accessor :target_app
+      
         def initialize(**args)
            update!(**args)
         end
@@ -1177,6 +1184,7 @@ module Google
           @gcs_uri = args[:gcs_uri] if args.key?(:gcs_uri)
           @mime_type = args[:mime_type] if args.key?(:mime_type)
           @state = args[:state] if args.key?(:state)
+          @target_app = args[:target_app] if args.key?(:target_app)
         end
       end
       
@@ -1231,6 +1239,12 @@ module Google
         # @return [Array<Google::Apis::CesV1::OptionQuestionsChunkQuestion>]
         attr_accessor :questions
       
+        # Everything the confirmed action will change, so the console can render "Update
+        # 2 apps" and one badge per app. Empty for legacy single-target cards.
+        # Corresponds to the JSON property `targets`
+        # @return [Array<Google::Apis::CesV1::AssistantConfirmationRequestTarget>]
+        attr_accessor :targets
+      
         # Name of the tool call the agent paused on (e.g. "update_app"), for the card
         # header. Unset for pure questions.
         # Corresponds to the JSON property `tool`
@@ -1250,7 +1264,46 @@ module Google
           @negative_label = args[:negative_label] if args.key?(:negative_label)
           @positive_label = args[:positive_label] if args.key?(:positive_label)
           @questions = args[:questions] if args.key?(:questions)
+          @targets = args[:targets] if args.key?(:targets)
           @tool = args[:tool] if args.key?(:tool)
+        end
+      end
+      
+      # One resource the confirmed action will change.
+      class AssistantConfirmationRequestTarget
+        include Google::Apis::Core::Hashable
+      
+        # The action, e.g. `CREATE`, `UPDATE`, `DELETE`, `COPY`, `LINK`.
+        # Corresponds to the JSON property `action`
+        # @return [String]
+        attr_accessor :action
+      
+        # Display name of the resource or app, for the card.
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        # The resource that will change, as a full resource name.
+        # Corresponds to the JSON property `resource`
+        # @return [String]
+        attr_accessor :resource
+      
+        # The app the resource belongs to, or empty for a location-scoped action such as
+        # creating an app. Format: `projects/`project`/locations/`location`/apps/`app``
+        # Corresponds to the JSON property `targetApp`
+        # @return [String]
+        attr_accessor :target_app
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @action = args[:action] if args.key?(:action)
+          @display_name = args[:display_name] if args.key?(:display_name)
+          @resource = args[:resource] if args.key?(:resource)
+          @target_app = args[:target_app] if args.key?(:target_app)
         end
       end
       
@@ -4011,7 +4064,9 @@ module Google
         # @return [String]
         attr_accessor :state
       
-        # Optional. Traffic allocations for the version release.
+        # Optional. Traffic allocations for the version release. When non-empty, the `
+        # traffic_percentage` values across all allocations must sum to `100`,
+        # representing the split of remaining non-study traffic.
         # Corresponds to the JSON property `trafficAllocations`
         # @return [Array<Google::Apis::CesV1::ExperimentConfigVersionReleaseTrafficAllocation>]
         attr_accessor :traffic_allocations
@@ -4043,8 +4098,8 @@ module Google
         # @return [String]
         attr_accessor :id
       
-        # Optional. Traffic percentage of the traffic allocation. Must be between 0 and
-        # 100.
+        # Optional. Traffic percentage of the traffic allocation, relative to the
+        # remaining non-study traffic. Must be between `0` and `100`.
         # Corresponds to the JSON property `trafficPercentage`
         # @return [Fixnum]
         attr_accessor :traffic_percentage
@@ -4078,7 +4133,8 @@ module Google
       
         # Optional. The [Google Cloud Storage](https://cloud.google.com/storage/docs/)
         # URI to which to export the app. The format of this URI must be `gs:///`. The
-        # exported app archive will be written directly to the specified GCS object.
+        # exported app archive will be written directly to the specified Cloud Storage
+        # object.
         # Corresponds to the JSON property `gcsUri`
         # @return [String]
         attr_accessor :gcs_uri
@@ -8958,7 +9014,7 @@ module Google
         # A streamed fragment of a document artifact (e.g. a markdown TDD) that the
         # assistant is generating. Content deltas stream while the document is being
         # written so clients can render a live preview; the FINALIZED chunk carries the
-        # GCS URI once the file has been persisted.
+        # Cloud Storage URI once the file has been persisted.
         # Corresponds to the JSON property `artifactChunk`
         # @return [Google::Apis::CesV1::ArtifactChunk]
         attr_accessor :artifact_chunk
@@ -9441,6 +9497,14 @@ module Google
         # @return [String]
         attr_accessor :parent_tool_call_id
       
+        # Output only. The app this call targets, derived by the assistant from the call'
+        # s resource arguments: an app resource name, `PROJECT` for location-scoped
+        # tools, or empty for session-local tools. Set only in project-scoped assistant
+        # sessions.
+        # Corresponds to the JSON property `targetApp`
+        # @return [String]
+        attr_accessor :target_app
+      
         # Optional. The name of the tool to execute. Format: `projects/`project`/
         # locations/`location`/apps/`app`/tools/`tool``
         # Corresponds to the JSON property `tool`
@@ -9463,6 +9527,7 @@ module Google
           @display_name = args[:display_name] if args.key?(:display_name)
           @id = args[:id] if args.key?(:id)
           @parent_tool_call_id = args[:parent_tool_call_id] if args.key?(:parent_tool_call_id)
+          @target_app = args[:target_app] if args.key?(:target_app)
           @tool = args[:tool] if args.key?(:tool)
           @toolset_tool = args[:toolset_tool] if args.key?(:toolset_tool)
         end
@@ -9550,6 +9615,11 @@ module Google
         # @return [Hash<String,Object>]
         attr_accessor :response
       
+        # Output only. The app the executed tool targeted; mirrors ToolCall.target_app.
+        # Corresponds to the JSON property `targetApp`
+        # @return [String]
+        attr_accessor :target_app
+      
         # Optional. The name of the tool to execute. Format: `projects/`project`/
         # locations/`location`/apps/`app`/tools/`tool``
         # Corresponds to the JSON property `tool`
@@ -9572,6 +9642,7 @@ module Google
           @id = args[:id] if args.key?(:id)
           @parent_tool_call_id = args[:parent_tool_call_id] if args.key?(:parent_tool_call_id)
           @response = args[:response] if args.key?(:response)
+          @target_app = args[:target_app] if args.key?(:target_app)
           @tool = args[:tool] if args.key?(:tool)
           @toolset_tool = args[:toolset_tool] if args.key?(:toolset_tool)
         end
@@ -9930,6 +10001,13 @@ module Google
         # @return [String]
         attr_accessor :reason
       
+        # Apps this turn targeted or changed, so the console can refresh exactly those
+        # apps' stores. Project-scoped sessions only. Format: `projects/`project`/
+        # locations/`location`/apps/`app``
+        # Corresponds to the JSON property `touchedApps`
+        # @return [Array<String>]
+        attr_accessor :touched_apps
+      
         # Identifier of the turn that ended; matches TurnResumeSnapshot.turn_id and
         # ActiveTurnInfo.turn_id.
         # Corresponds to the JSON property `turnId`
@@ -9944,6 +10022,7 @@ module Google
         def update!(**args)
           @final_sequence_number = args[:final_sequence_number] if args.key?(:final_sequence_number)
           @reason = args[:reason] if args.key?(:reason)
+          @touched_apps = args[:touched_apps] if args.key?(:touched_apps)
           @turn_id = args[:turn_id] if args.key?(:turn_id)
         end
       end

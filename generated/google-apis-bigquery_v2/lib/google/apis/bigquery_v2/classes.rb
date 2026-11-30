@@ -514,7 +514,8 @@ module Google
         end
       end
       
-      # Arrow RecordBatch. This feature is not yet available.
+      # Arrow RecordBatch. [Preview](https://cloud.google.com/products/#product-launch-
+      # stages)
       class ArrowRecordBatch
         include Google::Apis::Core::Hashable
       
@@ -537,8 +538,8 @@ module Google
       # Arrow schema as specified in https://arrow.apache.org/docs/python/api/
       # datatypes.html and serialized to bytes using IPC: https://arrow.apache.org/
       # docs/format/Columnar.html#serialization-and-interprocess-communication-ipc See
-      # code samples on how this message can be deserialized. This feature is not yet
-      # available.
+      # code samples on how this message can be deserialized. [Preview](https://cloud.
+      # google.com/products/#product-launch-stages)
       class ArrowSchema
         include Google::Apis::Core::Hashable
       
@@ -558,8 +559,8 @@ module Google
         end
       end
       
-      # Contains options specific to Arrow Serialization. This feature is not yet
-      # available.
+      # Contains options specific to Arrow Serialization. [Preview](https://cloud.
+      # google.com/products/#product-launch-stages)
       class ArrowSerializationOptions
         include Google::Apis::Core::Hashable
       
@@ -785,6 +786,11 @@ module Google
         # @return [String]
         attr_accessor :file_format
       
+        # Optional. The type of Metadata Export for BigLake Managed Tables.
+        # Corresponds to the JSON property `metadataExportMode`
+        # @return [String]
+        attr_accessor :metadata_export_mode
+      
         # Optional. The fully qualified location prefix of the external folder where
         # table data is stored. The '*' wildcard character is not allowed. The URI
         # should be in the format `gs://bucket/path_to_table/`
@@ -805,6 +811,7 @@ module Google
         def update!(**args)
           @connection_id = args[:connection_id] if args.key?(:connection_id)
           @file_format = args[:file_format] if args.key?(:file_format)
+          @metadata_export_mode = args[:metadata_export_mode] if args.key?(:metadata_export_mode)
           @storage_uri = args[:storage_uri] if args.key?(:storage_uri)
           @table_format = args[:table_format] if args.key?(:table_format)
         end
@@ -2045,6 +2052,13 @@ module Google
         # @return [Google::Apis::BigqueryV2::ExternalDatasetReference]
         attr_accessor :external_dataset_reference
       
+        # Optional. The failover reservation associated with the dataset in the
+        # regionless format. Example: .. To learn about about failover reservations see:
+        # https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery#overview
+        # Corresponds to the JSON property `failoverReservationId`
+        # @return [String]
+        attr_accessor :failover_reservation_id
+      
         # Optional. A descriptive name for the dataset.
         # Corresponds to the JSON property `friendlyName`
         # @return [String]
@@ -2107,6 +2121,12 @@ module Google
         # Corresponds to the JSON property `maxTimeTravelHours`
         # @return [Fixnum]
         attr_accessor :max_time_travel_hours
+      
+        # Optional. The list of replicas in a cross region replicated or disaster
+        # recovery dataset.
+        # Corresponds to the JSON property `replicas`
+        # @return [Array<Google::Apis::BigqueryV2::Replica>]
+        attr_accessor :replicas
       
         # Optional. The [tags](https://cloud.google.com/bigquery/docs/tags) attached to
         # this dataset. Tag keys are globally unique. Tag key is expected to be in the
@@ -2185,6 +2205,7 @@ module Google
           @etag = args[:etag] if args.key?(:etag)
           @external_catalog_dataset_options = args[:external_catalog_dataset_options] if args.key?(:external_catalog_dataset_options)
           @external_dataset_reference = args[:external_dataset_reference] if args.key?(:external_dataset_reference)
+          @failover_reservation_id = args[:failover_reservation_id] if args.key?(:failover_reservation_id)
           @friendly_name = args[:friendly_name] if args.key?(:friendly_name)
           @id = args[:id] if args.key?(:id)
           @is_case_insensitive = args[:is_case_insensitive] if args.key?(:is_case_insensitive)
@@ -2195,6 +2216,7 @@ module Google
           @linked_dataset_source = args[:linked_dataset_source] if args.key?(:linked_dataset_source)
           @location = args[:location] if args.key?(:location)
           @max_time_travel_hours = args[:max_time_travel_hours] if args.key?(:max_time_travel_hours)
+          @replicas = args[:replicas] if args.key?(:replicas)
           @resource_tags = args[:resource_tags] if args.key?(:resource_tags)
           @restrictions = args[:restrictions] if args.key?(:restrictions)
           @satisfies_pzi = args[:satisfies_pzi] if args.key?(:satisfies_pzi)
@@ -4808,6 +4830,39 @@ module Google
         end
       end
       
+      # Information about a package installed in the routine execution environment.
+      class InstalledPackage
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The name of the installed package.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Output only. The source repository from which this package was installed.
+        # Populated only when the package was installed from an additional package
+        # repository. E.g. 'https://my-region-python.pkg.dev/my-project/my-repo/simple'
+        # Corresponds to the JSON property `sourceRepository`
+        # @return [String]
+        attr_accessor :source_repository
+      
+        # Output only. The version of the installed package.
+        # Corresponds to the JSON property `version`
+        # @return [String]
+        attr_accessor :version
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @name = args[:name] if args.key?(:name)
+          @source_repository = args[:source_repository] if args.key?(:source_repository)
+          @version = args[:version] if args.key?(:version)
+        end
+      end
+      
       # An array of int.
       class IntArray
         include Google::Apis::Core::Hashable
@@ -6683,6 +6738,11 @@ module Google
         # @return [Google::Apis::BigqueryV2::TableSchema]
         attr_accessor :schema
       
+        # Statistics for a search indexing job. Populated as part of JobStatistics2.
+        # Corresponds to the JSON property `searchIndexingStats`
+        # @return [Google::Apis::BigqueryV2::SearchIndexingStats]
+        attr_accessor :search_indexing_stats
+      
         # Statistics for a search query. Populated as part of JobStatistics2.
         # Corresponds to the JSON property `searchStatistics`
         # @return [Google::Apis::BigqueryV2::SearchStatistics]
@@ -6935,6 +6995,12 @@ module Google
         # @return [Array<Google::Apis::BigqueryV2::QueryParameter>]
         attr_accessor :undeclared_query_parameters
       
+        # Statistics for a vector search indexing job. Populated as part of
+        # JobStatistics2.
+        # Corresponds to the JSON property `vectorSearchIndexingStats`
+        # @return [Google::Apis::BigqueryV2::VectorSearchIndexingStats]
+        attr_accessor :vector_search_indexing_stats
+      
         # Statistics for a vector search query. Populated as part of JobStatistics2.
         # Corresponds to the JSON property `vectorSearchStatistics`
         # @return [Google::Apis::BigqueryV2::VectorSearchStatistics]
@@ -6983,6 +7049,7 @@ module Google
           @referenced_tables = args[:referenced_tables] if args.key?(:referenced_tables)
           @reservation_usage = args[:reservation_usage] if args.key?(:reservation_usage)
           @schema = args[:schema] if args.key?(:schema)
+          @search_indexing_stats = args[:search_indexing_stats] if args.key?(:search_indexing_stats)
           @search_statistics = args[:search_statistics] if args.key?(:search_statistics)
           @spark_statistics = args[:spark_statistics] if args.key?(:spark_statistics)
           @statement_type = args[:statement_type] if args.key?(:statement_type)
@@ -6995,6 +7062,7 @@ module Google
           @total_slot_ms = args[:total_slot_ms] if args.key?(:total_slot_ms)
           @transferred_bytes = args[:transferred_bytes] if args.key?(:transferred_bytes)
           @undeclared_query_parameters = args[:undeclared_query_parameters] if args.key?(:undeclared_query_parameters)
+          @vector_search_indexing_stats = args[:vector_search_indexing_stats] if args.key?(:vector_search_indexing_stats)
           @vector_search_statistics = args[:vector_search_statistics] if args.key?(:vector_search_statistics)
         end
         
@@ -8498,11 +8566,28 @@ module Google
       class PythonOptions
         include Google::Apis::Core::Hashable
       
+        # Optional. Fully qualified name of the connection whose service account will be
+        # used to authenticate to private package repositories during build-time. Format:
+        # "projects/`project_id`/locations/`location_id`/connections/`connection_id`"
+        # Corresponds to the JSON property `buildConnection`
+        # @return [String]
+        attr_accessor :build_connection
+      
         # Required. The name of the function defined in Python code as the entry point
         # when the Python UDF is invoked.
         # Corresponds to the JSON property `entryPoint`
         # @return [String]
         attr_accessor :entry_point
+      
+        # Optional. The list of additional package repositories to search when resolving
+        # Python packages. These repositories are searched in addition to the default
+        # public PyPI. Only repositories hosted in Artifact Registry (.pkg.dev) are
+        # supported. Only pre-compiled Wheel (.whl) packages are supported from these
+        # repositories. E.g. ['https://my-region-python.pkg.dev/my-project/my-repo/
+        # simple']
+        # Corresponds to the JSON property `extraPackageRepositories`
+        # @return [Array<String>]
+        attr_accessor :extra_package_repositories
       
         # Optional. A list of Python package names along with versions to be installed.
         # Example: ["pandas>=2.1", "google-cloud-translate==3.11"]. For more information,
@@ -8518,7 +8603,9 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @build_connection = args[:build_connection] if args.key?(:build_connection)
           @entry_point = args[:entry_point] if args.key?(:entry_point)
+          @extra_package_repositories = args[:extra_package_repositories] if args.key?(:extra_package_repositories)
           @packages = args[:packages] if args.key?(:packages)
         end
       end
@@ -8692,8 +8779,8 @@ module Google
       class QueryRequest
         include Google::Apis::Core::Hashable
       
-        # Contains options specific to Arrow Serialization. This feature is not yet
-        # available.
+        # Contains options specific to Arrow Serialization. [Preview](https://cloud.
+        # google.com/products/#product-launch-stages)
         # Corresponds to the JSON property `arrowSerializationOptions`
         # @return [Google::Apis::BigqueryV2::ArrowSerializationOptions]
         attr_accessor :arrow_serialization_options
@@ -8831,12 +8918,12 @@ module Google
         attr_accessor :query_parameters
       
         # Optional. The query results format. If the value is anything other than `
-        # STRUCT_ENCODING` or unspecified: * The schema of the results will be provided
-        # in `QueryResponse.results_schema` field. * The results of the first page will
-        # be provided in `QueryResponse.results` field. * The `QueryResponse.rows` will
-        # not be populated. * The `QueryResponse.schema` for `QueryResponse.rows` will
-        # also not be populated since it is the schema of the `QueryResponse.rows`. This
-        # feature is not yet available.
+        # STRUCT_ENCODING` or unspecified: * The schema of the results is provided in
+        # the `QueryResponse.results_schema` field. * The results of the first page are
+        # provided in the `QueryResponse.results` field. * The `QueryResponse.rows` is
+        # not populated. * The `QueryResponse.schema` for `QueryResponse.rows` is not
+        # populated since it is the schema of the `QueryResponse.rows`. [Preview](https:/
+        # /cloud.google.com/products/#product-launch-stages)
         # Corresponds to the JSON property `queryResultsFormat`
         # @return [String]
         attr_accessor :query_results_format
@@ -8960,7 +9047,8 @@ module Google
       class QueryResponse
         include Google::Apis::Core::Hashable
       
-        # Arrow RecordBatch. This feature is not yet available.
+        # Arrow RecordBatch. [Preview](https://cloud.google.com/products/#product-launch-
+        # stages)
         # Corresponds to the JSON property `arrowRecordBatch`
         # @return [Google::Apis::BigqueryV2::ArrowRecordBatch]
         attr_accessor :arrow_record_batch
@@ -8968,8 +9056,8 @@ module Google
         # Arrow schema as specified in https://arrow.apache.org/docs/python/api/
         # datatypes.html and serialized to bytes using IPC: https://arrow.apache.org/
         # docs/format/Columnar.html#serialization-and-interprocess-communication-ipc See
-        # code samples on how this message can be deserialized. This feature is not yet
-        # available.
+        # code samples on how this message can be deserialized. [Preview](https://cloud.
+        # google.com/products/#product-launch-stages)
         # Corresponds to the JSON property `arrowSchema`
         # @return [Google::Apis::BigqueryV2::ArrowSchema]
         attr_accessor :arrow_schema
@@ -9045,7 +9133,7 @@ module Google
         attr_accessor :num_dml_affected_rows
       
         # Output only. The number of rows out of `total_rows` returned in this response.
-        # This feature is not yet available.
+        # [Preview](https://cloud.google.com/products/#product-launch-stages)
         # Corresponds to the JSON property `pageRowCount`
         # @return [Fixnum]
         attr_accessor :page_row_count
@@ -9660,6 +9748,145 @@ module Google
         end
       end
       
+      # The replica metadata of the dataset. If the dataset has two or more replicas,
+      # it's considered a cross region replicated (CRR) dataset.
+      class Replica
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The time when the backfill was completed and replica is ready to
+        # use.
+        # Corresponds to the JSON property `backfillCompletionTime`
+        # @return [String]
+        attr_accessor :backfill_completion_time
+      
+        # Output only. The timestamp when the replica was created. For any dataset's
+        # first replica, this should be set to the dataset's creation_time.
+        # Corresponds to the JSON property `creationTime`
+        # @return [String]
+        attr_accessor :creation_time
+      
+        # Output only. Failover reservation ID for the replica's region if this replica
+        # is used for DR. Fully-qualified format, e.g. "projects/some-project/locations/
+        # US/reservations/some-reservation" The location portion of the format is upper
+        # case if "US" or "EU", otherwise a lower case cloud region like "asia-
+        # northeast1".
+        # Corresponds to the JSON property `failoverReservationUri`
+        # @return [String]
+        attr_accessor :failover_reservation_uri
+      
+        # Required. The user-visible string identifier for this dataset replica. This is
+        # generally named after the region.
+        # Corresponds to the JSON property `id`
+        # @return [String]
+        attr_accessor :id
+      
+        # Required. The logical bigquery region where this replica is located. This is
+        # upper case if "US" or "EU", otherwise a lower case cloud region like "asia-
+        # northeast1".
+        # Corresponds to the JSON property `location`
+        # @return [String]
+        attr_accessor :location
+      
+        # Output only. After a new primary assignment is made, this is the time that the
+        # dataset's data has been fully replicated to the replica, and after which the
+        # system will use current reads in the new primary replica.
+        # Corresponds to the JSON property `primaryAssignmentCompletionTime`
+        # @return [String]
+        attr_accessor :primary_assignment_completion_time
+      
+        # Output only. The time at which the replica was assigned primary. Only one
+        # replica will have this field populated at any point.
+        # Corresponds to the JSON property `primaryAssignmentTime`
+        # @return [String]
+        attr_accessor :primary_assignment_time
+      
+        # Options set by the user when creating the replica. These include region-
+        # specific dataset values, for example default KMS key name. When a resource is
+        # replicated, the destination region's replica contains values that should be
+        # overwritten in the destination region.
+        # Corresponds to the JSON property `replicaOptions`
+        # @return [Google::Apis::BigqueryV2::ReplicaOptions]
+        attr_accessor :replica_options
+      
+        # Output only. Gives an explicit indicator of the replica primary state.
+        # Corresponds to the JSON property `replicaState`
+        # @return [String]
+        attr_accessor :replica_state
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @backfill_completion_time = args[:backfill_completion_time] if args.key?(:backfill_completion_time)
+          @creation_time = args[:creation_time] if args.key?(:creation_time)
+          @failover_reservation_uri = args[:failover_reservation_uri] if args.key?(:failover_reservation_uri)
+          @id = args[:id] if args.key?(:id)
+          @location = args[:location] if args.key?(:location)
+          @primary_assignment_completion_time = args[:primary_assignment_completion_time] if args.key?(:primary_assignment_completion_time)
+          @primary_assignment_time = args[:primary_assignment_time] if args.key?(:primary_assignment_time)
+          @replica_options = args[:replica_options] if args.key?(:replica_options)
+          @replica_state = args[:replica_state] if args.key?(:replica_state)
+        end
+      end
+      
+      # Options set by the user when creating the replica. These include region-
+      # specific dataset values, for example default KMS key name. When a resource is
+      # replicated, the destination region's replica contains values that should be
+      # overwritten in the destination region.
+      class ReplicaOptions
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Default KMS encryption key name.
+        # Corresponds to the JSON property `defaultKmsKeyName`
+        # @return [String]
+        attr_accessor :default_kms_key_name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @default_kms_key_name = args[:default_kms_key_name] if args.key?(:default_kms_key_name)
+        end
+      end
+      
+      # Output-only policy member strings of a Google Cloud resource's built-in
+      # identity.
+      class ResourcePolicyMember
+        include Google::Apis::Core::Hashable
+      
+        # Output only. IAM policy binding member referring to a Google Cloud resource by
+        # user-assigned name (https://google.aip.dev/122). If a resource is deleted and
+        # recreated with the same name, the binding will be applicable to the new
+        # resource. Example: `principal://parametermanager.googleapis.com/projects/12345/
+        # name/locations/us-central1-a/parameters/my-parameter`
+        # Corresponds to the JSON property `iamPolicyNamePrincipal`
+        # @return [String]
+        attr_accessor :iam_policy_name_principal
+      
+        # Output only. IAM policy binding member referring to a Google Cloud resource by
+        # system-assigned unique identifier (https://google.aip.dev/148#uid). If a
+        # resource is deleted and recreated with the same name, the binding will not be
+        # applicable to the new resource Example: `principal://parametermanager.
+        # googleapis.com/projects/12345/uid/locations/us-central1-a/parameters/a918fed5`
+        # Corresponds to the JSON property `iamPolicyUidPrincipal`
+        # @return [String]
+        attr_accessor :iam_policy_uid_principal
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @iam_policy_name_principal = args[:iam_policy_name_principal] if args.key?(:iam_policy_name_principal)
+          @iam_policy_uid_principal = args[:iam_policy_uid_principal] if args.key?(:iam_policy_uid_principal)
+        end
+      end
+      
       # 
       class RestrictionConfig
         include Google::Apis::Core::Hashable
@@ -9882,6 +10109,12 @@ module Google
         # @return [Fixnum]
         attr_accessor :image_size_bytes
       
+        # Output only. The list of installed packages in the routine's execution
+        # environment. Populated only after the build succeeds.
+        # Corresponds to the JSON property `installedPackages`
+        # @return [Array<Google::Apis::BigqueryV2::InstalledPackage>]
+        attr_accessor :installed_packages
+      
         def initialize(**args)
            update!(**args)
         end
@@ -9893,6 +10126,7 @@ module Google
           @build_state_update_time = args[:build_state_update_time] if args.key?(:build_state_update_time)
           @error_result = args[:error_result] if args.key?(:error_result)
           @image_size_bytes = args[:image_size_bytes] if args.key?(:image_size_bytes)
+          @installed_packages = args[:installed_packages] if args.key?(:installed_packages)
         end
       end
       
@@ -10201,6 +10435,32 @@ module Google
         def update!(**args)
           @evaluation_kind = args[:evaluation_kind] if args.key?(:evaluation_kind)
           @stack_frames = args[:stack_frames] if args.key?(:stack_frames)
+        end
+      end
+      
+      # Statistics for a search indexing job. Populated as part of JobStatistics2.
+      class SearchIndexingStats
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The base table for which the search index is being created or
+        # refreshed.
+        # Corresponds to the JSON property `baseTable`
+        # @return [Google::Apis::BigqueryV2::TableReference]
+        attr_accessor :base_table
+      
+        # Output only. The name of the search index.
+        # Corresponds to the JSON property `indexName`
+        # @return [String]
+        attr_accessor :index_name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @base_table = args[:base_table] if args.key?(:base_table)
+          @index_name = args[:index_name] if args.key?(:index_name)
         end
       end
       
@@ -11236,6 +11496,12 @@ module Google
         # @return [Google::Apis::BigqueryV2::PartitioningDefinition]
         attr_accessor :partition_definition
       
+        # Output-only policy member strings of a Google Cloud resource's built-in
+        # identity.
+        # Corresponds to the JSON property `policyMember`
+        # @return [Google::Apis::BigqueryV2::ResourcePolicyMember]
+        attr_accessor :policy_member
+      
         # If specified, configures range partitioning for this table.
         # Corresponds to the JSON property `rangePartitioning`
         # @return [Google::Apis::BigqueryV2::RangePartitioning]
@@ -11375,6 +11641,7 @@ module Google
           @num_total_logical_bytes = args[:num_total_logical_bytes] if args.key?(:num_total_logical_bytes)
           @num_total_physical_bytes = args[:num_total_physical_bytes] if args.key?(:num_total_physical_bytes)
           @partition_definition = args[:partition_definition] if args.key?(:partition_definition)
+          @policy_member = args[:policy_member] if args.key?(:policy_member)
           @range_partitioning = args[:range_partitioning] if args.key?(:range_partitioning)
           @replicas = args[:replicas] if args.key?(:replicas)
           @require_partition_filter = args[:require_partition_filter] if args.key?(:require_partition_filter)
@@ -13364,6 +13631,33 @@ module Google
         def update!(**args)
           @inline_code = args[:inline_code] if args.key?(:inline_code)
           @resource_uri = args[:resource_uri] if args.key?(:resource_uri)
+        end
+      end
+      
+      # Statistics for a vector search indexing job. Populated as part of
+      # JobStatistics2.
+      class VectorSearchIndexingStats
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The base table for which the vector index is being created or
+        # refreshed.
+        # Corresponds to the JSON property `baseTable`
+        # @return [Google::Apis::BigqueryV2::TableReference]
+        attr_accessor :base_table
+      
+        # Output only. The name of the vector index.
+        # Corresponds to the JSON property `indexName`
+        # @return [String]
+        attr_accessor :index_name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @base_table = args[:base_table] if args.key?(:base_table)
+          @index_name = args[:index_name] if args.key?(:index_name)
         end
       end
       

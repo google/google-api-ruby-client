@@ -1,5 +1,9 @@
 # Release history for google-apis-groupsmigration_v1
 
+### v0.20.0 (2026-11-29)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.19.0 (2026-06-14)
 
 * Regenerated from discovery document revision 20250901
