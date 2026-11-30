@@ -1686,6 +1686,11 @@ module Google
         # @return [String]
         attr_accessor :name
       
+        # Type of location.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
         def initialize(**args)
            update!(**args)
         end
@@ -1693,6 +1698,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @name = args[:name] if args.key?(:name)
+          @type = args[:type] if args.key?(:type)
         end
       end
       
@@ -2146,6 +2152,12 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :labels
       
+        # Optional. The location type of the rollout. Based on the location type, the
+        # rollout will target the corresponding locations.
+        # Corresponds to the JSON property `locationType`
+        # @return [String]
+        attr_accessor :location_type
+      
         # Identifier. The resource name (full URI of the resource) following the
         # standard naming scheme: "projects/`project`/locations/`location`/rolloutKinds/`
         # rollout_kind_id`"
@@ -2217,6 +2229,7 @@ module Google
           @error_budget = args[:error_budget] if args.key?(:error_budget)
           @etag = args[:etag] if args.key?(:etag)
           @labels = args[:labels] if args.key?(:labels)
+          @location_type = args[:location_type] if args.key?(:location_type)
           @name = args[:name] if args.key?(:name)
           @rollout_orchestration_strategy = args[:rollout_orchestration_strategy] if args.key?(:rollout_orchestration_strategy)
           @uid = args[:uid] if args.key?(:uid)
@@ -2683,6 +2696,11 @@ module Google
         # @return [Array<Google::Apis::SaasservicemgmtV1beta1::UnitDependency>]
         attr_accessor :dependents
       
+        # Location information that the service is available in.
+        # Corresponds to the JSON property `deploymentLocation`
+        # @return [Google::Apis::SaasservicemgmtV1beta1::Location]
+        attr_accessor :deployment_location
+      
         # Engine captures metadata about the underlying actuation engine instance
         # managing this Unit.
         # Corresponds to the JSON property `engine`
@@ -2844,6 +2862,7 @@ module Google
           @create_time = args[:create_time] if args.key?(:create_time)
           @dependencies = args[:dependencies] if args.key?(:dependencies)
           @dependents = args[:dependents] if args.key?(:dependents)
+          @deployment_location = args[:deployment_location] if args.key?(:deployment_location)
           @engine = args[:engine] if args.key?(:engine)
           @etag = args[:etag] if args.key?(:etag)
           @flag_config_name = args[:flag_config_name] if args.key?(:flag_config_name)
@@ -3243,7 +3262,7 @@ module Google
       # allowed to execute at a time (that can change in the future for non-mutating
       # operations). UnitOperations allow different actors interacting with the same
       # unit to focus only on the change they have requested. This is a base object
-      # that contains the common fields in all unit operations. Next: 22
+      # that contains the common fields in all unit operations.
       class UnitOperation
         include Google::Apis::Core::Hashable
       
@@ -3297,6 +3316,16 @@ module Google
         # Corresponds to the JSON property `engineState`
         # @return [String]
         attr_accessor :engine_state
+      
+        # The `Status` type defines a logical error model that is suitable for different
+        # programming environments, including REST APIs and RPC APIs. It is used by [
+        # gRPC](https://github.com/grpc). Each `Status` message contains three pieces of
+        # data: error code, error message, and error details. You can find out more
+        # about this error model and how to work with it in the [API Design Guide](https:
+        # //cloud.google.com/apis/design/errors).
+        # Corresponds to the JSON property `error`
+        # @return [Google::Apis::SaasservicemgmtV1beta1::Status]
+        attr_accessor :error
       
         # Optional. Output only. UnitOperationErrorCategory describe the error category.
         # Corresponds to the JSON property `errorCategory`
@@ -3404,6 +3433,7 @@ module Google
           @deprovision = args[:deprovision] if args.key?(:deprovision)
           @duration_limits = args[:duration_limits] if args.key?(:duration_limits)
           @engine_state = args[:engine_state] if args.key?(:engine_state)
+          @error = args[:error] if args.key?(:error)
           @error_category = args[:error_category] if args.key?(:error_category)
           @etag = args[:etag] if args.key?(:etag)
           @flag_update = args[:flag_update] if args.key?(:flag_update)

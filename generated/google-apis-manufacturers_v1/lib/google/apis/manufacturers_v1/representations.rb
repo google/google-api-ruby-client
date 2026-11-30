@@ -136,6 +136,24 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class QuestionAndAnswer
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class RelatedProduct
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class VariantOption
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class VoluntaryNutritionFact
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -158,6 +176,7 @@ module Google
       
           property :description, as: 'description'
           property :disclosure_date, as: 'disclosureDate'
+          collection :document_link, as: 'documentLink'
           collection :excluded_destination, as: 'excludedDestination'
           collection :feature_description, as: 'featureDescription', class: Google::Apis::ManufacturersV1::FeatureDescription, decorator: Google::Apis::ManufacturersV1::FeatureDescription::Representation
       
@@ -172,11 +191,13 @@ module Google
           collection :included_destination, as: 'includedDestination'
           collection :intended_country, as: 'intendedCountry'
           property :item_group_id, as: 'itemGroupId'
+          property :item_group_title, as: 'itemGroupTitle'
           property :material, as: 'material'
           property :mpn, as: 'mpn'
           property :nutrition, as: 'nutrition', class: Google::Apis::ManufacturersV1::Nutrition, decorator: Google::Apis::ManufacturersV1::Nutrition::Representation
       
           property :pattern, as: 'pattern'
+          property :popularity_rank, as: 'popularityRank'
           collection :product_detail, as: 'productDetail', class: Google::Apis::ManufacturersV1::ProductDetail, decorator: Google::Apis::ManufacturersV1::ProductDetail::Representation
       
           collection :product_highlight, as: 'productHighlight'
@@ -184,6 +205,10 @@ module Google
           property :product_name, as: 'productName'
           property :product_page_url, as: 'productPageUrl'
           collection :product_type, as: 'productType'
+          collection :question_and_answer, as: 'questionAndAnswer', class: Google::Apis::ManufacturersV1::QuestionAndAnswer, decorator: Google::Apis::ManufacturersV1::QuestionAndAnswer::Representation
+      
+          collection :related_product, as: 'relatedProduct', class: Google::Apis::ManufacturersV1::RelatedProduct, decorator: Google::Apis::ManufacturersV1::RelatedProduct::Representation
+      
           property :release_date, as: 'releaseDate'
           collection :rich_product_content, as: 'richProductContent'
           property :scent, as: 'scent'
@@ -195,6 +220,8 @@ module Google
           property :target_client_id, as: 'targetClientId'
           property :theme, as: 'theme'
           property :title, as: 'title'
+          collection :variant_option, as: 'variantOption', class: Google::Apis::ManufacturersV1::VariantOption, decorator: Google::Apis::ManufacturersV1::VariantOption::Representation
+      
           collection :video_link, as: 'videoLink'
           property :virtual_model_link, as: 'virtualModelLink'
         end
@@ -213,6 +240,8 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :authority, as: 'authority'
           property :code, as: 'code'
+          property :document_link, as: 'documentLink'
+          property :label_link, as: 'labelLink'
           property :link, as: 'link'
           property :logo, as: 'logo'
           property :name, as: 'name'
@@ -269,6 +298,8 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :authority, as: 'authority'
           property :code, as: 'code'
+          property :document_link, as: 'documentLink'
+          property :label_link, as: 'labelLink'
           property :link, as: 'link'
           property :logo, as: 'logo'
           property :name, as: 'name'
@@ -457,6 +488,31 @@ module Google
           property :attribute_name, as: 'attributeName'
           property :attribute_value, as: 'attributeValue'
           property :section_name, as: 'sectionName'
+        end
+      end
+      
+      class QuestionAndAnswer
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :answer, as: 'answer'
+          property :question, as: 'question'
+        end
+      end
+      
+      class RelatedProduct
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :identifier, as: 'identifier'
+          property :identifier_type, as: 'identifierType'
+          property :relationship_type, as: 'relationshipType'
+        end
+      end
+      
+      class VariantOption
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :name, as: 'name'
+          property :value, as: 'value'
         end
       end
       
