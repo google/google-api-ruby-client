@@ -88,6 +88,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class LoggingConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Operation
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -252,6 +258,14 @@ module Google
         end
       end
       
+      class LoggingConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :enabled, as: 'enabled'
+          property :verbosity, as: 'verbosity'
+        end
+      end
+      
       class Operation
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -299,6 +313,8 @@ module Google
           property :internal_config, as: 'internalConfig', class: Google::Apis::FtpV1::InternalServerConfig, decorator: Google::Apis::FtpV1::InternalServerConfig::Representation
       
           hash :labels, as: 'labels'
+          property :logging_config, as: 'loggingConfig', class: Google::Apis::FtpV1::LoggingConfig, decorator: Google::Apis::FtpV1::LoggingConfig::Representation
+      
           property :name, as: 'name'
           property :satisfies_pzi, as: 'satisfiesPzi'
           property :satisfies_pzs, as: 'satisfiesPzs'
