@@ -1335,22 +1335,23 @@ module Google
         end
       end
       
-      # Message describing Endpoint object.
+      # Message describing a firewall endpoint.
       class FirewallEndpoint
         include Google::Apis::Core::Hashable
       
-        # Output only. Deprecated: List of networks that are associated with this
-        # endpoint in the local zone. This is a projection of the
-        # FirewallEndpointAssociations pointing at this endpoint. A network will only
-        # appear in this list after traffic routing is fully configured. Format:
-        # projects/`project`/global/networks/`name`.
+        # Output only. Deprecated: Use the `network` field in the `associations` message
+        # instead. List of networks that are associated with this endpoint in the local
+        # zone. This is a projection of the firewall endpoint association resources
+        # pointing at this endpoint. A network only appears in this list after traffic
+        # routing is fully configured. Format: `projects/`project`/global/networks/`name`
+        # `.
         # Corresponds to the JSON property `associatedNetworks`
         # @return [Array<String>]
         attr_accessor :associated_networks
       
-        # Output only. List of FirewallEndpointAssociations that are associated to this
-        # endpoint. An association will only appear in this list after traffic routing
-        # is fully configured.
+        # Output only. List of firewall endpoint association resources that are
+        # associated with this endpoint. An association only appears in this list after
+        # traffic routing is fully configured.
         # Corresponds to the JSON property `associations`
         # @return [Array<Google::Apis::NetworksecurityV1beta1::FirewallEndpointAssociationReference>]
         attr_accessor :associations
@@ -1362,12 +1363,13 @@ module Google
         # @return [String]
         attr_accessor :billing_project_id
       
-        # Output only. Create time stamp.
+        # Output only. Create timestamp.
         # Corresponds to the JSON property `createTime`
         # @return [String]
         attr_accessor :create_time
       
-        # Optional. Description of the firewall endpoint. Max length 2048 characters.
+        # Optional. Description of the firewall endpoint. The maximum length is 2048
+        # characters.
         # Corresponds to the JSON property `description`
         # @return [String]
         attr_accessor :description
@@ -1377,18 +1379,19 @@ module Google
         # @return [Google::Apis::NetworksecurityV1beta1::FirewallEndpointEndpointSettings]
         attr_accessor :endpoint_settings
       
-        # Output only. The resource name of the explicit PSC Attachment. Format:
-        # projects/`project`/regions/`region`/serviceAttachments/`id`
+        # Output only. The resource name of the explicit Private Service Connect (PSC)
+        # attachment. Format: `projects/`project`/regions/`region`/serviceAttachments/`
+        # id``.
         # Corresponds to the JSON property `explicitPrivateServiceConnectAttachment`
         # @return [String]
         attr_accessor :explicit_private_service_connect_attachment
       
-        # Optional. Labels as key value pairs
+        # Optional. Labels as key-value pairs.
         # Corresponds to the JSON property `labels`
         # @return [Hash<String,String>]
         attr_accessor :labels
       
-        # Immutable. Identifier. Name of resource.
+        # Immutable. Identifier. The name of the resource.
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name
@@ -1400,13 +1403,13 @@ module Google
         attr_accessor :reconciling
         alias_method :reconciling?, :reconciling
       
-        # Output only. [Output Only] Reserved for future use.
+        # Output only. Reserved for future use.
         # Corresponds to the JSON property `satisfiesPzi`
         # @return [Boolean]
         attr_accessor :satisfies_pzi
         alias_method :satisfies_pzi?, :satisfies_pzi
       
-        # Output only. [Output Only] Reserved for future use.
+        # Output only. Reserved for future use.
         # Corresponds to the JSON property `satisfiesPzs`
         # @return [Boolean]
         attr_accessor :satisfies_pzs
@@ -1417,12 +1420,12 @@ module Google
         # @return [String]
         attr_accessor :state
       
-        # Output only. Update time stamp
+        # Output only. Update timestamp.
         # Corresponds to the JSON property `updateTime`
         # @return [String]
         attr_accessor :update_time
       
-        # Settings for WildFire analysis.
+        # Settings for Advanced malware sandbox analysis.
         # Corresponds to the JSON property `wildfireSettings`
         # @return [Google::Apis::NetworksecurityV1beta1::FirewallEndpointWildfireSettings]
         attr_accessor :wildfire_settings
@@ -1451,33 +1454,33 @@ module Google
         end
       end
       
-      # Message describing Association object
+      # Message describing a firewall endpoint association.
       class FirewallEndpointAssociation
         include Google::Apis::Core::Hashable
       
-        # Output only. Create time stamp
+        # Output only. Create timestamp.
         # Corresponds to the JSON property `createTime`
         # @return [String]
         attr_accessor :create_time
       
-        # Optional. Whether the association is disabled. True indicates that traffic won'
-        # t be intercepted
+        # Optional. Whether the association is disabled. Setting this to `true`
+        # indicates that traffic isn't intercepted. The default value is `false`.
         # Corresponds to the JSON property `disabled`
         # @return [Boolean]
         attr_accessor :disabled
         alias_method :disabled?, :disabled
       
-        # Required. The URL of the FirewallEndpoint that is being associated.
+        # Required. The URL of the `FirewallEndpoint` that is being associated.
         # Corresponds to the JSON property `firewallEndpoint`
         # @return [String]
         attr_accessor :firewall_endpoint
       
-        # Optional. Labels as key value pairs
+        # Optional. Labels as key-value pairs.
         # Corresponds to the JSON property `labels`
         # @return [Hash<String,String>]
         attr_accessor :labels
       
-        # Immutable. Identifier. name of resource
+        # Immutable. Identifier. The name of the resource.
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name
@@ -1487,8 +1490,7 @@ module Google
         # @return [String]
         attr_accessor :network
       
-        # Output only. Whether reconciling is in progress, recommended per https://
-        # google.aip.dev/128.
+        # Output only. Whether reconciliation is in progress.
         # Corresponds to the JSON property `reconciling`
         # @return [Boolean]
         attr_accessor :reconciling
@@ -1499,12 +1501,12 @@ module Google
         # @return [String]
         attr_accessor :state
       
-        # Optional. The URL of the TlsInspectionPolicy that is being associated.
+        # Optional. The URL of the `TlsInspectionPolicy` that is being associated.
         # Corresponds to the JSON property `tlsInspectionPolicy`
         # @return [String]
         attr_accessor :tls_inspection_policy
       
-        # Output only. Update time stamp
+        # Output only. Update timestamp.
         # Corresponds to the JSON property `updateTime`
         # @return [String]
         attr_accessor :update_time
@@ -1528,19 +1530,19 @@ module Google
         end
       end
       
-      # This is a subset of the FirewallEndpointAssociation message, containing fields
-      # to be used by the consumer.
+      # A subset of the `FirewallEndpointAssociation` message, containing fields to be
+      # used by the consumer.
       class FirewallEndpointAssociationReference
         include Google::Apis::Core::Hashable
       
-        # Output only. The resource name of the FirewallEndpointAssociation. Format:
-        # projects/`project`/locations/`location`/firewallEndpointAssociations/`id`
+        # Output only. The resource name of the `FirewallEndpointAssociation`. Format: `
+        # projects/`project`/locations/`location`/firewallEndpointAssociations/`id``.
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name
       
-        # Output only. The VPC network associated. Format: projects/`project`/global/
-        # networks/`name`.
+        # Output only. The associated VPC network. Format: `projects/`project`/global/
+        # networks/`name``.
         # Corresponds to the JSON property `network`
         # @return [String]
         attr_accessor :network
@@ -1565,17 +1567,17 @@ module Google
         # @return [String]
         attr_accessor :content_cloud_region
       
-        # Optional. Whether to block HTTP partial responses for the endpoint. When this
-        # is true, resumption of blocked malicious HTTP file downloads will be blocked
-        # by the firewall. False provides maximum availability, true provides maximum
+        # Optional. Whether to block HTTP partial responses for the endpoint. When set
+        # to `true`, the firewall blocks the resumption of HTTP file downloads. Setting
+        # this to `false` provides maximum availability, while `true` provides maximum
         # security.
         # Corresponds to the JSON property `httpPartialResponseBlocked`
         # @return [Boolean]
         attr_accessor :http_partial_response_blocked
         alias_method :http_partial_response_blocked?, :http_partial_response_blocked
       
-        # Optional. Immutable. Indicates whether Jumbo Frames are enabled. Default value
-        # is false.
+        # Optional. Immutable. Indicates whether jumbo frames are enabled. The default
+        # value is `false`.
         # Corresponds to the JSON property `jumboFramesEnabled`
         # @return [Boolean]
         attr_accessor :jumbo_frames_enabled
@@ -1593,39 +1595,42 @@ module Google
         end
       end
       
-      # Settings for WildFire analysis.
+      # Settings for Advanced malware sandbox analysis.
       class FirewallEndpointWildfireSettings
         include Google::Apis::Core::Hashable
       
-        # Optional. Indicates whether WildFire analysis is enabled. Default value is
-        # false.
+        # Optional. Indicates whether Advanced malware sandbox analysis is enabled. The
+        # default value is `false`.
         # Corresponds to the JSON property `enabled`
         # @return [Boolean]
         attr_accessor :enabled
         alias_method :enabled?, :enabled
       
-        # Settings for WildFire inline cloud analysis.
+        # Settings for Advanced malware sandbox inline cloud analysis.
         # Corresponds to the JSON property `wildfireInlineCloudAnalysisSettings`
         # @return [Google::Apis::NetworksecurityV1beta1::FirewallEndpointWildfireSettingsWildfireInlineCloudAnalysisSettings]
         attr_accessor :wildfire_inline_cloud_analysis_settings
       
-        # Optional. Duration in milliseconds on a file being held while the WildFire
-        # real time signature cloud performs a signature lookup. Value between 1 to 5000
-        # is valid. Default value is 1000.
+        # Optional. The duration that a file is held while the Advanced malware sandbox
+        # real-time signature cloud performs a signature lookup. Valid values are from 1
+        # to 5000 milliseconds. In canonical JSON encoding, this is represented as a
+        # string ending in `s` (for example, `"0.001s"` to `"5s"`). The default value is
+        # `1000` milliseconds (`"1s"` in JSON).
         # Corresponds to the JSON property `wildfireRealtimeLookupDuration`
         # @return [String]
         attr_accessor :wildfire_realtime_lookup_duration
       
-        # Optional. Action to take on WildFire real time signature lookup timeout.
-        # Default value is ALLOW.
+        # Optional. The action to take on an Advanced malware sandbox real-time
+        # signature lookup timeout. The default value is `ALLOW`.
         # Corresponds to the JSON property `wildfireRealtimeLookupTimeoutAction`
         # @return [String]
         attr_accessor :wildfire_realtime_lookup_timeout_action
       
-        # Optional. The region where WildFire analysis will be performed. Palo Alto
-        # Networks supports regions: https://docs.paloaltonetworks.com/advanced-wildfire/
-        # administration/advanced-wildfire-overview/advanced-wildfire-deployments/
-        # advanced-wildfire-global-cloud
+        # Optional. The region where Advanced malware sandbox analysis is performed. For
+        # a list of Palo Alto Networks supported regions, see [Advanced WildFire global
+        # cloud](https://docs.paloaltonetworks.com/advanced-wildfire/administration/
+        # advanced-wildfire-overview/advanced-wildfire-deployments/advanced-wildfire-
+        # global-cloud).
         # Corresponds to the JSON property `wildfireRegion`
         # @return [String]
         attr_accessor :wildfire_region
@@ -1644,26 +1649,29 @@ module Google
         end
       end
       
-      # Settings for WildFire inline cloud analysis.
+      # Settings for Advanced malware sandbox inline cloud analysis.
       class FirewallEndpointWildfireSettingsWildfireInlineCloudAnalysisSettings
         include Google::Apis::Core::Hashable
       
-        # Optional. Timeout in milliseconds on a file being held while WildFire inline
-        # cloud analysis is performed. Value between 1 to 240000 is valid. Default value
-        # is 30000.
+        # Optional. The timeout that a file is held while Advanced malware sandbox
+        # inline cloud analysis is performed. Valid values are from 1 to 240000
+        # milliseconds. In canonical JSON encoding, this is represented as a string
+        # ending in `s` (for example, `"0.001s"` to `"240s"`). The default value is `
+        # 30000` milliseconds (`"30s"` in JSON).
         # Corresponds to the JSON property `maxAnalysisDuration`
         # @return [String]
         attr_accessor :max_analysis_duration
       
-        # Optional. Whether to disable WildFire submission log generation for files that
-        # timeout during WildFire inline cloud analysis.
+        # Optional. Whether to disable Advanced malware sandbox submission log
+        # generation for files that time out during Advanced malware sandbox inline
+        # cloud analysis.
         # Corresponds to the JSON property `submissionTimeoutLoggingDisabled`
         # @return [Boolean]
         attr_accessor :submission_timeout_logging_disabled
         alias_method :submission_timeout_logging_disabled?, :submission_timeout_logging_disabled
       
-        # Optional. Action to take when WildFire inline cloud analysis times out.
-        # Default value is ALLOW.
+        # Optional. The action to take when Advanced malware sandbox inline cloud
+        # analysis times out. The default value is `ALLOW`.
         # Corresponds to the JSON property `timeoutAction`
         # @return [String]
         attr_accessor :timeout_action
@@ -3019,21 +3027,23 @@ module Google
         end
       end
       
-      # Message for response to listing Associations
+      # Message for response to listing associations.
       class ListFirewallEndpointAssociationsResponse
         include Google::Apis::Core::Hashable
       
-        # The list of Association
+        # The list of associations.
         # Corresponds to the JSON property `firewallEndpointAssociations`
         # @return [Array<Google::Apis::NetworksecurityV1beta1::FirewallEndpointAssociation>]
         attr_accessor :firewall_endpoint_associations
       
-        # A token identifying a page of results the server should return.
+        # A token that can be sent as `page_token` to retrieve the next page. If this
+        # field is omitted, there are no subsequent pages.
         # Corresponds to the JSON property `nextPageToken`
         # @return [String]
         attr_accessor :next_page_token
       
-        # Locations that could not be reached.
+        # Locations that could not be reached. The list of unreachable locations might
+        # expand in the future.
         # Corresponds to the JSON property `unreachable`
         # @return [Array<String>]
         attr_accessor :unreachable
@@ -3050,21 +3060,23 @@ module Google
         end
       end
       
-      # Message for response to listing Endpoints
+      # Message for response to listing endpoints.
       class ListFirewallEndpointsResponse
         include Google::Apis::Core::Hashable
       
-        # The list of Endpoint
+        # The list of endpoints.
         # Corresponds to the JSON property `firewallEndpoints`
         # @return [Array<Google::Apis::NetworksecurityV1beta1::FirewallEndpoint>]
         attr_accessor :firewall_endpoints
       
-        # A token identifying a page of results the server should return.
+        # A token that can be sent as `page_token` to retrieve the next page. If this
+        # field is omitted, there are no subsequent pages.
         # Corresponds to the JSON property `nextPageToken`
         # @return [String]
         attr_accessor :next_page_token
       
-        # Locations that could not be reached.
+        # Locations that could not be reached. The list of unreachable locations might
+        # expand in the future.
         # Corresponds to the JSON property `unreachable`
         # @return [Array<String>]
         attr_accessor :unreachable
@@ -3528,18 +3540,17 @@ module Google
         end
       end
       
-      # Response returned by the ListSecurityProfileGroups method.
+      # Response returned by the `ListSecurityProfileGroups` method.
       class ListSecurityProfileGroupsResponse
         include Google::Apis::Core::Hashable
       
-        # If there might be more results than those appearing in this response, then `
-        # next_page_token` is included. To get the next set of results, call this method
-        # again using the value of `next_page_token` as `page_token`.
+        # A token that can be sent as `page_token` to retrieve the next page. If this
+        # field is omitted, there are no subsequent pages.
         # Corresponds to the JSON property `nextPageToken`
         # @return [String]
         attr_accessor :next_page_token
       
-        # List of SecurityProfileGroups resources.
+        # List of `SecurityProfileGroup` resources.
         # Corresponds to the JSON property `securityProfileGroups`
         # @return [Array<Google::Apis::NetworksecurityV1beta1::SecurityProfileGroup>]
         attr_accessor :security_profile_groups
@@ -3555,18 +3566,17 @@ module Google
         end
       end
       
-      # Response returned by the ListSecurityProfiles method.
+      # Response returned by the `ListSecurityProfiles` method.
       class ListSecurityProfilesResponse
         include Google::Apis::Core::Hashable
       
-        # If there might be more results than those appearing in this response, then `
-        # next_page_token` is included. To get the next set of results, call this method
-        # again using the value of `next_page_token` as `page_token`.
+        # A token that can be sent as `page_token` to retrieve the next page. If this
+        # field is omitted, there are no subsequent pages.
         # Corresponds to the JSON property `nextPageToken`
         # @return [String]
         attr_accessor :next_page_token
       
-        # List of SecurityProfile resources.
+        # List of `SecurityProfile` resources.
         # Corresponds to the JSON property `securityProfiles`
         # @return [Array<Google::Apis::NetworksecurityV1beta1::SecurityProfile>]
         attr_accessor :security_profiles
@@ -3683,11 +3693,12 @@ module Google
         end
       end
       
-      # Message for response to listing WildfireVerdictChangeRequests.
+      # Message for response to listing `WildfireVerdictChangeRequest` resources.
       class ListWildfireVerdictChangeRequestsResponse
         include Google::Apis::Core::Hashable
       
-        # A token identifying a page of results the server should return.
+        # A token that can be sent as `page_token` to retrieve the next page. If this
+        # field is omitted, there are no subsequent pages.
         # Corresponds to the JSON property `nextPageToken`
         # @return [String]
         attr_accessor :next_page_token
@@ -3697,7 +3708,7 @@ module Google
         # @return [Array<String>]
         attr_accessor :unreachable
       
-        # The list of WildfireVerdictChangeRequests
+        # The list of `WildfireVerdictChangeRequest` resources.
         # Corresponds to the JSON property `wildfireVerdictChangeRequests`
         # @return [Array<Google::Apis::NetworksecurityV1beta1::WildfireVerdictChangeRequest>]
         attr_accessor :wildfire_verdict_change_requests
@@ -5481,8 +5492,7 @@ module Google
         end
       end
       
-      # SecurityProfile is a resource that defines the behavior for one of many
-      # ProfileTypes.
+      # A resource that defines the behavior for one of many `ProfileType` values.
       class SecurityProfile
         include Google::Apis::Core::Hashable
       
@@ -5503,7 +5513,8 @@ module Google
         # @return [Google::Apis::NetworksecurityV1beta1::CustomMirroringProfile]
         attr_accessor :custom_mirroring_profile
       
-        # Optional. An optional description of the profile. Max length 512 characters.
+        # Optional. An optional description of the profile. The maximum length is 512
+        # characters.
         # Corresponds to the JSON property `description`
         # @return [String]
         attr_accessor :description
@@ -5515,14 +5526,15 @@ module Google
         # @return [String]
         attr_accessor :etag
       
-        # Optional. Labels as key value pairs.
+        # Optional. Labels as key-value pairs.
         # Corresponds to the JSON property `labels`
         # @return [Hash<String,String>]
         attr_accessor :labels
       
-        # Immutable. Identifier. Name of the SecurityProfile resource. It matches
-        # pattern `projects|organizations/*/locations/`location`/securityProfiles/`
-        # security_profile``.
+        # Immutable. Identifier. Name of the `SecurityProfile` resource. Format: `
+        # organizations/`organization`/locations/`location`/securityProfiles/`
+        # security_profile`` or `projects/`project`/locations/`location`/
+        # securityProfiles/`security_profile``.
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name
@@ -5533,7 +5545,8 @@ module Google
         # @return [Google::Apis::NetworksecurityV1beta1::ThreatPreventionProfile]
         attr_accessor :threat_prevention_profile
       
-        # Immutable. The single ProfileType that the SecurityProfile resource configures.
+        # Immutable. The single `ProfileType` that the `SecurityProfile` resource
+        # configures.
         # Corresponds to the JSON property `type`
         # @return [String]
         attr_accessor :type
@@ -5548,7 +5561,7 @@ module Google
         # @return [Google::Apis::NetworksecurityV1beta1::UrlFilteringProfile]
         attr_accessor :url_filtering_profile
       
-        # WildfireAnalysisProfile defines Palo Alto Networks WildFire behavior.
+        # `WildfireAnalysisProfile` defines Palo Alto Networks WildFire behavior.
         # Corresponds to the JSON property `wildfireAnalysisProfile`
         # @return [Google::Apis::NetworksecurityV1beta1::WildfireAnalysisProfile]
         attr_accessor :wildfire_analysis_profile
@@ -5574,8 +5587,7 @@ module Google
         end
       end
       
-      # SecurityProfileGroup is a resource that defines the behavior for various
-      # ProfileTypes.
+      # A resource that defines the behavior for various `ProfileType` values.
       class SecurityProfileGroup
         include Google::Apis::Core::Hashable
       
@@ -5584,26 +5596,26 @@ module Google
         # @return [String]
         attr_accessor :create_time
       
-        # Optional. Reference to a SecurityProfile with the CustomIntercept
+        # Optional. Reference to a `SecurityProfile` with the custom intercept
         # configuration.
         # Corresponds to the JSON property `customInterceptProfile`
         # @return [String]
         attr_accessor :custom_intercept_profile
       
-        # Optional. Reference to a SecurityProfile with the CustomMirroring
+        # Optional. Reference to a `SecurityProfile` with the custom mirroring
         # configuration.
         # Corresponds to the JSON property `customMirroringProfile`
         # @return [String]
         attr_accessor :custom_mirroring_profile
       
-        # Output only. Identifier used by the data-path. Unique within ``container,
+        # Output only. Identifier used by the data path. Unique within ``container,
         # location``.
         # Corresponds to the JSON property `dataPathId`
         # @return [Fixnum]
         attr_accessor :data_path_id
       
-        # Optional. An optional description of the profile group. Max length 2048
-        # characters.
+        # Optional. An optional description of the profile group. The maximum length is
+        # 2048 characters.
         # Corresponds to the JSON property `description`
         # @return [String]
         attr_accessor :description
@@ -5615,19 +5627,20 @@ module Google
         # @return [String]
         attr_accessor :etag
       
-        # Optional. Labels as key value pairs.
+        # Optional. Labels as key-value pairs.
         # Corresponds to the JSON property `labels`
         # @return [Hash<String,String>]
         attr_accessor :labels
       
-        # Immutable. Identifier. Name of the SecurityProfileGroup resource. It matches
-        # pattern `projects|organizations/*/locations/`location`/securityProfileGroups/`
-        # security_profile_group``.
+        # Immutable. Identifier. Name of the `SecurityProfileGroup` resource. Format: `
+        # organizations/`organization`/locations/`location`/securityProfileGroups/`
+        # security_profile_group`` or `projects/`project`/locations/`location`/
+        # securityProfileGroups/`security_profile_group``.
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name
       
-        # Optional. Reference to a SecurityProfile with the ThreatPrevention
+        # Optional. Reference to a `SecurityProfile` with the threat prevention
         # configuration.
         # Corresponds to the JSON property `threatPreventionProfile`
         # @return [String]
@@ -5638,12 +5651,14 @@ module Google
         # @return [String]
         attr_accessor :update_time
       
-        # Optional. Reference to a SecurityProfile with the UrlFiltering configuration.
+        # Optional. Reference to a `SecurityProfile` with the URL filtering
+        # configuration.
         # Corresponds to the JSON property `urlFilteringProfile`
         # @return [String]
         attr_accessor :url_filtering_profile
       
-        # Optional. Reference to a SecurityProfile with the WildFire configuration.
+        # Optional. Reference to a `SecurityProfile` with the Advanced malware sandbox (
+        # WildFire) configuration.
         # Corresponds to the JSON property `wildfireAnalysisProfile`
         # @return [String]
         attr_accessor :wildfire_analysis_profile
@@ -6154,49 +6169,54 @@ module Google
         end
       end
       
-      # WildfireAnalysisProfile defines Palo Alto Networks WildFire behavior.
+      # `WildfireAnalysisProfile` defines Palo Alto Networks WildFire behavior.
       class WildfireAnalysisProfile
         include Google::Apis::Core::Hashable
       
-        # Optional. Configuration for WildFire inline cloud analysis.
+        # Optional. Configuration for Advanced malware sandbox inline cloud analysis.
         # Corresponds to the JSON property `wildfireInlineCloudAnalysisRules`
         # @return [Array<Google::Apis::NetworksecurityV1beta1::WildfireInlineCloudAnalysisRule>]
         attr_accessor :wildfire_inline_cloud_analysis_rules
       
-        # Optional. Configuration for overriding inline ML WildFire actions per protocol.
+        # Optional. Configuration for overriding inline ML Advanced malware sandbox
+        # actions per protocol.
         # Corresponds to the JSON property `wildfireInlineMlOverrides`
         # @return [Array<Google::Apis::NetworksecurityV1beta1::WildfireInlineMlOverride>]
         attr_accessor :wildfire_inline_ml_overrides
       
-        # Defines the settings for WildFire Inline ML analysis.
+        # Defines the settings for Advanced malware sandbox inline ML analysis.
         # Corresponds to the JSON property `wildfireInlineMlSetting`
         # @return [Google::Apis::NetworksecurityV1beta1::WildfireInlineMlSettings]
         attr_accessor :wildfire_inline_ml_setting
       
-        # Optional. Settings for WildFire Inline ML analysis.
+        # Optional. Deprecated: Use `wildfire_inline_ml_setting` instead. Settings for
+        # Advanced malware sandbox inline ML analysis.
         # Corresponds to the JSON property `wildfireInlineMlSettings`
         # @return [Array<Google::Apis::NetworksecurityV1beta1::WildfireInlineMlSettings>]
         attr_accessor :wildfire_inline_ml_settings
       
-        # Optional. Configuration for overriding WildFire actions per protocol.
+        # Optional. Configuration for overriding Advanced malware sandbox actions per
+        # protocol.
         # Corresponds to the JSON property `wildfireOverrides`
         # @return [Array<Google::Apis::NetworksecurityV1beta1::WildfireOverride>]
         attr_accessor :wildfire_overrides
       
-        # Optional. Whether to hold the transfer of a file while the WildFire real-time
-        # signature cloud performs a signature lookup. Default value is false.
+        # Optional. Whether to hold the transfer of a file while the Advanced malware
+        # sandbox real-time signature cloud performs a signature lookup. The default
+        # value is `false`.
         # Corresponds to the JSON property `wildfireRealtimeLookup`
         # @return [Boolean]
         attr_accessor :wildfire_realtime_lookup
         alias_method :wildfire_realtime_lookup?, :wildfire_realtime_lookup
       
-        # Optional. Configurations for WildFire file submissions.
+        # Optional. Configurations for Advanced malware sandbox (WildFire) file
+        # submissions.
         # Corresponds to the JSON property `wildfireSubmissionRules`
         # @return [Array<Google::Apis::NetworksecurityV1beta1::WildfireSubmissionRule>]
         attr_accessor :wildfire_submission_rules
       
-        # Optional. Configuration for overriding WildFire threats action by threat_id
-        # match.
+        # Optional. Configuration for overriding the Advanced malware sandbox threat
+        # action by `threat_id` match.
         # Corresponds to the JSON property `wildfireThreatOverrides`
         # @return [Array<Google::Apis::NetworksecurityV1beta1::WildfireThreatOverride>]
         attr_accessor :wildfire_threat_overrides
@@ -6218,29 +6238,30 @@ module Google
         end
       end
       
-      # The list of file type configurations to be scanned by WildFire Inline Cloud
-      # Analysis.
+      # The list of file type configurations to be scanned by Advanced malware sandbox
+      # inline cloud analysis.
       class WildfireInlineCloudAnalysisRule
         include Google::Apis::Core::Hashable
       
-        # Required. Action to take when a threat is detected using WildFire Inline Cloud
-        # Analysis. The default Value is DENY.
+        # Required. Action to take when a threat is detected using Advanced malware
+        # sandbox inline cloud analysis. The default value is `DENY`.
         # Corresponds to the JSON property `action`
         # @return [String]
         attr_accessor :action
       
-        # The options to submit a custom list of file types for scan.
+        # The options to submit a custom list of file types for scanning.
         # Corresponds to the JSON property `customFileTypes`
         # @return [Google::Apis::NetworksecurityV1beta1::WildfireInlineCloudAnalysisRuleCustomFileTypes]
         attr_accessor :custom_file_types
       
-        # Required. Direction for the file to be analyzed by WildFire Inline Cloud
-        # Analysis.
+        # Required. Direction for the files to be analyzed by Advanced malware sandbox
+        # inline cloud analysis.
         # Corresponds to the JSON property `direction`
         # @return [String]
         attr_accessor :direction
       
-        # Required. File selection mode for WildFire inline cloud analysis.
+        # Required. File selection mode for Advanced malware sandbox inline cloud
+        # analysis.
         # Corresponds to the JSON property `fileSelectionMode`
         # @return [String]
         attr_accessor :file_selection_mode
@@ -6258,11 +6279,12 @@ module Google
         end
       end
       
-      # The options to submit a custom list of file types for scan.
+      # The options to submit a custom list of file types for scanning.
       class WildfireInlineCloudAnalysisRuleCustomFileTypes
         include Google::Apis::Core::Hashable
       
-        # Required. File types to be submitted for WildFire inline cloud analysis.
+        # Required. File types to be submitted for Advanced malware sandbox inline cloud
+        # analysis.
         # Corresponds to the JSON property `fileTypes`
         # @return [Array<String>]
         attr_accessor :file_types
@@ -6277,17 +6299,18 @@ module Google
         end
       end
       
-      # Defines the file to exclude from WildFire Inline ML analysis.
+      # Defines the file to exclude from Advanced malware sandbox inline ML analysis.
       class WildfireInlineMlFileException
         include Google::Apis::Core::Hashable
       
-        # Optional. Name of the file to exclude from WildFire Inline ML analysis.
+        # Optional. Name of the file to exclude from Advanced malware sandbox inline ML
+        # analysis.
         # Corresponds to the JSON property `filename`
         # @return [String]
         attr_accessor :filename
       
-        # Required. Machine learning partial hash of the file to exclude from WildFire
-        # Inline ML analysis.
+        # Required. Machine learning partial hash of the file to exclude from Advanced
+        # malware sandbox inline ML analysis.
         # Corresponds to the JSON property `partialHash`
         # @return [String]
         attr_accessor :partial_hash
@@ -6303,16 +6326,17 @@ module Google
         end
       end
       
-      # Defines what action to take for WildFire Inline ML threats per protocol.
+      # Defines what action to take for Advanced malware sandbox inline ML threats per
+      # protocol.
       class WildfireInlineMlOverride
         include Google::Apis::Core::Hashable
       
-        # Required. The action to take for WildFire Inline ML override.
+        # Required. The action to take for Advanced malware sandbox inline ML override.
         # Corresponds to the JSON property `action`
         # @return [String]
         attr_accessor :action
       
-        # Required. Protocol to match for WildFire Inline ML override.
+        # Required. Protocol to match for Advanced malware sandbox inline ML override.
         # Corresponds to the JSON property `protocol`
         # @return [String]
         attr_accessor :protocol
@@ -6328,16 +6352,18 @@ module Google
         end
       end
       
-      # Defines the settings for WildFire Inline ML analysis.
+      # Defines the settings for Advanced malware sandbox inline ML analysis.
       class WildfireInlineMlSettings
         include Google::Apis::Core::Hashable
       
-        # Optional. List of files to exclude from WildFire Inline ML analysis.
+        # Optional. List of files to exclude from Advanced malware sandbox inline ML
+        # analysis.
         # Corresponds to the JSON property `fileExceptions`
         # @return [Array<Google::Apis::NetworksecurityV1beta1::WildfireInlineMlFileException>]
         attr_accessor :file_exceptions
       
-        # Optional. List of Inline ML configs to enable in WildFire Inline ML analysis.
+        # Optional. List of inline ML configurations to enable in Advanced malware
+        # sandbox inline ML analysis.
         # Corresponds to the JSON property `inlineMlConfigs`
         # @return [Array<Google::Apis::NetworksecurityV1beta1::WildfireInlineMlSettingsInlineMlConfig>]
         attr_accessor :inline_ml_configs
@@ -6353,16 +6379,16 @@ module Google
         end
       end
       
-      # Configuration for WildFire Inline ML analysis per file type.
+      # Configuration for Advanced malware sandbox inline ML analysis per file type.
       class WildfireInlineMlSettingsInlineMlConfig
         include Google::Apis::Core::Hashable
       
-        # Required. Action to take when a threat is detected using Inline ML.
+        # Required. Action to take when a threat is detected using inline ML.
         # Corresponds to the JSON property `action`
         # @return [String]
         attr_accessor :action
       
-        # Required. File type to configure Inline ML for.
+        # Required. File type to configure inline ML for.
         # Corresponds to the JSON property `fileType`
         # @return [String]
         attr_accessor :file_type
@@ -6378,7 +6404,7 @@ module Google
         end
       end
       
-      # Defines what action to take for WildFire threats per protocol.
+      # Defines what action to take for Advanced malware sandbox threats per protocol.
       class WildfireOverride
         include Google::Apis::Core::Hashable
       
@@ -6404,22 +6430,22 @@ module Google
         end
       end
       
-      # Defines the file types to be submitted for WildFire analysis and the direction
-      # of the traffic.
+      # Defines the file types to be submitted for Advanced malware sandbox analysis
+      # and the direction of the traffic.
       class WildfireSubmissionRule
         include Google::Apis::Core::Hashable
       
-        # The options to submit a custom list of file types for scan.
+        # The options to submit a custom list of file types for scanning.
         # Corresponds to the JSON property `customFileTypes`
         # @return [Google::Apis::NetworksecurityV1beta1::WildfireSubmissionRuleCustomFileTypes]
         attr_accessor :custom_file_types
       
-        # Required. Direction for the files to be analyzed by WildFire.
+        # Required. Direction for the files to be analyzed by Advanced malware sandbox.
         # Corresponds to the JSON property `direction`
         # @return [String]
         attr_accessor :direction
       
-        # Required. File selection mode for WildFire analysis.
+        # Required. File selection mode for Advanced malware sandbox analysis.
         # Corresponds to the JSON property `fileSelectionMode`
         # @return [String]
         attr_accessor :file_selection_mode
@@ -6436,11 +6462,11 @@ module Google
         end
       end
       
-      # The options to submit a custom list of file types for scan.
+      # The options to submit a custom list of file types for scanning.
       class WildfireSubmissionRuleCustomFileTypes
         include Google::Apis::Core::Hashable
       
-        # Required. File types to be submitted for WildFire analysis.
+        # Required. File types to be submitted for Advanced malware sandbox analysis.
         # Corresponds to the JSON property `fileTypes`
         # @return [Array<String>]
         attr_accessor :file_types
@@ -6455,7 +6481,8 @@ module Google
         end
       end
       
-      # Defines what action to take for a specific WildFire threat_id match.
+      # Defines what action to take for a specific Advanced malware sandbox `threat_id`
+      # match.
       class WildfireThreatOverride
         include Google::Apis::Core::Hashable
       
@@ -6480,86 +6507,91 @@ module Google
         end
       end
       
-      # Message for a WildfireVerdictChangeRequest.
+      # Message for an Advanced malware sandbox verdict change request (`
+      # WildfireVerdictChangeRequest`).
       class WildfireVerdictChangeRequest
         include Google::Apis::Core::Hashable
       
-        # Required. The justification for the verdict change request. Max length 2048
-        # characters.
+        # Required. The justification for the verdict change request. The maximum length
+        # is 2048 characters.
         # Corresponds to the JSON property `comment`
         # @return [String]
         attr_accessor :comment
       
-        # Output only. The timestamp when the WildfireVerdictChangeRequest was created.
+        # Output only. The timestamp when the `WildfireVerdictChangeRequest` was created.
         # Corresponds to the JSON property `createTime`
         # @return [String]
         attr_accessor :create_time
       
-        # Output only. The file name of the Malware Sample.
+        # Output only. The file name of the malware sample.
         # Corresponds to the JSON property `fileName`
         # @return [String]
         attr_accessor :file_name
       
-        # Output only. The file type of the Malware Sample.
+        # Output only. The file type of the malware sample.
         # Corresponds to the JSON property `fileType`
         # @return [String]
         attr_accessor :file_type
       
-        # Output only. The final verdict of the Malware Sample.
+        # Output only. The final verdict of the malware sample.
         # Corresponds to the JSON property `finalVerdict`
         # @return [String]
         attr_accessor :final_verdict
       
-        # Output only. Identifier. The relative name of the WildfireVerdictChangeRequest.
-        # Output only. This is a unique identifier generated by the third party API.
-        # Format: organizations|projects/`project_or_organization`/locations/`location`/
+        # Output only. Identifier. The relative name of the `
+        # WildfireVerdictChangeRequest`. This is a unique identifier generated by the
+        # third-party API. Format: `organizations/`organization`/locations/`location`/
         # firewallEndpoints/`firewall_endpoint`/wildfireVerdictChangeRequests/`
-        # wildfire_verdict_change_request_id` Where `wildfire_verdict_change_request_id`
-        # is the ID in the format: ^[0-9a-fA-F]`8`-[0-9a-fA-F]`4`-[0-9a-fA-F]`4`-[0-9a-
-        # fA-F]`4`-[0-9a-fA-F]`12`$
+        # wildfire_verdict_change_request_id`` or `projects/`project`/locations/`
+        # location`/firewallEndpoints/`firewall_endpoint`/wildfireVerdictChangeRequests/`
+        # wildfire_verdict_change_request_id``. Where ``
+        # wildfire_verdict_change_request_id`` is an ID in the format `^[0-9a-fA-F]`8`-[
+        # 0-9a-fA-F]`4`-[0-9a-fA-F]`4`-[0-9a-fA-F]`4`-[0-9a-fA-F]`12`$`.
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name
       
-        # Required. The suggested verdict to apply to the Malware Sample.
+        # Required. The suggested verdict to apply to the malware sample.
         # Corresponds to the JSON property `newVerdict`
         # @return [String]
         attr_accessor :new_verdict
       
-        # Output only. The original verdict of the Malware Sample.
+        # Output only. The original verdict of the malware sample.
         # Corresponds to the JSON property `oldVerdict`
         # @return [String]
         attr_accessor :old_verdict
       
-        # Output only. The timestamp when the WildfireVerdictChangeRequest was resolved.
+        # Output only. The timestamp when the `WildfireVerdictChangeRequest` was
+        # resolved.
         # Corresponds to the JSON property `resolutionTime`
         # @return [String]
         attr_accessor :resolution_time
       
-        # Required. The SHA256 hash of the Malware Sample to change the verdict of.
+        # Required. The SHA256 hash ([FIPS 180-4](https://csrc.nist.gov/publications/
+        # detail/fips/180/4/final)) of the malware sample that requires a verdict change.
         # Corresponds to the JSON property `sha256`
         # @return [String]
         attr_accessor :sha256
       
-        # Output only. The region of the file associated with the Malware Sample.
+        # Output only. The region of the file associated with the malware sample.
         # Corresponds to the JSON property `sourceRegion`
         # @return [String]
         attr_accessor :source_region
       
-        # Output only. The review state of the WildfireVerdictChangeRequest.
+        # Output only. The review state of the `WildfireVerdictChangeRequest`.
         # Corresponds to the JSON property `state`
         # @return [String]
         attr_accessor :state
       
-        # Output only. The timestamp when the WildfireVerdictChangeRequest was last
+        # Output only. The timestamp when the `WildfireVerdictChangeRequest` was last
         # updated.
         # Corresponds to the JSON property `updateTime`
         # @return [String]
         attr_accessor :update_time
       
-        # Output only. The ID of the WildfireVerdictChangeRequest. This is a unique
-        # identifier generated by the third party API. Format: ^[0-9a-fA-F]`8`-[0-9a-fA-
-        # F]`4`-[0-9a-fA-F]`4`-[0-9a-fA-F]`4`-[0-9a-fA-F]`12`$
+        # Output only. The ID of the `WildfireVerdictChangeRequest`. This is a unique
+        # identifier generated by the third-party API. Format: `^[0-9a-fA-F]`8`-[0-9a-fA-
+        # F]`4`-[0-9a-fA-F]`4`-[0-9a-fA-F]`4`-[0-9a-fA-F]`12`$`.
         # Corresponds to the JSON property `wildfireVerdictChangeRequestId`
         # @return [String]
         attr_accessor :wildfire_verdict_change_request_id

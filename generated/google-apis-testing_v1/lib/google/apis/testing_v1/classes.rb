@@ -165,6 +165,17 @@ module Google
         # @return [String]
         attr_accessor :app_package_id
       
+        # Optional. Whether to use Private Compute Core (PCC) sandbox testing. For self-
+        # instrumenting test APKs, the test process runs directly inside the PCC sandbox.
+        # For separate test and application APKs, the PCC sandbox is configured to
+        # allow the application's PCC components to run and accept connections from the
+        # test process. Effective only on Android 17 (API level 37) and higher, ignored
+        # otherwise. Cannot be combined with `OrchestratorOption.USE_ORCHESTRATOR`.
+        # Corresponds to the JSON property `instrumentInPrivateComputeCore`
+        # @return [Boolean]
+        attr_accessor :instrument_in_private_compute_core
+        alias_method :instrument_in_private_compute_core?, :instrument_in_private_compute_core
+      
         # The option of whether running each test within its own invocation of
         # instrumentation with Android Test Orchestrator or not. ** Orchestrator is only
         # compatible with AndroidJUnitRunner version 1.1 or higher! ** Orchestrator
@@ -214,6 +225,7 @@ module Google
           @app_apk = args[:app_apk] if args.key?(:app_apk)
           @app_bundle = args[:app_bundle] if args.key?(:app_bundle)
           @app_package_id = args[:app_package_id] if args.key?(:app_package_id)
+          @instrument_in_private_compute_core = args[:instrument_in_private_compute_core] if args.key?(:instrument_in_private_compute_core)
           @orchestrator_option = args[:orchestrator_option] if args.key?(:orchestrator_option)
           @sharding_option = args[:sharding_option] if args.key?(:sharding_option)
           @test_apk = args[:test_apk] if args.key?(:test_apk)
