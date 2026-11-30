@@ -316,6 +316,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class DeviceWidePolicies
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class DeviceWideRadioState
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class DisplayProp
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1732,6 +1744,7 @@ module Google
           property :airplane_mode_state, as: 'airplaneModeState'
           property :cellular_two_g_state, as: 'cellularTwoGState'
           property :minimum_wifi_security_level, as: 'minimumWifiSecurityLevel'
+          property :nfc, as: 'nfc'
           property :ultra_wideband_state, as: 'ultraWidebandState'
           property :user_initiated_add_esim_settings, as: 'userInitiatedAddEsimSettings'
           property :wifi_state, as: 'wifiState'
@@ -1748,6 +1761,21 @@ module Google
           property :is_encrypted, as: 'isEncrypted'
           property :unknown_sources_enabled, as: 'unknownSourcesEnabled'
           property :verify_apps_enabled, as: 'verifyAppsEnabled'
+        end
+      end
+      
+      class DeviceWidePolicies
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :device_radio_state, as: 'deviceRadioState', class: Google::Apis::AndroidmanagementV1::DeviceWideRadioState, decorator: Google::Apis::AndroidmanagementV1::DeviceWideRadioState::Representation
+      
+        end
+      end
+      
+      class DeviceWideRadioState
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :nfc, as: 'nfc'
         end
       end
       
@@ -2544,6 +2572,8 @@ module Google
           property :device_owner_lock_screen_info, as: 'deviceOwnerLockScreenInfo', class: Google::Apis::AndroidmanagementV1::UserFacingMessage, decorator: Google::Apis::AndroidmanagementV1::UserFacingMessage::Representation
       
           property :device_radio_state, as: 'deviceRadioState', class: Google::Apis::AndroidmanagementV1::DeviceRadioState, decorator: Google::Apis::AndroidmanagementV1::DeviceRadioState::Representation
+      
+          property :device_wide_policies, as: 'deviceWidePolicies', class: Google::Apis::AndroidmanagementV1::DeviceWidePolicies, decorator: Google::Apis::AndroidmanagementV1::DeviceWidePolicies::Representation
       
           property :display_settings, as: 'displaySettings', class: Google::Apis::AndroidmanagementV1::DisplaySettings, decorator: Google::Apis::AndroidmanagementV1::DisplaySettings::Representation
       
