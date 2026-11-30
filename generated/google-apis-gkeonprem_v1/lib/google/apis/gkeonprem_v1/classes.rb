@@ -5667,6 +5667,11 @@ module Google
         # @return [String]
         attr_accessor :update_time
       
+        # ValidationCheck represents the result of preflight check.
+        # Corresponds to the JSON property `validationCheck`
+        # @return [Google::Apis::GkeonpremV1::ValidationCheck]
+        attr_accessor :validation_check
+      
         def initialize(**args)
            update!(**args)
         end
@@ -5687,6 +5692,7 @@ module Google
           @status = args[:status] if args.key?(:status)
           @uid = args[:uid] if args.key?(:uid)
           @update_time = args[:update_time] if args.key?(:update_time)
+          @validation_check = args[:validation_check] if args.key?(:validation_check)
         end
       end
       
