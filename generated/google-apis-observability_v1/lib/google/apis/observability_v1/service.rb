@@ -971,6 +971,42 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
+        # Initiates reprovisioning of a bucket. This is allowed only a single time for a
+        # bucket and results in data loss. Subsequent calls to this method for the same
+        # bucket will result in a FAILED_PRECONDITION (400 Bad Request) error.
+        # @param [String] name
+        #   Required. Name of the bucket to reprovision. The format is: projects/[
+        #   PROJECT_ID]/locations/[LOCATION]/buckets/[BUCKET_ID]
+        # @param [Google::Apis::ObservabilityV1::ReprovisionBucketRequest] reprovision_bucket_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ObservabilityV1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ObservabilityV1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def reprovision_bucket(name, reprovision_bucket_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+name}:reprovision', options)
+          command.request_representation = Google::Apis::ObservabilityV1::ReprovisionBucketRequest::Representation
+          command.request_object = reprovision_bucket_request_object
+          command.response_representation = Google::Apis::ObservabilityV1::Operation::Representation
+          command.response_class = Google::Apis::ObservabilityV1::Operation
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Get a dataset.
         # @param [String] name
         #   Required. Name of the dataset to retrieve. The format is: projects/[PROJECT_ID]
@@ -1442,6 +1478,222 @@ module Google
           command.query['pageSize'] = page_size unless page_size.nil?
           command.query['pageToken'] = page_token unless page_token.nil?
           command.query['returnPartialSuccess'] = return_partial_success unless return_partial_success.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Create a Report.
+        # @param [String] parent
+        #   Required. The full resource name of the location where the report should be
+        #   created projects/[PROJECT_ID]/locations/[LOCATION_ID] For example: projects/my-
+        #   project/locations/global
+        # @param [Google::Apis::ObservabilityV1::Report] report_object
+        # @param [String] report_id
+        #   Required. A client-assigned identifier for the report. The maximum length is
+        #   63 characters. Valid characters are `a-zA-Z0-9-._~%!$&'()*+,;=@`
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ObservabilityV1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ObservabilityV1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def create_project_location_report(parent, report_object = nil, report_id: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+parent}/reports', options)
+          command.request_representation = Google::Apis::ObservabilityV1::Report::Representation
+          command.request_object = report_object
+          command.response_representation = Google::Apis::ObservabilityV1::Operation::Representation
+          command.response_class = Google::Apis::ObservabilityV1::Operation
+          command.params['parent'] = parent unless parent.nil?
+          command.query['reportId'] = report_id unless report_id.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Deletes a Report resource.
+        # @param [String] name
+        #   Required. The resource name of the report to delete. Format: projects/`project`
+        #   /locations/`location`/reports/`REPORT_ID`
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ObservabilityV1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ObservabilityV1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def delete_project_location_report(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:delete, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::ObservabilityV1::Operation::Representation
+          command.response_class = Google::Apis::ObservabilityV1::Operation
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Report Endpoints Gets a Report resource.
+        # @param [String] name
+        #   Required. The resource name of the report to retrieve. Format: projects/`
+        #   project`/locations/`location`/reports/`REPORT_ID`
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ObservabilityV1::Report] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ObservabilityV1::Report]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def get_project_location_report(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::ObservabilityV1::Report::Representation
+          command.response_class = Google::Apis::ObservabilityV1::Report
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Lists Report resources
+        # @param [String] parent
+        #   Required. The scope of reports to list Format: projects/`project`/locations/`
+        #   location`
+        # @param [Fixnum] page_size
+        #   Optional. The maximum number of results to return from this request. Note that
+        #   the server may return fewer reports than requested. If unspecified, the server
+        #   will pick an appropriate default. The maximum value is 100; values above 100
+        #   will be coerced to 100. If not provided, the default page size is 10.
+        # @param [String] page_token
+        #   Optional. A page token, received from a previous `ListReports` call. Provide
+        #   this to retrieve the subsequent page. When paginating, all other parameters
+        #   provided to `ListReports` must match the call that provided the page token (
+        #   except `page_size`, which may differ).
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ObservabilityV1::ListReportsResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ObservabilityV1::ListReportsResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_project_location_reports(parent, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/reports', options)
+          command.response_representation = Google::Apis::ObservabilityV1::ListReportsResponse::Representation
+          command.response_class = Google::Apis::ObservabilityV1::ListReportsResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Updates a Report resource.
+        # @param [String] name
+        #   Identifier. The resource name of the report. Format: projects/`project`/
+        #   locations/`location`/reports/`report`
+        # @param [Google::Apis::ObservabilityV1::Report] report_object
+        # @param [String] update_mask
+        #   Optional. The field mask specifying which fields of the report are to be
+        #   updated.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ObservabilityV1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ObservabilityV1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def patch_project_location_report(name, report_object = nil, update_mask: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:patch, 'v1/{+name}', options)
+          command.request_representation = Google::Apis::ObservabilityV1::Report::Representation
+          command.request_object = report_object
+          command.response_representation = Google::Apis::ObservabilityV1::Operation::Representation
+          command.response_class = Google::Apis::ObservabilityV1::Operation
+          command.params['name'] = name unless name.nil?
+          command.query['updateMask'] = update_mask unless update_mask.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Sends a Report resource via email.
+        # @param [String] name
+        #   Required. The resource name of the report to send. Format: projects/`project`/
+        #   locations/`location`/reports/`REPORT_ID`
+        # @param [Google::Apis::ObservabilityV1::SendReportRequest] send_report_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ObservabilityV1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ObservabilityV1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def send_report(name, send_report_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+name}:send', options)
+          command.request_representation = Google::Apis::ObservabilityV1::SendReportRequest::Representation
+          command.request_object = send_report_request_object
+          command.response_representation = Google::Apis::ObservabilityV1::Operation::Representation
+          command.response_class = Google::Apis::ObservabilityV1::Operation
+          command.params['name'] = name unless name.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)

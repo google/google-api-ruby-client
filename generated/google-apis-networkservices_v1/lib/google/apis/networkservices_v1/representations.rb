@@ -664,6 +664,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ProducerExtensionExtensionBehavior
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class ProducerExtensionExtensionSettings
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1937,7 +1943,6 @@ module Google
           property :log_config, as: 'logConfig', class: Google::Apis::NetworkservicesV1::MulticastLogConfig, decorator: Google::Apis::NetworkservicesV1::MulticastLogConfig::Representation
       
           property :multicast_consumer_association, as: 'multicastConsumerAssociation'
-          property :multicast_group, as: 'multicastGroup'
           property :multicast_group_range_activation, as: 'multicastGroupRangeActivation'
           property :name, as: 'name'
           property :resource_state, as: 'resourceState'
@@ -2014,10 +2019,20 @@ module Google
         end
       end
       
+      class ProducerExtensionExtensionBehavior
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :request_body_action, as: 'requestBodyAction'
+          property :response_body_action, as: 'responseBodyAction'
+        end
+      end
+      
       class ProducerExtensionExtensionSettings
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :authority, as: 'authority'
+          property :extension_behavior, as: 'extensionBehavior', class: Google::Apis::NetworkservicesV1::ProducerExtensionExtensionBehavior, decorator: Google::Apis::NetworkservicesV1::ProducerExtensionExtensionBehavior::Representation
+      
           property :observability_mode, as: 'observabilityMode'
           property :service, as: 'service'
           collection :supported_events, as: 'supportedEvents'
@@ -2232,6 +2247,8 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :create_time, as: 'createTime'
           property :description, as: 'description'
+          property :kms_key_name, as: 'kmsKeyName'
+          property :kms_key_version, as: 'kmsKeyVersion'
           hash :labels, as: 'labels'
           property :log_config, as: 'logConfig', class: Google::Apis::NetworkservicesV1::WasmPluginLogConfig, decorator: Google::Apis::NetworkservicesV1::WasmPluginLogConfig::Representation
       
