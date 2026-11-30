@@ -328,6 +328,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleApiFieldInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Http
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -659,6 +665,12 @@ module Google
       end
       
       class Type
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class TypeReference
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1201,6 +1213,15 @@ module Google
           property :common, as: 'common', class: Google::Apis::ServicemanagementV1::CommonLanguageSettings, decorator: Google::Apis::ServicemanagementV1::CommonLanguageSettings::Representation
       
           hash :renamed_services, as: 'renamedServices'
+        end
+      end
+      
+      class GoogleApiFieldInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :format, as: 'format'
+          collection :referenced_types, as: 'referencedTypes', class: Google::Apis::ServicemanagementV1::TypeReference, decorator: Google::Apis::ServicemanagementV1::TypeReference::Representation
+      
         end
       end
       
@@ -1814,6 +1835,13 @@ module Google
           property :source_context, as: 'sourceContext', class: Google::Apis::ServicemanagementV1::SourceContext, decorator: Google::Apis::ServicemanagementV1::SourceContext::Representation
       
           property :syntax, as: 'syntax'
+        end
+      end
+      
+      class TypeReference
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :type_name, as: 'typeName'
         end
       end
       

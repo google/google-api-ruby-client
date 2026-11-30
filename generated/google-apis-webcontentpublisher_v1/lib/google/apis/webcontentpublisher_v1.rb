@@ -29,6 +29,9 @@ module Google
       # This is NOT the gem version.
       VERSION = 'V1'
 
+      # Private Service: https://www.googleapis.com/auth/webcontentpublisher.publications.entitlements.readonly.system
+      AUTH_WEBCONTENTPUBLISHER_PUBLICATIONS_ENTITLEMENTS_READONLY_SYSTEM = 'https://www.googleapis.com/auth/webcontentpublisher.publications.entitlements.readonly.system'
+
       # Private Service: https://www.googleapis.com/auth/webcontentpublisher.publications.manage.system
       AUTH_WEBCONTENTPUBLISHER_PUBLICATIONS_MANAGE_SYSTEM = 'https://www.googleapis.com/auth/webcontentpublisher.publications.manage.system'
     end

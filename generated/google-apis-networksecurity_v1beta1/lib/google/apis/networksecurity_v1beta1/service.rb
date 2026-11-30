@@ -539,28 +539,31 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Creates a new FirewallEndpoint in a given organization and location.
+        # Creates a new firewall endpoint in a given organization and location.
         # @param [String] parent
-        #   Required. Value for parent.
+        #   Required. The parent resource where this firewall endpoint is created. Format:
+        #   `organizations/`organization`/locations/`location`` or `projects/`project`/
+        #   locations/`location``.
         # @param [Google::Apis::NetworksecurityV1beta1::FirewallEndpoint] firewall_endpoint_object
         # @param [String] firewall_endpoint_id
-        #   Required. Id of the requesting object. If auto-generating Id server-side,
-        #   remove this field and firewall_endpoint_id from the method_signature of Create
-        #   RPC.
+        #   Required. The ID to use for the firewall endpoint, which becomes the final
+        #   component of the endpoint's resource name. This value must be 1-63 characters
+        #   long, start with a lowercase letter, contain only lowercase letters, numbers,
+        #   and hyphens, and cannot end with a hyphen.
         # @param [String] request_id
         #   Optional. An optional request ID to identify requests. Specify a unique
-        #   request ID so that if you must retry your request, the server will know to
-        #   ignore the request if it has already been completed. The server will guarantee
-        #   that for at least 60 minutes since the first request. For example, consider a
-        #   situation where you make an initial request and the request times out. If you
-        #   make the request again with the same request ID, the server can check if
-        #   original operation with the same request ID was received, and if so, will
-        #   ignore the second request. This prevents clients from accidentally creating
-        #   duplicate commitments. The request ID must be a valid UUID with the exception
-        #   that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
+        #   request ID so that if you must retry your request, the server knows to ignore
+        #   the request if it has already been completed. The server guarantees that for
+        #   at least 60 minutes since the first request. For example, consider a situation
+        #   where you make an initial request and the request times out. If you make the
+        #   request again with the same request ID, the server can check if the original
+        #   operation with the same request ID was received, and if so, ignores the second
+        #   request. This prevents clients from accidentally creating duplicate
+        #   commitments. The request ID must be a valid UUID with the exception that zero
+        #   UUID is not supported (`00000000-0000-0000-0000-000000000000`).
         # @param [Boolean] validate_only
-        #   Optional. If set, validate the request and preview the endpoint, but do not
-        #   actually create it.
+        #   Optional. If set, validates the request and previews the endpoint, but does
+        #   not actually create it.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -593,20 +596,20 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Deletes a single org Endpoint.
+        # Deletes a single organization endpoint.
         # @param [String] name
-        #   Required. Name of the resource
+        #   Required. The name of the resource.
         # @param [String] request_id
         #   Optional. An optional request ID to identify requests. Specify a unique
-        #   request ID so that if you must retry your request, the server will know to
-        #   ignore the request if it has already been completed. The server will guarantee
-        #   that for at least 60 minutes after the first request. For example, consider a
-        #   situation where you make an initial request and the request times out. If you
-        #   make the request again with the same request ID, the server can check if
-        #   original operation with the same request ID was received, and if so, will
-        #   ignore the second request. This prevents clients from accidentally creating
-        #   duplicate commitments. The request ID must be a valid UUID with the exception
-        #   that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
+        #   request ID so that if you must retry your request, the server knows to ignore
+        #   the request if it has already been completed. The server guarantees that for
+        #   at least 60 minutes after the first request. For example, consider a situation
+        #   where you make an initial request and the request times out. If you make the
+        #   request again with the same request ID, the server can check if the original
+        #   operation with the same request ID was received, and if so, ignores the second
+        #   request. This prevents clients from accidentally creating duplicate
+        #   commitments. The request ID must be a valid UUID with the exception that zero
+        #   UUID is not supported (`00000000-0000-0000-0000-000000000000`).
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -635,9 +638,9 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Gets details of a single org Endpoint.
+        # Gets details of a single organization endpoint.
         # @param [String] name
-        #   Required. Name of the resource
+        #   Required. The name of the resource.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -665,18 +668,24 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Lists FirewallEndpoints in a given organization and location.
+        # Lists firewall endpoints in a given organization and location.
         # @param [String] parent
-        #   Required. Parent value for ListEndpointsRequest
+        #   Required. The parent resource from which the firewall endpoints are listed.
+        #   Format: `organizations/`organization`/locations/`location`` or `projects/`
+        #   project`/locations/`location``.
         # @param [String] filter
-        #   Optional. Filtering results
+        #   Optional. Filtering results.
         # @param [String] order_by
-        #   Hint for how to order the results
+        #   Optional. Hint for how to order the results.
         # @param [Fixnum] page_size
-        #   Optional. Requested page size. Server may return fewer items than requested.
-        #   If unspecified, server will pick an appropriate default.
+        #   Optional. Requested page size. The server might return fewer items than
+        #   requested. The maximum value is 1000; values above 1000 are coerced to 1000.
+        #   If unspecified, the server picks an appropriate default.
         # @param [String] page_token
-        #   A token identifying a page of results the server should return.
+        #   A page token, received from a previous `ListFirewallEndpoints` call. Provide
+        #   this to retrieve the subsequent page. When paginating, all other parameters
+        #   provided to `ListFirewallEndpoints` must match the call that provided the page
+        #   token.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -708,27 +717,27 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Update a single org Endpoint.
+        # Updates a single organization endpoint.
         # @param [String] name
-        #   Immutable. Identifier. Name of resource.
+        #   Immutable. Identifier. The name of the resource.
         # @param [Google::Apis::NetworksecurityV1beta1::FirewallEndpoint] firewall_endpoint_object
         # @param [String] request_id
         #   Optional. An optional request ID to identify requests. Specify a unique
-        #   request ID so that if you must retry your request, the server will know to
-        #   ignore the request if it has already been completed. The server will guarantee
-        #   that for at least 60 minutes since the first request. For example, consider a
-        #   situation where you make an initial request and the request times out. If you
-        #   make the request again with the same request ID, the server can check if
-        #   original operation with the same request ID was received, and if so, will
-        #   ignore the second request. This prevents clients from accidentally creating
-        #   duplicate commitments. The request ID must be a valid UUID with the exception
-        #   that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
+        #   request ID so that if you must retry your request, the server knows to ignore
+        #   the request if it has already been completed. The server guarantees that for
+        #   at least 60 minutes since the first request. For example, consider a situation
+        #   where you make an initial request and the request times out. If you make the
+        #   request again with the same request ID, the server can check if the original
+        #   operation with the same request ID was received, and if so, ignores the second
+        #   request. This prevents clients from accidentally creating duplicate
+        #   commitments. The request ID must be a valid UUID with the exception that zero
+        #   UUID is not supported (`00000000-0000-0000-0000-000000000000`).
         # @param [String] update_mask
-        #   Required. Field mask is used to specify the fields to be overwritten in the
-        #   Endpoint resource by the update. The fields specified in the update_mask are
-        #   relative to the resource, not the full request. A field will be overwritten if
-        #   it is in the mask. If the user does not provide a mask then all fields will be
-        #   overwritten.
+        #   Required. Field mask used to specify the fields to be overwritten in the `
+        #   FirewallEndpoint` resource by the update. The fields specified in the `
+        #   update_mask` are relative to the resource, not the full request. A field is
+        #   overwritten if it is in the mask. If the user does not provide a mask, then
+        #   all fields present in the request are overwritten.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -760,13 +769,13 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Create WildfireVerdictChangeRequest in a given Firewall Endpoint in an
-        # organization and location.
+        # Creates an Advanced malware sandbox verdict change request in a given firewall
+        # endpoint in an organization and location.
         # @param [String] parent
-        #   Required. Parent value for CreateWildfireVerdictChangeRequestRequest. The
-        #   parent is a firewall endpoint resource. Format: organizations|projects/`
-        #   project_or_organization`/locations/`location`/firewallEndpoints/`
-        #   firewall_endpoint`
+        #   Required. Parent value for `CreateWildfireVerdictChangeRequestRequest`. The
+        #   parent is a firewall endpoint resource. Format: `organizations/`organization`/
+        #   locations/`location`/firewallEndpoints/`firewall_endpoint`` or `projects/`
+        #   project`/locations/`location`/firewallEndpoints/`firewall_endpoint``.
         # @param [Google::Apis::NetworksecurityV1beta1::WildfireVerdictChangeRequest] wildfire_verdict_change_request_object
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
@@ -797,15 +806,17 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Get WildfireVerdictChangeRequest in a given Firewall Endpoint in an
-        # organization and location.
+        # Gets an Advanced malware sandbox verdict change request in a given firewall
+        # endpoint in an organization and location.
         # @param [String] name
-        #   Required. Name of the WildfireVerdictChangeRequest to retrieve. Format:
-        #   organizations|projects/`project_or_organization`/locations/`location`/
-        #   firewallEndpoints/`firewall_endpoint`/wildfireVerdictChangeRequests/`
-        #   wildfire_verdict_change_request_id` Where `wildfire_verdict_change_request_id`
-        #   is the ID in the format: ^[0-9a-fA-F]`8`-[0-9a-fA-F]`4`-[0-9a-fA-F]`4`-[0-9a-
-        #   fA-F]`4`-[0-9a-fA-F]`12`$
+        #   Required. The name of the `WildfireVerdictChangeRequest` to retrieve. Format: `
+        #   organizations/`organization`/locations/`location`/firewallEndpoints/`
+        #   firewall_endpoint`/wildfireVerdictChangeRequests/`
+        #   wildfire_verdict_change_request_id`` or `projects/`project`/locations/`
+        #   location`/firewallEndpoints/`firewall_endpoint`/wildfireVerdictChangeRequests/`
+        #   wildfire_verdict_change_request_id``. Where ``
+        #   wildfire_verdict_change_request_id`` is an ID in the format `^[0-9a-fA-F]`8`-[
+        #   0-9a-fA-F]`4`-[0-9a-fA-F]`4`-[0-9a-fA-F]`4`-[0-9a-fA-F]`12`$`.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -833,24 +844,31 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Lists WildfireVerdictChangeRequests in a given Firewall Endpoint in an
-        # organization and location.
+        # Lists the Advanced malware sandbox (WildFire) verdict change requests in a
+        # given firewall endpoint in an organization and location.
         # @param [String] parent
-        #   Required. Parent value for ListWildfireVerdictChangeRequestsRequest. The
-        #   parent is a firewall endpoint resource. Format: organizations|projects/`
-        #   project_or_organization`/locations/`location`/firewallEndpoints/`
-        #   firewall_endpoint`
+        #   Required. Parent value for `ListWildfireVerdictChangeRequestsRequest`. The
+        #   parent is a firewall endpoint resource. Format: `organizations/`organization`/
+        #   locations/`location`/firewallEndpoints/`firewall_endpoint`` or `projects/`
+        #   project`/locations/`location`/firewallEndpoints/`firewall_endpoint``.
         # @param [String] filter
-        #   Optional. Filter expression to filter the results. See AIP-160 for filtering
-        #   syntax. Supported fields are: - `sha256` (string, equality only, e.g. `sha256 =
-        #   "..."`) - `state` (enum, equality only, e.g. `state = "ACTIVE"`) - `
-        #   create_time` (timestamp, comparisons, e.g. `create_time > "2026-01-01T00:00:
-        #   00Z"`)
+        #   Optional. Filter expression to filter the results. Supported fields are: - `
+        #   sha256` (string, equality only, for example, `sha256 = "..."`) - `state` (enum,
+        #   equality only, valid values are `OPEN`, `CLOSED`, or `PENDING`, for example, `
+        #   state = "PENDING"`) - `create_time` (timestamp, comparisons, for example, `
+        #   create_time >= "2026-01-01T00:00:00Z" AND create_time <= "2026-01-31T23:59:59Z"
+        #   `). If filtering by `create_time`, you must specify both a start time and an
+        #   end time. If `create_time` is not specified, the query defaults to the past 30
+        #   days.
         # @param [Fixnum] page_size
-        #   Optional. Requested page size. Server may return fewer items than requested.
-        #   If unspecified, server will pick an appropriate default.
+        #   Optional. Requested page size. The server might return fewer items than
+        #   requested. If unspecified, the server picks an appropriate default.
         # @param [String] page_token
-        #   Optional. A token identifying a page of results the server should return.
+        #   Optional. A page token, received from a previous `
+        #   ListWildfireVerdictChangeRequests` call. Provide this to retrieve the
+        #   subsequent page. When paginating, all other parameters provided to `
+        #   ListWildfireVerdictChangeRequests` must match the call that provided the page
+        #   token.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -1034,16 +1052,17 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Creates a new SecurityProfileGroup in a given organization and location.
+        # Creates a new security profile group in a given organization and location.
         # @param [String] parent
-        #   Required. The parent resource of the SecurityProfileGroup. Must be in the
-        #   format `projects|organizations/*/locations/`location``.
+        #   Required. The parent resource of the `SecurityProfileGroup`. Format: `
+        #   organizations/`organization`/locations/`location`` or `projects/`project`/
+        #   locations/`location``.
         # @param [Google::Apis::NetworksecurityV1beta1::SecurityProfileGroup] security_profile_group_object
         # @param [String] security_profile_group_id
-        #   Required. Short name of the SecurityProfileGroup resource to be created. This
-        #   value should be 1-63 characters long, containing only letters, numbers,
-        #   hyphens, and underscores, and should not start with a number. E.g. "
-        #   security_profile_group1".
+        #   Required. Short name of the `SecurityProfileGroup` resource to be created.
+        #   This value must be 1 to 63 characters long, contain only lowercase letters,
+        #   numbers, and hyphens, and must not start with a number. For example, `security-
+        #   profile-group1`.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -1074,14 +1093,15 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Deletes a single SecurityProfileGroup.
+        # Deletes a single security profile group.
         # @param [String] name
-        #   Required. A name of the SecurityProfileGroup to delete. Must be in the format `
-        #   projects|organizations/*/locations/`location`/securityProfileGroups/`
-        #   security_profile_group``.
+        #   Required. The name of the `SecurityProfileGroup` to delete. Format: `
+        #   organizations/`organization`/locations/`location`/securityProfileGroups/`
+        #   security_profile_group`` or `projects/`project`/locations/`location`/
+        #   securityProfileGroups/`security_profile_group``.
         # @param [String] etag
-        #   Optional. If client provided etag is out of date, delete will return
-        #   FAILED_PRECONDITION error.
+        #   Optional. If the client-provided `etag` is out of date, the delete request
+        #   returns an `ABORTED` error.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -1110,11 +1130,12 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Gets details of a single SecurityProfileGroup.
+        # Gets details of a single security profile group.
         # @param [String] name
-        #   Required. A name of the SecurityProfileGroup to get. Must be in the format `
-        #   projects|organizations/*/locations/`location`/securityProfileGroups/`
-        #   security_profile_group``.
+        #   Required. The name of the `SecurityProfileGroup` to get. Format: `
+        #   organizations/`organization`/locations/`location`/securityProfileGroups/`
+        #   security_profile_group`` or `projects/`project`/locations/`location`/
+        #   securityProfileGroups/`security_profile_group``.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -1142,17 +1163,21 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Lists SecurityProfileGroups in a given organization and location.
+        # Lists security profile group resources in a given organization and location.
         # @param [String] parent
-        #   Required. The project or organization and location from which the
-        #   SecurityProfileGroups should be listed, specified in the format `projects|
-        #   organizations/*/locations/`location``.
+        #   Required. The project or organization and location from which the `
+        #   SecurityProfileGroup` resources are listed. Format: `organizations/`
+        #   organization`/locations/`location`` or `projects/`project`/locations/`location`
+        #   `.
         # @param [Fixnum] page_size
-        #   Optional. Maximum number of SecurityProfileGroups to return per call.
+        #   Optional. Maximum number of `SecurityProfileGroup` resources to return per
+        #   call. The maximum value is 1000; values above 1000 are coerced to 1000. If
+        #   unspecified, the server picks an appropriate default.
         # @param [String] page_token
-        #   Optional. The value returned by the last `ListSecurityProfileGroupsResponse`
-        #   Indicates that this is a continuation of a prior `ListSecurityProfileGroups`
-        #   call, and that the system should return the next page of data.
+        #   Optional. A page token, received from a previous `ListSecurityProfileGroups`
+        #   call. Provide this to retrieve the subsequent page. When paginating, all other
+        #   parameters provided to `ListSecurityProfileGroups` must match the call that
+        #   provided the page token.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -1182,17 +1207,18 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Updates the parameters of a single SecurityProfileGroup.
+        # Updates the parameters of a single security profile group.
         # @param [String] name
-        #   Immutable. Identifier. Name of the SecurityProfileGroup resource. It matches
-        #   pattern `projects|organizations/*/locations/`location`/securityProfileGroups/`
-        #   security_profile_group``.
+        #   Immutable. Identifier. Name of the `SecurityProfileGroup` resource. Format: `
+        #   organizations/`organization`/locations/`location`/securityProfileGroups/`
+        #   security_profile_group`` or `projects/`project`/locations/`location`/
+        #   securityProfileGroups/`security_profile_group``.
         # @param [Google::Apis::NetworksecurityV1beta1::SecurityProfileGroup] security_profile_group_object
         # @param [String] update_mask
-        #   Required. Field mask is used to specify the fields to be overwritten in the
-        #   SecurityProfileGroup resource by the update. The fields specified in the
-        #   update_mask are relative to the resource, not the full request. A field will
-        #   be overwritten if it is in the mask.
+        #   Required. Field mask is used to specify the fields to be overwritten in the `
+        #   SecurityProfileGroup` resource by the update. The fields specified in the `
+        #   update_mask` are relative to the resource, not the full request. A field is
+        #   overwritten if it is in the mask.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -1223,15 +1249,17 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Creates a new SecurityProfile in a given organization and location.
+        # Creates a new security profile in a given organization and location.
         # @param [String] parent
-        #   Required. The parent resource of the SecurityProfile. Must be in the format `
-        #   projects|organizations/*/locations/`location``.
+        #   Required. The parent resource of the `SecurityProfile`. Format: `organizations/
+        #   `organization`/locations/`location`` or `projects/`project`/locations/`
+        #   location``.
         # @param [Google::Apis::NetworksecurityV1beta1::SecurityProfile] security_profile_object
         # @param [String] security_profile_id
-        #   Required. Short name of the SecurityProfile resource to be created. This value
-        #   should be 1-63 characters long, containing only letters, numbers, hyphens, and
-        #   underscores, and should not start with a number. E.g. "security_profile1".
+        #   Required. Short name of the `SecurityProfile` resource to be created. This
+        #   value must be 1 to 63 characters long, contain only lowercase letters, numbers,
+        #   and hyphens, and must not start with a number. For example, `security-
+        #   profile1`.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -1262,14 +1290,14 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Deletes a single SecurityProfile.
+        # Deletes a single security profile.
         # @param [String] name
-        #   Required. A name of the SecurityProfile to delete. Must be in the format `
-        #   projects|organizations/*/locations/`location`/securityProfiles/`
-        #   security_profile_id``.
+        #   Required. The name of the `SecurityProfile` to delete. Format: `organizations/`
+        #   organization`/locations/`location`/securityProfiles/`security_profile`` or `
+        #   projects/`project`/locations/`location`/securityProfiles/`security_profile``.
         # @param [String] etag
-        #   Optional. If client provided etag is out of date, delete will return
-        #   FAILED_PRECONDITION error.
+        #   Optional. If the client-provided `etag` is out of date, the delete request
+        #   returns an `ABORTED` error.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -1298,11 +1326,11 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Gets details of a single SecurityProfile.
+        # Gets details of a single security profile.
         # @param [String] name
-        #   Required. A name of the SecurityProfile to get. Must be in the format `
-        #   projects|organizations/*/locations/`location`/securityProfiles/`
-        #   security_profile_id``.
+        #   Required. The name of the `SecurityProfile` to get. Format: `organizations/`
+        #   organization`/locations/`location`/securityProfiles/`security_profile`` or `
+        #   projects/`project`/locations/`location`/securityProfiles/`security_profile``.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -1330,17 +1358,20 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Lists SecurityProfiles in a given organization and location.
+        # Lists security profile resources in a given organization and location.
         # @param [String] parent
-        #   Required. The project or organization and location from which the
-        #   SecurityProfiles should be listed, specified in the format `projects|
-        #   organizations/*/locations/`location``.
+        #   Required. The project or organization and location from which the `
+        #   SecurityProfile` resources are listed. Format: `organizations/`organization`/
+        #   locations/`location`` or `projects/`project`/locations/`location``.
         # @param [Fixnum] page_size
-        #   Optional. Maximum number of SecurityProfiles to return per call.
+        #   Optional. Maximum number of `SecurityProfile` resources to return per call.
+        #   The maximum value is 1000; values above 1000 are coerced to 1000. If
+        #   unspecified, the server picks an appropriate default.
         # @param [String] page_token
-        #   Optional. The value returned by the last `ListSecurityProfilesResponse`
-        #   Indicates that this is a continuation of a prior `ListSecurityProfiles` call,
-        #   and that the system should return the next page of data.
+        #   Optional. A page token, received from a previous `ListSecurityProfiles` call.
+        #   Provide this to retrieve the subsequent page. When paginating, all other
+        #   parameters provided to `ListSecurityProfiles` must match the call that
+        #   provided the page token.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -1370,17 +1401,18 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Updates the parameters of a single SecurityProfile.
+        # Updates the parameters of a single security profile.
         # @param [String] name
-        #   Immutable. Identifier. Name of the SecurityProfile resource. It matches
-        #   pattern `projects|organizations/*/locations/`location`/securityProfiles/`
-        #   security_profile``.
+        #   Immutable. Identifier. Name of the `SecurityProfile` resource. Format: `
+        #   organizations/`organization`/locations/`location`/securityProfiles/`
+        #   security_profile`` or `projects/`project`/locations/`location`/
+        #   securityProfiles/`security_profile``.
         # @param [Google::Apis::NetworksecurityV1beta1::SecurityProfile] security_profile_object
         # @param [String] update_mask
-        #   Required. Field mask is used to specify the fields to be overwritten in the
-        #   SecurityProfile resource by the update. The fields specified in the
-        #   update_mask are relative to the resource, not the full request. A field will
-        #   be overwritten if it is in the mask.
+        #   Required. Field mask is used to specify the fields to be overwritten in the `
+        #   SecurityProfile` resource by the update. The fields specified in the `
+        #   update_mask` are relative to the resource, not the full request. A field is
+        #   overwritten if it is in the mask.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3292,25 +3324,27 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Creates a new FirewallEndpointAssociation in a given project and location.
+        # Creates a new firewall endpoint association in a given project and location.
         # @param [String] parent
-        #   Required. Value for parent.
+        #   Required. The parent resource where this firewall endpoint association is
+        #   created. Format: `projects/`project`/locations/`location``.
         # @param [Google::Apis::NetworksecurityV1beta1::FirewallEndpointAssociation] firewall_endpoint_association_object
         # @param [String] firewall_endpoint_association_id
-        #   Optional. Id of the requesting object. If auto-generating Id server-side,
-        #   remove this field and firewall_endpoint_association_id from the
-        #   method_signature of Create RPC.
+        #   Optional. The ID to use for the firewall endpoint association, which becomes
+        #   the final component of the association's resource name. This value must be 1-
+        #   63 characters long, start with a lowercase letter, contain only lowercase
+        #   letters, numbers, and hyphens, and cannot end with a hyphen.
         # @param [String] request_id
         #   Optional. An optional request ID to identify requests. Specify a unique
-        #   request ID so that if you must retry your request, the server will know to
-        #   ignore the request if it has already been completed. The server will guarantee
-        #   that for at least 60 minutes since the first request. For example, consider a
-        #   situation where you make an initial request and the request times out. If you
-        #   make the request again with the same request ID, the server can check if
-        #   original operation with the same request ID was received, and if so, will
-        #   ignore the second request. This prevents clients from accidentally creating
-        #   duplicate commitments. The request ID must be a valid UUID with the exception
-        #   that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
+        #   request ID so that if you must retry your request, the server knows to ignore
+        #   the request if it has already been completed. The server guarantees that for
+        #   at least 60 minutes since the first request. For example, consider a situation
+        #   where you make an initial request and the request times out. If you make the
+        #   request again with the same request ID, the server can check if the original
+        #   operation with the same request ID was received, and if so, ignores the second
+        #   request. This prevents clients from accidentally creating duplicate
+        #   commitments. The request ID must be a valid UUID with the exception that zero
+        #   UUID is not supported (`00000000-0000-0000-0000-000000000000`).
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3342,20 +3376,20 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Deletes a single FirewallEndpointAssociation.
+        # Deletes a single firewall endpoint association.
         # @param [String] name
-        #   Required. Name of the resource
+        #   Required. The name of the resource.
         # @param [String] request_id
         #   Optional. An optional request ID to identify requests. Specify a unique
-        #   request ID so that if you must retry your request, the server will know to
-        #   ignore the request if it has already been completed. The server will guarantee
-        #   that for at least 60 minutes after the first request. For example, consider a
-        #   situation where you make an initial request and the request times out. If you
-        #   make the request again with the same request ID, the server can check if
-        #   original operation with the same request ID was received, and if so, will
-        #   ignore the second request. This prevents clients from accidentally creating
-        #   duplicate commitments. The request ID must be a valid UUID with the exception
-        #   that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
+        #   request ID so that if you must retry your request, the server knows to ignore
+        #   the request if it has already been completed. The server guarantees that for
+        #   at least 60 minutes after the first request. For example, consider a situation
+        #   where you make an initial request and the request times out. If you make the
+        #   request again with the same request ID, the server can check if the original
+        #   operation with the same request ID was received, and if so, ignores the second
+        #   request. This prevents clients from accidentally creating duplicate
+        #   commitments. The request ID must be a valid UUID with the exception that zero
+        #   UUID is not supported (`00000000-0000-0000-0000-000000000000`).
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3384,9 +3418,9 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Gets details of a single FirewallEndpointAssociation.
+        # Gets details of a single firewall endpoint association.
         # @param [String] name
-        #   Required. Name of the resource
+        #   Required. The name of the resource.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3414,18 +3448,23 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Lists Associations in a given project and location.
+        # Lists associations in a given project and location.
         # @param [String] parent
-        #   Required. Parent value for ListAssociationsRequest
+        #   Required. The parent resource from which the firewall endpoint associations
+        #   are listed. Format: `projects/`project`/locations/`location``.
         # @param [String] filter
-        #   Optional. Filtering results
+        #   Optional. Filtering results.
         # @param [String] order_by
-        #   Hint for how to order the results
+        #   Hint for how to order the results.
         # @param [Fixnum] page_size
-        #   Optional. Requested page size. Server may return fewer items than requested.
-        #   If unspecified, server will pick an appropriate default.
+        #   Optional. Requested page size. The server might return fewer items than
+        #   requested. The maximum value is 1000; values above 1000 are coerced to 1000.
+        #   If unspecified, the server picks an appropriate default.
         # @param [String] page_token
-        #   A token identifying a page of results the server should return.
+        #   A page token, received from a previous `ListFirewallEndpointAssociations` call.
+        #   Provide this to retrieve the subsequent page. When paginating, all other
+        #   parameters provided to `ListFirewallEndpointAssociations` must match the call
+        #   that provided the page token.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3457,27 +3496,27 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Update a single FirewallEndpointAssociation.
+        # Updates a single firewall endpoint association.
         # @param [String] name
-        #   Immutable. Identifier. name of resource
+        #   Immutable. Identifier. The name of the resource.
         # @param [Google::Apis::NetworksecurityV1beta1::FirewallEndpointAssociation] firewall_endpoint_association_object
         # @param [String] request_id
         #   Optional. An optional request ID to identify requests. Specify a unique
-        #   request ID so that if you must retry your request, the server will know to
-        #   ignore the request if it has already been completed. The server will guarantee
-        #   that for at least 60 minutes since the first request. For example, consider a
-        #   situation where you make an initial request and the request times out. If you
-        #   make the request again with the same request ID, the server can check if
-        #   original operation with the same request ID was received, and if so, will
-        #   ignore the second request. This prevents clients from accidentally creating
-        #   duplicate commitments. The request ID must be a valid UUID with the exception
-        #   that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
+        #   request ID so that if you must retry your request, the server knows to ignore
+        #   the request if it has already been completed. The server guarantees that for
+        #   at least 60 minutes since the first request. For example, consider a situation
+        #   where you make an initial request and the request times out. If you make the
+        #   request again with the same request ID, the server can check if the original
+        #   operation with the same request ID was received, and if so, ignores the second
+        #   request. This prevents clients from accidentally creating duplicate
+        #   commitments. The request ID must be a valid UUID with the exception that zero
+        #   UUID is not supported (`00000000-0000-0000-0000-000000000000`).
         # @param [String] update_mask
-        #   Required. Field mask is used to specify the fields to be overwritten in the
-        #   Association resource by the update. The fields specified in the update_mask
-        #   are relative to the resource, not the full request. A field will be
-        #   overwritten if it is in the mask. If the user does not provide a mask then all
-        #   fields will be overwritten.
+        #   Required. Field mask used to specify the fields to be overwritten in the `
+        #   FirewallEndpointAssociation` resource by the update. The fields specified in
+        #   the `update_mask` are relative to the resource, not the full request. A field
+        #   is overwritten if it is in the mask. If the user does not provide a mask, then
+        #   all fields present in the request are overwritten.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3509,28 +3548,31 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Creates a new FirewallEndpoint in a given project and location.
+        # Creates a new firewall endpoint in a given project and location.
         # @param [String] parent
-        #   Required. Value for parent.
+        #   Required. The parent resource where this firewall endpoint is created. Format:
+        #   `organizations/`organization`/locations/`location`` or `projects/`project`/
+        #   locations/`location``.
         # @param [Google::Apis::NetworksecurityV1beta1::FirewallEndpoint] firewall_endpoint_object
         # @param [String] firewall_endpoint_id
-        #   Required. Id of the requesting object. If auto-generating Id server-side,
-        #   remove this field and firewall_endpoint_id from the method_signature of Create
-        #   RPC.
+        #   Required. The ID to use for the firewall endpoint, which becomes the final
+        #   component of the endpoint's resource name. This value must be 1-63 characters
+        #   long, start with a lowercase letter, contain only lowercase letters, numbers,
+        #   and hyphens, and cannot end with a hyphen.
         # @param [String] request_id
         #   Optional. An optional request ID to identify requests. Specify a unique
-        #   request ID so that if you must retry your request, the server will know to
-        #   ignore the request if it has already been completed. The server will guarantee
-        #   that for at least 60 minutes since the first request. For example, consider a
-        #   situation where you make an initial request and the request times out. If you
-        #   make the request again with the same request ID, the server can check if
-        #   original operation with the same request ID was received, and if so, will
-        #   ignore the second request. This prevents clients from accidentally creating
-        #   duplicate commitments. The request ID must be a valid UUID with the exception
-        #   that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
+        #   request ID so that if you must retry your request, the server knows to ignore
+        #   the request if it has already been completed. The server guarantees that for
+        #   at least 60 minutes since the first request. For example, consider a situation
+        #   where you make an initial request and the request times out. If you make the
+        #   request again with the same request ID, the server can check if the original
+        #   operation with the same request ID was received, and if so, ignores the second
+        #   request. This prevents clients from accidentally creating duplicate
+        #   commitments. The request ID must be a valid UUID with the exception that zero
+        #   UUID is not supported (`00000000-0000-0000-0000-000000000000`).
         # @param [Boolean] validate_only
-        #   Optional. If set, validate the request and preview the endpoint, but do not
-        #   actually create it.
+        #   Optional. If set, validates the request and previews the endpoint, but does
+        #   not actually create it.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3563,20 +3605,20 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Deletes a single project Endpoint.
+        # Deletes a single project endpoint.
         # @param [String] name
-        #   Required. Name of the resource
+        #   Required. The name of the resource.
         # @param [String] request_id
         #   Optional. An optional request ID to identify requests. Specify a unique
-        #   request ID so that if you must retry your request, the server will know to
-        #   ignore the request if it has already been completed. The server will guarantee
-        #   that for at least 60 minutes after the first request. For example, consider a
-        #   situation where you make an initial request and the request times out. If you
-        #   make the request again with the same request ID, the server can check if
-        #   original operation with the same request ID was received, and if so, will
-        #   ignore the second request. This prevents clients from accidentally creating
-        #   duplicate commitments. The request ID must be a valid UUID with the exception
-        #   that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
+        #   request ID so that if you must retry your request, the server knows to ignore
+        #   the request if it has already been completed. The server guarantees that for
+        #   at least 60 minutes after the first request. For example, consider a situation
+        #   where you make an initial request and the request times out. If you make the
+        #   request again with the same request ID, the server can check if the original
+        #   operation with the same request ID was received, and if so, ignores the second
+        #   request. This prevents clients from accidentally creating duplicate
+        #   commitments. The request ID must be a valid UUID with the exception that zero
+        #   UUID is not supported (`00000000-0000-0000-0000-000000000000`).
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3605,9 +3647,9 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Gets details of a single project Endpoint.
+        # Gets details of a single project endpoint.
         # @param [String] name
-        #   Required. Name of the resource
+        #   Required. The name of the resource.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3635,18 +3677,24 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Lists FirewallEndpoints in a given project and location.
+        # Lists firewall endpoints in a given project and location.
         # @param [String] parent
-        #   Required. Parent value for ListEndpointsRequest
+        #   Required. The parent resource from which the firewall endpoints are listed.
+        #   Format: `organizations/`organization`/locations/`location`` or `projects/`
+        #   project`/locations/`location``.
         # @param [String] filter
-        #   Optional. Filtering results
+        #   Optional. Filtering results.
         # @param [String] order_by
-        #   Hint for how to order the results
+        #   Optional. Hint for how to order the results.
         # @param [Fixnum] page_size
-        #   Optional. Requested page size. Server may return fewer items than requested.
-        #   If unspecified, server will pick an appropriate default.
+        #   Optional. Requested page size. The server might return fewer items than
+        #   requested. The maximum value is 1000; values above 1000 are coerced to 1000.
+        #   If unspecified, the server picks an appropriate default.
         # @param [String] page_token
-        #   A token identifying a page of results the server should return.
+        #   A page token, received from a previous `ListFirewallEndpoints` call. Provide
+        #   this to retrieve the subsequent page. When paginating, all other parameters
+        #   provided to `ListFirewallEndpoints` must match the call that provided the page
+        #   token.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3678,27 +3726,27 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Update a single project Endpoint.
+        # Updates a single project endpoint.
         # @param [String] name
-        #   Immutable. Identifier. Name of resource.
+        #   Immutable. Identifier. The name of the resource.
         # @param [Google::Apis::NetworksecurityV1beta1::FirewallEndpoint] firewall_endpoint_object
         # @param [String] request_id
         #   Optional. An optional request ID to identify requests. Specify a unique
-        #   request ID so that if you must retry your request, the server will know to
-        #   ignore the request if it has already been completed. The server will guarantee
-        #   that for at least 60 minutes since the first request. For example, consider a
-        #   situation where you make an initial request and the request times out. If you
-        #   make the request again with the same request ID, the server can check if
-        #   original operation with the same request ID was received, and if so, will
-        #   ignore the second request. This prevents clients from accidentally creating
-        #   duplicate commitments. The request ID must be a valid UUID with the exception
-        #   that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
+        #   request ID so that if you must retry your request, the server knows to ignore
+        #   the request if it has already been completed. The server guarantees that for
+        #   at least 60 minutes since the first request. For example, consider a situation
+        #   where you make an initial request and the request times out. If you make the
+        #   request again with the same request ID, the server can check if the original
+        #   operation with the same request ID was received, and if so, ignores the second
+        #   request. This prevents clients from accidentally creating duplicate
+        #   commitments. The request ID must be a valid UUID with the exception that zero
+        #   UUID is not supported (`00000000-0000-0000-0000-000000000000`).
         # @param [String] update_mask
-        #   Required. Field mask is used to specify the fields to be overwritten in the
-        #   Endpoint resource by the update. The fields specified in the update_mask are
-        #   relative to the resource, not the full request. A field will be overwritten if
-        #   it is in the mask. If the user does not provide a mask then all fields will be
-        #   overwritten.
+        #   Required. Field mask used to specify the fields to be overwritten in the `
+        #   FirewallEndpoint` resource by the update. The fields specified in the `
+        #   update_mask` are relative to the resource, not the full request. A field is
+        #   overwritten if it is in the mask. If the user does not provide a mask, then
+        #   all fields present in the request are overwritten.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3730,13 +3778,13 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Create WildfireVerdictChangeRequest in a given Firewall Endpoint in a project
-        # and location.
+        # Creates an Advanced malware sandbox verdict change request in a given firewall
+        # endpoint in a project and location.
         # @param [String] parent
-        #   Required. Parent value for CreateWildfireVerdictChangeRequestRequest. The
-        #   parent is a firewall endpoint resource. Format: organizations|projects/`
-        #   project_or_organization`/locations/`location`/firewallEndpoints/`
-        #   firewall_endpoint`
+        #   Required. Parent value for `CreateWildfireVerdictChangeRequestRequest`. The
+        #   parent is a firewall endpoint resource. Format: `organizations/`organization`/
+        #   locations/`location`/firewallEndpoints/`firewall_endpoint`` or `projects/`
+        #   project`/locations/`location`/firewallEndpoints/`firewall_endpoint``.
         # @param [Google::Apis::NetworksecurityV1beta1::WildfireVerdictChangeRequest] wildfire_verdict_change_request_object
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
@@ -3767,15 +3815,17 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Get WildfireVerdictChangeRequest in a given Firewall Endpoint in a project and
-        # location.
+        # Gets an Advanced malware sandbox verdict change request in a given firewall
+        # endpoint in a project and location.
         # @param [String] name
-        #   Required. Name of the WildfireVerdictChangeRequest to retrieve. Format:
-        #   organizations|projects/`project_or_organization`/locations/`location`/
-        #   firewallEndpoints/`firewall_endpoint`/wildfireVerdictChangeRequests/`
-        #   wildfire_verdict_change_request_id` Where `wildfire_verdict_change_request_id`
-        #   is the ID in the format: ^[0-9a-fA-F]`8`-[0-9a-fA-F]`4`-[0-9a-fA-F]`4`-[0-9a-
-        #   fA-F]`4`-[0-9a-fA-F]`12`$
+        #   Required. The name of the `WildfireVerdictChangeRequest` to retrieve. Format: `
+        #   organizations/`organization`/locations/`location`/firewallEndpoints/`
+        #   firewall_endpoint`/wildfireVerdictChangeRequests/`
+        #   wildfire_verdict_change_request_id`` or `projects/`project`/locations/`
+        #   location`/firewallEndpoints/`firewall_endpoint`/wildfireVerdictChangeRequests/`
+        #   wildfire_verdict_change_request_id``. Where ``
+        #   wildfire_verdict_change_request_id`` is an ID in the format `^[0-9a-fA-F]`8`-[
+        #   0-9a-fA-F]`4`-[0-9a-fA-F]`4`-[0-9a-fA-F]`4`-[0-9a-fA-F]`12`$`.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -3803,24 +3853,31 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Lists WildfireVerdictChangeRequests in a given Firewall Endpoint in a project
-        # and location.
+        # Lists the Advanced malware sandbox verdict change requests in a given firewall
+        # endpoint in a project and location.
         # @param [String] parent
-        #   Required. Parent value for ListWildfireVerdictChangeRequestsRequest. The
-        #   parent is a firewall endpoint resource. Format: organizations|projects/`
-        #   project_or_organization`/locations/`location`/firewallEndpoints/`
-        #   firewall_endpoint`
+        #   Required. Parent value for `ListWildfireVerdictChangeRequestsRequest`. The
+        #   parent is a firewall endpoint resource. Format: `organizations/`organization`/
+        #   locations/`location`/firewallEndpoints/`firewall_endpoint`` or `projects/`
+        #   project`/locations/`location`/firewallEndpoints/`firewall_endpoint``.
         # @param [String] filter
-        #   Optional. Filter expression to filter the results. See AIP-160 for filtering
-        #   syntax. Supported fields are: - `sha256` (string, equality only, e.g. `sha256 =
-        #   "..."`) - `state` (enum, equality only, e.g. `state = "ACTIVE"`) - `
-        #   create_time` (timestamp, comparisons, e.g. `create_time > "2026-01-01T00:00:
-        #   00Z"`)
+        #   Optional. Filter expression to filter the results. Supported fields are: - `
+        #   sha256` (string, equality only, for example, `sha256 = "..."`) - `state` (enum,
+        #   equality only, valid values are `OPEN`, `CLOSED`, or `PENDING`, for example, `
+        #   state = "PENDING"`) - `create_time` (timestamp, comparisons, for example, `
+        #   create_time >= "2026-01-01T00:00:00Z" AND create_time <= "2026-01-31T23:59:59Z"
+        #   `). If filtering by `create_time`, you must specify both a start time and an
+        #   end time. If `create_time` is not specified, the query defaults to the past 30
+        #   days.
         # @param [Fixnum] page_size
-        #   Optional. Requested page size. Server may return fewer items than requested.
-        #   If unspecified, server will pick an appropriate default.
+        #   Optional. Requested page size. The server might return fewer items than
+        #   requested. If unspecified, the server picks an appropriate default.
         # @param [String] page_token
-        #   Optional. A token identifying a page of results the server should return.
+        #   Optional. A page token, received from a previous `
+        #   ListWildfireVerdictChangeRequests` call. Provide this to retrieve the
+        #   subsequent page. When paginating, all other parameters provided to `
+        #   ListWildfireVerdictChangeRequests` must match the call that provided the page
+        #   token.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -6611,16 +6668,17 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Creates a new SecurityProfileGroup in a given project and location.
+        # Creates a new security profile group in a given project and location.
         # @param [String] parent
-        #   Required. The parent resource of the SecurityProfileGroup. Must be in the
-        #   format `projects|organizations/*/locations/`location``.
+        #   Required. The parent resource of the `SecurityProfileGroup`. Format: `
+        #   organizations/`organization`/locations/`location`` or `projects/`project`/
+        #   locations/`location``.
         # @param [Google::Apis::NetworksecurityV1beta1::SecurityProfileGroup] security_profile_group_object
         # @param [String] security_profile_group_id
-        #   Required. Short name of the SecurityProfileGroup resource to be created. This
-        #   value should be 1-63 characters long, containing only letters, numbers,
-        #   hyphens, and underscores, and should not start with a number. E.g. "
-        #   security_profile_group1".
+        #   Required. Short name of the `SecurityProfileGroup` resource to be created.
+        #   This value must be 1 to 63 characters long, contain only lowercase letters,
+        #   numbers, and hyphens, and must not start with a number. For example, `security-
+        #   profile-group1`.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -6651,14 +6709,15 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Deletes a single SecurityProfileGroup.
+        # Deletes a single security profile group.
         # @param [String] name
-        #   Required. A name of the SecurityProfileGroup to delete. Must be in the format `
-        #   projects|organizations/*/locations/`location`/securityProfileGroups/`
-        #   security_profile_group``.
+        #   Required. The name of the `SecurityProfileGroup` to delete. Format: `
+        #   organizations/`organization`/locations/`location`/securityProfileGroups/`
+        #   security_profile_group`` or `projects/`project`/locations/`location`/
+        #   securityProfileGroups/`security_profile_group``.
         # @param [String] etag
-        #   Optional. If client provided etag is out of date, delete will return
-        #   FAILED_PRECONDITION error.
+        #   Optional. If the client-provided `etag` is out of date, the delete request
+        #   returns an `ABORTED` error.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -6687,11 +6746,12 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Gets details of a single SecurityProfileGroup.
+        # Gets details of a single security profile group.
         # @param [String] name
-        #   Required. A name of the SecurityProfileGroup to get. Must be in the format `
-        #   projects|organizations/*/locations/`location`/securityProfileGroups/`
-        #   security_profile_group``.
+        #   Required. The name of the `SecurityProfileGroup` to get. Format: `
+        #   organizations/`organization`/locations/`location`/securityProfileGroups/`
+        #   security_profile_group`` or `projects/`project`/locations/`location`/
+        #   securityProfileGroups/`security_profile_group``.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -6719,17 +6779,21 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Lists SecurityProfileGroups in a given project and location.
+        # Lists security profile group resources in a given project and location.
         # @param [String] parent
-        #   Required. The project or organization and location from which the
-        #   SecurityProfileGroups should be listed, specified in the format `projects|
-        #   organizations/*/locations/`location``.
+        #   Required. The project or organization and location from which the `
+        #   SecurityProfileGroup` resources are listed. Format: `organizations/`
+        #   organization`/locations/`location`` or `projects/`project`/locations/`location`
+        #   `.
         # @param [Fixnum] page_size
-        #   Optional. Maximum number of SecurityProfileGroups to return per call.
+        #   Optional. Maximum number of `SecurityProfileGroup` resources to return per
+        #   call. The maximum value is 1000; values above 1000 are coerced to 1000. If
+        #   unspecified, the server picks an appropriate default.
         # @param [String] page_token
-        #   Optional. The value returned by the last `ListSecurityProfileGroupsResponse`
-        #   Indicates that this is a continuation of a prior `ListSecurityProfileGroups`
-        #   call, and that the system should return the next page of data.
+        #   Optional. A page token, received from a previous `ListSecurityProfileGroups`
+        #   call. Provide this to retrieve the subsequent page. When paginating, all other
+        #   parameters provided to `ListSecurityProfileGroups` must match the call that
+        #   provided the page token.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -6759,17 +6823,18 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Updates the parameters of a single SecurityProfileGroup.
+        # Updates the parameters of a single security profile group.
         # @param [String] name
-        #   Immutable. Identifier. Name of the SecurityProfileGroup resource. It matches
-        #   pattern `projects|organizations/*/locations/`location`/securityProfileGroups/`
-        #   security_profile_group``.
+        #   Immutable. Identifier. Name of the `SecurityProfileGroup` resource. Format: `
+        #   organizations/`organization`/locations/`location`/securityProfileGroups/`
+        #   security_profile_group`` or `projects/`project`/locations/`location`/
+        #   securityProfileGroups/`security_profile_group``.
         # @param [Google::Apis::NetworksecurityV1beta1::SecurityProfileGroup] security_profile_group_object
         # @param [String] update_mask
-        #   Required. Field mask is used to specify the fields to be overwritten in the
-        #   SecurityProfileGroup resource by the update. The fields specified in the
-        #   update_mask are relative to the resource, not the full request. A field will
-        #   be overwritten if it is in the mask.
+        #   Required. Field mask is used to specify the fields to be overwritten in the `
+        #   SecurityProfileGroup` resource by the update. The fields specified in the `
+        #   update_mask` are relative to the resource, not the full request. A field is
+        #   overwritten if it is in the mask.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -6800,15 +6865,17 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Creates a new SecurityProfile in a given project and location.
+        # Creates a new security profile in a given project and location.
         # @param [String] parent
-        #   Required. The parent resource of the SecurityProfile. Must be in the format `
-        #   projects|organizations/*/locations/`location``.
+        #   Required. The parent resource of the `SecurityProfile`. Format: `organizations/
+        #   `organization`/locations/`location`` or `projects/`project`/locations/`
+        #   location``.
         # @param [Google::Apis::NetworksecurityV1beta1::SecurityProfile] security_profile_object
         # @param [String] security_profile_id
-        #   Required. Short name of the SecurityProfile resource to be created. This value
-        #   should be 1-63 characters long, containing only letters, numbers, hyphens, and
-        #   underscores, and should not start with a number. E.g. "security_profile1".
+        #   Required. Short name of the `SecurityProfile` resource to be created. This
+        #   value must be 1 to 63 characters long, contain only lowercase letters, numbers,
+        #   and hyphens, and must not start with a number. For example, `security-
+        #   profile1`.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -6839,14 +6906,14 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Deletes a single SecurityProfile.
+        # Deletes a single security profile.
         # @param [String] name
-        #   Required. A name of the SecurityProfile to delete. Must be in the format `
-        #   projects|organizations/*/locations/`location`/securityProfiles/`
-        #   security_profile_id``.
+        #   Required. The name of the `SecurityProfile` to delete. Format: `organizations/`
+        #   organization`/locations/`location`/securityProfiles/`security_profile`` or `
+        #   projects/`project`/locations/`location`/securityProfiles/`security_profile``.
         # @param [String] etag
-        #   Optional. If client provided etag is out of date, delete will return
-        #   FAILED_PRECONDITION error.
+        #   Optional. If the client-provided `etag` is out of date, the delete request
+        #   returns an `ABORTED` error.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -6875,11 +6942,11 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Gets details of a single SecurityProfile.
+        # Gets details of a single security profile.
         # @param [String] name
-        #   Required. A name of the SecurityProfile to get. Must be in the format `
-        #   projects|organizations/*/locations/`location`/securityProfiles/`
-        #   security_profile_id``.
+        #   Required. The name of the `SecurityProfile` to get. Format: `organizations/`
+        #   organization`/locations/`location`/securityProfiles/`security_profile`` or `
+        #   projects/`project`/locations/`location`/securityProfiles/`security_profile``.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -6907,17 +6974,20 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Lists SecurityProfiles in a given project and location.
+        # Lists security profiles in a given project and location.
         # @param [String] parent
-        #   Required. The project or organization and location from which the
-        #   SecurityProfiles should be listed, specified in the format `projects|
-        #   organizations/*/locations/`location``.
+        #   Required. The project or organization and location from which the `
+        #   SecurityProfile` resources are listed. Format: `organizations/`organization`/
+        #   locations/`location`` or `projects/`project`/locations/`location``.
         # @param [Fixnum] page_size
-        #   Optional. Maximum number of SecurityProfiles to return per call.
+        #   Optional. Maximum number of `SecurityProfile` resources to return per call.
+        #   The maximum value is 1000; values above 1000 are coerced to 1000. If
+        #   unspecified, the server picks an appropriate default.
         # @param [String] page_token
-        #   Optional. The value returned by the last `ListSecurityProfilesResponse`
-        #   Indicates that this is a continuation of a prior `ListSecurityProfiles` call,
-        #   and that the system should return the next page of data.
+        #   Optional. A page token, received from a previous `ListSecurityProfiles` call.
+        #   Provide this to retrieve the subsequent page. When paginating, all other
+        #   parameters provided to `ListSecurityProfiles` must match the call that
+        #   provided the page token.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -6947,17 +7017,18 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Updates the parameters of a single SecurityProfile.
+        # Updates the parameters of a single security profile.
         # @param [String] name
-        #   Immutable. Identifier. Name of the SecurityProfile resource. It matches
-        #   pattern `projects|organizations/*/locations/`location`/securityProfiles/`
-        #   security_profile``.
+        #   Immutable. Identifier. Name of the `SecurityProfile` resource. Format: `
+        #   organizations/`organization`/locations/`location`/securityProfiles/`
+        #   security_profile`` or `projects/`project`/locations/`location`/
+        #   securityProfiles/`security_profile``.
         # @param [Google::Apis::NetworksecurityV1beta1::SecurityProfile] security_profile_object
         # @param [String] update_mask
-        #   Required. Field mask is used to specify the fields to be overwritten in the
-        #   SecurityProfile resource by the update. The fields specified in the
-        #   update_mask are relative to the resource, not the full request. A field will
-        #   be overwritten if it is in the mask.
+        #   Required. Field mask is used to specify the fields to be overwritten in the `
+        #   SecurityProfile` resource by the update. The fields specified in the `
+        #   update_mask` are relative to the resource, not the full request. A field is
+        #   overwritten if it is in the mask.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user

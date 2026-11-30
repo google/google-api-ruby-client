@@ -1,5 +1,9 @@
 # Release history for google-apis-checks_v1alpha
 
+### v0.18.0 (2026-11-29)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.17.0 (2026-06-14)
 
 * Regenerated using generator version 0.19.0
