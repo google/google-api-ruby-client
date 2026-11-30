@@ -470,13 +470,15 @@ module Google
         # formatted in kebab-case. Current example values include the following: *
         # google-agent - AI_AGENT * browser-base - AI_AGENT * chat-gpt - AI_AGENT * aws-
         # bedrock - AI_AGENT * cybaa-bot - AI_AGENT * cloudflare - AI_AGENT * payhawk -
-        # AI_AGENT * duck-duck-go - SEARCH_INDEXER * mediaboard - CONTENT_SCRAPER *
-        # marker-io - AI_AGENT * anchor-browser - AI_AGENT * shopify - AI_AGENT *
-        # stackscope - CONTENT_SCRAPER * manus - AI_AGENT * kernel-sh - AI_AGENT * zvelo
-        # - SEARCH_INDEXER * meta-muse - AI_AGENT Ensure that your applications can
-        # handle identifier values not explicitly listed here. Deprecated values might
-        # take some time to stop showing up in responses. New values can be pushed so
-        # this list should be taken as non exhaustive.
+        # AI_AGENT * duck-duck-go - AI_AGENT * mediaboard - CONTENT_SCRAPER * marker-io -
+        # AI_AGENT * anchor-browser - AI_AGENT * shopify - AI_AGENT * stackscope -
+        # CONTENT_SCRAPER * manus - AI_AGENT * kernel-sh - AI_AGENT * zvelo -
+        # SEARCH_INDEXER * meta-muse - AI_AGENT * duck-duck-bot - SEARCH_INDEXER * my-
+        # porta - SEARCH_INDEXER * ison-search - SEARCH_INDEXER * rokt - SEARCH_INDEXER
+        # Ensure that your applications can handle identifier values not explicitly
+        # listed here. Deprecated values might take some time to stop showing up in
+        # responses. New values can be pushed so this list should be taken as non
+        # exhaustive.
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name
@@ -546,9 +548,9 @@ module Google
         # Optional. A CEL condition that must be met for this rule to apply. If
         # unspecified, the rule applies unconditionally. The following fields can be
         # referenced in the condition: * `score` * `user_ip_address` * `user_asn` * `
-        # user_agent` * `verified_bots.name` * `verified_bots.bot_type` Examples: * `
-        # score < 0.5` * `user_ip_address == "123.45.67.89"` * `user_agent.contains("
-        # Chrome")` * `score < 0.5 && user_ip_address == "123.45.67.89"`
+        # user_agent` * `region_code` * `verified_bots.name` * `verified_bots.bot_type`
+        # Examples: * `score < 0.5` * `user_ip_address == "123.45.67.89"` * `user_agent.
+        # contains("Chrome")` * `score < 0.5 && user_ip_address == "123.45.67.89"`
         # Corresponds to the JSON property `condition`
         # @return [String]
         attr_accessor :condition
@@ -2229,9 +2231,9 @@ module Google
       class GoogleCloudRecaptchaenterpriseV1TestingOptions
         include Google::Apis::Core::Hashable
       
-        # Optional. For challenge-based keys only (CHECKBOX, INVISIBLE), all challenge
-        # requests for this site return nocaptcha if NOCAPTCHA, or an unsolvable
-        # challenge if CHALLENGE.
+        # Optional. For challenge-based keys only (`CHECKBOX`, `INVISIBLE`), all
+        # challenge requests for this site do not show a challenge if `NOCAPTCHA`, or
+        # show an unsolvable challenge if `UNSOLVABLE_CHALLENGE`.
         # Corresponds to the JSON property `testingChallenge`
         # @return [String]
         attr_accessor :testing_challenge
@@ -2594,7 +2596,7 @@ module Google
         include Google::Apis::Core::Hashable
       
         # Optional. Unique account identifier for this user. If using Account defense,
-        # this should match the hashed_account_id field. Otherwise, a unique and
+        # this should match the `user_info.account_id` field. Otherwise, a unique and
         # persistent identifier for this account.
         # Corresponds to the JSON property `accountId`
         # @return [String]

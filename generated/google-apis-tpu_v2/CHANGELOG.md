@@ -1,5 +1,9 @@
 # Release history for google-apis-tpu_v2
 
+### v0.25.0 (2026-11-29)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.24.0 (2026-10-04)
 
 * Regenerated from discovery document revision 20261001

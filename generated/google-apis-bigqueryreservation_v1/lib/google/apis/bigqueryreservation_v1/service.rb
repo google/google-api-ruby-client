@@ -226,6 +226,51 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
+        # Upgrades the edition for a list of reservations and capacity commitments. You
+        # can only upgrade to a higher edition (from `STANDARD` to `ENTERPRISE` or `
+        # ENTERPRISE_PLUS`, from `ENTERPRISE` to `ENTERPRISE_PLUS`, or from `
+        # EDITION_UNSPECIFIED` to `ENTERPRISE` or `ENTERPRISE_PLUS`). You can't
+        # downgrade an edition. The upgrade must not cause an overall flexible slot
+        # increase across the original and target editions (for example, by upgrading a
+        # reservation without upgrading its corresponding capacity commitment).
+        # Otherwise, the method fails with a `google.rpc.Code.FAILED_PRECONDITION` error.
+        # Before the upgrade, the service validates that the resources meet the
+        # requirements of the target edition (for example, all reservations within a
+        # reservation group must be upgraded together).
+        # @param [String] parent
+        #   The parent resource name that identifies the admin project and location, in
+        #   the format `projects/`project`/locations/`location``. For example, `projects/
+        #   myproject/locations/us-west1`.
+        # @param [Google::Apis::BigqueryreservationV1::UpgradeEditionRequest] upgrade_edition_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::BigqueryreservationV1::UpgradeEditionResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::BigqueryreservationV1::UpgradeEditionResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def upgrade_location_edition(parent, upgrade_edition_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+parent}:upgradeEdition', options)
+          command.request_representation = Google::Apis::BigqueryreservationV1::UpgradeEditionRequest::Representation
+          command.request_object = upgrade_edition_request_object
+          command.response_representation = Google::Apis::BigqueryreservationV1::UpgradeEditionResponse::Representation
+          command.response_class = Google::Apis::BigqueryreservationV1::UpgradeEditionResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Creates a new capacity commitment resource.
         # @param [String] parent
         #   Required. Resource name of the parent reservation. E.g., `projects/myproject/
@@ -864,6 +909,9 @@ module Google
         # @param [String] parent
         #   Required. The parent resource name containing project and location, e.g.: `
         #   projects/myproject/locations/US`
+        # @param [String] filter
+        #   Optional. The filter to apply to the list results. Only filtering by
+        #   reservation group is supported. Examples: "reservation_group=my-group"
         # @param [Fixnum] page_size
         #   The maximum number of items to return per page.
         # @param [String] page_token
@@ -885,11 +933,12 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def list_project_location_reservations(parent, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def list_project_location_reservations(parent, filter: nil, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:get, 'v1/{+parent}/reservations', options)
           command.response_representation = Google::Apis::BigqueryreservationV1::ListReservationsResponse::Representation
           command.response_class = Google::Apis::BigqueryreservationV1::ListReservationsResponse
           command.params['parent'] = parent unless parent.nil?
+          command.query['filter'] = filter unless filter.nil?
           command.query['pageSize'] = page_size unless page_size.nil?
           command.query['pageToken'] = page_token unless page_token.nil?
           command.query['fields'] = fields unless fields.nil?
