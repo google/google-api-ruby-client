@@ -1,5 +1,10 @@
 # Release history for google-apis-verifiedaccess_v2
 
+### v0.23.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20261018
+* Regenerated using generator version 0.19.3
+
 ### v0.22.0 (2026-06-14)
 
 * Regenerated from discovery document revision 20251230
