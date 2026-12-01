@@ -247523,6 +247523,7 @@
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1InputAudioConfig/phraseHints/phrase_hint": phrase_hint
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1InputAudioConfig/phraseSets": phrase_sets
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1InputAudioConfig/phraseSets/phrase_set": phrase_set
+"/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1InputAudioConfig/profanityFilter": profanity_filter
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1InputAudioConfig/sampleRateHertz": sample_rate_hertz
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1InputAudioConfig/singleUtterance": single_utterance
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1InputAudioConfig/speechContexts": speech_contexts
@@ -248302,6 +248303,7 @@
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1SpeechToTextConfig/model": model
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1SpeechToTextConfig/phraseSets": phrase_sets
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1SpeechToTextConfig/phraseSets/phrase_set": phrase_set
+"/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1SpeechToTextConfig/profanityFilter": profanity_filter
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1SpeechToTextConfig/sampleRateHertz": sample_rate_hertz
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1SpeechToTextConfig/speechModelVariant": speech_model_variant
 "/dialogflow:v2beta1/GoogleCloudDialogflowV2beta1SpeechToTextConfig/useGeminiAsr": use_gemini_asr
@@ -373833,7 +373835,12 @@
 "/ondemandscanning:v1/GrafeasV1FileLocation/filePath": file_path
 "/ondemandscanning:v1/GrafeasV1FileLocation/layerDetails": layer_details
 "/ondemandscanning:v1/GrafeasV1FileLocation/lineNumber": line_number
+"/ondemandscanning:v1/GrafeasV1LayerAttribute": grafeas_v1_layer_attribute
+"/ondemandscanning:v1/GrafeasV1LayerAttribute/plugin": plugin
+"/ondemandscanning:v1/GrafeasV1LayerAttribute/value": value
 "/ondemandscanning:v1/GrafeasV1LayerDetails": grafeas_v1_layer_details
+"/ondemandscanning:v1/GrafeasV1LayerDetails/attributes": attributes
+"/ondemandscanning:v1/GrafeasV1LayerDetails/attributes/attribute": attribute
 "/ondemandscanning:v1/GrafeasV1LayerDetails/baseImages": base_images
 "/ondemandscanning:v1/GrafeasV1LayerDetails/baseImages/base_image": base_image
 "/ondemandscanning:v1/GrafeasV1LayerDetails/chainId": chain_id
@@ -400699,6 +400706,10 @@
 "/run:v1/Binding/members": members
 "/run:v1/Binding/members/member": member
 "/run:v1/Binding/role": role
+"/run:v1/BuildStatus": build_status
+"/run:v1/BuildStatus/cloudBuildLogUrl": cloud_build_log_url
+"/run:v1/BuildStatus/message": message
+"/run:v1/BuildStatus/status": status
 "/run:v1/CSIVolumeSource": csi_volume_source
 "/run:v1/CSIVolumeSource/driver": driver
 "/run:v1/CSIVolumeSource/readOnly": read_only
@@ -400771,6 +400782,7 @@
 "/run:v1/ContainerPort/name": name
 "/run:v1/ContainerPort/protocol": protocol
 "/run:v1/ContainerStatus": container_status
+"/run:v1/ContainerStatus/buildStatus": build_status
 "/run:v1/ContainerStatus/imageDigest": image_digest
 "/run:v1/ContainerStatus/name": name
 "/run:v1/DomainMapping": domain_mapping
@@ -401474,6 +401486,8 @@
 "/run:v1/RevisionStatus": revision_status
 "/run:v1/RevisionStatus/conditions": conditions
 "/run:v1/RevisionStatus/conditions/condition": condition
+"/run:v1/RevisionStatus/containerStatuses": container_statuses
+"/run:v1/RevisionStatus/containerStatuses/container_status": container_status
 "/run:v1/RevisionStatus/desiredReplicas": desired_replicas
 "/run:v1/RevisionStatus/imageDigest": image_digest
 "/run:v1/RevisionStatus/logUrl": log_url
@@ -442241,6 +442255,8 @@
 "/storage:v1/BucketStorageLayout/kind": kind
 "/storage:v1/BucketStorageLayout/location": location
 "/storage:v1/BucketStorageLayout/locationType": location_type
+"/storage:v1/BucketStorageLayout/rapidCacheInfo": rapid_cache_info
+"/storage:v1/BucketStorageLayout/rapidCacheInfo/cacheType": cache_type
 "/storage:v1/Buckets": buckets
 "/storage:v1/Buckets/items": items
 "/storage:v1/Buckets/items/item": item
@@ -442426,6 +442442,9 @@
 "/storage:v1/Object/timeFinalized": time_finalized
 "/storage:v1/Object/timeStorageClassUpdated": time_storage_class_updated
 "/storage:v1/Object/updated": updated
+"/storage:v1/Object/zonalAvailabilityInfo": zonal_availability_info
+"/storage:v1/Object/zonalAvailabilityInfo/availableZones": available_zones
+"/storage:v1/Object/zonalAvailabilityInfo/availableZones/available_zone": available_zone
 "/storage:v1/ObjectAccessControl": object_access_control
 "/storage:v1/ObjectAccessControl/bucket": bucket
 "/storage:v1/ObjectAccessControl/domain": domain

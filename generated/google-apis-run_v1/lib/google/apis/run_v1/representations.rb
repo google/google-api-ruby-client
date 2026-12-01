@@ -52,6 +52,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class BuildStatus
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class CsiVolumeSource
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -113,6 +119,12 @@ module Google
       end
       
       class ContainerPort
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ContainerStatus
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1006,6 +1018,15 @@ module Google
         end
       end
       
+      class BuildStatus
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :cloud_build_log_url, as: 'cloudBuildLogUrl'
+          property :message, as: 'message'
+          property :status, as: 'status'
+        end
+      end
+      
       class CsiVolumeSource
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1136,6 +1157,16 @@ module Google
           property :container_port, as: 'containerPort'
           property :name, as: 'name'
           property :protocol, as: 'protocol'
+        end
+      end
+      
+      class ContainerStatus
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :build_status, as: 'buildStatus', class: Google::Apis::RunV1::BuildStatus, decorator: Google::Apis::RunV1::BuildStatus::Representation
+      
+          property :image_digest, as: 'imageDigest'
+          property :name, as: 'name'
         end
       end
       
@@ -2391,6 +2422,8 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :conditions, as: 'conditions', class: Google::Apis::RunV1::GoogleCloudRunV1Condition, decorator: Google::Apis::RunV1::GoogleCloudRunV1Condition::Representation
+      
+          collection :container_statuses, as: 'containerStatuses', class: Google::Apis::RunV1::ContainerStatus, decorator: Google::Apis::RunV1::ContainerStatus::Representation
       
           property :desired_replicas, as: 'desiredReplicas'
           property :image_digest, as: 'imageDigest'

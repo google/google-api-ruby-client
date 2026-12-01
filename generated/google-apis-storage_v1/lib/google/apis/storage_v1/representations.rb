@@ -240,6 +240,12 @@ module Google
         
           include Google::Apis::Core::JsonObjectSupport
         end
+        
+        class RapidCacheInfo
+          class Representation < Google::Apis::Core::JsonRepresentation; end
+        
+          include Google::Apis::Core::JsonObjectSupport
+        end
       
         include Google::Apis::Core::JsonObjectSupport
       end
@@ -380,6 +386,12 @@ module Google
         end
         
         class Retention
+          class Representation < Google::Apis::Core::JsonRepresentation; end
+        
+          include Google::Apis::Core::JsonObjectSupport
+        end
+        
+        class ZonalAvailabilityInfo
           class Representation < Google::Apis::Core::JsonRepresentation; end
         
           include Google::Apis::Core::JsonObjectSupport
@@ -899,6 +911,8 @@ module Google
           property :kind, as: 'kind'
           property :location, as: 'location'
           property :location_type, as: 'locationType'
+          property :rapid_cache_info, as: 'rapidCacheInfo', class: Google::Apis::StorageV1::BucketStorageLayout::RapidCacheInfo, decorator: Google::Apis::StorageV1::BucketStorageLayout::RapidCacheInfo::Representation
+      
         end
         
         class CustomPlacementConfig
@@ -912,6 +926,13 @@ module Google
           # @private
           class Representation < Google::Apis::Core::JsonRepresentation
             property :enabled, as: 'enabled'
+          end
+        end
+        
+        class RapidCacheInfo
+          # @private
+          class Representation < Google::Apis::Core::JsonRepresentation
+            property :cache_type, as: 'cacheType'
           end
         end
       end
@@ -1196,6 +1217,8 @@ module Google
       
           property :updated, as: 'updated', type: DateTime
       
+          property :zonal_availability_info, as: 'zonalAvailabilityInfo', class: Google::Apis::StorageV1::Object::ZonalAvailabilityInfo, decorator: Google::Apis::StorageV1::Object::ZonalAvailabilityInfo::Representation
+      
         end
         
         class Contexts
@@ -1228,6 +1251,13 @@ module Google
             property :mode, as: 'mode'
             property :retain_until_time, as: 'retainUntilTime', type: DateTime
         
+          end
+        end
+        
+        class ZonalAvailabilityInfo
+          # @private
+          class Representation < Google::Apis::Core::JsonRepresentation
+            collection :available_zones, as: 'availableZones'
           end
         end
       end

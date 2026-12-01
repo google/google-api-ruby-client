@@ -1534,6 +1534,11 @@ module Google
         # @return [String]
         attr_accessor :location_type
       
+        # The Rapid Cache configuration for the bucket.
+        # Corresponds to the JSON property `rapidCacheInfo`
+        # @return [Google::Apis::StorageV1::BucketStorageLayout::RapidCacheInfo]
+        attr_accessor :rapid_cache_info
+      
         def initialize(**args)
            update!(**args)
         end
@@ -1546,6 +1551,7 @@ module Google
           @kind = args[:kind] if args.key?(:kind)
           @location = args[:location] if args.key?(:location)
           @location_type = args[:location_type] if args.key?(:location_type)
+          @rapid_cache_info = args[:rapid_cache_info] if args.key?(:rapid_cache_info)
         end
         
         # The bucket's custom placement configuration for Custom Dual Regions.
@@ -1584,6 +1590,26 @@ module Google
           # Update properties of this object
           def update!(**args)
             @enabled = args[:enabled] if args.key?(:enabled)
+          end
+        end
+        
+        # The Rapid Cache configuration for the bucket.
+        class RapidCacheInfo
+          include Google::Apis::Core::Hashable
+        
+          # The type of cache in the bucket. Set to `rapid-cache` or `rapid-cache-ultra`,
+          # only if there is a cache present.
+          # Corresponds to the JSON property `cacheType`
+          # @return [String]
+          attr_accessor :cache_type
+        
+          def initialize(**args)
+             update!(**args)
+          end
+        
+          # Update properties of this object
+          def update!(**args)
+            @cache_type = args[:cache_type] if args.key?(:cache_type)
           end
         end
       end
@@ -2671,6 +2697,12 @@ module Google
         # @return [DateTime]
         attr_accessor :updated
       
+        # Information about the object's availability in Rapid Cache Ultra (RCU) zonal
+        # caches. This field will only populate once the object is loaded into the cache.
+        # Corresponds to the JSON property `zonalAvailabilityInfo`
+        # @return [Google::Apis::StorageV1::Object::ZonalAvailabilityInfo]
+        attr_accessor :zonal_availability_info
+      
         def initialize(**args)
            update!(**args)
         end
@@ -2715,6 +2747,7 @@ module Google
           @time_finalized = args[:time_finalized] if args.key?(:time_finalized)
           @time_storage_class_updated = args[:time_storage_class_updated] if args.key?(:time_storage_class_updated)
           @updated = args[:updated] if args.key?(:updated)
+          @zonal_availability_info = args[:zonal_availability_info] if args.key?(:zonal_availability_info)
         end
         
         # User-defined or system-defined object contexts. Each object context is a key-
@@ -2811,6 +2844,27 @@ module Google
           def update!(**args)
             @mode = args[:mode] if args.key?(:mode)
             @retain_until_time = args[:retain_until_time] if args.key?(:retain_until_time)
+          end
+        end
+        
+        # Information about the object's availability in Rapid Cache Ultra (RCU) zonal
+        # caches. This field will only populate once the object is loaded into the cache.
+        class ZonalAvailabilityInfo
+          include Google::Apis::Core::Hashable
+        
+          # A list of zones where the object has a zonal copy. The zone names are expected
+          # to be in lower-dash case format (e.g., 'us-central1-a').
+          # Corresponds to the JSON property `availableZones`
+          # @return [Array<String>]
+          attr_accessor :available_zones
+        
+          def initialize(**args)
+             update!(**args)
+          end
+        
+          # Update properties of this object
+          def update!(**args)
+            @available_zones = args[:available_zones] if args.key?(:available_zones)
           end
         end
       end

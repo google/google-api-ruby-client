@@ -16774,6 +16774,12 @@ module Google
         attr_accessor :phrase_sets
       
         # 
+        # Corresponds to the JSON property `profanityFilter`
+        # @return [Boolean]
+        attr_accessor :profanity_filter
+        alias_method :profanity_filter?, :profanity_filter
+      
+        # 
         # Corresponds to the JSON property `sampleRateHertz`
         # @return [Fixnum]
         attr_accessor :sample_rate_hertz
@@ -16817,6 +16823,7 @@ module Google
           @opt_out_conformer_model_migration = args[:opt_out_conformer_model_migration] if args.key?(:opt_out_conformer_model_migration)
           @phrase_hints = args[:phrase_hints] if args.key?(:phrase_hints)
           @phrase_sets = args[:phrase_sets] if args.key?(:phrase_sets)
+          @profanity_filter = args[:profanity_filter] if args.key?(:profanity_filter)
           @sample_rate_hertz = args[:sample_rate_hertz] if args.key?(:sample_rate_hertz)
           @single_utterance = args[:single_utterance] if args.key?(:single_utterance)
           @speech_contexts = args[:speech_contexts] if args.key?(:speech_contexts)
@@ -21579,6 +21586,12 @@ module Google
         attr_accessor :phrase_sets
       
         # 
+        # Corresponds to the JSON property `profanityFilter`
+        # @return [Boolean]
+        attr_accessor :profanity_filter
+        alias_method :profanity_filter?, :profanity_filter
+      
+        # 
         # Corresponds to the JSON property `sampleRateHertz`
         # @return [Fixnum]
         attr_accessor :sample_rate_hertz
@@ -21614,6 +21627,7 @@ module Google
           @language_code = args[:language_code] if args.key?(:language_code)
           @model = args[:model] if args.key?(:model)
           @phrase_sets = args[:phrase_sets] if args.key?(:phrase_sets)
+          @profanity_filter = args[:profanity_filter] if args.key?(:profanity_filter)
           @sample_rate_hertz = args[:sample_rate_hertz] if args.key?(:sample_rate_hertz)
           @speech_model_variant = args[:speech_model_variant] if args.key?(:speech_model_variant)
           @use_gemini_asr = args[:use_gemini_asr] if args.key?(:use_gemini_asr)

@@ -203,43 +203,7 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Pauses an Anywhere Cache instance.
-        # @param [String] bucket
-        #   Name of the parent bucket.
-        # @param [String] anywhere_cache_id
-        #   The ID of requested Anywhere Cache instance.
-        # @param [String] fields
-        #   Selector specifying which fields to include in a partial response.
-        # @param [String] quota_user
-        #   An opaque string that represents a user for quota purposes. Must not exceed 40
-        #   characters.
-        # @param [String] user_ip
-        #   Deprecated. Please use quotaUser instead.
-        # @param [Google::Apis::RequestOptions] options
-        #   Request-specific options
-        #
-        # @yield [result, err] Result & error if block supplied
-        # @yieldparam result [Google::Apis::StorageV1::AnywhereCache] parsed result object
-        # @yieldparam err [StandardError] error object if request failed
-        #
-        # @return [Google::Apis::StorageV1::AnywhereCache]
-        #
-        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
-        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
-        # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def pause_anywhere_cach(bucket, anywhere_cache_id, fields: nil, quota_user: nil, user_ip: nil, options: nil, &block)
-          command = make_simple_command(:post, 'b/{bucket}/anywhereCaches/{anywhereCacheId}/pause', options)
-          command.response_representation = Google::Apis::StorageV1::AnywhereCache::Representation
-          command.response_class = Google::Apis::StorageV1::AnywhereCache
-          command.params['bucket'] = bucket unless bucket.nil?
-          command.params['anywhereCacheId'] = anywhere_cache_id unless anywhere_cache_id.nil?
-          command.query['fields'] = fields unless fields.nil?
-          command.query['quotaUser'] = quota_user unless quota_user.nil?
-          command.query['userIp'] = user_ip unless user_ip.nil?
-          execute_or_queue_command(command, &block)
-        end
-        
-        # Resumes a paused or disabled Anywhere Cache instance.
+        # Resumes a disabled Anywhere Cache instance.
         # @param [String] bucket
         #   Name of the parent bucket.
         # @param [String] anywhere_cache_id
