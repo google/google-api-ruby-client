@@ -64,12 +64,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class DeleteVolumeRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class DenyMaintenancePeriod
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -484,12 +478,6 @@ module Google
           property :day, as: 'day'
           property :month, as: 'month'
           property :year, as: 'year'
-        end
-      end
-      
-      class DeleteVolumeRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
         end
       end
       
@@ -1090,6 +1078,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :active_volume_count, as: 'activeVolumeCount'
           property :active_volume_iops, as: 'activeVolumeIops'
+          property :auto_freeze_delay, as: 'autoFreezeDelay'
           property :create_time, as: 'createTime'
           property :default_volume_quota_mib, as: 'defaultVolumeQuotaMib'
           property :description, as: 'description'
