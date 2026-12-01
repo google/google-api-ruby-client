@@ -46,6 +46,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class CloudControlParameterStates
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Control
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -160,6 +166,30 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ParamValue
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class Parameter
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ParameterOverrides
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ParameterState
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class ReportGenerationProgress
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -190,9 +220,17 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class StringList
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class AuditReport
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          hash :cloud_control_parameter_states, as: 'cloudControlParameterStates', class: Google::Apis::AuditmanagerV1::CloudControlParameterStates, decorator: Google::Apis::AuditmanagerV1::CloudControlParameterStates::Representation
+      
           property :compliance_framework, as: 'complianceFramework'
           property :compliance_standard, as: 'complianceStandard'
           collection :control_details, as: 'controlDetails', class: Google::Apis::AuditmanagerV1::ControlDetails, decorator: Google::Apis::AuditmanagerV1::ControlDetails::Representation
@@ -202,6 +240,7 @@ module Google
       
           property :name, as: 'name'
           property :operation_id, as: 'operationId'
+          collection :report_export_formats, as: 'reportExportFormats'
           property :report_generation_state, as: 'reportGenerationState'
           property :report_summary, as: 'reportSummary', class: Google::Apis::AuditmanagerV1::ReportSummary, decorator: Google::Apis::AuditmanagerV1::ReportSummary::Representation
       
@@ -221,6 +260,9 @@ module Google
           property :last_trigger_time, as: 'lastTriggerTime'
           property :name, as: 'name'
           property :next_run_time, as: 'nextRunTime'
+          hash :parameter_overrides, as: 'parameterOverrides', class: Google::Apis::AuditmanagerV1::ParameterOverrides, decorator: Google::Apis::AuditmanagerV1::ParameterOverrides::Representation
+      
+          collection :report_export_formats, as: 'reportExportFormats'
           property :report_format, as: 'reportFormat'
           property :schedule_config, as: 'scheduleConfig', class: Google::Apis::AuditmanagerV1::ScheduleConfig, decorator: Google::Apis::AuditmanagerV1::ScheduleConfig::Representation
       
@@ -240,6 +282,14 @@ module Google
       class CancelOperationRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
+      class CloudControlParameterStates
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :parameter_states, as: 'parameterStates', class: Google::Apis::AuditmanagerV1::ParameterState, decorator: Google::Apis::AuditmanagerV1::ParameterState::Representation
+      
         end
       end
       
@@ -323,6 +373,9 @@ module Google
           property :compliance_framework, as: 'complianceFramework'
           property :compliance_standard, as: 'complianceStandard'
           property :gcs_uri, as: 'gcsUri'
+          hash :parameter_overrides, as: 'parameterOverrides', class: Google::Apis::AuditmanagerV1::ParameterOverrides, decorator: Google::Apis::AuditmanagerV1::ParameterOverrides::Representation
+      
+          collection :report_export_formats, as: 'reportExportFormats'
           property :report_format, as: 'reportFormat'
           property :validate_only, as: 'validateOnly'
         end
@@ -333,6 +386,8 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :compliance_framework, as: 'complianceFramework'
           property :compliance_standard, as: 'complianceStandard'
+          hash :parameter_overrides, as: 'parameterOverrides', class: Google::Apis::AuditmanagerV1::ParameterOverrides, decorator: Google::Apis::AuditmanagerV1::ParameterOverrides::Representation
+      
           property :report_format, as: 'reportFormat'
           property :validate_only, as: 'validateOnly'
         end
@@ -430,6 +485,45 @@ module Google
         end
       end
       
+      class ParamValue
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :bool_value, as: 'boolValue'
+          property :number_value, as: 'numberValue'
+          property :oneof_value, as: 'oneofValue', class: Google::Apis::AuditmanagerV1::Parameter, decorator: Google::Apis::AuditmanagerV1::Parameter::Representation
+      
+          property :string_list_value, as: 'stringListValue', class: Google::Apis::AuditmanagerV1::StringList, decorator: Google::Apis::AuditmanagerV1::StringList::Representation
+      
+          property :string_value, as: 'stringValue'
+        end
+      end
+      
+      class Parameter
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :name, as: 'name'
+          property :parameter_value, as: 'parameterValue', class: Google::Apis::AuditmanagerV1::ParamValue, decorator: Google::Apis::AuditmanagerV1::ParamValue::Representation
+      
+        end
+      end
+      
+      class ParameterOverrides
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :parameters, as: 'parameters', class: Google::Apis::AuditmanagerV1::Parameter, decorator: Google::Apis::AuditmanagerV1::Parameter::Representation
+      
+        end
+      end
+      
+      class ParameterState
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :is_overridden, as: 'isOverridden'
+          property :parameter, as: 'parameter', class: Google::Apis::AuditmanagerV1::Parameter, decorator: Google::Apis::AuditmanagerV1::Parameter::Representation
+      
+        end
+      end
+      
       class ReportGenerationProgress
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -482,6 +576,13 @@ module Google
           property :code, as: 'code'
           collection :details, as: 'details'
           property :message, as: 'message'
+        end
+      end
+      
+      class StringList
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :values, as: 'values'
         end
       end
     end
