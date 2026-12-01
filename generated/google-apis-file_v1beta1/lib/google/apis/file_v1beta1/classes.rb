@@ -335,19 +335,6 @@ module Google
         end
       end
       
-      # DeleteVolumeRequest deletes a volume.
-      class DeleteVolumeRequest
-        include Google::Apis::Core::Hashable
-      
-        def initialize(**args)
-           update!(**args)
-        end
-      
-        # Update properties of this object
-        def update!(**args)
-        end
-      end
-      
       # DenyMaintenancePeriod definition. Maintenance is forbidden within the deny
       # period. The start_date must be less than the end_date.
       class DenyMaintenancePeriod
@@ -2674,7 +2661,10 @@ module Google
       
         # Optional. The state of the volume. This field is caller-settable via `
         # UpdateVolume` to transition a volume from `HOT` to `COLD` (freezing the volume)
-        # . In `CreateVolume`, this field is output-only and initialized to `HOT`.
+        # . In `CreateVolume`, this field is output-only: the volume is created as `HOT`
+        # when `ip_acls` is non-empty. When `ip_acls` is empty, the volume may be
+        # created `WARM` with no `mount_point` until `ip_acls` are set with `
+        # UpdateVolume`.
         # Corresponds to the JSON property `state`
         # @return [String]
         attr_accessor :state
@@ -2709,6 +2699,13 @@ module Google
         # Corresponds to the JSON property `activeVolumeIops`
         # @return [Fixnum]
         attr_accessor :active_volume_iops
+      
+        # Optional. How long a volume stays `WARM` after it is deactivated before it is
+        # automatically frozen (moved to `COLD`). Must be positive if set. Default: 7
+        # days.
+        # Corresponds to the JSON property `autoFreezeDelay`
+        # @return [String]
+        attr_accessor :auto_freeze_delay
       
         # Output only. The time when the volume pool was created.
         # Corresponds to the JSON property `createTime`
@@ -2761,6 +2758,7 @@ module Google
         def update!(**args)
           @active_volume_count = args[:active_volume_count] if args.key?(:active_volume_count)
           @active_volume_iops = args[:active_volume_iops] if args.key?(:active_volume_iops)
+          @auto_freeze_delay = args[:auto_freeze_delay] if args.key?(:auto_freeze_delay)
           @create_time = args[:create_time] if args.key?(:create_time)
           @default_volume_quota_mib = args[:default_volume_quota_mib] if args.key?(:default_volume_quota_mib)
           @description = args[:description] if args.key?(:description)

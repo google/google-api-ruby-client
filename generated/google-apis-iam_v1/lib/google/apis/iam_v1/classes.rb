@@ -1380,19 +1380,19 @@ module Google
         end
       end
       
-      # Gemini Enterprise only. Response message for
+      # Gemini Enterprise and Looker only. Response message for
       # ListWorkforcePoolProviderScimTenants.
       class ListWorkforcePoolProviderScimTenantsResponse
         include Google::Apis::Core::Hashable
       
-        # Optional. Gemini Enterprise only. A token, which can be sent as `page_token`
-        # to retrieve the next page. If this field is omitted, there are no subsequent
-        # pages.
+        # Optional. Gemini Enterprise and Looker only. A token, which can be sent as `
+        # page_token` to retrieve the next page. If this field is omitted, there are no
+        # subsequent pages.
         # Corresponds to the JSON property `nextPageToken`
         # @return [String]
         attr_accessor :next_page_token
       
-        # Output only. Gemini Enterprise only. A list of SCIM tenants.
+        # Output only. Gemini Enterprise and Looker only. A list of SCIM tenants.
         # Corresponds to the JSON property `workforcePoolProviderScimTenants`
         # @return [Array<Google::Apis::IamV1::WorkforcePoolProviderScimTenant>]
         attr_accessor :workforce_pool_provider_scim_tenants
@@ -1408,19 +1408,19 @@ module Google
         end
       end
       
-      # Gemini Enterprise only. Response message for
+      # Gemini Enterprise and Looker only. Response message for
       # ListWorkforcePoolProviderScimTokens.
       class ListWorkforcePoolProviderScimTokensResponse
         include Google::Apis::Core::Hashable
       
-        # Optional. Gemini Enterprise only. A token, which can be sent as `page_token`
-        # to retrieve the next page. If this field is omitted, there are no subsequent
-        # pages.
+        # Optional. Gemini Enterprise and Looker only. A token, which can be sent as `
+        # page_token` to retrieve the next page. If this field is omitted, there are no
+        # subsequent pages.
         # Corresponds to the JSON property `nextPageToken`
         # @return [String]
         attr_accessor :next_page_token
       
-        # Output only. Gemini Enterprise only. A list of SCIM tokens.
+        # Output only. Gemini Enterprise and Looker only. A list of SCIM tokens.
         # Corresponds to the JSON property `workforcePoolProviderScimTokens`
         # @return [Array<Google::Apis::IamV1::WorkforcePoolProviderScimToken>]
         attr_accessor :workforce_pool_provider_scim_tokens
@@ -3173,7 +3173,7 @@ module Google
         end
       end
       
-      # Gemini Enterprise only. Request message for
+      # Gemini Enterprise and Looker only. Request message for
       # UndeleteWorkforcePoolProviderScimTenant.
       class UndeleteWorkforcePoolProviderScimTenantRequest
         include Google::Apis::Core::Hashable
@@ -3446,6 +3446,16 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :attribute_mapping
       
+        # Optional. An interval that determines how often user attributes are synced
+        # from the IdP. Must be between 30 minutes (1800s) and 12 hours (43200s). This
+        # configuration is used only when the Google Cloud session length policy is
+        # configured. When Google Cloud session length policy is configured and `
+        # attribute_sync_interval` is not configured, attributes are synced after a
+        # default interval of 30 minutes (1800s).
+        # Corresponds to the JSON property `attributeSyncInterval`
+        # @return [String]
+        attr_accessor :attribute_sync_interval
+      
         # Optional. A description of the provider. Cannot exceed 256 characters.
         # Corresponds to the JSON property `description`
         # @return [String]
@@ -3511,12 +3521,11 @@ module Google
         # @return [Google::Apis::IamV1::GoogleIamAdminV1WorkforcePoolProviderSaml]
         attr_accessor :saml
       
-        # Optional. Gemini Enterprise only. Specifies whether the workforce identity
-        # pool provider uses SCIM-managed groups instead of the `google.groups`
-        # attribute mapping for authorization checks. The `scim_usage` and `
-        # extended_attributes_oauth2_client` fields are mutually exclusive. A request
-        # that enables both fields on the same workforce identity pool provider will
-        # produce an error.
+        # Optional. Gemini Enterprise and Looker only. Specifies whether the workforce
+        # identity pool provider uses SCIM-managed groups, or users and groups. The `
+        # scim_usage` and `extended_attributes_oauth2_client` fields are mutually
+        # exclusive. A request that enables both fields on the same workforce identity
+        # pool provider will produce an error.
         # Corresponds to the JSON property `scimUsage`
         # @return [String]
         attr_accessor :scim_usage
@@ -3539,6 +3548,7 @@ module Google
         def update!(**args)
           @attribute_condition = args[:attribute_condition] if args.key?(:attribute_condition)
           @attribute_mapping = args[:attribute_mapping] if args.key?(:attribute_mapping)
+          @attribute_sync_interval = args[:attribute_sync_interval] if args.key?(:attribute_sync_interval)
           @description = args[:description] if args.key?(:description)
           @detailed_audit_logging = args[:detailed_audit_logging] if args.key?(:detailed_audit_logging)
           @disabled = args[:disabled] if args.key?(:disabled)
@@ -3603,61 +3613,63 @@ module Google
         end
       end
       
-      # Gemini Enterprise only. Represents a SCIM tenant. Used for provisioning and
-      # managing identity data (such as Users and Groups) in cross-domain environments.
+      # Gemini Enterprise and Looker only. Represents a SCIM tenant. Used for
+      # provisioning and managing identity data (such as Users and Groups) in cross-
+      # domain environments.
       class WorkforcePoolProviderScimTenant
         include Google::Apis::Core::Hashable
       
-        # Output only. Gemini Enterprise only. Represents the base URI as defined in [
-        # RFC 7644, Section 1.3](https://datatracker.ietf.org/doc/html/rfc7644#section-1.
-        # 3). Clients must use this as the root address for managing resources under the
-        # tenant. Format: https://iamscim.googleapis.com/`version`/`tenant_id`/
+        # Output only. Gemini Enterprise and Looker only. Represents the base URI as
+        # defined in [RFC 7644, Section 1.3](https://datatracker.ietf.org/doc/html/
+        # rfc7644#section-1.3). Clients must use this as the root address for managing
+        # resources under the tenant. Format: https://iamscim.googleapis.com/`version`/`
+        # tenant_id`/
         # Corresponds to the JSON property `baseUri`
         # @return [String]
         attr_accessor :base_uri
       
-        # Required. Immutable. Gemini Enterprise only. Maps SCIM attributes to Google
-        # attributes. This mapping is used to associate the attributes synced via SCIM
-        # with the Google Cloud attributes used in IAM policies for Workforce Identity
-        # Federation. SCIM-managed user and group attributes are mapped to `google.
-        # subject` and `google.group` respectively. Each key must be a string specifying
-        # the Google Cloud IAM attribute to map to. The supported keys are as follows: *
-        # `google.subject`: The principal IAM is authenticating. You can reference this
-        # value in IAM bindings. This is also the subject that appears in Cloud Logging
-        # logs. This is a required field and the mapped subject cannot exceed 127 bytes.
-        # * `google.group`: Group the authenticating user belongs to. You can grant
-        # group access to resources using an IAM `principalSet` binding; access applies
-        # to all members of the group. Each value must be a [Common Expression Language]
-        # (https://opensource.google/projects/cel) expression that maps SCIM user or
-        # group attribute to the normalized attribute specified by the corresponding map
-        # key. Example: To map the SCIM user's `externalId` to `google.subject` and the
-        # SCIM group's `externalId` to `google.group`: ``` ` "google.subject": "user.
-        # externalId", "google.group": "group.externalId" ` ```
+        # Required. Immutable. Gemini Enterprise and Looker only. Maps SCIM attributes
+        # to Google attributes. This mapping is used to associate the attributes synced
+        # via SCIM with the Google Cloud attributes used in IAM policies for Workforce
+        # Identity Federation. SCIM-managed user and group attributes are mapped to `
+        # google.subject` and `google.group` respectively. Each key must be a string
+        # specifying the Google Cloud IAM attribute to map to. The supported keys are as
+        # follows: * `google.subject`: The principal IAM is authenticating. You can
+        # reference this value in IAM bindings. This is also the subject that appears in
+        # Cloud Logging logs. This is a required field and the mapped subject cannot
+        # exceed 127 bytes. * `google.group`: Group the authenticating user belongs to.
+        # You can grant group access to resources using an IAM `principalSet` binding;
+        # access applies to all members of the group. Each value must be a [Common
+        # Expression Language] (https://opensource.google/projects/cel) expression that
+        # maps SCIM user or group attribute to the normalized attribute specified by the
+        # corresponding map key. Example: To map the SCIM user's `externalId` to `google.
+        # subject` and the SCIM group's `externalId` to `google.group`: ``` ` "google.
+        # subject": "user.externalId", "google.group": "group.externalId" ` ```
         # Corresponds to the JSON property `claimMapping`
         # @return [Hash<String,String>]
         attr_accessor :claim_mapping
       
-        # Optional. Gemini Enterprise only. The description of the SCIM tenant. Cannot
-        # exceed 256 characters.
+        # Optional. Gemini Enterprise and Looker only. The description of the SCIM
+        # tenant. Cannot exceed 256 characters.
         # Corresponds to the JSON property `description`
         # @return [String]
         attr_accessor :description
       
-        # Optional. Gemini Enterprise only. The display name of the SCIM tenant. Cannot
-        # exceed 32 characters.
+        # Optional. Gemini Enterprise and Looker only. The display name of the SCIM
+        # tenant. Cannot exceed 32 characters.
         # Corresponds to the JSON property `displayName`
         # @return [String]
         attr_accessor :display_name
       
-        # Identifier. Gemini Enterprise only. The resource name of the SCIM Tenant.
-        # Format: `locations/`location`/workforcePools/`workforce_pool`/providers/ `
-        # workforce_pool_provider`/scimTenants/`scim_tenant``
+        # Identifier. Gemini Enterprise and Looker only. The resource name of the SCIM
+        # Tenant. Format: `locations/`location`/workforcePools/`workforce_pool`/
+        # providers/ `workforce_pool_provider`/scimTenants/`scim_tenant``
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name
       
-        # Output only. Gemini Enterprise only. The timestamp that represents the time
-        # when the SCIM tenant is purged.
+        # Output only. Gemini Enterprise and Looker only. The timestamp that represents
+        # the time when the SCIM tenant is purged.
         # Corresponds to the JSON property `purgeTime`
         # @return [String]
         attr_accessor :purge_time
@@ -3668,7 +3680,7 @@ module Google
         # @return [String]
         attr_accessor :service_agent
       
-        # Output only. Gemini Enterprise only. The state of the tenant.
+        # Output only. Gemini Enterprise and Looker only. The state of the tenant.
         # Corresponds to the JSON property `state`
         # @return [String]
         attr_accessor :state
@@ -3690,32 +3702,32 @@ module Google
         end
       end
       
-      # Gemini Enterprise only. Represents a token for the
+      # Gemini Enterprise and Looker only. Represents a token for the
       # WorkforcePoolProviderScimTenant. Used for authenticating SCIM provisioning
       # requests.
       class WorkforcePoolProviderScimToken
         include Google::Apis::Core::Hashable
       
-        # Optional. Gemini Enterprise only. The display name of the SCIM token. Cannot
-        # exceed 32 characters.
+        # Optional. Gemini Enterprise and Looker only. The display name of the SCIM
+        # token. Cannot exceed 32 characters.
         # Corresponds to the JSON property `displayName`
         # @return [String]
         attr_accessor :display_name
       
-        # Identifier. Gemini Enterprise only. The resource name of the SCIM Token.
-        # Format: `locations/`location`/workforcePools/`workforce_pool`/providers/ `
-        # workforce_pool_provider`/scimTenants/`scim_tenant`/tokens/`token``
+        # Identifier. Gemini Enterprise and Looker only. The resource name of the SCIM
+        # Token. Format: `locations/`location`/workforcePools/`workforce_pool`/providers/
+        # `workforce_pool_provider`/scimTenants/`scim_tenant`/tokens/`token``
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name
       
-        # Output only. Gemini Enterprise only. The token string. Provide this to the IdP
-        # for authentication. Will be set only during creation.
+        # Output only. Gemini Enterprise and Looker only. The token string. Provide this
+        # to the IdP for authentication. Will be set only during creation.
         # Corresponds to the JSON property `securityToken`
         # @return [String]
         attr_accessor :security_token
       
-        # Output only. Gemini Enterprise only. The state of the token.
+        # Output only. Gemini Enterprise and Looker only. The state of the token.
         # Corresponds to the JSON property `state`
         # @return [String]
         attr_accessor :state
