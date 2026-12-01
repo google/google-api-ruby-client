@@ -379,6 +379,32 @@ module Google
         end
       end
       
+      # Response for listing Reports.
+      class ListReportsResponse
+        include Google::Apis::Core::Hashable
+      
+        # A token, which can be sent as `page_token` to retrieve the next page. If this
+        # field is omitted, there are no subsequent pages.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # The list of reports.
+        # Corresponds to the JSON property `reports`
+        # @return [Array<Google::Apis::ObservabilityV1::Report>]
+        attr_accessor :reports
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @reports = args[:reports] if args.key?(:reports)
+        end
+      end
+      
       # Response for listing TraceScopes.
       class ListTraceScopesResponse
         include Google::Apis::Core::Hashable
@@ -600,6 +626,171 @@ module Google
         end
       end
       
+      # Rendering options for the report.
+      class RenderingOptions
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Whether widgets within a collapsible group are expanded by default.
+        # Corresponds to the JSON property `collapsibleGroupsExpanded`
+        # @return [Boolean]
+        attr_accessor :collapsible_groups_expanded
+        alias_method :collapsible_groups_expanded?, :collapsible_groups_expanded
+      
+        # Optional. Whether legends are included on widgets.
+        # Corresponds to the JSON property `legendsIncluded`
+        # @return [Boolean]
+        attr_accessor :legends_included
+        alias_method :legends_included?, :legends_included
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @collapsible_groups_expanded = args[:collapsible_groups_expanded] if args.key?(:collapsible_groups_expanded)
+          @legends_included = args[:legends_included] if args.key?(:legends_included)
+        end
+      end
+      
+      # A Cloud Observability report configuration.
+      class Report
+        include Google::Apis::Core::Hashable
+      
+        # Output only. When the report was created.
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # Output only. The username of the user who created the report. This may be an
+        # email or a formatted subject and identity pool identifier. The following are
+        # examples: alice.smith@example.com alice.smith@example.com (global/
+        # workforcePools/example-com-us-employees) my-workload (projects/1234/locations/
+        # global/workloadIdentityPools/example-workload-pool) This value may be empty if
+        # the creating user was deleted, or if the username is otherwise unavailable.
+        # Corresponds to the JSON property `creatorUsername`
+        # @return [String]
+        attr_accessor :creator_username
+      
+        # Required. The dashboard to render in the report. Note that dashboards are
+        # snapshotted on report creation, so changes to the dashboard after report
+        # creation will not be reflected in the report. For example: //monitoring.
+        # googleapis.com/projects/my-project/dashboards/my-dashboard
+        # Corresponds to the JSON property `dashboard`
+        # @return [String]
+        attr_accessor :dashboard
+      
+        # Optional. A description of the report. Useful for documenting how the report
+        # is intended to be used.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Optional. The human readable name of the report. The maximum length is 63
+        # characters.
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        # Optional. This checksum is computed by the server based on the value of other
+        # fields, and may be sent on update and delete requests to ensure the client has
+        # an up-to-date value before proceeding.
+        # Corresponds to the JSON property `etag`
+        # @return [String]
+        attr_accessor :etag
+      
+        # Output only. When the report was last successfully run.
+        # Corresponds to the JSON property `latestRunTime`
+        # @return [String]
+        attr_accessor :latest_run_time
+      
+        # Identifier. The resource name of the report. Format: projects/`project`/
+        # locations/`location`/reports/`report`
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Optional. The list of email addresses to receive the report.
+        # Corresponds to the JSON property `recipientEmails`
+        # @return [Array<String>]
+        attr_accessor :recipient_emails
+      
+        # Rendering options for the report.
+        # Corresponds to the JSON property `renderingOptions`
+        # @return [Google::Apis::ObservabilityV1::RenderingOptions]
+        attr_accessor :rendering_options
+      
+        # Optional. The type of the report.
+        # Corresponds to the JSON property `reportType`
+        # @return [String]
+        attr_accessor :report_type
+      
+        # Optional. The associated cloud scheduling job, if this is a scheduled report.
+        # For example: cloudscheduler.googleapis.com/projects/my-project/locations/
+        # global/jobs/my-job
+        # Corresponds to the JSON property `schedulingJob`
+        # @return [String]
+        attr_accessor :scheduling_job
+      
+        # Optional. The time window of the report data, ending at the time the report is
+        # generated. If not specified, defaults to the last 7 days.
+        # Corresponds to the JSON property `timeWindow`
+        # @return [String]
+        attr_accessor :time_window
+      
+        # Output only. When the report was last updated.
+        # Corresponds to the JSON property `updateTime`
+        # @return [String]
+        attr_accessor :update_time
+      
+        # Output only. The username of the user who updated the report. This may be an
+        # email or a formatted subject and identity pool identifier. The following are
+        # examples: alice.smith@example.com alice.smith@example.com (global/
+        # workforcePools/example-com-us-employees) my-workload (projects/1234/locations/
+        # global/workloadIdentityPools/example-workload-pool) This value may be empty if
+        # the updating user was deleted, or if the username is otherwise unavailable.
+        # Corresponds to the JSON property `updaterUsername`
+        # @return [String]
+        attr_accessor :updater_username
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @creator_username = args[:creator_username] if args.key?(:creator_username)
+          @dashboard = args[:dashboard] if args.key?(:dashboard)
+          @description = args[:description] if args.key?(:description)
+          @display_name = args[:display_name] if args.key?(:display_name)
+          @etag = args[:etag] if args.key?(:etag)
+          @latest_run_time = args[:latest_run_time] if args.key?(:latest_run_time)
+          @name = args[:name] if args.key?(:name)
+          @recipient_emails = args[:recipient_emails] if args.key?(:recipient_emails)
+          @rendering_options = args[:rendering_options] if args.key?(:rendering_options)
+          @report_type = args[:report_type] if args.key?(:report_type)
+          @scheduling_job = args[:scheduling_job] if args.key?(:scheduling_job)
+          @time_window = args[:time_window] if args.key?(:time_window)
+          @update_time = args[:update_time] if args.key?(:update_time)
+          @updater_username = args[:updater_username] if args.key?(:updater_username)
+        end
+      end
+      
+      # Request for reprovisioning a bucket, replaces configuration with that of the
+      # configured Observability settings.
+      class ReprovisionBucketRequest
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
       # Message describing Scope object
       class Scope
         include Google::Apis::Core::Hashable
@@ -641,6 +832,19 @@ module Google
           @name = args[:name] if args.key?(:name)
           @trace_scope = args[:trace_scope] if args.key?(:trace_scope)
           @update_time = args[:update_time] if args.key?(:update_time)
+        end
+      end
+      
+      # Request for sending a Report via email.
+      class SendReportRequest
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
         end
       end
       
