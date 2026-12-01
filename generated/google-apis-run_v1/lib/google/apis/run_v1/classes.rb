@@ -241,6 +241,37 @@ module Google
         end
       end
       
+      # BuildStatus holds the status of a build.
+      class BuildStatus
+        include Google::Apis::Core::Hashable
+      
+        # The log URL for the Cloud Build execution.
+        # Corresponds to the JSON property `cloudBuildLogUrl`
+        # @return [String]
+        attr_accessor :cloud_build_log_url
+      
+        # The message details of the build.
+        # Corresponds to the JSON property `message`
+        # @return [String]
+        attr_accessor :message
+      
+        # The status of the build.
+        # Corresponds to the JSON property `status`
+        # @return [String]
+        attr_accessor :status
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cloud_build_log_url = args[:cloud_build_log_url] if args.key?(:cloud_build_log_url)
+          @message = args[:message] if args.key?(:message)
+          @status = args[:status] if args.key?(:status)
+        end
+      end
+      
       # Storage volume source using the Container Storage Interface.
       class CsiVolumeSource
         include Google::Apis::Core::Hashable
@@ -771,6 +802,39 @@ module Google
         end
       end
       
+      # ContainerStatus holds the information of container name and image digest value.
+      class ContainerStatus
+        include Google::Apis::Core::Hashable
+      
+        # BuildStatus holds the status of a build.
+        # Corresponds to the JSON property `buildStatus`
+        # @return [Google::Apis::RunV1::BuildStatus]
+        attr_accessor :build_status
+      
+        # ImageDigest holds the resolved digest for the image specified and resolved
+        # during the creation of Revision. This field holds the digest value regardless
+        # of whether a tag or digest was originally specified in the Container object.
+        # Corresponds to the JSON property `imageDigest`
+        # @return [String]
+        attr_accessor :image_digest
+      
+        # The name of the container, if specified.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @build_status = args[:build_status] if args.key?(:build_status)
+          @image_digest = args[:image_digest] if args.key?(:image_digest)
+          @name = args[:name] if args.key?(:name)
+        end
+      end
+      
       # Resource to hold the state and status of a user's domain mapping. NOTE: This
       # resource is currently in Beta.
       class DomainMapping
@@ -923,9 +987,10 @@ module Google
       class EmptyDirVolumeSource
         include Google::Apis::Core::Hashable
       
-        # The medium on which the data is stored. The default is "" which means to use
+        # The medium on which the data is stored. The default is `""` which means to use
         # the node's default medium. Must be an empty string (default), `Memory`, or `
-        # Disk`. More info: https://kubernetes.io/docs/concepts/storage/volumes#emptydir
+        # Disk`. For more information, see the [Kubernetes `emptyDir` volume
+        # documentation](https://kubernetes.io/docs/concepts/storage/volumes#emptydir).
         # Corresponds to the JSON property `medium`
         # @return [String]
         attr_accessor :medium
@@ -934,9 +999,10 @@ module Google
         # applicable for memory medium. The maximum usage on memory medium EmptyDir
         # would be the minimum value between the SizeLimit specified here and the sum of
         # memory limits of all containers. The default is nil which means that the limit
-        # is undefined. More info: https://cloud.google.com/run/docs/configuring/in-
-        # memory-volumes#configure-volume. Info in Kubernetes: https://kubernetes.io/
-        # docs/concepts/storage/volumes/#emptydir
+        # is undefined. For more information, see [Configure in-memory volume mounts](
+        # https://cloud.google.com/run/docs/configuring/in-memory-volumes#configure-
+        # volume) and the [Kubernetes `emptyDir` volume documentation](https://
+        # kubernetes.io/docs/concepts/storage/volumes/#emptydir).
         # Corresponds to the JSON property `sizeLimit`
         # @return [String]
         attr_accessor :size_limit
@@ -2029,11 +2095,8 @@ module Google
         # @return [String]
         attr_accessor :pubsub_topic
       
-        # Optional. Ranked list (earlier items have higher priority) of Machine Series
-        # to consider when provisioning Worker VMs. A concrete machine type will be
-        # selected based on machine availability in the given region. This field must be
-        # empty for the Build to be eligible to be paired with a pre-provisioned worker
-        # VM.
+        # Optional. Deprecated: Use PrivatePoolV1Config.WorkerConfig.
+        # ranked_machine_series instead. This field has no effect.
         # Corresponds to the JSON property `rankedMachineSeries`
         # @return [Array<String>]
         attr_accessor :ranked_machine_series
@@ -5653,6 +5716,12 @@ module Google
         # @return [Array<Google::Apis::RunV1::GoogleCloudRunV1Condition>]
         attr_accessor :conditions
       
+        # Output only. Status information for each of the specified containers. The
+        # status includes the resolved digest for specified images.
+        # Corresponds to the JSON property `containerStatuses`
+        # @return [Array<Google::Apis::RunV1::ContainerStatus>]
+        attr_accessor :container_statuses
+      
         # Output only. The configured number of instances running this revision. For
         # Cloud Run, this only includes instances provisioned using the minScale
         # annotation. It does not include instances created by autoscaling.
@@ -5694,6 +5763,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @conditions = args[:conditions] if args.key?(:conditions)
+          @container_statuses = args[:container_statuses] if args.key?(:container_statuses)
           @desired_replicas = args[:desired_replicas] if args.key?(:desired_replicas)
           @image_digest = args[:image_digest] if args.key?(:image_digest)
           @log_url = args[:log_url] if args.key?(:log_url)
