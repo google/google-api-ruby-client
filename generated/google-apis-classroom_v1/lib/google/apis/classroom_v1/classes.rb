@@ -58,6 +58,15 @@ module Google
         # @return [Google::Apis::ClassroomV1::TimeOfDay]
         attr_accessor :due_time
       
+        # Output only. Whether changes to `pointsEarned` values on this attachment's
+        # student submissions will be copied to the `pointsEarned` field on the students'
+        # CourseWork submissions. This field can be `true` for at most one add-on
+        # attachment per stream item.
+        # Corresponds to the JSON property `gradeSyncEnabled`
+        # @return [Boolean]
+        attr_accessor :grade_sync_enabled
+        alias_method :grade_sync_enabled?, :grade_sync_enabled
+      
         # Immutable. Classroom-assigned identifier for this attachment, unique per post.
         # Corresponds to the JSON property `id`
         # @return [String]
@@ -113,6 +122,7 @@ module Google
           @course_id = args[:course_id] if args.key?(:course_id)
           @due_date = args[:due_date] if args.key?(:due_date)
           @due_time = args[:due_time] if args.key?(:due_time)
+          @grade_sync_enabled = args[:grade_sync_enabled] if args.key?(:grade_sync_enabled)
           @id = args[:id] if args.key?(:id)
           @item_id = args[:item_id] if args.key?(:item_id)
           @max_points = args[:max_points] if args.key?(:max_points)
