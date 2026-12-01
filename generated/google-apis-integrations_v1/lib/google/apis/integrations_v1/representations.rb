@@ -4736,6 +4736,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           hash :config_parameters, as: 'configParameters'
+          property :validate_only, as: 'validateOnly'
         end
       end
       
