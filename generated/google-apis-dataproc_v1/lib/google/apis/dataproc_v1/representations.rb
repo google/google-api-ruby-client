@@ -1042,6 +1042,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class SchedulingConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class SearchSessionSparkApplicationExecutorStageSummaryResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -2153,6 +2159,8 @@ module Google
           property :master_flexible_config, as: 'masterFlexibleConfig', class: Google::Apis::DataprocV1::FlexibleInstanceGroupConfig, decorator: Google::Apis::DataprocV1::FlexibleInstanceGroupConfig::Representation
       
           property :metastore_config, as: 'metastoreConfig', class: Google::Apis::DataprocV1::MetastoreConfig, decorator: Google::Apis::DataprocV1::MetastoreConfig::Representation
+      
+          property :scheduling_config, as: 'schedulingConfig', class: Google::Apis::DataprocV1::SchedulingConfig, decorator: Google::Apis::DataprocV1::SchedulingConfig::Representation
       
           property :secondary_worker_config, as: 'secondaryWorkerConfig', class: Google::Apis::DataprocV1::InstanceGroupConfig, decorator: Google::Apis::DataprocV1::InstanceGroupConfig::Representation
       
@@ -3634,6 +3642,14 @@ module Google
           property :output_uri, as: 'outputUri'
           property :properties_info, as: 'propertiesInfo', class: Google::Apis::DataprocV1::PropertiesInfo, decorator: Google::Apis::DataprocV1::PropertiesInfo::Representation
       
+        end
+      end
+      
+      class SchedulingConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :requested_run_duration, as: 'requestedRunDuration'
+          property :scheduling_timeout, as: 'schedulingTimeout'
         end
       end
       
