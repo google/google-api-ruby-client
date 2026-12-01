@@ -26,6 +26,12 @@ module Google
       class AuditReport
         include Google::Apis::Core::Hashable
       
+        # Output only. Parameter values provided by the user and values for tunable
+        # parameters, stored in the DB, keyed by control name.
+        # Corresponds to the JSON property `cloudControlParameterStates`
+        # @return [Hash<String,Google::Apis::AuditmanagerV1::CloudControlParameterStates>]
+        attr_accessor :cloud_control_parameter_states
+      
         # Output only. Compliance framework to use for the audit report. For example, `
         # CIS_GCP_FOUNDATIONS_V1_2_0`.
         # Corresponds to the JSON property `complianceFramework`
@@ -66,6 +72,12 @@ module Google
         # @return [String]
         attr_accessor :operation_id
       
+        # Output only. Additional formats in which the audit report was requested to be
+        # exported.
+        # Corresponds to the JSON property `reportExportFormats`
+        # @return [Array<String>]
+        attr_accessor :report_export_formats
+      
         # Output only. State of audit report generation.
         # Corresponds to the JSON property `reportGenerationState`
         # @return [String]
@@ -97,6 +109,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @cloud_control_parameter_states = args[:cloud_control_parameter_states] if args.key?(:cloud_control_parameter_states)
           @compliance_framework = args[:compliance_framework] if args.key?(:compliance_framework)
           @compliance_standard = args[:compliance_standard] if args.key?(:compliance_standard)
           @control_details = args[:control_details] if args.key?(:control_details)
@@ -104,6 +117,7 @@ module Google
           @destination_details = args[:destination_details] if args.key?(:destination_details)
           @name = args[:name] if args.key?(:name)
           @operation_id = args[:operation_id] if args.key?(:operation_id)
+          @report_export_formats = args[:report_export_formats] if args.key?(:report_export_formats)
           @report_generation_state = args[:report_generation_state] if args.key?(:report_generation_state)
           @report_summary = args[:report_summary] if args.key?(:report_summary)
           @scope = args[:scope] if args.key?(:scope)
@@ -162,6 +176,19 @@ module Google
         # @return [String]
         attr_accessor :next_run_time
       
+        # Optional. Maps dynamic parameter overrides by Cloud Control resource name at
+        # execution time. For example, ``"organizations/123/locations/global/
+        # cloudControls/control-1": `parameters: [...]```
+        # Corresponds to the JSON property `parameterOverrides`
+        # @return [Hash<String,Google::Apis::AuditmanagerV1::ParameterOverrides>]
+        attr_accessor :parameter_overrides
+      
+        # Optional. Formats in which to export each scheduled audit report, in addition
+        # to the ODF report. Each format can be listed only once.
+        # Corresponds to the JSON property `reportExportFormats`
+        # @return [Array<String>]
+        attr_accessor :report_export_formats
+      
         # Required. Format for the audit report.
         # Corresponds to the JSON property `reportFormat`
         # @return [String]
@@ -198,6 +225,8 @@ module Google
           @last_trigger_time = args[:last_trigger_time] if args.key?(:last_trigger_time)
           @name = args[:name] if args.key?(:name)
           @next_run_time = args[:next_run_time] if args.key?(:next_run_time)
+          @parameter_overrides = args[:parameter_overrides] if args.key?(:parameter_overrides)
+          @report_export_formats = args[:report_export_formats] if args.key?(:report_export_formats)
           @report_format = args[:report_format] if args.key?(:report_format)
           @schedule_config = args[:schedule_config] if args.key?(:schedule_config)
           @state = args[:state] if args.key?(:state)
@@ -245,6 +274,25 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+        end
+      end
+      
+      # Collection of parameter states for a cloud control.
+      class CloudControlParameterStates
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The parameter states for the cloud control.
+        # Corresponds to the JSON property `parameterStates`
+        # @return [Array<Google::Apis::AuditmanagerV1::ParameterState>]
+        attr_accessor :parameter_states
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @parameter_states = args[:parameter_states] if args.key?(:parameter_states)
         end
       end
       
@@ -528,6 +576,19 @@ module Google
         # @return [String]
         attr_accessor :gcs_uri
       
+        # Optional. Maps dynamic parameter overrides by Cloud Control resource name at
+        # execution time. For example, ``"organizations/123/locations/global/
+        # cloudControls/control-1": `parameters: [...]```
+        # Corresponds to the JSON property `parameterOverrides`
+        # @return [Hash<String,Google::Apis::AuditmanagerV1::ParameterOverrides>]
+        attr_accessor :parameter_overrides
+      
+        # Optional. Formats in which to export the audit report, in addition to the ODF
+        # report. Each format can be listed only once.
+        # Corresponds to the JSON property `reportExportFormats`
+        # @return [Array<String>]
+        attr_accessor :report_export_formats
+      
         # Required. Format for the audit report.
         # Corresponds to the JSON property `reportFormat`
         # @return [String]
@@ -557,6 +618,8 @@ module Google
           @compliance_framework = args[:compliance_framework] if args.key?(:compliance_framework)
           @compliance_standard = args[:compliance_standard] if args.key?(:compliance_standard)
           @gcs_uri = args[:gcs_uri] if args.key?(:gcs_uri)
+          @parameter_overrides = args[:parameter_overrides] if args.key?(:parameter_overrides)
+          @report_export_formats = args[:report_export_formats] if args.key?(:report_export_formats)
           @report_format = args[:report_format] if args.key?(:report_format)
           @validate_only = args[:validate_only] if args.key?(:validate_only)
         end
@@ -578,6 +641,13 @@ module Google
         # Corresponds to the JSON property `complianceStandard`
         # @return [String]
         attr_accessor :compliance_standard
+      
+        # Optional. Maps dynamic parameter overrides by Cloud Control resource name at
+        # execution time. For example, ``"organizations/123/locations/global/
+        # cloudControls/control-1": `parameters: [...]```
+        # Corresponds to the JSON property `parameterOverrides`
+        # @return [Hash<String,Google::Apis::AuditmanagerV1::ParameterOverrides>]
+        attr_accessor :parameter_overrides
       
         # Required. Format for the audit scope report.
         # Corresponds to the JSON property `reportFormat`
@@ -606,6 +676,7 @@ module Google
         def update!(**args)
           @compliance_framework = args[:compliance_framework] if args.key?(:compliance_framework)
           @compliance_standard = args[:compliance_standard] if args.key?(:compliance_standard)
+          @parameter_overrides = args[:parameter_overrides] if args.key?(:parameter_overrides)
           @report_format = args[:report_format] if args.key?(:report_format)
           @validate_only = args[:validate_only] if args.key?(:validate_only)
         end
@@ -951,6 +1022,127 @@ module Google
         end
       end
       
+      # The possible parameter value types.
+      class ParamValue
+        include Google::Apis::Core::Hashable
+      
+        # Optional. A boolean value.
+        # Corresponds to the JSON property `boolValue`
+        # @return [Boolean]
+        attr_accessor :bool_value
+        alias_method :bool_value?, :bool_value
+      
+        # Optional. A double value.
+        # Corresponds to the JSON property `numberValue`
+        # @return [Float]
+        attr_accessor :number_value
+      
+        # Parameters are key-value pairs that let you provide your custom location
+        # requirements, environment requirements, or other settings that are relevant to
+        # the cloud control.
+        # Corresponds to the JSON property `oneofValue`
+        # @return [Google::Apis::AuditmanagerV1::Parameter]
+        attr_accessor :oneof_value
+      
+        # A list of strings for the parameter value.
+        # Corresponds to the JSON property `stringListValue`
+        # @return [Google::Apis::AuditmanagerV1::StringList]
+        attr_accessor :string_list_value
+      
+        # Optional. A string value.
+        # Corresponds to the JSON property `stringValue`
+        # @return [String]
+        attr_accessor :string_value
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @bool_value = args[:bool_value] if args.key?(:bool_value)
+          @number_value = args[:number_value] if args.key?(:number_value)
+          @oneof_value = args[:oneof_value] if args.key?(:oneof_value)
+          @string_list_value = args[:string_list_value] if args.key?(:string_list_value)
+          @string_value = args[:string_value] if args.key?(:string_value)
+        end
+      end
+      
+      # Parameters are key-value pairs that let you provide your custom location
+      # requirements, environment requirements, or other settings that are relevant to
+      # the cloud control.
+      class Parameter
+        include Google::Apis::Core::Hashable
+      
+        # Required. The name or key of the parameter.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # The possible parameter value types.
+        # Corresponds to the JSON property `parameterValue`
+        # @return [Google::Apis::AuditmanagerV1::ParamValue]
+        attr_accessor :parameter_value
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @name = args[:name] if args.key?(:name)
+          @parameter_value = args[:parameter_value] if args.key?(:parameter_value)
+        end
+      end
+      
+      # Wrapper message to associate a list of CSC internal parameter overrides with a
+      # control name.
+      class ParameterOverrides
+        include Google::Apis::Core::Hashable
+      
+        # The list of parameter overrides.
+        # Corresponds to the JSON property `parameters`
+        # @return [Array<Google::Apis::AuditmanagerV1::Parameter>]
+        attr_accessor :parameters
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @parameters = args[:parameters] if args.key?(:parameters)
+        end
+      end
+      
+      # State of a parameter for a cloud control.
+      class ParameterState
+        include Google::Apis::Core::Hashable
+      
+        # Output only. Whether this parameter was overridden by the user.
+        # Corresponds to the JSON property `isOverridden`
+        # @return [Boolean]
+        attr_accessor :is_overridden
+        alias_method :is_overridden?, :is_overridden
+      
+        # Parameters are key-value pairs that let you provide your custom location
+        # requirements, environment requirements, or other settings that are relevant to
+        # the cloud control.
+        # Corresponds to the JSON property `parameter`
+        # @return [Google::Apis::AuditmanagerV1::Parameter]
+        attr_accessor :parameter
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @is_overridden = args[:is_overridden] if args.key?(:is_overridden)
+          @parameter = args[:parameter] if args.key?(:parameter)
+        end
+      end
+      
       # Details about the current status of the report-generation process.
       class ReportGenerationProgress
         include Google::Apis::Core::Hashable
@@ -1184,6 +1376,25 @@ module Google
           @code = args[:code] if args.key?(:code)
           @details = args[:details] if args.key?(:details)
           @message = args[:message] if args.key?(:message)
+        end
+      end
+      
+      # A list of strings for the parameter value.
+      class StringList
+        include Google::Apis::Core::Hashable
+      
+        # Required. The strings in the list.
+        # Corresponds to the JSON property `values`
+        # @return [Array<String>]
+        attr_accessor :values
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @values = args[:values] if args.key?(:values)
         end
       end
     end
