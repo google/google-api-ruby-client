@@ -1341,7 +1341,11 @@ module Google
         # @param [String] _password
         #   Optional. Password for logging into the MonitoringPoint.
         # @param [String] cloud_deployment_type
-        #   Optional. The deployment type for Cloud Monitoring Points.
+        #   Optional. Specifies the deployment type for Cloud Monitoring Points. Supported
+        #   values: `TERRAFORM` for `GCE_VM`; `BICEP` or `TERRAFORM` for `AZURE_VM`; and `
+        #   CLOUD_FORMATION` or `TERRAFORM` for `AWS_EC2`. If unspecified, defaults to `
+        #   TERRAFORM`, `BICEP`, and `CLOUD_FORMATION`, respectively. Leave it unspecified
+        #   for other types.
         # @param [String] hostname
         #   Required. The hostname of the MonitoringPoint, e.g. "test-vm"
         # @param [String] monitoring_point_type
