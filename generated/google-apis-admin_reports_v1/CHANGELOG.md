@@ -1,5 +1,10 @@
 # Release history for google-apis-admin_reports_v1
 
+### v0.40.0 (2026-11-29)
+
+* Regenerated from discovery document revision 20260929
+* Regenerated using generator version 0.19.3
+
 ### v0.39.0 (2026-08-30)
 
 * Regenerated from discovery document revision 20260823
