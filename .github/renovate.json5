@@ -1,0 +1,243 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    // Use pre-determined best practices, including monorepo groupings
+    "config:best-practices",
+    // Remove dependency dashboard
+    ":disableDependencyDashboard"
+  ],
+  // Restrict Phase 1 to Bundler so unrelated managers (e.g., github-actions)
+  // do not open PRs that compete for prHourlyLimit/prConcurrentLimit slots.
+  "enabledManagers": [
+    "bundler"
+  ],
+  "timezone": "UTC",
+  // Top-level fallback window covering all staggered lockfile shard windows (Days 4-15 UTC).
+  // Valid 5-field croner syntax requires "*" in the minutes field.
+  "schedule": [
+    "* * 4-15 * *"
+  ],
+  // Target minimum supported Ruby version across the repository
+  "constraints": {
+    "ruby": "~> 3.2.0"
+  },
+  // Cap PR creation rate while allowing all 13 shard rules (12 active + fallback) to remain open concurrently if review spans multiple days
+  "prHourlyLimit": 2,
+  "prConcurrentLimit": 15,
+  "semanticCommits": "enabled",
+  "semanticCommitType": "chore",
+  "semanticCommitScope": "deps",
+  // Increase compatibility with other projects
+  "rangeStrategy": "update-lockfile",
+  // Lockfile maintenance across all gems in the monorepo without proactive version bumps.
+  // Do NOT set groupName here; shard groupNames and commitMessageSuffixes are assigned per shard in packageRules.
+  // updateNotScheduled: false stops off-window rebases/updates of still-open PRs from earlier windows (e.g. Sunday weekly-generate-updates),
+  // while staggering into 2-day windows limits in-window post-merge no-work re-locks to at most 2 active shards.
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": false,
+    "updateNotScheduled": false,
+    "rebaseWhen": "conflicted",
+    "schedule": [
+      "* * 4-5 * *"
+    ]
+  },
+  "packageRules": [
+    // Disable proactive rubygems version bumps across Phase 1 while keeping lockFileMaintenance enabled.
+    // Note: lockFileMaintenance only updates Gemfile.lock (`bundle lock --update`) and does not modify Gemfile constraints.
+    // When the team is ready for Phase 2 (allowing proactive Gemfile version bumps), simply delete this rule.
+    {
+      "description": "Disable proactive rubygems version bumps across Phase 1 while keeping lockFileMaintenance enabled",
+      "matchDatasources": [
+        "rubygems"
+      ],
+      "enabled": false
+    },
+
+    // Catch-all fallback shard MUST come first (sequential last-match-wins merge);
+    // safety net for any future paths outside core/generator/samples/generated.
+    {
+      "description": "Catch-all shard for future lockfiles outside known prefixes",
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "groupName": "other-lockfiles",
+      "commitMessageSuffix": "(other-lockfiles)",
+      "schedule": [
+        "* * 4-5 * *"
+      ]
+    },
+
+    // Staggered 2-day UTC windows (2 active shards / 40-127 lockfiles per window, starting with core-generator-samples + generated-aa-al = 40).
+    {
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "matchFileNames": [
+        "/^(Gemfile(\\.lock)?$|(google-apis-core|google-apis-generator|samples)/)/"
+      ],
+      "groupName": "core-generator-samples",
+      "commitMessageSuffix": "(core-generator-samples)",
+      "schedule": [
+        "* * 4-5 * *"
+      ]
+    },
+    {
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "matchFileNames": [
+        "/^generated/google-apis-a[a-l]/"
+      ],
+      "groupName": "generated-aa-al",
+      "commitMessageSuffix": "(generated-aa-al)",
+      "schedule": [
+        "* * 4-5 * *"
+      ]
+    },
+    {
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "matchFileNames": [
+        "/^generated/google-apis-(a[m-z]|b)/"
+      ],
+      "groupName": "generated-am-b",
+      "commitMessageSuffix": "(generated-am-b)",
+      "schedule": [
+        "* * 6-7 * *"
+      ]
+    },
+    {
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "matchFileNames": [
+        "/^generated/google-apis-c[a-l]/"
+      ],
+      "groupName": "generated-ca-cl",
+      "commitMessageSuffix": "(generated-ca-cl)",
+      "schedule": [
+        "* * 6-7 * *"
+      ]
+    },
+    {
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "matchFileNames": [
+        "/^generated/google-apis-(c[m-z]|d[a-e])/"
+      ],
+      "groupName": "generated-cm-de",
+      "commitMessageSuffix": "(generated-cm-de)",
+      "schedule": [
+        "* * 8-9 * *"
+      ]
+    },
+    {
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "matchFileNames": [
+        "/^generated/google-apis-d[f-z]/"
+      ],
+      "groupName": "generated-df-dz",
+      "commitMessageSuffix": "(generated-df-dz)",
+      "schedule": [
+        "* * 8-9 * *"
+      ]
+    },
+    {
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "matchFileNames": [
+        "/^generated/google-apis-[e-g]/"
+      ],
+      "groupName": "generated-e-g",
+      "commitMessageSuffix": "(generated-e-g)",
+      "schedule": [
+        "* * 10-11 * *"
+      ]
+    },
+    {
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "matchFileNames": [
+        "/^generated/google-apis-[h-l]/"
+      ],
+      "groupName": "generated-h-l",
+      "commitMessageSuffix": "(generated-h-l)",
+      "schedule": [
+        "* * 10-11 * *"
+      ]
+    },
+    {
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "matchFileNames": [
+        "/^generated/google-apis-[m-o]/"
+      ],
+      "groupName": "generated-m-o",
+      "commitMessageSuffix": "(generated-m-o)",
+      "schedule": [
+        "* * 12-13 * *"
+      ]
+    },
+    {
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "matchFileNames": [
+        "/^generated/google-apis-[p-r]/"
+      ],
+      "groupName": "generated-p-r",
+      "commitMessageSuffix": "(generated-p-r)",
+      "schedule": [
+        "* * 12-13 * *"
+      ]
+    },
+    {
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "matchFileNames": [
+        "/^generated/google-apis-s/"
+      ],
+      "groupName": "generated-s",
+      "commitMessageSuffix": "(generated-s)",
+      "schedule": [
+        "* * 14-15 * *"
+      ]
+    },
+    {
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "matchFileNames": [
+        "/^generated/google-apis-[t-z]/"
+      ],
+      "groupName": "generated-t-z",
+      "commitMessageSuffix": "(generated-t-z)",
+      "schedule": [
+        "* * 14-15 * *"
+      ]
+    },
+
+    // MUST remain LAST: Renovate's bundler manager falls back to repo-root Gemfile.lock
+    // when a subdirectory Gemfile has no sibling Gemfile.lock, which would otherwise cause
+    // multiple shards to mutate root Gemfile.lock and conflict with one another.
+    {
+      "description": "Skip lockFileMaintenance on non-root Gemfiles that lack a sibling Gemfile.lock and fall back to repo-root Gemfile.lock",
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "matchJsonata": [
+        "packageFile != 'Gemfile' and 'Gemfile.lock' in lockFiles"
+      ],
+      "enabled": false
+    }
+  ]
+}
