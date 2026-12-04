@@ -1,5 +1,9 @@
 # Release history for google-apis-policysimulator_v1beta1
 
+### v0.29.0 (2026-12-04)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.28.0 (2023-02-26)
 
 * Regenerated from discovery document revision 20230219
