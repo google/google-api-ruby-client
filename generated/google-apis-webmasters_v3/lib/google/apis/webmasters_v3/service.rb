@@ -32,6 +32,8 @@ module Google
       #
       # @see https://developers.google.com/webmaster-tools/
       class WebmastersService < Google::Apis::Core::BaseService
+        DEFAULT_ENDPOINT_TEMPLATE = "https://www.$UNIVERSE_DOMAIN$/"
+
         # @return [String]
         #  API key. Your API key identifies your project and provides you with API access,
         #  quota, and reports. Required unless you provide an OAuth 2.0 token.
@@ -47,7 +49,7 @@ module Google
         attr_accessor :user_ip
 
         def initialize
-          super('https://www.googleapis.com/', 'webmasters/v3/',
+          super(DEFAULT_ENDPOINT_TEMPLATE, 'webmasters/v3/',
                 client_name: 'google-apis-webmasters_v3',
                 client_version: Google::Apis::WebmastersV3::GEM_VERSION)
           @batch_path = 'batch/webmasters/v3'
