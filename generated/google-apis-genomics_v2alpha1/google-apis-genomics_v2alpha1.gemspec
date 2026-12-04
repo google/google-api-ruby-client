@@ -1,9 +1,8 @@
-require File.expand_path("lib/google/apis/genomics_v2alpha1/gem_version", __dir__)
-gem_version = Google::Apis::GenomicsV2alpha1::GEM_VERSION
+require_relative "lib/google/apis/genomics_v2alpha1/gem_version"
 
 Gem::Specification.new do |gem|
   gem.name = "google-apis-genomics_v2alpha1"
-  gem.version = gem_version
+  gem.version = Google::Apis::GenomicsV2alpha1::GEM_VERSION
   gem.authors = ["Google LLC"]
   gem.email = "googleapis-packages@google.com"
   gem.summary = "Simple REST client for Genomics API V2alpha1"
@@ -21,13 +20,13 @@ Gem::Specification.new do |gem|
   gem.metadata = {
     "bug_tracker_uri" => "https://github.com/googleapis/google-api-ruby-client/issues",
     "changelog_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/main/generated/google-apis-genomics_v2alpha1/CHANGELOG.md",
-    "documentation_uri" => "https://googleapis.dev/ruby/google-apis-genomics_v2alpha1/v#{gem_version}",
+    "documentation_uri" => "https://googleapis.dev/ruby/google-apis-genomics_v2alpha1/v#{gem.version}",
     "source_code_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/main/generated/google-apis-genomics_v2alpha1"
   }
 
   gem.files = Dir.glob("lib/**/*.rb") + Dir.glob("*.md") + [".yardopts"]
   gem.require_paths = ["lib"]
 
-  gem.required_ruby_version = '>= 2.5'
-  gem.add_runtime_dependency "google-apis-core", ">= 0.11.0", "< 2.a"
+  gem.required_ruby_version = '>= 3.2'
+  gem.add_runtime_dependency "google-apis-core", ">= 0.15.0", "< 2.a"
 end
