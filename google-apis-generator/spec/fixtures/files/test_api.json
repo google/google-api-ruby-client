@@ -263,7 +263,6 @@
       "httpMethod": "GET",
       "response": {
         "$ref": "QueryResults"
-        //"$ref": "Rows" TODO: Support naked collections as a return value
       },
       "parameters": {
         "s": {
