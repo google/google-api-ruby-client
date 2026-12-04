@@ -33,6 +33,8 @@ module Google
       #
       # @see https://devsite.googleplex.com/youtube/partner/docs/v1/
       class YouTubePartnerService < Google::Apis::Core::BaseService
+        DEFAULT_ENDPOINT_TEMPLATE = "https://www.$UNIVERSE_DOMAIN$/"
+
         # @return [String]
         #  API key. Your API key identifies your project and provides you with API access,
         #  quota, and reports. Required unless you provide an OAuth 2.0 token.
@@ -44,7 +46,7 @@ module Google
         attr_accessor :quota_user
 
         def initialize
-          super('https://www.googleapis.com/', '',
+          super(DEFAULT_ENDPOINT_TEMPLATE, '',
                 client_name: 'google-apis-youtube_partner_v1',
                 client_version: Google::Apis::YoutubePartnerV1::GEM_VERSION)
           @batch_path = 'batch/youtubePartner/v1'
