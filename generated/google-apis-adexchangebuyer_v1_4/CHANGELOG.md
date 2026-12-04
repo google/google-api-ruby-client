@@ -1,5 +1,9 @@
 # Release history for google-apis-adexchangebuyer_v1_4
 
+### v0.7.0 (2026-12-04)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.6.0 (2021-06-29)
 
 * Regenerated using generator version 0.4.0
