@@ -1,5 +1,9 @@
 # Release history for google-apis-cloudshell_v1alpha1
 
+### v0.3.0 (2026-12-04)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.2.0 (2021-03-04)
 
 * Regenerated using generator version 0.1.2

@@ -1,4 +1,4 @@
-require File.expand_path("lib/google/apis/run_v1beta1/gem_version", __dir__)
+require_relative "lib/google/apis/run_v1beta1/gem_version"
 
 Gem::Specification.new do |gem|
   gem.name = "google-apis-run_v1beta1"
@@ -19,14 +19,14 @@ Gem::Specification.new do |gem|
   gem.license = "Apache-2.0"
   gem.metadata = {
     "bug_tracker_uri" => "https://github.com/googleapis/google-api-ruby-client/issues",
-    "changelog_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/master/generated/google-apis-run_v1beta1/CHANGELOG.md",
-    "documentation_uri" => "https://googleapis.dev/ruby/google-apis-run_v1beta1/v#{Google::Apis::RunV1beta1::GEM_VERSION}",
-    "source_code_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/master/generated/google-apis-run_v1beta1"
+    "changelog_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/main/generated/google-apis-run_v1beta1/CHANGELOG.md",
+    "documentation_uri" => "https://googleapis.dev/ruby/google-apis-run_v1beta1/v#{gem.version}",
+    "source_code_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/main/generated/google-apis-run_v1beta1"
   }
 
   gem.files = Dir.glob("lib/**/*.rb") + Dir.glob("*.md") + [".yardopts"]
   gem.require_paths = ["lib"]
 
-  gem.required_ruby_version = '>= 2.5'
-  gem.add_runtime_dependency "google-apis-core", ">= 0.4", "< 2.a"
+  gem.required_ruby_version = '>= 3.2'
+  gem.add_runtime_dependency "google-apis-core", ">= 0.15.0", "< 2.a"
 end

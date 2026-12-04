@@ -1,5 +1,9 @@
 # Release history for google-apis-transcoder_v1beta1
 
+### v0.14.0 (2026-12-04)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.13.0 (2021-12-14)
 
 * Unspecified changes

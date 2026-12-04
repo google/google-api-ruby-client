@@ -1,4 +1,4 @@
-require File.expand_path("lib/google/apis/remotebuildexecution_v1alpha/gem_version", __dir__)
+require_relative "lib/google/apis/remotebuildexecution_v1alpha/gem_version"
 
 Gem::Specification.new do |gem|
   gem.name = "google-apis-remotebuildexecution_v1alpha"
@@ -19,14 +19,14 @@ Gem::Specification.new do |gem|
   gem.license = "Apache-2.0"
   gem.metadata = {
     "bug_tracker_uri" => "https://github.com/googleapis/google-api-ruby-client/issues",
-    "changelog_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/master/generated/google-apis-remotebuildexecution_v1alpha/CHANGELOG.md",
-    "documentation_uri" => "https://googleapis.dev/ruby/google-apis-remotebuildexecution_v1alpha/v#{Google::Apis::RemotebuildexecutionV1alpha::GEM_VERSION}",
-    "source_code_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/master/generated/google-apis-remotebuildexecution_v1alpha"
+    "changelog_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/main/generated/google-apis-remotebuildexecution_v1alpha/CHANGELOG.md",
+    "documentation_uri" => "https://googleapis.dev/ruby/google-apis-remotebuildexecution_v1alpha/v#{gem.version}",
+    "source_code_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/main/generated/google-apis-remotebuildexecution_v1alpha"
   }
 
   gem.files = Dir.glob("lib/**/*.rb") + Dir.glob("*.md") + [".yardopts"]
   gem.require_paths = ["lib"]
 
-  gem.required_ruby_version = '>= 2.5'
-  gem.add_runtime_dependency "google-apis-core", ">= 0.4", "< 2.a"
+  gem.required_ruby_version = '>= 3.2'
+  gem.add_runtime_dependency "google-apis-core", ">= 0.15.0", "< 2.a"
 end

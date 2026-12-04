@@ -350,6 +350,7 @@
 "/civicinfo:v2/civicinfo.elections.voterInfoQuery": query_voter_info
 "/civicinfo:v2/civicinfo.representatives.representativeInfoByAddress": representative_info_by_address
 "/civicinfo:v2/civicinfo.representatives.representativeInfoByDivision": representative_info_by_division
+"/cloudiot:v1/cloudiot.projects.locations.registries.devices.sendCommandToDevice": send_project_location_registry_device_command_to_device
 "/cloudlatencytest:v2/cloudlatencytest.statscollection.updateaggregatedstats": update_aggregated_stats
 "/cloudlatencytest:v2/cloudlatencytest.statscollection.updatestats": update_stats
 "/compute:v1/DiskMoveRequest": move_disk_request
@@ -619,6 +620,7 @@
 "/dataproc:v1/dataproc.projects.regions.operations.list": list_operations
 "/dataproc:v1/dataproc.projects.regions.operations.cancel": cancel_operation
 "/dataproc:v1/dataproc.projects.regions.operations.delete": delete_operation
+"/dataproc:v1beta2/dataproc.projects.regions.autoscalingPolicies.getIamPolicy": get_autoscaling_policy_iam_policy
 "/dataflow:v1b3/dataflow.projects.jobs.workItems.lease": lease_project_work_item
 "/dataflow:v1b3/dataflow.projects.locations.jobs.workItems.lease": lease_project_location_work_item
 "/dataflow:v1b3/dataflow.projects.locations.templates.create": create_job_from_template_with_location

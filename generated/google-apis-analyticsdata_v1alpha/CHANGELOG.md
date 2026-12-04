@@ -1,5 +1,9 @@
 # Release history for google-apis-analyticsdata_v1alpha
 
+### v0.7.0 (2026-12-04)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.6.0 (2021-03-17)
 
 * Regenerated from discovery document revision 20210314

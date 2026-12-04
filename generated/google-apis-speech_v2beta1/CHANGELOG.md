@@ -1,5 +1,9 @@
 # Release history for google-apis-speech_v2beta1
 
+### v0.13.0 (2026-12-04)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.12.0 (2022-07-01)
 
 * Regenerated using generator version 0.8.0

@@ -32,6 +32,8 @@ module Google
       #
       # @see https://developers.google.com/adsense/management/
       class AdSenseService < Google::Apis::Core::BaseService
+        DEFAULT_ENDPOINT_TEMPLATE = "https://www.$UNIVERSE_DOMAIN$/"
+
         # @return [String]
         #  API key. Your API key identifies your project and provides you with API access,
         #  quota, and reports. Required unless you provide an OAuth 2.0 token.
@@ -47,7 +49,7 @@ module Google
         attr_accessor :user_ip
 
         def initialize
-          super('https://www.googleapis.com/', 'adsense/v1.4/',
+          super(DEFAULT_ENDPOINT_TEMPLATE, 'adsense/v1.4/',
                 client_name: 'google-apis-adsense_v1_4',
                 client_version: Google::Apis::AdsenseV1_4::GEM_VERSION)
           @batch_path = 'batch/adsense/v1.4'
