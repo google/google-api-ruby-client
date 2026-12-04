@@ -1,5 +1,9 @@
 # Release history for google-apis-doubleclickbidmanager_v1_1
 
+### v0.9.0 (2026-12-04)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.8.0 (2021-12-14)
 
 * Regenerated from discovery document revision 20211109
