@@ -171,11 +171,13 @@ module Google
             fail Google::Apis::ClientError, body
           end
           result = super(status, header, body)
-          upload_url_header = Array(header[UPLOAD_URL_HEADER])
-          if !upload_url_header.empty?
-            @upload_url = verify_upload_url_scheme(upload_url_header.first)
-          elsif upload_status == STATUS_ACTIVE && @upload_url.nil?
-            verify_upload_url_scheme(@upload_url)
+          unless @state == :final
+            upload_url_header = Array(header[UPLOAD_URL_HEADER])
+            if !upload_url_header.empty?
+              @upload_url = verify_upload_url_scheme(upload_url_header.first)
+            elsif upload_status == STATUS_ACTIVE && @upload_url.nil?
+              verify_upload_url_scheme(@upload_url)
+            end
           end
           @state = :active if upload_status == STATUS_ACTIVE
           result

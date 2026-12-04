@@ -486,6 +486,22 @@ RSpec.describe Google::Apis::Core::ResumableUploadCommand do
       end
     end
 
+    context 'when final response includes a non-https or relative X-Goog-Upload-URL' do
+      let(:session_url) { 'https://www.googleapis.com/upload/session-1' }
+
+      ['http://upload.example.com/done', '/relative/done'].each do |final_url|
+        it "should succeed without rejecting #{final_url.inspect}" do
+          stub_request(:post, start_url)
+            .to_return(headers: { 'X-Goog-Upload-Status' => 'active', 'X-Goog-Upload-URL' => session_url })
+          stub_request(:post, session_url)
+            .to_return(headers: { 'X-Goog-Upload-Status' => 'final', 'X-Goog-Upload-URL' => final_url }, body: 'OK')
+
+          expect(command.execute(client)).to eq('OK')
+          expect(a_request(:post, session_url).with(body: 'Hello world')).to have_been_made.once
+        end
+      end
+    end
+
     context 'when initiated over http against a local emulator' do
       let(:emulator_start_url) { 'http://localhost:9000/zoo/animals' }
       let(:emulator_session_url) { 'http://localhost:9000/session' }

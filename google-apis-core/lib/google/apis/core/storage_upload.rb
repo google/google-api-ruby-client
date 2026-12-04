@@ -218,8 +218,10 @@ module Google
         # @raise [Google::Apis::AuthorizationError] Authorization is required
         def process_response(status, header, body)
           result = super(status, header, body)
-          location_header = Array(header[LOCATION_HEADER])
-          @upload_url = verify_upload_url_scheme(location_header.first) unless location_header.empty?
+          unless @upload_url && status == OK_STATUS
+            location_header = Array(header[LOCATION_HEADER])
+            @upload_url = verify_upload_url_scheme(location_header.first) unless location_header.empty?
+          end
           result
         end
 

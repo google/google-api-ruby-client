@@ -739,6 +739,22 @@ RSpec.describe Google::Apis::Core::StorageUploadCommand do
       end
     end
 
+    context 'when final 200 response includes a non-https or relative Location' do
+      let(:session_url) { 'https://www.googleapis.com/upload/session-1' }
+
+      ['http://upload.example.com/done', '/relative/done'].each do |final_location|
+        it "should succeed without rejecting #{final_location.inspect}" do
+          stub_request(:post, start_url)
+            .to_return(headers: { 'Location' => session_url }, body: '')
+          stub_request(:put, session_url)
+            .to_return(headers: { 'Location' => final_location }, body: 'OK')
+
+          expect(command.execute(client)).to eq('OK')
+          expect(a_request(:put, session_url).with(body: 'Hello world')).to have_been_made.once
+        end
+      end
+    end
+
     context 'when initiated over http against a local emulator' do
       let(:emulator_start_url) { 'http://localhost:9000/zoo/animals?uploadType=resumable' }
       let(:emulator_session_url) { 'http://localhost:9000/session' }

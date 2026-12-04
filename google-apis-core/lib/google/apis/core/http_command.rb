@@ -605,15 +605,6 @@ module Google
             raise Google::Apis::ClientError, 'Upload URL must be a valid https URL'
           end
 
-          parsed = begin
-                     Addressable::URI.parse(upload_url)
-                   rescue Addressable::URI::InvalidURIError
-                     nil
-                   end
-          unless parsed&.scheme.to_s.casecmp?('https') && !parsed.host.to_s.empty?
-            raise Google::Apis::ClientError, 'Upload URL must be a valid https URL'
-          end
-
           normalized = upload_url.sub(/\Ahttps:/i, 'https:')
           uri = begin
                   URI::RFC3986_PARSER.parse(normalized)
