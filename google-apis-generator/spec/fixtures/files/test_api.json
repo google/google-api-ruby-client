@@ -404,7 +404,6 @@
               "type": "string"
             }
           },
-          "supportsMediaDownload": true,
           "parameterOrder": [
             "id"
           ],
