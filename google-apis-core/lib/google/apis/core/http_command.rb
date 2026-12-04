@@ -583,39 +583,28 @@ module Google
         # command was initiated over https, preventing scheme downgrade on
         # follow-up upload requests.
         #
-        # @param [String, nil] upload_url
+        # @param [String] upload_url
         #   Server-returned upload URL from Location or X-Goog-Upload-URL.
-        # @return [String, nil]
-        #   Validated upload URL, with an uppercase HTTPS scheme prefix
-        #   normalized to lowercase https for Faraday compatibility.
+        # @return [String]
+        #   Validated upload URL, normalized via URI::RFC3986_PARSER (with a
+        #   lowercase https scheme for Faraday compatibility) on https commands.
         # @raise [Google::Apis::ClientError]
-        #   If the command uses https and the upload URL does not use an https
-        #   scheme with a non-empty host.
+        #   If the command uses https and the upload URL is not a valid https
+        #   URL with a non-empty host.
         def verify_upload_url_scheme(upload_url)
-          command_scheme = if url.respond_to?(:scheme)
-                             url.scheme
-                           else
-                             raw_url = url.respond_to?(:pattern) ? url.pattern : url.to_s
-                             raw_url[/\A([a-z][a-z0-9+.-]*):/i, 1]
-                           end
-          return upload_url unless command_scheme.to_s.casecmp?('https')
+          return upload_url unless url.normalized_scheme == 'https'
 
-          if !upload_url.is_a?(String) || !upload_url.encoding.ascii_compatible? ||
-             !upload_url.valid_encoding? || upload_url.match?(/[[:cntrl:][:space:]]/)
-            raise Google::Apis::ClientError, 'Upload URL must be a valid https URL'
-          end
-
-          normalized = upload_url.sub(/\Ahttps:/i, 'https:')
           uri = begin
-                  URI::RFC3986_PARSER.parse(normalized)
+                  URI::RFC3986_PARSER.parse(upload_url)
                 rescue URI::Error
                   nil
                 end
-          unless uri.is_a?(URI::HTTPS) && !uri.host.to_s.empty?
+          unless uri.is_a?(URI::HTTPS) && !uri.host.to_s.empty? &&
+                 !upload_url.to_str.match?(/[[:cntrl:][:space:]]/)
             raise Google::Apis::ClientError, 'Upload URL must be a valid https URL'
           end
 
-          normalized
+          uri.to_s
         end
       end
     end

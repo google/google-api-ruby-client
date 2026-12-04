@@ -176,7 +176,7 @@ module Google
             if !upload_url_header.empty?
               @upload_url = verify_upload_url_scheme(upload_url_header.first)
             elsif upload_status == STATUS_ACTIVE && @upload_url.nil?
-              verify_upload_url_scheme(@upload_url)
+              raise Google::Apis::ClientError, 'Upload URL missing'
             end
           end
           @state = :active if upload_status == STATUS_ACTIVE

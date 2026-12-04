@@ -141,7 +141,7 @@ module Google
             request.params.replace(request_query)
           end
           result = process_response(response.status.to_i, response.headers, response.body)
-          verify_upload_url_scheme(@upload_url) if @upload_url.nil?
+          raise Google::Apis::ClientError, 'Upload URL missing' if @upload_url.nil?
           success(result)
         rescue => e
           error(e, rethrow: true)
@@ -169,7 +169,6 @@ module Google
         # @return [HTTP::Message]
         # @raise [Google::Apis::ServerError] Unable to send the request
         def send_upload_command(client)
-          verify_upload_url_scheme(@upload_url) if @upload_url.nil?
           logger.debug { sprintf('Sending upload command to %s', @upload_url) }
 
           remaining_content_size = upload_io.size - @offset
