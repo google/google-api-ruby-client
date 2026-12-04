@@ -1,5 +1,9 @@
 # Release history for google-apis-realtimebidding_v1alpha
 
+### v0.16.0 (2026-12-04)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.15.0 (2023-02-15)
 
 * Regenerated using generator version 0.12.0
