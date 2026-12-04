@@ -1,5 +1,9 @@
 # Release history for google-apis-gameservices_v1beta
 
+### v0.33.0 (2026-12-04)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.32.0 (2023-04-30)
 
 * Regenerated from discovery document revision 20230419
