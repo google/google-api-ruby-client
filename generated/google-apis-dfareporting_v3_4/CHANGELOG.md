@@ -1,5 +1,9 @@
 # Release history for google-apis-dfareporting_v3_4
 
+### v0.10.0 (2026-12-04)
+
+* Regenerated using generator version 0.19.3
+
 ### v0.9.0 (2021-12-14)
 
 * Unspecified changes
