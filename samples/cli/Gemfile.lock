@@ -14,15 +14,15 @@ GEM
       faraday (>= 1, < 3)
     faraday-net_http (3.5.0)
       net-http (~> 0.5)
-    google-apis-adsense_v1_4 (0.6.0)
-      google-apis-core (>= 0.4, < 2.a)
+    google-apis-adsense_v1_4 (0.7.0)
+      google-apis-core (>= 0.15.0, < 2.a)
     google-apis-analytics_v3 (0.17.0)
       google-apis-core (>= 0.15.0, < 2.a)
-    google-apis-androidpublisher_v3 (0.111.0)
+    google-apis-androidpublisher_v3 (0.112.0)
       google-apis-core (>= 0.15.0, < 2.a)
-    google-apis-bigquery_v2 (0.109.0)
+    google-apis-bigquery_v2 (0.110.0)
       google-apis-core (>= 0.15.0, < 2.a)
-    google-apis-calendar_v3 (0.58.0)
+    google-apis-calendar_v3 (0.59.0)
       google-apis-core (>= 0.15.0, < 2.a)
     google-apis-core (1.4.1)
       addressable (~> 2.9)
@@ -33,25 +33,25 @@ GEM
       multi_json (~> 1.21, >= 1.21.2)
       representable (~> 3.3, >= 3.3.1)
       retriable (>= 3.1, < 5.0)
-    google-apis-drive_v3 (0.89.0)
+    google-apis-drive_v3 (0.90.0)
       google-apis-core (>= 0.15.0, < 2.a)
-    google-apis-gmail_v1 (0.54.0)
+    google-apis-gmail_v1 (0.55.0)
       google-apis-core (>= 0.15.0, < 2.a)
-    google-apis-pubsub_v1 (0.75.0)
+    google-apis-pubsub_v1 (0.76.0)
       google-apis-core (>= 0.15.0, < 2.a)
-    google-apis-sheets_v4 (0.51.0)
+    google-apis-sheets_v4 (0.52.0)
       google-apis-core (>= 0.15.0, < 2.a)
-    google-apis-translate_v2 (0.18.0)
+    google-apis-translate_v2 (0.19.0)
       google-apis-core (>= 0.15.0, < 2.a)
-    google-apis-vision_v1 (0.39.0)
+    google-apis-vision_v1 (0.40.0)
       google-apis-core (>= 0.15.0, < 2.a)
-    google-apis-youtube_v3 (0.73.0)
+    google-apis-youtube_v3 (0.74.0)
       google-apis-core (>= 0.15.0, < 2.a)
-    google-cloud-env (2.4.2)
+    google-cloud-env (2.4.3)
       base64 (~> 0.2)
       faraday (>= 1.0, < 3.a)
     google-logging-utils (0.2.2)
-    googleauth (1.17.9)
+    googleauth (1.17.10)
       faraday (>= 1.0, < 3.a)
       google-cloud-env (~> 2.2)
       google-logging-utils (~> 0.1)
@@ -120,22 +120,22 @@ CHECKSUMS
   faraday (2.15.1) sha256=8708154deda739c5e86cc42b74960e23e8491fce0eba9e11639a6a34b1ac288f
   faraday-follow_redirects (0.5.0) sha256=5cde93c894b30943a5d2b93c2fe9284216a6b756f7af406a1e55f211d97d10ad
   faraday-net_http (3.5.0) sha256=2e7094c34e38754ee048cc3df47376f8657005d9375f8473bce1c3b526a22e36
-  google-apis-adsense_v1_4 (0.6.0) sha256=f08926089d9f00f5998c98b4be5489d0a08a5621c34d775ec68f787520eb4c9c
+  google-apis-adsense_v1_4 (0.7.0) sha256=f9f06f322a66df2dceb6e7a548d09a84a553cb42b148e82d825201e2ba6cfe2f
   google-apis-analytics_v3 (0.17.0) sha256=fbb386361ed521a3a68238a22cc3196d2127c112bba5ea5474b12660ef6fcaef
-  google-apis-androidpublisher_v3 (0.111.0) sha256=b39703104506f9879c5c1de4d93150f4f1c677a30abf179b8a9f85941de00dd4
-  google-apis-bigquery_v2 (0.109.0) sha256=c9d6f4f886f5153fbf8665bfeb23f77a3818c2973cbb2352680d1927afc1be56
-  google-apis-calendar_v3 (0.58.0) sha256=227ef78164a0efc53ddcba4a09b690013893a16e6cbe560753d78396cc58a735
+  google-apis-androidpublisher_v3 (0.112.0) sha256=1e286dd44f7ad7b2e7ae991535b522e986cde03e4e7b1f11c504ddf07d571a44
+  google-apis-bigquery_v2 (0.110.0) sha256=bc46d0f4535a0352c416f7938611d456a4da6b788aaf6906e704a8dbe34ae001
+  google-apis-calendar_v3 (0.59.0) sha256=c4a57f0bc7c3ad9ae7e0068f325c8ae6b1018c42108f606822873c3e64f0a416
   google-apis-core (1.4.1) sha256=96b3ff67fbcebe13f90f600490f26c97eb9763ed9f92b1adf8cd33732009b494
-  google-apis-drive_v3 (0.89.0) sha256=07f84451e4b00a2157b04436acffa5e79b884f4b322195cdc70a1de26a11ddf0
-  google-apis-gmail_v1 (0.54.0) sha256=e30b3a098d30015042b00e899d85e417b148771198c39124ddb982b5685f6155
-  google-apis-pubsub_v1 (0.75.0) sha256=8b994331d726e315e3ba06d6f3d8137873a05fc9f9f4aa5ef0b316b20d6fb0ae
-  google-apis-sheets_v4 (0.51.0) sha256=6226aa3c9bb11791fc4a37114731cd4941e691d01641c76e1ca189a664937a86
-  google-apis-translate_v2 (0.18.0) sha256=832b5fa1ce50d416d07a8ce25bb8ed17ffe25ce2ab351441d79242c56d515639
-  google-apis-vision_v1 (0.39.0) sha256=3edd243f90dd49bc95f4d7413d25f9f5c4cda9e79deafdcb7b5689abb05ce887
-  google-apis-youtube_v3 (0.73.0) sha256=1c7636ddaf0062c944b92b5c8f45cbaed644060fc1adafb34085e1e4422fb632
-  google-cloud-env (2.4.2) sha256=2e2d8f7299556eb7779ce78fb28357c9ad703cee1eefd3332fb879f274594cb8
+  google-apis-drive_v3 (0.90.0) sha256=02e533ba4f36bc64e330015c305957fd82e0843e26c0a5dff4b9d86d5e8fc3f0
+  google-apis-gmail_v1 (0.55.0) sha256=b1dfb4843e945b5530aadf9516b57bd7aeef2754e0f60aa3a650f7074fa14f76
+  google-apis-pubsub_v1 (0.76.0) sha256=776dfcb049bf70460da6ef8a943648bbc32bdb467a0ce72bb2694adbbf64a797
+  google-apis-sheets_v4 (0.52.0) sha256=09cf5f0dc47976ce63992b12f02cdafef5210a546569dd955f1e0fd04660b50e
+  google-apis-translate_v2 (0.19.0) sha256=7c5e6b597764ccca654b06a6ac61479614d1d0fbcdde8bba9316fbbcb9b19a74
+  google-apis-vision_v1 (0.40.0) sha256=d03b76d1235cd50dedfeb73245ea4962ca3a3fddc6114ca603de3c664d6bc52c
+  google-apis-youtube_v3 (0.74.0) sha256=19c161505d6140332221e7462c8c34253cbc5e7b91e8860c709cdbba3a775a34
+  google-cloud-env (2.4.3) sha256=e135d0701a6c9b8622e966a2ac98c55907819ef7be5196aa192e1836bf2d699a
   google-logging-utils (0.2.2) sha256=ad2436ef22e918e2b1c3ad2bbaf5949f42f5389d49fd37e41b43bbdd3068e27c
-  googleauth (1.17.9) sha256=95abe64cac9cc821c29739ae483f6db2f6a4111de145b89b5f79afbb6849b8a4
+  googleauth (1.17.10) sha256=c5b546ae7de156e32d6bc7830505c4fa7ccdad11c65ecf078d617f6c30f047b9
   json (3.2.0) sha256=4a4e222a9ee6ffb296ab3171b6b39d85fec83afc4e7b57eee17edf68c74aec87
   jwt (3.3.2) sha256=8240002e6f9a68fd5b9a05ed5cc1493ac90bfdcfd8ff10faa3831f67f7fb60ad
   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
