@@ -12,10 +12,10 @@
     "bundler"
   ],
   "timezone": "UTC",
-  // Top-level fallback window covering all staggered lockfile shard windows (Days 4-15 UTC).
-  // Valid 5-field croner syntax requires "*" in the minutes field.
+  // Top-level fallback window covering all staggered 12-hour overnight UTC lockfile shard windows
+  // (00:00-11:59 UTC on Days 4, 6, 8, 10, 12, and 14). Valid 5-field croner syntax requires "*" in minutes.
   "schedule": [
-    "* * 4-15 * *"
+    "* 0-11 4-15 * *"
   ],
   // Target minimum supported Ruby version across the repository
   "constraints": {
@@ -31,15 +31,17 @@
   "rangeStrategy": "update-lockfile",
   // Lockfile maintenance across all gems in the monorepo without proactive version bumps.
   // Do NOT set groupName here; shard groupNames and commitMessageSuffixes are assigned per shard in packageRules.
-  // updateNotScheduled: false stops off-window rebases/updates of still-open PRs from earlier windows (e.g. Sunday weekly-generate-updates),
-  // while staggering into 2-day windows limits in-window post-merge no-work re-locks to at most 2 active shards.
+  // updateNotScheduled: false stops off-window rebases/updates of still-open PRs from earlier windows (e.g. Sunday weekly-generate-updates).
+  // 12-hour overnight UTC windows (00:00-11:59 UTC on Days 4, 6, 8, 10, 12, 14) let Mend open PRs overnight
+  // so business-hours merges happen out-of-window (preventing Forking Renovate phantom PRs from surviving fork branches),
+  // while rebaseWhen: "behind-base-branch" ensures stale fork branches rebase onto fresh main next month.
   "lockFileMaintenance": {
     "enabled": true,
     "automerge": false,
     "updateNotScheduled": false,
-    "rebaseWhen": "conflicted",
+    "rebaseWhen": "behind-base-branch",
     "schedule": [
-      "* * 4-5 * *"
+      "* 0-11 4 * *"
     ]
   },
   "packageRules": [
@@ -64,11 +66,11 @@
       "groupName": "other-lockfiles",
       "commitMessageSuffix": "(other-lockfiles)",
       "schedule": [
-        "* * 4-5 * *"
+        "* 0-11 4 * *"
       ]
     },
 
-    // Staggered 2-day UTC windows (2 active shards / 40-127 lockfiles per window, starting with core-generator-samples + generated-aa-al = 40).
+    // Staggered 12-hour overnight UTC windows (00:00-11:59 UTC on Days 4, 6, 8, 10, 12, 14; 2 active shards / 40-127 lockfiles per window, starting with core-generator-samples + generated-aa-al = 40).
     {
       "matchUpdateTypes": [
         "lockFileMaintenance"
@@ -79,7 +81,7 @@
       "groupName": "core-generator-samples",
       "commitMessageSuffix": "(core-generator-samples)",
       "schedule": [
-        "* * 4-5 * *"
+        "* 0-11 4 * *"
       ]
     },
     {
@@ -92,7 +94,7 @@
       "groupName": "generated-aa-al",
       "commitMessageSuffix": "(generated-aa-al)",
       "schedule": [
-        "* * 4-5 * *"
+        "* 0-11 4 * *"
       ]
     },
     {
@@ -105,7 +107,7 @@
       "groupName": "generated-am-b",
       "commitMessageSuffix": "(generated-am-b)",
       "schedule": [
-        "* * 6-7 * *"
+        "* 0-11 6 * *"
       ]
     },
     {
@@ -118,7 +120,7 @@
       "groupName": "generated-ca-cl",
       "commitMessageSuffix": "(generated-ca-cl)",
       "schedule": [
-        "* * 6-7 * *"
+        "* 0-11 6 * *"
       ]
     },
     {
@@ -131,7 +133,7 @@
       "groupName": "generated-cm-de",
       "commitMessageSuffix": "(generated-cm-de)",
       "schedule": [
-        "* * 8-9 * *"
+        "* 0-11 8 * *"
       ]
     },
     {
@@ -144,7 +146,7 @@
       "groupName": "generated-df-dz",
       "commitMessageSuffix": "(generated-df-dz)",
       "schedule": [
-        "* * 8-9 * *"
+        "* 0-11 8 * *"
       ]
     },
     {
@@ -157,7 +159,7 @@
       "groupName": "generated-e-g",
       "commitMessageSuffix": "(generated-e-g)",
       "schedule": [
-        "* * 10-11 * *"
+        "* 0-11 10 * *"
       ]
     },
     {
@@ -170,7 +172,7 @@
       "groupName": "generated-h-l",
       "commitMessageSuffix": "(generated-h-l)",
       "schedule": [
-        "* * 10-11 * *"
+        "* 0-11 10 * *"
       ]
     },
     {
@@ -183,7 +185,7 @@
       "groupName": "generated-m-o",
       "commitMessageSuffix": "(generated-m-o)",
       "schedule": [
-        "* * 12-13 * *"
+        "* 0-11 12 * *"
       ]
     },
     {
@@ -196,7 +198,7 @@
       "groupName": "generated-p-r",
       "commitMessageSuffix": "(generated-p-r)",
       "schedule": [
-        "* * 12-13 * *"
+        "* 0-11 12 * *"
       ]
     },
     {
@@ -209,7 +211,7 @@
       "groupName": "generated-s",
       "commitMessageSuffix": "(generated-s)",
       "schedule": [
-        "* * 14-15 * *"
+        "* 0-11 14 * *"
       ]
     },
     {
@@ -222,7 +224,7 @@
       "groupName": "generated-t-z",
       "commitMessageSuffix": "(generated-t-z)",
       "schedule": [
-        "* * 14-15 * *"
+        "* 0-11 14 * *"
       ]
     },
 
