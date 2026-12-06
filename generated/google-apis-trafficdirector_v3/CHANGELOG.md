@@ -1,5 +1,9 @@
 # Release history for google-apis-trafficdirector_v3
 
+### v0.16.0 (2026-12-06)
+
+* Unspecified changes
+
 ### v0.15.0 (2026-11-29)
 
 * Regenerated using generator version 0.19.3
