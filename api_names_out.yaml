@@ -115790,6 +115790,7 @@
 "/compute:alpha/Subnetwork/utilizationDetails": utilization_details
 "/compute:alpha/Subnetwork/vlans": vlans
 "/compute:alpha/Subnetwork/vlans/vlan": vlan
+"/compute:alpha/Subnetwork/zoneRestriction": zone_restriction
 "/compute:alpha/SubnetworkAggregatedList": subnetwork_aggregated_list
 "/compute:alpha/SubnetworkAggregatedList/id": id
 "/compute:alpha/SubnetworkAggregatedList/items": items
