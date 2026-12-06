@@ -142391,6 +142391,9 @@
 "/compute:preview/InstancesStartWithEncryptionKeyRequest/disks/disk": disk
 "/compute:preview/InstancesTroubleshootOperationMetadata": instances_troubleshoot_operation_metadata
 "/compute:preview/InstancesTroubleshootOperationMetadata/troubleshootOutput": troubleshoot_output
+"/compute:preview/InstancesTroubleshootRequest": instances_troubleshoot_request
+"/compute:preview/InstancesTroubleshootRequest/endTime": end_time
+"/compute:preview/InstancesTroubleshootRequest/startTime": start_time
 "/compute:preview/InstantSnapshot": instant_snapshot
 "/compute:preview/InstantSnapshot/architecture": architecture
 "/compute:preview/InstantSnapshot/creationTimestamp": creation_timestamp
