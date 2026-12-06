@@ -307175,6 +307175,7 @@
 "/firebase:v1beta1/key": key
 "/firebase:v1beta1/quotaUser": quota_user
 "/firebaseappcheck:v1/GoogleFirebaseAppcheckV1AppAttestConfig": google_firebase_appcheck_v1_app_attest_config
+"/firebaseappcheck:v1/GoogleFirebaseAppcheckV1AppAttestConfig/etag": etag
 "/firebaseappcheck:v1/GoogleFirebaseAppcheckV1AppAttestConfig/name": name
 "/firebaseappcheck:v1/GoogleFirebaseAppcheckV1AppAttestConfig/tokenTtl": token_ttl
 "/firebaseappcheck:v1/GoogleFirebaseAppcheckV1AppCheckToken": google_firebase_appcheck_v1_app_check_token
