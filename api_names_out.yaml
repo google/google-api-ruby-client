@@ -72231,6 +72231,8 @@
 "/blockchainnodeengine:v1/ListOperationsResponse/nextPageToken": next_page_token
 "/blockchainnodeengine:v1/ListOperationsResponse/operations": operations
 "/blockchainnodeengine:v1/ListOperationsResponse/operations/operation": operation
+"/blockchainnodeengine:v1/ListOperationsResponse/unreachable": unreachable
+"/blockchainnodeengine:v1/ListOperationsResponse/unreachable/unreachable": unreachable
 "/blockchainnodeengine:v1/Location": location
 "/blockchainnodeengine:v1/Location/displayName": display_name
 "/blockchainnodeengine:v1/Location/labels": labels
@@ -72304,6 +72306,7 @@
 "/blockchainnodeengine:v1/blockchainnodeengine.projects.locations.operations.list/name": name
 "/blockchainnodeengine:v1/blockchainnodeengine.projects.locations.operations.list/pageSize": page_size
 "/blockchainnodeengine:v1/blockchainnodeengine.projects.locations.operations.list/pageToken": page_token
+"/blockchainnodeengine:v1/blockchainnodeengine.projects.locations.operations.list/returnPartialSuccess": return_partial_success
 "/blockchainnodeengine:v1/fields": fields
 "/blockchainnodeengine:v1/key": key
 "/blockchainnodeengine:v1/quotaUser": quota_user
