@@ -361855,6 +361855,8 @@
 "/mybusinessverifications:v1/LocationData": location_data
 "/mybusinessverifications:v1/LocationData/address": address
 "/mybusinessverifications:v1/LocationData/name": name
+"/mybusinessverifications:v1/OfflineVideoVerificationData": offline_video_verification_data
+"/mybusinessverifications:v1/OfflineVideoVerificationData/videoCaptureUrl": video_capture_url
 "/mybusinessverifications:v1/PostalAddress": postal_address
 "/mybusinessverifications:v1/PostalAddress/addressLines": address_lines
 "/mybusinessverifications:v1/PostalAddress/addressLines/address_line": address_line
@@ -361882,6 +361884,7 @@
 "/mybusinessverifications:v1/VerificationOption/addressData": address_data
 "/mybusinessverifications:v1/VerificationOption/announcement": announcement
 "/mybusinessverifications:v1/VerificationOption/emailData": email_data
+"/mybusinessverifications:v1/VerificationOption/offlineVideoData": offline_video_data
 "/mybusinessverifications:v1/VerificationOption/phoneNumber": phone_number
 "/mybusinessverifications:v1/VerificationOption/verificationMethod": verification_method
 "/mybusinessverifications:v1/VerificationToken": verification_token
