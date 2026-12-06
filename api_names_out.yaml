@@ -204192,6 +204192,9 @@
 "/dataproc:v1/FallbackReason": fallback_reason
 "/dataproc:v1/FallbackReason/fallbackNode": fallback_node
 "/dataproc:v1/FallbackReason/fallbackReason": fallback_reason
+"/dataproc:v1/FieldVisibility": field_visibility
+"/dataproc:v1/FieldVisibility/restriction": restriction
+"/dataproc:v1/FieldVisibility/selector": selector
 "/dataproc:v1/FlexibleInstanceGroupConfig": flexible_instance_group_config
 "/dataproc:v1/FlexibleInstanceGroupConfig/bootDiskSizeGb": boot_disk_size_gb
 "/dataproc:v1/FlexibleInstanceGroupConfig/coreCount": core_count
@@ -204541,6 +204544,11 @@
 "/dataproc:v1/ManagedGroupConfig/instanceGroupManagerName": instance_group_manager_name
 "/dataproc:v1/ManagedGroupConfig/instanceGroupManagerUri": instance_group_manager_uri
 "/dataproc:v1/ManagedGroupConfig/instanceTemplateName": instance_template_name
+"/dataproc:v1/McpToolVisibility": mcp_tool_visibility
+"/dataproc:v1/McpToolVisibility/fieldVisibility": field_visibility
+"/dataproc:v1/McpToolVisibility/fieldVisibility/field_visibility": field_visibility
+"/dataproc:v1/McpToolVisibility/visibilityEnforcementStrategy": visibility_enforcement_strategy
+"/dataproc:v1/McpToolVisibility/visibilityRestriction": visibility_restriction
 "/dataproc:v1/MemoryMetrics": memory_metrics
 "/dataproc:v1/MemoryMetrics/totalOffHeapStorageMemory": total_off_heap_storage_memory
 "/dataproc:v1/MemoryMetrics/totalOnHeapStorageMemory": total_on_heap_storage_memory
