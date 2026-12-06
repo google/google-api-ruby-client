@@ -105413,6 +105413,13 @@
 "/composer:v1beta1/AirflowMetadataRetentionPolicyConfig": airflow_metadata_retention_policy_config
 "/composer:v1beta1/AirflowMetadataRetentionPolicyConfig/retentionDays": retention_days
 "/composer:v1beta1/AirflowMetadataRetentionPolicyConfig/retentionMode": retention_mode
+"/composer:v1beta1/AirflowRbacBinding": airflow_rbac_binding
+"/composer:v1beta1/AirflowRbacBinding/members": members
+"/composer:v1beta1/AirflowRbacBinding/members/member": member
+"/composer:v1beta1/AirflowRbacBinding/role": role
+"/composer:v1beta1/AirflowRbacConfig": airflow_rbac_config
+"/composer:v1beta1/AirflowRbacConfig/bindings": bindings
+"/composer:v1beta1/AirflowRbacConfig/bindings/binding": binding
 "/composer:v1beta1/AllowedIpRange": allowed_ip_range
 "/composer:v1beta1/AllowedIpRange/description": description
 "/composer:v1beta1/AllowedIpRange/value": value
@@ -105566,6 +105573,7 @@
 "/composer:v1beta1/LoadEnvironmentStateResponse": load_environment_state_response
 "/composer:v1beta1/LoadSnapshotRequest": load_snapshot_request
 "/composer:v1beta1/LoadSnapshotRequest/skipAirflowOverridesSetting": skip_airflow_overrides_setting
+"/composer:v1beta1/LoadSnapshotRequest/skipAirflowRbacConfigSetting": skip_airflow_rbac_config_setting
 "/composer:v1beta1/LoadSnapshotRequest/skipEnvironmentVariablesSetting": skip_environment_variables_setting
 "/composer:v1beta1/LoadSnapshotRequest/skipGcsDataCopying": skip_gcs_data_copying
 "/composer:v1beta1/LoadSnapshotRequest/skipPypiPackagesInstallation": skip_pypi_packages_installation
@@ -105668,6 +105676,7 @@
 "/composer:v1beta1/SoftwareConfig": software_config
 "/composer:v1beta1/SoftwareConfig/airflowConfigOverrides": airflow_config_overrides
 "/composer:v1beta1/SoftwareConfig/airflowConfigOverrides/airflow_config_override": airflow_config_override
+"/composer:v1beta1/SoftwareConfig/airflowRbacConfig": airflow_rbac_config
 "/composer:v1beta1/SoftwareConfig/auditLogsReplicationMode": audit_logs_replication_mode
 "/composer:v1beta1/SoftwareConfig/cloudDataLineageIntegration": cloud_data_lineage_integration
 "/composer:v1beta1/SoftwareConfig/envVariables": env_variables
