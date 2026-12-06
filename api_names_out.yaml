@@ -131953,6 +131953,7 @@
 "/compute:beta/Subnetwork/systemReservedInternalIpv6Ranges": system_reserved_internal_ipv6_ranges
 "/compute:beta/Subnetwork/systemReservedInternalIpv6Ranges/system_reserved_internal_ipv6_range": system_reserved_internal_ipv6_range
 "/compute:beta/Subnetwork/utilizationDetails": utilization_details
+"/compute:beta/Subnetwork/zoneRestriction": zone_restriction
 "/compute:beta/SubnetworkAggregatedList": subnetwork_aggregated_list
 "/compute:beta/SubnetworkAggregatedList/id": id
 "/compute:beta/SubnetworkAggregatedList/items": items
