@@ -1,5 +1,9 @@
 # Release history for google-apis-gmailpostmastertools_v2
 
+### v0.5.0 (2026-12-06)
+
+* Unspecified changes
+
 ### v0.4.0 (2026-11-29)
 
 * Regenerated using generator version 0.19.3
