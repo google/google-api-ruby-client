@@ -3874,6 +3874,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class InstancesTroubleshootRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class InstantSnapshot
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -16930,6 +16936,14 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :troubleshoot_output, as: 'troubleshootOutput'
+        end
+      end
+      
+      class InstancesTroubleshootRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :end_time, as: 'endTime'
+          property :start_time, as: 'startTime'
         end
       end
       

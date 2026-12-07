@@ -1,5 +1,9 @@
 # Release history for google-apis-redis_v1beta1
 
+### v0.89.0 (2026-12-06)
+
+* Regenerated from discovery document revision 20261123
+
 ### v0.88.0 (2026-11-29)
 
 * Regenerated using generator version 0.19.3
