@@ -28,6 +28,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class AirflowRbacBinding
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class AirflowRbacConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class AllowedIpRange
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -432,6 +444,22 @@ module Google
         end
       end
       
+      class AirflowRbacBinding
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :members, as: 'members'
+          property :role, as: 'role'
+        end
+      end
+      
+      class AirflowRbacConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :bindings, as: 'bindings', class: Google::Apis::ComposerV1::AirflowRbacBinding, decorator: Google::Apis::ComposerV1::AirflowRbacBinding::Representation
+      
+        end
+      end
+      
       class AllowedIpRange
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -762,6 +790,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :skip_airflow_overrides_setting, as: 'skipAirflowOverridesSetting'
+          property :skip_airflow_rbac_config_setting, as: 'skipAirflowRbacConfigSetting'
           property :skip_environment_variables_setting, as: 'skipEnvironmentVariablesSetting'
           property :skip_gcs_data_copying, as: 'skipGcsDataCopying'
           property :skip_pypi_packages_installation, as: 'skipPypiPackagesInstallation'
@@ -951,6 +980,8 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           hash :airflow_config_overrides, as: 'airflowConfigOverrides'
+          property :airflow_rbac_config, as: 'airflowRbacConfig', class: Google::Apis::ComposerV1::AirflowRbacConfig, decorator: Google::Apis::ComposerV1::AirflowRbacConfig::Representation
+      
           property :audit_logs_replication_mode, as: 'auditLogsReplicationMode'
           property :cloud_data_lineage_integration, as: 'cloudDataLineageIntegration', class: Google::Apis::ComposerV1::CloudDataLineageIntegration, decorator: Google::Apis::ComposerV1::CloudDataLineageIntegration::Representation
       

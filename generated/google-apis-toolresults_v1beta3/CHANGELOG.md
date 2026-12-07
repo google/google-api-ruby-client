@@ -1,5 +1,9 @@
 # Release history for google-apis-toolresults_v1beta3
 
+### v0.31.0 (2026-12-06)
+
+* Unspecified changes
+
 ### v0.30.0 (2026-11-29)
 
 * Regenerated using generator version 0.19.3
