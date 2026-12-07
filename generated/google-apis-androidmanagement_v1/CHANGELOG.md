@@ -1,5 +1,9 @@
 # Release history for google-apis-androidmanagement_v1
 
+### v0.128.0 (2026-12-06)
+
+* Regenerated from discovery document revision 20261202
+
 ### v0.127.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261119
