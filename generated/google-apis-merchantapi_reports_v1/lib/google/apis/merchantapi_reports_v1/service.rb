@@ -22,7 +22,10 @@ module Google
     module MerchantapiReportsV1
       # Merchant API
       #
-      # Programmatically manage your Merchant Center Accounts.
+      # Merchant API is the primary way merchants and partners send product, inventory,
+      #  and pricing updates to Merchant Center. Its suite of specialized sub-APIs
+      #  helps merchants grow across Google with promotions, loyalty, order tracking,
+      #  issue resolution, and competitive insights.
       #
       # @example
       #    require 'google/apis/merchantapi_reports_v1'
