@@ -22,7 +22,7 @@ module Google
   module Apis
     module DriveV2
       
-      # An item with user information and settings.
+      # Information about the user, the user's Drive, and system capabilities.
       class About
         include Google::Apis::Core::Hashable
       
@@ -75,7 +75,7 @@ module Google
         # @return [Array<Google::Apis::DriveV2::About::Feature>]
         attr_accessor :features
       
-        # The palette of allowable folder colors as RGB hex strings.
+        # The currently supported folder colors as RGB hex strings.
         # Corresponds to the JSON property `folderColorPalette`
         # @return [Array<String>]
         attr_accessor :folder_color_palette
@@ -92,7 +92,8 @@ module Google
         attr_accessor :is_current_app_installed
         alias_method :is_current_app_installed?, :is_current_app_installed
       
-        # This is always `drive#about`.
+        # Identifies what kind of resource this is. Value: the fixed string `"drive#
+        # about"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
@@ -1507,10 +1508,8 @@ module Google
       class Drive
         include Google::Apis::Core::Hashable
       
-        # An image file and cropping parameters from which a background image for this
-        # shared drive is set. This is a write only field; it can only be set on `drive.
-        # drives.update` requests that don't set `themeId`. When specified, all fields
-        # of the `backgroundImageFile` must be set.
+        # An image file and cropping parameters from which a background image for a
+        # shared drive is set.
         # Corresponds to the JSON property `backgroundImageFile`
         # @return [Google::Apis::DriveV2::Drive::BackgroundImageFile]
         attr_accessor :background_image_file
@@ -1520,7 +1519,7 @@ module Google
         # @return [String]
         attr_accessor :background_image_link
       
-        # Output only. Capabilities the current user has on this shared drive.
+        # Capabilities a user has on a shared drive.
         # Corresponds to the JSON property `capabilities`
         # @return [Google::Apis::DriveV2::Drive::Capabilities]
         attr_accessor :capabilities
@@ -1548,7 +1547,8 @@ module Google
         # @return [String]
         attr_accessor :id
       
-        # Output only. This is always `drive#drive`
+        # Output only. Identifies what kind of resource this is. Value: the fixed string
+        # `"drive#drive"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
@@ -1565,15 +1565,15 @@ module Google
         # @return [String]
         attr_accessor :org_unit_id
       
-        # A set of restrictions that apply to this shared drive or items inside this
-        # shared drive.
+        # A set of restrictions that apply to a shared drive or items inside a shared
+        # drive.
         # Corresponds to the JSON property `restrictions`
         # @return [Google::Apis::DriveV2::Drive::Restrictions]
         attr_accessor :restrictions
       
         # The ID of the theme from which the background image and color will be set. The
         # set of possible `driveThemes` can be retrieved from a `drive.about.get`
-        # response. When not specified on a `drive.drives.insert` request, a random
+        # response. When not specified on a `drive.drives.create` request, a random
         # theme is chosen from which the background image and color are set. This is a
         # write-only field; it can only be set on requests that don't set `colorRgb` or `
         # backgroundImageFile`.
@@ -1601,10 +1601,8 @@ module Google
           @theme_id = args[:theme_id] if args.key?(:theme_id)
         end
         
-        # An image file and cropping parameters from which a background image for this
-        # shared drive is set. This is a write only field; it can only be set on `drive.
-        # drives.update` requests that don't set `themeId`. When specified, all fields
-        # of the `backgroundImageFile` must be set.
+        # An image file and cropping parameters from which a background image for a
+        # shared drive is set.
         class BackgroundImageFile
           include Google::Apis::Core::Hashable
         
@@ -1651,7 +1649,7 @@ module Google
           end
         end
         
-        # Output only. Capabilities the current user has on this shared drive.
+        # Capabilities a user has on a shared drive.
         class Capabilities
           include Google::Apis::Core::Hashable
         
@@ -1821,8 +1819,8 @@ module Google
           end
         end
         
-        # A set of restrictions that apply to this shared drive or items inside this
-        # shared drive.
+        # A set of restrictions that apply to a shared drive or items inside a shared
+        # drive.
         class Restrictions
           include Google::Apis::Core::Hashable
         
@@ -1889,7 +1887,8 @@ module Google
         # @return [Array<Google::Apis::DriveV2::Drive>]
         attr_accessor :items
       
-        # This is always `drive#driveList`
+        # Identifies what kind of resource this is. Value: the fixed string `"drive#
+        # driveList"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
@@ -1897,7 +1896,8 @@ module Google
         # The page token for the next page of shared drives. This will be absent if the
         # end of the list has been reached. If the token is rejected for any reason, it
         # should be discarded, and pagination should be restarted from the first page of
-        # results.
+        # results. The page token is typically valid for several hours. However, if new
+        # items are added or removed, your expected results might differ.
         # Corresponds to the JSON property `nextPageToken`
         # @return [String]
         attr_accessor :next_page_token
