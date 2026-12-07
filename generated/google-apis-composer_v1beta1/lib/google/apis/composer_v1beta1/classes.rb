@@ -47,6 +47,66 @@ module Google
         end
       end
       
+      # A binding for identities to a specific Airflow role.
+      class AirflowRbacBinding
+        include Google::Apis::Core::Hashable
+      
+        # Required. Specifies the identities to which the role is granted. Each identity
+        # has one of the following forms: * `user:`email``: the email address of a user
+        # account. For example, `user:alice@example.com`. * `group:`email``: the email
+        # address of a group. For example, `group:admins@example.com`. * `serviceAccount:
+        # `email``: the email address of a service account. For example, `serviceAccount:
+        # my-sa@my-project.iam.gserviceaccount.com`. * `principal://iam.googleapis.com/
+        # locations/global/workforcePools/`pool_id`/subject/`subject_attribute_value``:
+        # a single identity in a workforce identity pool. Each `user:`, `group:`, or `
+        # serviceAccount:` identity must exist when it is added, and its prefix must
+        # match its type. All bindings together can list at most 1000 members, counting
+        # repetitions, and at most 50 distinct groups.
+        # Corresponds to the JSON property `members`
+        # @return [Array<String>]
+        attr_accessor :members
+      
+        # Required. Specifies the name of the Airflow role.
+        # Corresponds to the JSON property `role`
+        # @return [String]
+        attr_accessor :role
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @members = args[:members] if args.key?(:members)
+          @role = args[:role] if args.key?(:role)
+        end
+      end
+      
+      # Declarative configuration for Airflow RBAC. The following example: ``` ` "
+      # bindings": [ ` "role":"Admin", "members": ["group:example-group@example.com"] `
+      # , ` "role":"Viewer", "members": ["user:example-user@example.com", "group:
+      # example-group@example.com"] ` ] ` ``` would define an Airflow RBAC
+      # configuration with 2 bindings.
+      class AirflowRbacConfig
+        include Google::Apis::Core::Hashable
+      
+        # Required. Binds the identities (users, groups, service accounts, and workforce
+        # identity pool principals) to the Airflow roles. Must contain at least one
+        # binding.
+        # Corresponds to the JSON property `bindings`
+        # @return [Array<Google::Apis::ComposerV1beta1::AirflowRbacBinding>]
+        attr_accessor :bindings
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @bindings = args[:bindings] if args.key?(:bindings)
+        end
+      end
+      
       # Allowed IP range with user-provided description.
       class AllowedIpRange
         include Google::Apis::Core::Hashable
@@ -1269,6 +1329,13 @@ module Google
         attr_accessor :skip_airflow_overrides_setting
         alias_method :skip_airflow_overrides_setting?, :skip_airflow_overrides_setting
       
+        # Optional. Whether or not to skip setting Airflow RBAC configuration when
+        # loading the environment's state.
+        # Corresponds to the JSON property `skipAirflowRbacConfigSetting`
+        # @return [Boolean]
+        attr_accessor :skip_airflow_rbac_config_setting
+        alias_method :skip_airflow_rbac_config_setting?, :skip_airflow_rbac_config_setting
+      
         # Whether or not to skip setting environment variables when loading the
         # environment's state.
         # Corresponds to the JSON property `skipEnvironmentVariablesSetting`
@@ -1303,6 +1370,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @skip_airflow_overrides_setting = args[:skip_airflow_overrides_setting] if args.key?(:skip_airflow_overrides_setting)
+          @skip_airflow_rbac_config_setting = args[:skip_airflow_rbac_config_setting] if args.key?(:skip_airflow_rbac_config_setting)
           @skip_environment_variables_setting = args[:skip_environment_variables_setting] if args.key?(:skip_environment_variables_setting)
           @skip_gcs_data_copying = args[:skip_gcs_data_copying] if args.key?(:skip_gcs_data_copying)
           @skip_pypi_packages_installation = args[:skip_pypi_packages_installation] if args.key?(:skip_pypi_packages_installation)
@@ -2152,6 +2220,15 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :airflow_config_overrides
       
+        # Declarative configuration for Airflow RBAC. The following example: ``` ` "
+        # bindings": [ ` "role":"Admin", "members": ["group:example-group@example.com"] `
+        # , ` "role":"Viewer", "members": ["user:example-user@example.com", "group:
+        # example-group@example.com"] ` ] ` ``` would define an Airflow RBAC
+        # configuration with 2 bindings.
+        # Corresponds to the JSON property `airflowRbacConfig`
+        # @return [Google::Apis::ComposerV1beta1::AirflowRbacConfig]
+        attr_accessor :airflow_rbac_config
+      
         # Optional. The selected mode of audit logs replication. This field is supported
         # for Cloud Composer environments in versions composer-3-airflow-*.*.*-build.*
         # and newer.
@@ -2245,6 +2322,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @airflow_config_overrides = args[:airflow_config_overrides] if args.key?(:airflow_config_overrides)
+          @airflow_rbac_config = args[:airflow_rbac_config] if args.key?(:airflow_rbac_config)
           @audit_logs_replication_mode = args[:audit_logs_replication_mode] if args.key?(:audit_logs_replication_mode)
           @cloud_data_lineage_integration = args[:cloud_data_lineage_integration] if args.key?(:cloud_data_lineage_integration)
           @env_variables = args[:env_variables] if args.key?(:env_variables)
