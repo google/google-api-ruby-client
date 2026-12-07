@@ -1,9 +1,8 @@
-require File.expand_path("lib/google/apis/deploymentmanager_v2/gem_version", __dir__)
-gem_version = Google::Apis::DeploymentmanagerV2::GEM_VERSION
+require_relative "lib/google/apis/deploymentmanager_v2/gem_version"
 
 Gem::Specification.new do |gem|
   gem.name = "google-apis-deploymentmanager_v2"
-  gem.version = gem_version
+  gem.version = Google::Apis::DeploymentmanagerV2::GEM_VERSION
   gem.authors = ["Google LLC"]
   gem.email = "googleapis-packages@google.com"
   gem.summary = "Simple REST client for Cloud Deployment Manager V2 API V2"
@@ -21,7 +20,7 @@ Gem::Specification.new do |gem|
   gem.metadata = {
     "bug_tracker_uri" => "https://github.com/googleapis/google-api-ruby-client/issues",
     "changelog_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/main/generated/google-apis-deploymentmanager_v2/CHANGELOG.md",
-    "documentation_uri" => "https://googleapis.dev/ruby/google-apis-deploymentmanager_v2/v#{gem_version}",
+    "documentation_uri" => "https://googleapis.dev/ruby/google-apis-deploymentmanager_v2/v#{gem.version}",
     "source_code_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/main/generated/google-apis-deploymentmanager_v2"
   }
 
