@@ -740,9 +740,14 @@ module Google
       
         # The primary geo routing configuration. If there are multiple items with the
         # same location, an error is returned instead.
-        # Corresponds to the JSON property `item`
+        # Corresponds to the JSON property `items`
         # @return [Array<Google::Apis::DomainsV1beta1::GeoPolicyItem>]
-        attr_accessor :item
+        attr_accessor :items
+      
+        # 
+        # Corresponds to the JSON property `kind`
+        # @return [String]
+        attr_accessor :kind
       
         def initialize(**args)
            update!(**args)
@@ -751,7 +756,8 @@ module Google
         # Update properties of this object
         def update!(**args)
           @enable_fencing = args[:enable_fencing] if args.key?(:enable_fencing)
-          @item = args[:item] if args.key?(:item)
+          @items = args[:items] if args.key?(:items)
+          @kind = args[:kind] if args.key?(:kind)
         end
       end
       
@@ -767,6 +773,11 @@ module Google
         # @return [Google::Apis::DomainsV1beta1::HealthCheckTargets]
         attr_accessor :health_checked_targets
       
+        # 
+        # Corresponds to the JSON property `kind`
+        # @return [String]
+        attr_accessor :kind
+      
         # The geo-location granularity is a GCP region. This location string should
         # correspond to a GCP region. e.g. "us-east1", "southamerica-east1", "asia-east1"
         # , etc.
@@ -775,16 +786,16 @@ module Google
         attr_accessor :location
       
         # 
-        # Corresponds to the JSON property `rrdata`
+        # Corresponds to the JSON property `rrdatas`
         # @return [Array<String>]
-        attr_accessor :rrdata
+        attr_accessor :rrdatas
       
         # DNSSEC generated signatures for all the `rrdata` within this item. When using
         # health-checked targets for DNSSEC-enabled zones, you can only use at most one
         # health-checked IP address per item.
-        # Corresponds to the JSON property `signatureRrdata`
+        # Corresponds to the JSON property `signatureRrdatas`
         # @return [Array<String>]
-        attr_accessor :signature_rrdata
+        attr_accessor :signature_rrdatas
       
         def initialize(**args)
            update!(**args)
@@ -793,9 +804,10 @@ module Google
         # Update properties of this object
         def update!(**args)
           @health_checked_targets = args[:health_checked_targets] if args.key?(:health_checked_targets)
+          @kind = args[:kind] if args.key?(:kind)
           @location = args[:location] if args.key?(:location)
-          @rrdata = args[:rrdata] if args.key?(:rrdata)
-          @signature_rrdata = args[:signature_rrdata] if args.key?(:signature_rrdata)
+          @rrdatas = args[:rrdatas] if args.key?(:rrdatas)
+          @signature_rrdatas = args[:signature_rrdatas] if args.key?(:signature_rrdatas)
         end
       end
       
@@ -895,9 +907,9 @@ module Google
         attr_accessor :external_endpoints
       
         # Configuration for internal load balancers to be health checked.
-        # Corresponds to the JSON property `internalLoadBalancer`
+        # Corresponds to the JSON property `internalLoadBalancers`
         # @return [Array<Google::Apis::DomainsV1beta1::LoadBalancerTarget>]
-        attr_accessor :internal_load_balancer
+        attr_accessor :internal_load_balancers
       
         def initialize(**args)
            update!(**args)
@@ -906,7 +918,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @external_endpoints = args[:external_endpoints] if args.key?(:external_endpoints)
-          @internal_load_balancer = args[:internal_load_balancer] if args.key?(:internal_load_balancer)
+          @internal_load_balancers = args[:internal_load_balancers] if args.key?(:internal_load_balancers)
         end
       end
       
@@ -1065,6 +1077,11 @@ module Google
         # @return [String]
         attr_accessor :ip_protocol
       
+        # 
+        # Corresponds to the JSON property `kind`
+        # @return [String]
+        attr_accessor :kind
+      
         # The type of load balancer specified by this target. This value must match the
         # configuration of the load balancer located at the LoadBalancerTarget's IP
         # address, port, and region. Use the following: - *regionalL4ilb*: for a
@@ -1105,6 +1122,7 @@ module Google
         def update!(**args)
           @ip_address = args[:ip_address] if args.key?(:ip_address)
           @ip_protocol = args[:ip_protocol] if args.key?(:ip_protocol)
+          @kind = args[:kind] if args.key?(:kind)
           @load_balancer_type = args[:load_balancer_type] if args.key?(:load_balancer_type)
           @network_url = args[:network_url] if args.key?(:network_url)
           @port = args[:port] if args.key?(:port)
@@ -1610,6 +1628,11 @@ module Google
         # @return [Google::Apis::DomainsV1beta1::GeoPolicy]
         attr_accessor :backup_geo_targets
       
+        # 
+        # Corresponds to the JSON property `kind`
+        # @return [String]
+        attr_accessor :kind
+      
         # HealthCheckTargets describes endpoints to health-check when responding to
         # Routing Policy queries. Only the healthy endpoints will be included in the
         # response. Set either `internal_load_balancer` or `external_endpoints`. Do not
@@ -1631,6 +1654,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @backup_geo_targets = args[:backup_geo_targets] if args.key?(:backup_geo_targets)
+          @kind = args[:kind] if args.key?(:kind)
           @primary_targets = args[:primary_targets] if args.key?(:primary_targets)
           @trickle_traffic = args[:trickle_traffic] if args.key?(:trickle_traffic)
         end
@@ -1662,6 +1686,11 @@ module Google
         # @return [String]
         attr_accessor :health_check
       
+        # 
+        # Corresponds to the JSON property `kind`
+        # @return [String]
+        attr_accessor :kind
+      
         # Configures a RRSetRoutingPolicy such that all queries are responded with the
         # primary_targets if they are healthy. And if all of them are unhealthy, then we
         # fallback to a geo localized policy.
@@ -1688,6 +1717,7 @@ module Google
           @geo = args[:geo] if args.key?(:geo)
           @geo_policy = args[:geo_policy] if args.key?(:geo_policy)
           @health_check = args[:health_check] if args.key?(:health_check)
+          @kind = args[:kind] if args.key?(:kind)
           @primary_backup = args[:primary_backup] if args.key?(:primary_backup)
           @wrr = args[:wrr] if args.key?(:wrr)
           @wrr_policy = args[:wrr_policy] if args.key?(:wrr_policy)
@@ -1987,6 +2017,11 @@ module Google
       class ResourceRecordSet
         include Google::Apis::Core::Hashable
       
+        # 
+        # Corresponds to the JSON property `kind`
+        # @return [String]
+        attr_accessor :kind
+      
         # For example, www.example.com.
         # Corresponds to the JSON property `name`
         # @return [String]
@@ -2001,14 +2036,14 @@ module Google
       
         # As defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1) -- see
         # examples.
-        # Corresponds to the JSON property `rrdata`
+        # Corresponds to the JSON property `rrdatas`
         # @return [Array<String>]
-        attr_accessor :rrdata
+        attr_accessor :rrdatas
       
-        # As defined in RFC 4034 (section 3.2).
-        # Corresponds to the JSON property `signatureRrdata`
+        # 
+        # Corresponds to the JSON property `signatureRrdatas`
         # @return [Array<String>]
-        attr_accessor :signature_rrdata
+        attr_accessor :signature_rrdatas
       
         # Number of seconds that this `ResourceRecordSet` can be cached by resolvers.
         # Corresponds to the JSON property `ttl`
@@ -2027,10 +2062,11 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @kind = args[:kind] if args.key?(:kind)
           @name = args[:name] if args.key?(:name)
           @routing_policy = args[:routing_policy] if args.key?(:routing_policy)
-          @rrdata = args[:rrdata] if args.key?(:rrdata)
-          @signature_rrdata = args[:signature_rrdata] if args.key?(:signature_rrdata)
+          @rrdatas = args[:rrdatas] if args.key?(:rrdatas)
+          @signature_rrdatas = args[:signature_rrdatas] if args.key?(:signature_rrdatas)
           @ttl = args[:ttl] if args.key?(:ttl)
           @type = args[:type] if args.key?(:type)
         end
@@ -2442,9 +2478,14 @@ module Google
         include Google::Apis::Core::Hashable
       
         # 
-        # Corresponds to the JSON property `item`
+        # Corresponds to the JSON property `items`
         # @return [Array<Google::Apis::DomainsV1beta1::WrrPolicyItem>]
-        attr_accessor :item
+        attr_accessor :items
+      
+        # 
+        # Corresponds to the JSON property `kind`
+        # @return [String]
+        attr_accessor :kind
       
         def initialize(**args)
            update!(**args)
@@ -2452,7 +2493,8 @@ module Google
       
         # Update properties of this object
         def update!(**args)
-          @item = args[:item] if args.key?(:item)
+          @items = args[:items] if args.key?(:items)
+          @kind = args[:kind] if args.key?(:kind)
         end
       end
       
@@ -2469,16 +2511,21 @@ module Google
         attr_accessor :health_checked_targets
       
         # 
-        # Corresponds to the JSON property `rrdata`
+        # Corresponds to the JSON property `kind`
+        # @return [String]
+        attr_accessor :kind
+      
+        # 
+        # Corresponds to the JSON property `rrdatas`
         # @return [Array<String>]
-        attr_accessor :rrdata
+        attr_accessor :rrdatas
       
         # DNSSEC generated signatures for all the `rrdata` within this item. When using
         # health-checked targets for DNSSEC-enabled zones, you can only use at most one
         # health-checked IP address per item.
-        # Corresponds to the JSON property `signatureRrdata`
+        # Corresponds to the JSON property `signatureRrdatas`
         # @return [Array<String>]
-        attr_accessor :signature_rrdata
+        attr_accessor :signature_rrdatas
       
         # The weight corresponding to this `WrrPolicyItem` object. When multiple `
         # WrrPolicyItem` objects are configured, the probability of returning an `
@@ -2495,8 +2542,9 @@ module Google
         # Update properties of this object
         def update!(**args)
           @health_checked_targets = args[:health_checked_targets] if args.key?(:health_checked_targets)
-          @rrdata = args[:rrdata] if args.key?(:rrdata)
-          @signature_rrdata = args[:signature_rrdata] if args.key?(:signature_rrdata)
+          @kind = args[:kind] if args.key?(:kind)
+          @rrdatas = args[:rrdatas] if args.key?(:rrdatas)
+          @signature_rrdatas = args[:signature_rrdatas] if args.key?(:signature_rrdatas)
           @weight = args[:weight] if args.key?(:weight)
         end
       end
