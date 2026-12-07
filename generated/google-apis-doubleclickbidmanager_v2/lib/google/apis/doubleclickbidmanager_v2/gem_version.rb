@@ -16,7 +16,7 @@ module Google
   module Apis
     module DoubleclickbidmanagerV2
       # Version of the google-apis-doubleclickbidmanager_v2 gem
-      GEM_VERSION = "0.17.0"
+      GEM_VERSION = "0.18.0"
 
       # Version of the code generator used to generate this client
       GENERATOR_VERSION = "0.19.3"
