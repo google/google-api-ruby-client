@@ -73,8 +73,8 @@ module Google
         attr_accessor :drive_file_id
       
         # Output only. Resource key required to access files shared via a shared link.
-        # Not required for all files. See also developers.google.com/drive/api/guides/
-        # resource-keys.
+        # Not required for all files. See also https://developers.google.com/drive/api/
+        # guides/resource-keys.
         # Corresponds to the JSON property `resourceKey`
         # @return [String]
         attr_accessor :resource_key
@@ -110,7 +110,7 @@ module Google
         end
       end
       
-      # 
+      # A task in a task list.
       class Task
         include Google::Apis::Core::Hashable
       
@@ -280,7 +280,7 @@ module Google
         end
       end
       
-      # 
+      # A list of tasks.
       class TaskList
         include Google::Apis::Core::Hashable
       
@@ -331,7 +331,7 @@ module Google
         end
       end
       
-      # 
+      # A page of task lists.
       class TaskLists
         include Google::Apis::Core::Hashable
       
@@ -368,7 +368,7 @@ module Google
         end
       end
       
-      # 
+      # A page of tasks.
       class Tasks
         include Google::Apis::Core::Hashable
       

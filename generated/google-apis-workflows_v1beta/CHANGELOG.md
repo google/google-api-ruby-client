@@ -1,5 +1,9 @@
 # Release history for google-apis-workflows_v1beta
 
+### v0.38.0 (2026-12-06)
+
+* Unspecified changes
+
 ### v0.37.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20260819
