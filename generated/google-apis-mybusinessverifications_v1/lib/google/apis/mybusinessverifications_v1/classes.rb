@@ -276,6 +276,26 @@ module Google
         end
       end
       
+      # Display data for verifications through offline video.
+      class OfflineVideoVerificationData
+        include Google::Apis::Core::Hashable
+      
+        # Output only. Actionable URL directing the user to the first-party video
+        # capture flow.
+        # Corresponds to the JSON property `videoCaptureUrl`
+        # @return [String]
+        attr_accessor :video_capture_url
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @video_capture_url = args[:video_capture_url] if args.key?(:video_capture_url)
+        end
+      end
+      
       # Represents a postal address, such as for postal delivery or payments addresses.
       # With a postal address, a postal service can deliver items to a premise, P.O.
       # box, or similar. A postal address is not intended to model geographical
@@ -518,6 +538,11 @@ module Google
         # @return [Google::Apis::MybusinessverificationsV1::EmailVerificationData]
         attr_accessor :email_data
       
+        # Display data for verifications through offline video.
+        # Corresponds to the JSON property `offlineVideoData`
+        # @return [Google::Apis::MybusinessverificationsV1::OfflineVideoVerificationData]
+        attr_accessor :offline_video_data
+      
         # Set only if the method is PHONE_CALL or SMS. Phone number that the PIN will be
         # sent to.
         # Corresponds to the JSON property `phoneNumber`
@@ -538,6 +563,7 @@ module Google
           @address_data = args[:address_data] if args.key?(:address_data)
           @announcement = args[:announcement] if args.key?(:announcement)
           @email_data = args[:email_data] if args.key?(:email_data)
+          @offline_video_data = args[:offline_video_data] if args.key?(:offline_video_data)
           @phone_number = args[:phone_number] if args.key?(:phone_number)
           @verification_method = args[:verification_method] if args.key?(:verification_method)
         end
