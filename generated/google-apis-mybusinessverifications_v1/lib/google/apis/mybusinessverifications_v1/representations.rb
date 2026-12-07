@@ -82,6 +82,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class OfflineVideoVerificationData
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class PostalAddress
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -230,6 +236,13 @@ module Google
         end
       end
       
+      class OfflineVideoVerificationData
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :video_capture_url, as: 'videoCaptureUrl'
+        end
+      end
+      
       class PostalAddress
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -279,6 +292,8 @@ module Google
       
           property :announcement, as: 'announcement'
           property :email_data, as: 'emailData', class: Google::Apis::MybusinessverificationsV1::EmailVerificationData, decorator: Google::Apis::MybusinessverificationsV1::EmailVerificationData::Representation
+      
+          property :offline_video_data, as: 'offlineVideoData', class: Google::Apis::MybusinessverificationsV1::OfflineVideoVerificationData, decorator: Google::Apis::MybusinessverificationsV1::OfflineVideoVerificationData::Representation
       
           property :phone_number, as: 'phoneNumber'
           property :verification_method, as: 'verificationMethod'
