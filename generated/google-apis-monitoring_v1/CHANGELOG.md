@@ -1,5 +1,9 @@
 # Release history for google-apis-monitoring_v1
 
+### v0.67.0 (2026-12-06)
+
+* Unspecified changes
+
 ### v0.66.0 (2026-11-29)
 
 * Regenerated using generator version 0.19.3
