@@ -1,5 +1,9 @@
 # Release history for google-apis-firebasedatabase_v1beta
 
+### v0.29.0 (2026-12-06)
+
+* Unspecified changes
+
 ### v0.28.0 (2026-11-29)
 
 * Regenerated using generator version 0.19.3

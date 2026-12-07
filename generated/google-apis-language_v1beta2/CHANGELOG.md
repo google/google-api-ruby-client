@@ -1,5 +1,9 @@
 # Release history for google-apis-language_v1beta2
 
+### v0.29.0 (2026-12-06)
+
+* Unspecified changes
+
 ### v0.28.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20260628

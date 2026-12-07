@@ -1,5 +1,9 @@
 # Release history for google-apis-oracledatabase_v1
 
+### v0.39.0 (2026-12-06)
+
+* Regenerated from discovery document revision 20261130
+
 ### v0.38.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261112
