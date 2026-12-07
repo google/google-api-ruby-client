@@ -1,5 +1,9 @@
 # Release history for google-apis-dfareporting_v5
 
+### v0.12.0 (2026-12-06)
+
+* Unspecified changes
+
 ### v0.11.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261107
