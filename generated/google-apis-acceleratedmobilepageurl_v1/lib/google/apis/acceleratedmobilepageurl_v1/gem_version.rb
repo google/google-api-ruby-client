@@ -16,7 +16,7 @@ module Google
   module Apis
     module AcceleratedmobilepageurlV1
       # Version of the google-apis-acceleratedmobilepageurl_v1 gem
-      GEM_VERSION = "0.20.0"
+      GEM_VERSION = "0.21.0"
 
       # Version of the code generator used to generate this client
       GENERATOR_VERSION = "0.19.3"
