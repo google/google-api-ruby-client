@@ -1,5 +1,9 @@
 # Release history for google-apis-compute_alpha
 
+### v0.152.0 (2026-12-06)
+
+* Regenerated from discovery document revision 20261130
+
 ### v0.151.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261106
