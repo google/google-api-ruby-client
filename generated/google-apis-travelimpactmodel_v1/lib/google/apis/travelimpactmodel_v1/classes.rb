@@ -112,6 +112,58 @@ module Google
         end
       end
       
+      # Input definition for the ComputeScope3DetailedFlightEmissions request.
+      class ComputeScope3DetailedFlightEmissionsRequest
+        include Google::Apis::Core::Hashable
+      
+        # Required. Flights to return detailed emission estimates for.
+        # Corresponds to the JSON property `flights`
+        # @return [Array<Google::Apis::TravelimpactmodelV1::Scope3FlightSegment>]
+        attr_accessor :flights
+      
+        # Travel Impact Model version. For more information about the model versioning
+        # see [GitHub](https://github.com/google/travel-impact-model/#versioning).
+        # Corresponds to the JSON property `modelVersion`
+        # @return [Google::Apis::TravelimpactmodelV1::ModelVersion]
+        attr_accessor :model_version
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @flights = args[:flights] if args.key?(:flights)
+          @model_version = args[:model_version] if args.key?(:model_version)
+        end
+      end
+      
+      # Output definition for the ComputeScope3DetailedFlightEmissions response.
+      class ComputeScope3DetailedFlightEmissionsResponse
+        include Google::Apis::Core::Hashable
+      
+        # List of flight segments with detailed emission estimates.
+        # Corresponds to the JSON property `flightsDetailedEmissions`
+        # @return [Array<Google::Apis::TravelimpactmodelV1::Scope3FlightWithDetailedEmissions>]
+        attr_accessor :flights_detailed_emissions
+      
+        # Travel Impact Model version. For more information about the model versioning
+        # see [GitHub](https://github.com/google/travel-impact-model/#versioning).
+        # Corresponds to the JSON property `modelVersion`
+        # @return [Google::Apis::TravelimpactmodelV1::ModelVersion]
+        attr_accessor :model_version
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @flights_detailed_emissions = args[:flights_detailed_emissions] if args.key?(:flights_detailed_emissions)
+          @model_version = args[:model_version] if args.key?(:model_version)
+        end
+      end
+      
       # A list of flight segments to request the Scope 3 emissions for.
       class ComputeScope3FlightEmissionsRequest
         include Google::Apis::Core::Hashable
@@ -333,6 +385,36 @@ module Google
         end
       end
       
+      # Represents the detailed breakdown of the well-to-tank and tank-to-wake
+      # emissions into their individual components.
+      class EmissionsBreakdownDetails
+        include Google::Apis::Core::Hashable
+      
+        # Describes the components of the per-passenger tank-to-wake emission estimate
+        # numbers. The sum of the values in this message equals the total tank-to-wake
+        # emissions.
+        # Corresponds to the JSON property `ttwEmissionsBreakdown`
+        # @return [Google::Apis::TravelimpactmodelV1::TtwEmissionsBreakdown]
+        attr_accessor :ttw_emissions_breakdown
+      
+        # Describes the components of the per-passenger well-to-tank emission estimate
+        # numbers. The sum of the values in this message equals the total well-to-tank
+        # emissions.
+        # Corresponds to the JSON property `wttEmissionsBreakdown`
+        # @return [Google::Apis::TravelimpactmodelV1::WttEmissionsBreakdown]
+        attr_accessor :wtt_emissions_breakdown
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @ttw_emissions_breakdown = args[:ttw_emissions_breakdown] if args.key?(:ttw_emissions_breakdown)
+          @wtt_emissions_breakdown = args[:wtt_emissions_breakdown] if args.key?(:wtt_emissions_breakdown)
+        end
+      end
+      
       # Grouped emissions per seating class results.
       class EmissionsGramsPerPax
         include Google::Apis::Core::Hashable
@@ -397,6 +479,11 @@ module Google
         # @return [Google::Apis::TravelimpactmodelV1::EmissionsProvenance]
         attr_accessor :emissions_provenance
       
+        # Contains metadata about the SAF mandate applied to a flight.
+        # Corresponds to the JSON property `sustainableAviationFuelMetadata`
+        # @return [Google::Apis::TravelimpactmodelV1::SustainableAviationFuelMetadata]
+        attr_accessor :sustainable_aviation_fuel_metadata
+      
         # Output only. Link to the `travelimpactmodel.org` Emissions Calculator website.
         # Example: https://travelimpactmodel.org/lookup/flight?itinerary=ZRH-BOS-LX-52-
         # 20261225.
@@ -412,6 +499,7 @@ module Google
         def update!(**args)
           @easa_label_metadata = args[:easa_label_metadata] if args.key?(:easa_label_metadata)
           @emissions_provenance = args[:emissions_provenance] if args.key?(:emissions_provenance)
+          @sustainable_aviation_fuel_metadata = args[:sustainable_aviation_fuel_metadata] if args.key?(:sustainable_aviation_fuel_metadata)
           @tim_website_emissions_calculator_url = args[:tim_website_emissions_calculator_url] if args.key?(:tim_website_emissions_calculator_url)
         end
       end
@@ -478,6 +566,17 @@ module Google
         # @return [Fixnum]
         attr_accessor :estimated_flight_distance_km
       
+        # Output only. The fuel burn correction factor data. If not set, the fuel burn
+        # correction factor value is not available.
+        # Corresponds to the JSON property `fuelBurnCorrectionFactorData`
+        # @return [Float]
+        attr_accessor :fuel_burn_correction_factor_data
+      
+        # Output only. Strategy for fuel burn correction.
+        # Corresponds to the JSON property `fuelBurnCorrectionStrategy`
+        # @return [String]
+        attr_accessor :fuel_burn_correction_strategy
+      
         # Output only. Strategy for EEA fuel burn.
         # Corresponds to the JSON property `fuelBurnEeaStrategy`
         # @return [String]
@@ -511,6 +610,11 @@ module Google
         # @return [String]
         attr_accessor :seat_area_ratio_iata_strategy
       
+        # Output only. Strategy for short-lived climate pollutants.
+        # Corresponds to the JSON property `shortLivedClimatePollutantStrategy`
+        # @return [String]
+        attr_accessor :short_lived_climate_pollutant_strategy
+      
         # Output only. The source of the data.
         # Corresponds to the JSON property `source`
         # @return [String]
@@ -520,6 +624,11 @@ module Google
         # Corresponds to the JSON property `sourceVersion`
         # @return [String]
         attr_accessor :source_version
+      
+        # Output only. Strategy for SAF mandates.
+        # Corresponds to the JSON property `sustainableAviationFuelStrategy`
+        # @return [String]
+        attr_accessor :sustainable_aviation_fuel_strategy
       
         def initialize(**args)
            update!(**args)
@@ -532,14 +641,18 @@ module Google
           @data_category = args[:data_category] if args.key?(:data_category)
           @distance_adjustment_strategy = args[:distance_adjustment_strategy] if args.key?(:distance_adjustment_strategy)
           @estimated_flight_distance_km = args[:estimated_flight_distance_km] if args.key?(:estimated_flight_distance_km)
+          @fuel_burn_correction_factor_data = args[:fuel_burn_correction_factor_data] if args.key?(:fuel_burn_correction_factor_data)
+          @fuel_burn_correction_strategy = args[:fuel_burn_correction_strategy] if args.key?(:fuel_burn_correction_strategy)
           @fuel_burn_eea_strategy = args[:fuel_burn_eea_strategy] if args.key?(:fuel_burn_eea_strategy)
           @load_factors_ch_aviation_strategy = args[:load_factors_ch_aviation_strategy] if args.key?(:load_factors_ch_aviation_strategy)
           @load_factors_data = args[:load_factors_data] if args.key?(:load_factors_data)
           @load_factors_t100_strategy = args[:load_factors_t100_strategy] if args.key?(:load_factors_t100_strategy)
           @provenance_entry_type = args[:provenance_entry_type] if args.key?(:provenance_entry_type)
           @seat_area_ratio_iata_strategy = args[:seat_area_ratio_iata_strategy] if args.key?(:seat_area_ratio_iata_strategy)
+          @short_lived_climate_pollutant_strategy = args[:short_lived_climate_pollutant_strategy] if args.key?(:short_lived_climate_pollutant_strategy)
           @source = args[:source] if args.key?(:source)
           @source_version = args[:source_version] if args.key?(:source_version)
+          @sustainable_aviation_fuel_strategy = args[:sustainable_aviation_fuel_strategy] if args.key?(:sustainable_aviation_fuel_strategy)
         end
       end
       
@@ -611,6 +724,12 @@ module Google
         # @return [Google::Apis::TravelimpactmodelV1::EmissionsBreakdown]
         attr_accessor :emissions_breakdown
       
+        # Represents the detailed breakdown of the well-to-tank and tank-to-wake
+        # emissions into their individual components.
+        # Corresponds to the JSON property `emissionsBreakdownDetails`
+        # @return [Google::Apis::TravelimpactmodelV1::EmissionsBreakdownDetails]
+        attr_accessor :emissions_breakdown_details
+      
         # Grouped emissions per seating class results.
         # Corresponds to the JSON property `emissionsGramsPerPax`
         # @return [Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax]
@@ -629,6 +748,7 @@ module Google
         def update!(**args)
           @contrails_impact_bucket = args[:contrails_impact_bucket] if args.key?(:contrails_impact_bucket)
           @emissions_breakdown = args[:emissions_breakdown] if args.key?(:emissions_breakdown)
+          @emissions_breakdown_details = args[:emissions_breakdown_details] if args.key?(:emissions_breakdown_details)
           @emissions_grams_per_pax = args[:emissions_grams_per_pax] if args.key?(:emissions_grams_per_pax)
           @source = args[:source] if args.key?(:source)
         end
@@ -795,6 +915,38 @@ module Google
         end
       end
       
+      # Additional metadata about the Scope 3 flight emissions calculation.
+      class Scope3EmissionsMetadata
+        include Google::Apis::Core::Hashable
+      
+        # Information about the provenance of the data used to calculate emissions
+        # estimates, including contributing factors and their data sources. In `
+        # provenance_entries`, `provenance_entry_type` acts as the "key" identifying the
+        # contributing factor, and there is always only one entry per entry type. The
+        # remaining fields in each entry describe that specific entry type and may or
+        # may not be populated depending on the contributing factor and available data.
+        # Corresponds to the JSON property `emissionsProvenance`
+        # @return [Google::Apis::TravelimpactmodelV1::EmissionsProvenance]
+        attr_accessor :emissions_provenance
+      
+        # Output only. Link to the `travelimpactmodel.org` Emissions Calculator website.
+        # Example: https://travelimpactmodel.org/lookup/scope3-flight?itinerary=ZRH-BOS-
+        # LX-52-20241225-1.
+        # Corresponds to the JSON property `timWebsiteEmissionsCalculatorUrl`
+        # @return [String]
+        attr_accessor :tim_website_emissions_calculator_url
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @emissions_provenance = args[:emissions_provenance] if args.key?(:emissions_provenance)
+          @tim_website_emissions_calculator_url = args[:tim_website_emissions_calculator_url] if args.key?(:tim_website_emissions_calculator_url)
+        end
+      end
+      
       # Scope 3 flight with emission estimates.
       class Scope3FlightEmissions
         include Google::Apis::Core::Hashable
@@ -890,9 +1042,12 @@ module Google
         # @return [String]
         attr_accessor :destination
       
-        # Optional. Distance in kilometers, e.g. `2423`, from [`1`, `1e12`) km. This is
+        # Optional. Distance in kilometers, e.g. `2423`, from `1`, `1e12`) km. This is
         # used to match a flight to distance-based emissions when origin and destination
-        # are not provided or there are no matching typical flights.
+        # are not provided or there are no matching TIM-based or typical flight
+        # emissions. Note that distance is not computed from [origin and destination, so
+        # this field must be explicitly provided if you want to request or fall back to
+        # distance-based emissions.
         # Corresponds to the JSON property `distanceKm`
         # @return [Fixnum]
         attr_accessor :distance_km
@@ -931,6 +1086,69 @@ module Google
           @distance_km = args[:distance_km] if args.key?(:distance_km)
           @flight_number = args[:flight_number] if args.key?(:flight_number)
           @origin = args[:origin] if args.key?(:origin)
+        end
+      end
+      
+      # Scope 3 flight segment with detailed emission estimates.
+      class Scope3FlightWithDetailedEmissions
+        include Google::Apis::Core::Hashable
+      
+        # Additional metadata about the Scope 3 flight emissions calculation.
+        # Corresponds to the JSON property `emissionsMetadata`
+        # @return [Google::Apis::TravelimpactmodelV1::Scope3EmissionsMetadata]
+        attr_accessor :emissions_metadata
+      
+        # Scope 3 flight with emission estimates.
+        # Corresponds to the JSON property `flightEmissions`
+        # @return [Google::Apis::TravelimpactmodelV1::Scope3FlightEmissions]
+        attr_accessor :flight_emissions
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @emissions_metadata = args[:emissions_metadata] if args.key?(:emissions_metadata)
+          @flight_emissions = args[:flight_emissions] if args.key?(:flight_emissions)
+        end
+      end
+      
+      # Details about the various emissions from short-lived climate pollutants (SLCPs)
+      # .
+      class SlcpEmissionsBreakdown
+        include Google::Apis::Core::Hashable
+      
+        # Grouped emissions per seating class results.
+        # Corresponds to the JSON property `h2oEmissionsCo2eGramsPerPax`
+        # @return [Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax]
+        attr_accessor :h2o_emissions_co2e_grams_per_pax
+      
+        # Grouped emissions per seating class results.
+        # Corresponds to the JSON property `noxEmissionsCo2eGramsPerPax`
+        # @return [Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax]
+        attr_accessor :nox_emissions_co2e_grams_per_pax
+      
+        # Grouped emissions per seating class results.
+        # Corresponds to the JSON property `nvpmEmissionsCo2eGramsPerPax`
+        # @return [Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax]
+        attr_accessor :nvpm_emissions_co2e_grams_per_pax
+      
+        # Grouped emissions per seating class results.
+        # Corresponds to the JSON property `soxEmissionsCo2eGramsPerPax`
+        # @return [Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax]
+        attr_accessor :sox_emissions_co2e_grams_per_pax
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @h2o_emissions_co2e_grams_per_pax = args[:h2o_emissions_co2e_grams_per_pax] if args.key?(:h2o_emissions_co2e_grams_per_pax)
+          @nox_emissions_co2e_grams_per_pax = args[:nox_emissions_co2e_grams_per_pax] if args.key?(:nox_emissions_co2e_grams_per_pax)
+          @nvpm_emissions_co2e_grams_per_pax = args[:nvpm_emissions_co2e_grams_per_pax] if args.key?(:nvpm_emissions_co2e_grams_per_pax)
+          @sox_emissions_co2e_grams_per_pax = args[:sox_emissions_co2e_grams_per_pax] if args.key?(:sox_emissions_co2e_grams_per_pax)
         end
       end
       
@@ -977,6 +1195,61 @@ module Google
         end
       end
       
+      # Contains metadata about the SAF mandate applied to a flight.
+      class SustainableAviationFuelMetadata
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The fraction of the fuel that is SAF, calculated from the
+        # previous year's data. The values are in the interval [0, 1]. For example, 0.
+        # 006 means 0.6%.
+        # Corresponds to the JSON property `blendRatio`
+        # @return [Float]
+        attr_accessor :blend_ratio
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @blend_ratio = args[:blend_ratio] if args.key?(:blend_ratio)
+        end
+      end
+      
+      # Describes the components of the per-passenger tank-to-wake emission estimate
+      # numbers. The sum of the values in this message equals the total tank-to-wake
+      # emissions.
+      class TtwEmissionsBreakdown
+        include Google::Apis::Core::Hashable
+      
+        # Grouped emissions per seating class results.
+        # Corresponds to the JSON property `baselineEmissionsGramsPerPax`
+        # @return [Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax]
+        attr_accessor :baseline_emissions_grams_per_pax
+      
+        # Grouped emissions per seating class results.
+        # Corresponds to the JSON property `safAdjustmentEmissionsGramsPerPax`
+        # @return [Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax]
+        attr_accessor :saf_adjustment_emissions_grams_per_pax
+      
+        # Details about the various emissions from short-lived climate pollutants (SLCPs)
+        # .
+        # Corresponds to the JSON property `slcpEmissionsBreakdown`
+        # @return [Google::Apis::TravelimpactmodelV1::SlcpEmissionsBreakdown]
+        attr_accessor :slcp_emissions_breakdown
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @baseline_emissions_grams_per_pax = args[:baseline_emissions_grams_per_pax] if args.key?(:baseline_emissions_grams_per_pax)
+          @saf_adjustment_emissions_grams_per_pax = args[:saf_adjustment_emissions_grams_per_pax] if args.key?(:saf_adjustment_emissions_grams_per_pax)
+          @slcp_emissions_breakdown = args[:slcp_emissions_breakdown] if args.key?(:slcp_emissions_breakdown)
+        end
+      end
+      
       # Typical flight emission estimates for a certain market
       class TypicalFlightEmissions
         include Google::Apis::Core::Hashable
@@ -1006,6 +1279,33 @@ module Google
           @emissions_grams_per_pax = args[:emissions_grams_per_pax] if args.key?(:emissions_grams_per_pax)
           @errors = args[:errors] if args.key?(:errors)
           @market = args[:market] if args.key?(:market)
+        end
+      end
+      
+      # Describes the components of the per-passenger well-to-tank emission estimate
+      # numbers. The sum of the values in this message equals the total well-to-tank
+      # emissions.
+      class WttEmissionsBreakdown
+        include Google::Apis::Core::Hashable
+      
+        # Grouped emissions per seating class results.
+        # Corresponds to the JSON property `baselineEmissionsGramsPerPax`
+        # @return [Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax]
+        attr_accessor :baseline_emissions_grams_per_pax
+      
+        # Grouped emissions per seating class results.
+        # Corresponds to the JSON property `safAdjustmentEmissionsGramsPerPax`
+        # @return [Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax]
+        attr_accessor :saf_adjustment_emissions_grams_per_pax
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @baseline_emissions_grams_per_pax = args[:baseline_emissions_grams_per_pax] if args.key?(:baseline_emissions_grams_per_pax)
+          @saf_adjustment_emissions_grams_per_pax = args[:saf_adjustment_emissions_grams_per_pax] if args.key?(:saf_adjustment_emissions_grams_per_pax)
         end
       end
     end
