@@ -74,8 +74,8 @@ module Google
         # @return [DateTime]
         attr_accessor :create_time
       
-        # The ID of the resource, including the project number, bucket name and anywhere
-        # cache ID.
+        # The ID of the resource, including the bucket name and Anywhere Cache ID, in
+        # the format `bucket`/`anywhereCacheId`. For example, example-bucket/us-east1-b.
         # Corresponds to the JSON property `id`
         # @return [String]
         attr_accessor :id
@@ -3309,8 +3309,8 @@ module Google
         # @return [DateTime]
         attr_accessor :create_time
       
-        # The ID of the resource, including the project number, bucket name and rapid
-        # cache ID.
+        # The ID of the resource, including the bucket name and Rapid Cache ID, in the
+        # format `bucket`/`rapidCacheId`. For example, example-bucket/us-east1-b.
         # Corresponds to the JSON property `id`
         # @return [String]
         attr_accessor :id
