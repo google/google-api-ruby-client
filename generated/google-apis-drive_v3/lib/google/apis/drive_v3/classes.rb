@@ -1380,10 +1380,8 @@ module Google
       class Drive
         include Google::Apis::Core::Hashable
       
-        # An image file and cropping parameters from which a background image for this
-        # shared drive is set. This is a write only field; it can only be set on `drive.
-        # drives.update` requests that don't set `themeId`. When specified, all fields
-        # of the `backgroundImageFile` must be set.
+        # An image file and cropping parameters from which a background image for a
+        # shared drive is set.
         # Corresponds to the JSON property `backgroundImageFile`
         # @return [Google::Apis::DriveV3::Drive::BackgroundImageFile]
         attr_accessor :background_image_file
@@ -1393,7 +1391,7 @@ module Google
         # @return [String]
         attr_accessor :background_image_link
       
-        # Output only. Capabilities the current user has on this shared drive.
+        # Capabilities a user has on a shared drive.
         # Corresponds to the JSON property `capabilities`
         # @return [Google::Apis::DriveV3::Drive::Capabilities]
         attr_accessor :capabilities
@@ -1439,10 +1437,8 @@ module Google
         # @return [String]
         attr_accessor :org_unit_id
       
-        # A set of restrictions that apply to this shared drive or items inside this
-        # shared drive. Note that restrictions can't be set when creating a shared drive.
-        # To add a restriction, first create a shared drive and then use `drives.update`
-        # to add restrictions.
+        # A set of restrictions that apply to a shared drive or items inside a shared
+        # drive.
         # Corresponds to the JSON property `restrictions`
         # @return [Google::Apis::DriveV3::Drive::Restrictions]
         attr_accessor :restrictions
@@ -1477,10 +1473,8 @@ module Google
           @theme_id = args[:theme_id] if args.key?(:theme_id)
         end
         
-        # An image file and cropping parameters from which a background image for this
-        # shared drive is set. This is a write only field; it can only be set on `drive.
-        # drives.update` requests that don't set `themeId`. When specified, all fields
-        # of the `backgroundImageFile` must be set.
+        # An image file and cropping parameters from which a background image for a
+        # shared drive is set.
         class BackgroundImageFile
           include Google::Apis::Core::Hashable
         
@@ -1527,7 +1521,7 @@ module Google
           end
         end
         
-        # Output only. Capabilities the current user has on this shared drive.
+        # Capabilities a user has on a shared drive.
         class Capabilities
           include Google::Apis::Core::Hashable
         
@@ -1705,10 +1699,8 @@ module Google
           end
         end
         
-        # A set of restrictions that apply to this shared drive or items inside this
-        # shared drive. Note that restrictions can't be set when creating a shared drive.
-        # To add a restriction, first create a shared drive and then use `drives.update`
-        # to add restrictions.
+        # A set of restrictions that apply to a shared drive or items inside a shared
+        # drive.
         class Restrictions
           include Google::Apis::Core::Hashable
         
