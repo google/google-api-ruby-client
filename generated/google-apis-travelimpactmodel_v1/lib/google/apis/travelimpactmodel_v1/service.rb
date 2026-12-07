@@ -134,28 +134,99 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
+        # Retrieves detailed GHG emissions estimates for a set of flight segments for
+        # Scope 3 reporting. The response will contain all entries that match the input
+        # Scope3FlightSegment flight segments, in the same order provided. For each
+        # flight segment, the estimates will be computed using the following cascading
+        # logic (using the first one that is available): 1. TIM-based emissions given
+        # origin, destination, carrier, flightNumber, departureDate, and cabinClass (
+        # Tier 1). 2. Typical flight emissions given origin, destination, year in
+        # departureDate, and cabinClass (Tier 2). 3. Distance-based emissions calculated
+        # using distanceKm, year in departureDate, and cabinClass (Tier 3). Note that
+        # distanceKm must be explicitly provided to allow fallback to Tier 3 (it is not
+        # computed from origin and destination). Detailed Flight Emissions are
+        # transparent per-passenger greenhouse gas emission estimates supplemented by
+        # comprehensive metadata detailing the calculation methodology, emissions
+        # breakdown, and data provenance. They are available only for Tier 1 emissions (
+        # TIM-based). Details on how emission estimates are computed are available on [
+        # GitHub](https://github.com/google/travel-impact-model). If there is a future
+        # flight requested in this calendar year, we do not support Tier 1 emissions and
+        # will fallback to Tier 2 or 3 emissions. If the requested future flight is not
+        # in this calendar year, we will return an empty response. We recommend that for
+        # future flights, computeDetailedFlightEmissions API is used instead. If there
+        # are no estimates available for a certain flight with any of the three methods,
+        # the response will return a Scope3FlightWithDetailedEmissions object with empty
+        # emission fields. The request will still be considered successful. Generally,
+        # missing emissions estimates occur when the flight is unknown to the server (e.
+        # g. no specific flight exists, or typical flight emissions are not available
+        # for the requested origin/destination pair). The request will fail with an `
+        # INVALID_ARGUMENT` error with a message describing the issue if: * The request
+        # contains more than 100 flight segments. * The input flight segment is missing
+        # one or more identifiers. For example, missing origin/destination without a
+        # valid distance for TIM_EMISSIONS or TYPICAL_FLIGHT_EMISSIONS type matching, or
+        # missing distance for a DISTANCE_BASED_EMISSIONS type matching (if you want to
+        # fallback to distance-based emissions or want a distance-based emissions
+        # estimate, you need to specify a distance). * The flight date is before 2019 (
+        # Scope 3 data is only available for 2019 and after). * The flight distance is 0
+        # or lower. * Missing cabin class. Because the request is processed with
+        # fallback logic, it is possible that misconfigured requests return valid
+        # emissions estimates using fallback methods. Consequently, one should check the
+        # source of the returned emissions (source) to confirm the results are as
+        # expected.
+        # @param [Google::Apis::TravelimpactmodelV1::ComputeScope3DetailedFlightEmissionsRequest] compute_scope3_detailed_flight_emissions_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::TravelimpactmodelV1::ComputeScope3DetailedFlightEmissionsResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::TravelimpactmodelV1::ComputeScope3DetailedFlightEmissionsResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def compute_scope3_detailed_flight_emissions(compute_scope3_detailed_flight_emissions_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/flights:computeScope3DetailedFlightEmissions', options)
+          command.request_representation = Google::Apis::TravelimpactmodelV1::ComputeScope3DetailedFlightEmissionsRequest::Representation
+          command.request_object = compute_scope3_detailed_flight_emissions_request_object
+          command.response_representation = Google::Apis::TravelimpactmodelV1::ComputeScope3DetailedFlightEmissionsResponse::Representation
+          command.response_class = Google::Apis::TravelimpactmodelV1::ComputeScope3DetailedFlightEmissionsResponse
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Retrieves GHG emissions estimates for a set of flight segments for Scope 3
         # reporting. The response will contain all entries that match the input
         # Scope3FlightSegment flight segments, in the same order provided. The estimates
         # will be computed using the following cascading logic (using the first one that
         # is available): 1. TIM-based emissions given origin, destination, carrier,
-        # flightNumber, departureDate, and cabinClass. 2. Typical flight emissions given
-        # origin, destination, year in departureDate, and cabinClass. 3. Distance-based
-        # emissions calculated using distanceKm, year in departureDate, and cabinClass.
-        # If there is a future flight requested in this calendar year, we do not support
-        # Tier 1 emissions and will fallback to Tier 2 or 3 emissions. If the requested
-        # future flight is in not in this calendar year, we will return an empty
-        # response. We recommend that for future flights, computeFlightEmissions API is
-        # used instead. If there are no estimates available for a certain flight with
-        # any of the three methods, the response will return a Scope3FlightEmissions
-        # object with empty emission fields. The request will still be considered
-        # successful. Generally, missing emissions estimates occur when the flight is
-        # unknown to the server (e.g. no specific flight exists, or typical flight
-        # emissions are not available for the requested pair). The request will fail
-        # with an `INVALID_ARGUMENT` error if: * The request contains more than 1,000
-        # flight legs. * The input flight leg is missing one or more identifiers. For
-        # example, missing origin/destination without a valid distance for TIM_EMISSIONS
-        # or TYPICAL_FLIGHT_EMISSIONS type matching, or missing distance for a
+        # flightNumber, departureDate, and cabinClass (Tier 1). 2. Typical flight
+        # emissions given origin, destination, year in departureDate, and cabinClass (
+        # Tier 2). 3. Distance-based emissions calculated using distanceKm, year in
+        # departureDate, and cabinClass (Tier 3). Note that distanceKm must be
+        # explicitly provided to allow fallback to Tier 3 (it is not computed from
+        # origin and destination). If there is a future flight requested in this
+        # calendar year, we do not support Tier 1 emissions and will fallback to Tier 2
+        # or 3 emissions. If the requested future flight is in not in this calendar year,
+        # we will return an empty response. We recommend that for future flights,
+        # computeFlightEmissions API is used instead. If there are no estimates
+        # available for a certain flight with any of the three methods, the response
+        # will return a Scope3FlightEmissions object with empty emission fields. The
+        # request will still be considered successful. Generally, missing emissions
+        # estimates occur when the flight is unknown to the server (e.g. no specific
+        # flight exists, or typical flight emissions are not available for the requested
+        # origin/destination pair). The request will fail with an `INVALID_ARGUMENT`
+        # error if: * The request contains more than 1,000 flight segments. * The input
+        # flight segment is missing one or more identifiers. For example, missing origin/
+        # destination without a valid distance for TIM_EMISSIONS or
+        # TYPICAL_FLIGHT_EMISSIONS type matching, or missing distance for a
         # DISTANCE_BASED_EMISSIONS type matching (if you want to fallback to distance-
         # based emissions or want a distance-based emissions estimate, you need to
         # specify a distance). * The flight date is before 2019 (Scope 3 data is only
