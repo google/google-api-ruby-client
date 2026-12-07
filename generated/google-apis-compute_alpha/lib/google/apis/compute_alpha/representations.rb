@@ -28863,6 +28863,7 @@ module Google
           property :utilization_details, as: 'utilizationDetails', class: Google::Apis::ComputeAlpha::SubnetworkUtilizationDetails, decorator: Google::Apis::ComputeAlpha::SubnetworkUtilizationDetails::Representation
       
           collection :vlans, as: 'vlans'
+          property :zone_restriction, as: 'zoneRestriction'
         end
       end
       
