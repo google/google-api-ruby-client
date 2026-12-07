@@ -46,6 +46,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ComputeScope3DetailedFlightEmissionsRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ComputeScope3DetailedFlightEmissionsResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class ComputeScope3FlightEmissionsRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -83,6 +95,12 @@ module Google
       end
       
       class EmissionsBreakdown
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class EmissionsBreakdownDetails
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -148,6 +166,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class Scope3EmissionsMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Scope3FlightEmissions
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -160,13 +184,43 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class Scope3FlightWithDetailedEmissions
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class SlcpEmissionsBreakdown
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Status
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class SustainableAviationFuelMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class TtwEmissionsBreakdown
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class TypicalFlightEmissions
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class WttEmissionsBreakdown
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -202,6 +256,26 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :flight_emissions, as: 'flightEmissions', class: Google::Apis::TravelimpactmodelV1::FlightWithEmissions, decorator: Google::Apis::TravelimpactmodelV1::FlightWithEmissions::Representation
+      
+          property :model_version, as: 'modelVersion', class: Google::Apis::TravelimpactmodelV1::ModelVersion, decorator: Google::Apis::TravelimpactmodelV1::ModelVersion::Representation
+      
+        end
+      end
+      
+      class ComputeScope3DetailedFlightEmissionsRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :flights, as: 'flights', class: Google::Apis::TravelimpactmodelV1::Scope3FlightSegment, decorator: Google::Apis::TravelimpactmodelV1::Scope3FlightSegment::Representation
+      
+          property :model_version, as: 'modelVersion', class: Google::Apis::TravelimpactmodelV1::ModelVersion, decorator: Google::Apis::TravelimpactmodelV1::ModelVersion::Representation
+      
+        end
+      end
+      
+      class ComputeScope3DetailedFlightEmissionsResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :flights_detailed_emissions, as: 'flightsDetailedEmissions', class: Google::Apis::TravelimpactmodelV1::Scope3FlightWithDetailedEmissions, decorator: Google::Apis::TravelimpactmodelV1::Scope3FlightWithDetailedEmissions::Representation
       
           property :model_version, as: 'modelVersion', class: Google::Apis::TravelimpactmodelV1::ModelVersion, decorator: Google::Apis::TravelimpactmodelV1::ModelVersion::Representation
       
@@ -277,6 +351,16 @@ module Google
         end
       end
       
+      class EmissionsBreakdownDetails
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :ttw_emissions_breakdown, as: 'ttwEmissionsBreakdown', class: Google::Apis::TravelimpactmodelV1::TtwEmissionsBreakdown, decorator: Google::Apis::TravelimpactmodelV1::TtwEmissionsBreakdown::Representation
+      
+          property :wtt_emissions_breakdown, as: 'wttEmissionsBreakdown', class: Google::Apis::TravelimpactmodelV1::WttEmissionsBreakdown, decorator: Google::Apis::TravelimpactmodelV1::WttEmissionsBreakdown::Representation
+      
+        end
+      end
+      
       class EmissionsGramsPerPax
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -293,6 +377,8 @@ module Google
           property :easa_label_metadata, as: 'easaLabelMetadata', class: Google::Apis::TravelimpactmodelV1::EasaLabelMetadata, decorator: Google::Apis::TravelimpactmodelV1::EasaLabelMetadata::Representation
       
           property :emissions_provenance, as: 'emissionsProvenance', class: Google::Apis::TravelimpactmodelV1::EmissionsProvenance, decorator: Google::Apis::TravelimpactmodelV1::EmissionsProvenance::Representation
+      
+          property :sustainable_aviation_fuel_metadata, as: 'sustainableAviationFuelMetadata', class: Google::Apis::TravelimpactmodelV1::SustainableAviationFuelMetadata, decorator: Google::Apis::TravelimpactmodelV1::SustainableAviationFuelMetadata::Representation
       
           property :tim_website_emissions_calculator_url, as: 'timWebsiteEmissionsCalculatorUrl'
         end
@@ -314,14 +400,18 @@ module Google
           property :data_category, as: 'dataCategory'
           property :distance_adjustment_strategy, as: 'distanceAdjustmentStrategy'
           property :estimated_flight_distance_km, as: 'estimatedFlightDistanceKm'
+          property :fuel_burn_correction_factor_data, as: 'fuelBurnCorrectionFactorData'
+          property :fuel_burn_correction_strategy, as: 'fuelBurnCorrectionStrategy'
           property :fuel_burn_eea_strategy, as: 'fuelBurnEeaStrategy'
           property :load_factors_ch_aviation_strategy, as: 'loadFactorsChAviationStrategy'
           property :load_factors_data, as: 'loadFactorsData'
           property :load_factors_t100_strategy, as: 'loadFactorsT100Strategy'
           property :provenance_entry_type, as: 'provenanceEntryType'
           property :seat_area_ratio_iata_strategy, as: 'seatAreaRatioIataStrategy'
+          property :short_lived_climate_pollutant_strategy, as: 'shortLivedClimatePollutantStrategy'
           property :source, as: 'source'
           property :source_version, as: 'sourceVersion'
+          property :sustainable_aviation_fuel_strategy, as: 'sustainableAviationFuelStrategy'
         end
       end
       
@@ -342,6 +432,8 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :contrails_impact_bucket, as: 'contrailsImpactBucket'
           property :emissions_breakdown, as: 'emissionsBreakdown', class: Google::Apis::TravelimpactmodelV1::EmissionsBreakdown, decorator: Google::Apis::TravelimpactmodelV1::EmissionsBreakdown::Representation
+      
+          property :emissions_breakdown_details, as: 'emissionsBreakdownDetails', class: Google::Apis::TravelimpactmodelV1::EmissionsBreakdownDetails, decorator: Google::Apis::TravelimpactmodelV1::EmissionsBreakdownDetails::Representation
       
           property :emissions_grams_per_pax, as: 'emissionsGramsPerPax', class: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax, decorator: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax::Representation
       
@@ -397,6 +489,15 @@ module Google
         end
       end
       
+      class Scope3EmissionsMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :emissions_provenance, as: 'emissionsProvenance', class: Google::Apis::TravelimpactmodelV1::EmissionsProvenance, decorator: Google::Apis::TravelimpactmodelV1::EmissionsProvenance::Representation
+      
+          property :tim_website_emissions_calculator_url, as: 'timWebsiteEmissionsCalculatorUrl'
+        end
+      end
+      
       class Scope3FlightEmissions
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -425,12 +526,55 @@ module Google
         end
       end
       
+      class Scope3FlightWithDetailedEmissions
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :emissions_metadata, as: 'emissionsMetadata', class: Google::Apis::TravelimpactmodelV1::Scope3EmissionsMetadata, decorator: Google::Apis::TravelimpactmodelV1::Scope3EmissionsMetadata::Representation
+      
+          property :flight_emissions, as: 'flightEmissions', class: Google::Apis::TravelimpactmodelV1::Scope3FlightEmissions, decorator: Google::Apis::TravelimpactmodelV1::Scope3FlightEmissions::Representation
+      
+        end
+      end
+      
+      class SlcpEmissionsBreakdown
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :h2o_emissions_co2e_grams_per_pax, as: 'h2oEmissionsCo2eGramsPerPax', class: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax, decorator: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax::Representation
+      
+          property :nox_emissions_co2e_grams_per_pax, as: 'noxEmissionsCo2eGramsPerPax', class: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax, decorator: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax::Representation
+      
+          property :nvpm_emissions_co2e_grams_per_pax, as: 'nvpmEmissionsCo2eGramsPerPax', class: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax, decorator: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax::Representation
+      
+          property :sox_emissions_co2e_grams_per_pax, as: 'soxEmissionsCo2eGramsPerPax', class: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax, decorator: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax::Representation
+      
+        end
+      end
+      
       class Status
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :code, as: 'code'
           collection :details, as: 'details'
           property :message, as: 'message'
+        end
+      end
+      
+      class SustainableAviationFuelMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :blend_ratio, as: 'blendRatio'
+        end
+      end
+      
+      class TtwEmissionsBreakdown
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :baseline_emissions_grams_per_pax, as: 'baselineEmissionsGramsPerPax', class: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax, decorator: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax::Representation
+      
+          property :saf_adjustment_emissions_grams_per_pax, as: 'safAdjustmentEmissionsGramsPerPax', class: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax, decorator: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax::Representation
+      
+          property :slcp_emissions_breakdown, as: 'slcpEmissionsBreakdown', class: Google::Apis::TravelimpactmodelV1::SlcpEmissionsBreakdown, decorator: Google::Apis::TravelimpactmodelV1::SlcpEmissionsBreakdown::Representation
+      
         end
       end
       
@@ -442,6 +586,16 @@ module Google
           collection :errors, as: 'errors', class: Google::Apis::TravelimpactmodelV1::Status, decorator: Google::Apis::TravelimpactmodelV1::Status::Representation
       
           property :market, as: 'market', class: Google::Apis::TravelimpactmodelV1::Market, decorator: Google::Apis::TravelimpactmodelV1::Market::Representation
+      
+        end
+      end
+      
+      class WttEmissionsBreakdown
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :baseline_emissions_grams_per_pax, as: 'baselineEmissionsGramsPerPax', class: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax, decorator: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax::Representation
+      
+          property :saf_adjustment_emissions_grams_per_pax, as: 'safAdjustmentEmissionsGramsPerPax', class: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax, decorator: Google::Apis::TravelimpactmodelV1::EmissionsGramsPerPax::Representation
       
         end
       end
