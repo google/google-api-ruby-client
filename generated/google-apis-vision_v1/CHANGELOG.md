@@ -1,5 +1,9 @@
 # Release history for google-apis-vision_v1
 
+### v0.41.0 (2026-12-06)
+
+* Unspecified changes
+
 ### v0.40.0 (2026-11-29)
 
 * Regenerated using generator version 0.19.3
