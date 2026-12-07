@@ -169688,6 +169688,10 @@
 "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.delete/executionConfig.headers": execution_config_headers
 "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.delete/name": name
 "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.deleteEntitiesWithConditions": delete_project_location_connection_entity_type_entity_entities_with_conditions
+? "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.deleteEntitiesWithConditions/conditionParameterTypes"
+: condition_parameter_types
+? "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.deleteEntitiesWithConditions/conditionParameterValues"
+: condition_parameter_values
 "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.deleteEntitiesWithConditions/conditions": conditions
 "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.deleteEntitiesWithConditions/entityType": entity_type
 ? "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.deleteEntitiesWithConditions/executionConfig.headers"
@@ -169696,6 +169700,8 @@
 "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.get/executionConfig.headers": execution_config_headers
 "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.get/name": name
 "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.list": list_project_location_connection_entity_type_entities
+"/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.list/conditionParameterTypes": condition_parameter_types
+"/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.list/conditionParameterValues": condition_parameter_values
 "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.list/conditions": conditions
 "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.list/executionConfig.headers": execution_config_headers
 "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.list/pageSize": page_size
@@ -169707,6 +169713,10 @@
 "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.patch/executionConfig.headers": execution_config_headers
 "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.patch/name": name
 "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.updateEntitiesWithConditions": update_project_location_connection_entity_type_entity_entities_with_conditions
+? "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.updateEntitiesWithConditions/conditionParameterTypes"
+: condition_parameter_types
+? "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.updateEntitiesWithConditions/conditionParameterValues"
+: condition_parameter_values
 "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.updateEntitiesWithConditions/conditions": conditions
 "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.updateEntitiesWithConditions/entityType": entity_type
 ? "/connectors:v2/connectors.projects.locations.connections.entityTypes.entities.updateEntitiesWithConditions/executionConfig.headers"
