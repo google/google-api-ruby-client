@@ -454,6 +454,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class FieldVisibility
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class FlexibleInstanceGroupConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -749,6 +755,12 @@ module Google
       end
       
       class ManagedGroupConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class McpToolVisibility
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -2525,6 +2537,14 @@ module Google
         end
       end
       
+      class FieldVisibility
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :restriction, as: 'restriction'
+          property :selector, as: 'selector'
+        end
+      end
+      
       class FlexibleInstanceGroupConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -3109,6 +3129,16 @@ module Google
           property :instance_group_manager_name, as: 'instanceGroupManagerName'
           property :instance_group_manager_uri, as: 'instanceGroupManagerUri'
           property :instance_template_name, as: 'instanceTemplateName'
+        end
+      end
+      
+      class McpToolVisibility
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :field_visibility, as: 'fieldVisibility', class: Google::Apis::DataprocV1::FieldVisibility, decorator: Google::Apis::DataprocV1::FieldVisibility::Representation
+      
+          property :visibility_enforcement_strategy, as: 'visibilityEnforcementStrategy'
+          property :visibility_restriction, as: 'visibilityRestriction'
         end
       end
       

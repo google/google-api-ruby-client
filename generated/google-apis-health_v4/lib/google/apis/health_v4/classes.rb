@@ -1672,9 +1672,7 @@ module Google
         # Health User ID, which can be retrieved by calling GetIdentity (see Identity.
         # health_user_id). The ``data_type`` ID corresponds to the kebab-case version of
         # the field names in the DataPoint data union field, e.g. `heart-rate` for the `
-        # heart_rate` field. The ``data_point`` ID can be client-provided or system-
-        # generated. If client-provided, it must be a string of 4-63 characters,
-        # containing only lowercase letters, numbers, and hyphens.
+        # heart_rate` field. The ``data_point`` ID is system-generated.
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name
@@ -4484,9 +4482,7 @@ module Google
         # Health User ID, which can be retrieved by calling GetIdentity (see Identity.
         # health_user_id). The ``data_type`` ID corresponds to the kebab-case version of
         # the field names in the DataPoint data union field, e.g. `heart-rate` for the `
-        # heart_rate` field. The ``data_point`` ID can be client-provided or system-
-        # generated. If client-provided, it must be a string of 4-63 characters,
-        # containing only lowercase letters, numbers, and hyphens.
+        # heart_rate` field. The ``data_point`` ID is system-generated.
         # Corresponds to the JSON property `dataPointName`
         # @return [String]
         attr_accessor :data_point_name

@@ -4231,11 +4231,11 @@ module Google
         #   preemptible workers in a cluster to 5, the update_mask parameter would be
         #   config.secondary_worker_config.num_instances, and the PATCH request body would
         #   be set as follows: ` "config":` "secondaryWorkerConfig":` "numInstances":"5" `
-        #   ` ` *Note:* Currently, only the following fields can be updated: *Mask* *
-        #   Purpose* *labels* Update labels *config.worker_config.num_instances* Resize
-        #   primary worker group *config.secondary_worker_config.num_instances* Resize
-        #   secondary worker group config.autoscaling_config.policy_uri Use, stop using,
-        #   or change autoscaling policies
+        #   ` ` Wildcard * is not supported. Currently, only the following fields can be
+        #   updated: labels: Updates labels config.worker_config.num_instances: Resizes
+        #   primary worker group config.secondary_worker_config.num_instances: Resizes
+        #   secondary worker group config.autoscaling_config.policy_uri: Uses, stops using,
+        #   or changes autoscaling policies
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
