@@ -535,8 +535,9 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :enable_fencing, as: 'enableFencing'
-          collection :item, as: 'item', class: Google::Apis::DomainsV1beta1::GeoPolicyItem, decorator: Google::Apis::DomainsV1beta1::GeoPolicyItem::Representation
+          collection :items, as: 'items', class: Google::Apis::DomainsV1beta1::GeoPolicyItem, decorator: Google::Apis::DomainsV1beta1::GeoPolicyItem::Representation
       
+          property :kind, as: 'kind'
         end
       end
       
@@ -545,9 +546,10 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :health_checked_targets, as: 'healthCheckedTargets', class: Google::Apis::DomainsV1beta1::HealthCheckTargets, decorator: Google::Apis::DomainsV1beta1::HealthCheckTargets::Representation
       
+          property :kind, as: 'kind'
           property :location, as: 'location'
-          collection :rrdata, as: 'rrdata'
-          collection :signature_rrdata, as: 'signatureRrdata'
+          collection :rrdatas, as: 'rrdatas'
+          collection :signature_rrdatas, as: 'signatureRrdatas'
         end
       end
       
@@ -574,7 +576,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :external_endpoints, as: 'externalEndpoints'
-          collection :internal_load_balancer, as: 'internalLoadBalancer', class: Google::Apis::DomainsV1beta1::LoadBalancerTarget, decorator: Google::Apis::DomainsV1beta1::LoadBalancerTarget::Representation
+          collection :internal_load_balancers, as: 'internalLoadBalancers', class: Google::Apis::DomainsV1beta1::LoadBalancerTarget, decorator: Google::Apis::DomainsV1beta1::LoadBalancerTarget::Representation
       
         end
       end
@@ -628,6 +630,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :ip_address, as: 'ipAddress'
           property :ip_protocol, as: 'ipProtocol'
+          property :kind, as: 'kind'
           property :load_balancer_type, as: 'loadBalancerType'
           property :network_url, as: 'networkUrl'
           property :port, as: 'port'
@@ -724,6 +727,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :backup_geo_targets, as: 'backupGeoTargets', class: Google::Apis::DomainsV1beta1::GeoPolicy, decorator: Google::Apis::DomainsV1beta1::GeoPolicy::Representation
       
+          property :kind, as: 'kind'
           property :primary_targets, as: 'primaryTargets', class: Google::Apis::DomainsV1beta1::HealthCheckTargets, decorator: Google::Apis::DomainsV1beta1::HealthCheckTargets::Representation
       
           property :trickle_traffic, as: 'trickleTraffic'
@@ -738,6 +742,7 @@ module Google
           property :geo_policy, as: 'geoPolicy', class: Google::Apis::DomainsV1beta1::GeoPolicy, decorator: Google::Apis::DomainsV1beta1::GeoPolicy::Representation
       
           property :health_check, as: 'healthCheck'
+          property :kind, as: 'kind'
           property :primary_backup, as: 'primaryBackup', class: Google::Apis::DomainsV1beta1::PrimaryBackupPolicy, decorator: Google::Apis::DomainsV1beta1::PrimaryBackupPolicy::Representation
       
           property :wrr, as: 'wrr', class: Google::Apis::DomainsV1beta1::WrrPolicy, decorator: Google::Apis::DomainsV1beta1::WrrPolicy::Representation
@@ -815,11 +820,12 @@ module Google
       class ResourceRecordSet
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :kind, as: 'kind'
           property :name, as: 'name'
           property :routing_policy, as: 'routingPolicy', class: Google::Apis::DomainsV1beta1::RrSetRoutingPolicy, decorator: Google::Apis::DomainsV1beta1::RrSetRoutingPolicy::Representation
       
-          collection :rrdata, as: 'rrdata'
-          collection :signature_rrdata, as: 'signatureRrdata'
+          collection :rrdatas, as: 'rrdatas'
+          collection :signature_rrdatas, as: 'signatureRrdatas'
           property :ttl, as: 'ttl'
           property :type, as: 'type'
         end
@@ -940,8 +946,9 @@ module Google
       class WrrPolicy
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
-          collection :item, as: 'item', class: Google::Apis::DomainsV1beta1::WrrPolicyItem, decorator: Google::Apis::DomainsV1beta1::WrrPolicyItem::Representation
+          collection :items, as: 'items', class: Google::Apis::DomainsV1beta1::WrrPolicyItem, decorator: Google::Apis::DomainsV1beta1::WrrPolicyItem::Representation
       
+          property :kind, as: 'kind'
         end
       end
       
@@ -950,8 +957,9 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :health_checked_targets, as: 'healthCheckedTargets', class: Google::Apis::DomainsV1beta1::HealthCheckTargets, decorator: Google::Apis::DomainsV1beta1::HealthCheckTargets::Representation
       
-          collection :rrdata, as: 'rrdata'
-          collection :signature_rrdata, as: 'signatureRrdata'
+          property :kind, as: 'kind'
+          collection :rrdatas, as: 'rrdatas'
+          collection :signature_rrdatas, as: 'signatureRrdatas'
           property :weight, as: 'weight'
         end
       end

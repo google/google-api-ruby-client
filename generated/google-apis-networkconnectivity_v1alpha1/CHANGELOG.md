@@ -1,5 +1,9 @@
 # Release history for google-apis-networkconnectivity_v1alpha1
 
+### v0.58.0 (2026-12-06)
+
+* Unspecified changes
+
 ### v0.57.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261029

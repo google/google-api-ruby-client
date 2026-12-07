@@ -634,15 +634,15 @@ module Google
         # Use one of the following formats to specify a PDP when allocating an
         # external IPv4 address using BYOIP.
         # 
-        # -
-        # Full resource URL, as inhttps://www.googleapis.com/compute/v1/projects/
-        # projectId/regions/region/publicDelegatedPrefixes/pdp-name
-        # -
-        # Partial URL, as in
+        # - Full resource URL, as in
+        # `https://www.googleapis.com/compute/v1/projects/`projectId`/regions/`region`
+        # /publicDelegatedPrefixes/`pdp-name``
+        # - Partial URL, as in
         # 
         # 
-        # - projects/projectId/regions/region/publicDelegatedPrefixes/pdp-name
-        # - regions/region/publicDelegatedPrefixes/pdp-name
+        # - `projects/`projectId`/regions/`region`/publicDelegatedPrefixes/`
+        # pdp-name``
+        # - `regions/`region`/publicDelegatedPrefixes/`pdp-name``
         # Corresponds to the JSON property `ipCollection`
         # @return [String]
         attr_accessor :ip_collection
@@ -865,8 +865,8 @@ module Google
         # Optional. The URL of the network attachment that this address comes from in
         # the
         # following format:
-        # projects/`project`/regions/`region_name`/networkAttachments/`
-        # network_attachment_name`.
+        # `projects/`project`/regions/`region_name`/networkAttachments/`
+        # network_attachment_name``.
         # Corresponds to the JSON property `networkAttachment`
         # @return [String]
         attr_accessor :network_attachment
@@ -937,8 +937,8 @@ module Google
       
         # Optional. Producer Service's Service class ID for the region of this address.
         # Can
-        # only be used with network_attachment. It is not possible to use on its own;
-        # however, network_attachment can be used without service_class_id.
+        # only be used with `network_attachment`. It is not possible to use on its
+        # own; however, `network_attachment` can be used without `service_class_id`.
         # Corresponds to the JSON property `serviceClassId`
         # @return [String]
         attr_accessor :service_class_id
@@ -2501,7 +2501,6 @@ module Google
         attr_accessor :self_link
       
         # Output only. [Output Only] Unreachable resources.
-        # end_interface: MixerListResponseWithEtagBuilder
         # Corresponds to the JSON property `unreachables`
         # @return [Array<String>]
         attr_accessor :unreachables
@@ -8747,12 +8746,12 @@ module Google
         # ACCELERATOR_OPTIMIZED_A3,ACCELERATOR_OPTIMIZED_A3_MEGA,COMPUTE_OPTIMIZED,
         # COMPUTE_OPTIMIZED_C2D,
         # COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3,
-        # GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2,
-        # GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED,
-        # GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED,
-        # MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3,
-        # STORAGE_OPTIMIZED_Z4DS, STORAGE_OPTIMIZED_Z4DH,STORAGE_OPTIMIZED_Z4D4T,
-        # STORAGE_OPTIMIZED_Z4M. For
+        # GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_E4A,
+        # GENERAL_PURPOSE_N2,GENERAL_PURPOSE_N2D, GENERAL_PURPOSE_N4,GENERAL_PURPOSE_T2D,
+        # GRAPHICS_OPTIMIZED,GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,
+        # MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4,
+        # STORAGE_OPTIMIZED_Z3,STORAGE_OPTIMIZED_Z4DS, STORAGE_OPTIMIZED_Z4DH,
+        # STORAGE_OPTIMIZED_Z4D4T,STORAGE_OPTIMIZED_Z4M. For
         # example, type MEMORY_OPTIMIZED specifies a commitment that
         # applies only to eligible resources of memory optimized M1 and M2 machine
         # series. Type GENERAL_PURPOSE specifies a commitment that
@@ -10055,7 +10054,6 @@ module Google
         attr_accessor :self_link
       
         # Output only. [Output Only] Unreachable resources.
-        # end_interface: MixerListResponseWithEtagBuilder
         # Corresponds to the JSON property `unreachables`
         # @return [Array<String>]
         attr_accessor :unreachables
@@ -10949,10 +10947,10 @@ module Google
         # values:
         # 
         # 
-        # - https://www.googleapis.com/compute/v1/projects/project/global/
-        # machineImages/machineImage
-        # - projects/project/global/machineImages/machineImage
-        # - global/machineImages/machineImage
+        # - `https://www.googleapis.com/compute/v1/projects/`project`/global/
+        # machineImages/`machineImage``
+        # - `projects/`project`/global/machineImages/`machineImage``
+        # - `global/machineImages/`machineImage``
         # Corresponds to the JSON property `sourceMachineImage`
         # @return [String]
         attr_accessor :source_machine_image
@@ -21152,7 +21150,6 @@ module Google
         attr_accessor :self_link
       
         # Unreachable resources.
-        # end_interface: MixerListResponseWithEtagBuilder
         # Corresponds to the JSON property `unreachables`
         # @return [Array<String>]
         attr_accessor :unreachables
@@ -31744,8 +31741,6 @@ module Google
         attr_accessor :self_link
       
         # Output only. [Output Only] Unreachable resources.
-        # end_interface:
-        # MixerListResponseWithEtagBuilder
         # Corresponds to the JSON property `unreachables`
         # @return [Array<String>]
         attr_accessor :unreachables
@@ -33281,7 +33276,6 @@ module Google
         attr_accessor :self_link
       
         # Output only. [Output Only] Unreachable resources.
-        # end_interface: MixerListResponseWithEtagBuilder
         # Corresponds to the JSON property `unreachables`
         # @return [Array<String>]
         attr_accessor :unreachables
@@ -34680,7 +34674,7 @@ module Google
       class InterconnectsGetMacsecConfigResponse
         include Google::Apis::Core::Hashable
       
-        # end_interface: MixerGetResponseWithEtagBuilder
+        # 
         # Corresponds to the JSON property `etag`
         # @return [String]
         attr_accessor :etag
@@ -35367,7 +35361,6 @@ module Google
         attr_accessor :self_link
       
         # Output only. [Output Only] Unreachable resources.
-        # end_interface: MixerListResponseWithEtagBuilder
         # Corresponds to the JSON property `unreachables`
         # @return [Array<String>]
         attr_accessor :unreachables
@@ -40779,7 +40772,6 @@ module Google
         attr_accessor :self_link
       
         # Output only. [Output Only] Unreachable resources.
-        # end_interface: MixerListResponseWithEtagBuilder
         # Corresponds to the JSON property `unreachables`
         # @return [Array<String>]
         attr_accessor :unreachables
@@ -42138,7 +42130,7 @@ module Google
         # - *[Default]* RESTART_NODE_ON_ANY_SERVER:
         # Restarts VMs on any available
         # physical server
-        # - RESTART_NODE_ON_MINIMAL_SERVER: Restarts VMs on the same
+        # - RESTART_NODE_ON_MINIMAL_SERVERS: Restarts VMs on the same
         # physical server whenever possible
         # See Sole-tenant
         # node options for more information.
@@ -45856,7 +45848,6 @@ module Google
         attr_accessor :self_link
       
         # Output only. [Output Only] Unreachable resources.
-        # end_interface: MixerListResponseWithEtagBuilder
         # Corresponds to the JSON property `unreachables`
         # @return [Array<String>]
         attr_accessor :unreachables
@@ -48409,7 +48400,6 @@ module Google
         attr_accessor :self_link
       
         # Output only. Unreachable resources.
-        # end_interface: MixerListResponseWithEtagBuilder
         # Corresponds to the JSON property `unreachables`
         # @return [Array<String>]
         attr_accessor :unreachables
@@ -49760,7 +49750,6 @@ module Google
         attr_accessor :self_link
       
         # Output only. [Output Only] Unreachable resources.
-        # end_interface: MixerListResponseWithEtagBuilder
         # Corresponds to the JSON property `unreachables`
         # @return [Array<String>]
         attr_accessor :unreachables
@@ -53744,7 +53733,6 @@ module Google
         attr_accessor :self_link
       
         # Output only. [Output Only] Unreachable resources.
-        # end_interface: MixerListResponseWithEtagBuilder
         # Corresponds to the JSON property `unreachables`
         # @return [Array<String>]
         attr_accessor :unreachables
@@ -54053,7 +54041,6 @@ module Google
         attr_accessor :self_link
       
         # Output only. [Output Only] Unreachable resources.
-        # end_interface: MixerListResponseWithEtagBuilder
         # Corresponds to the JSON property `unreachables`
         # @return [Array<String>]
         attr_accessor :unreachables
@@ -56512,7 +56499,7 @@ module Google
       class RoutersGetNamedSetResponse
         include Google::Apis::Core::Hashable
       
-        # end_interface: MixerGetResponseWithEtagBuilder
+        # 
         # Corresponds to the JSON property `etag`
         # @return [String]
         attr_accessor :etag
@@ -59752,16 +59739,15 @@ module Google
         # @return [String]
         attr_accessor :producer_forwarding_rule
       
-        # The number of consumer spokes that connected Private Service Connect
-        # endpoints can be propagated to through Network Connectivity Center. This
-        # limit lets the service producer limit how many propagated Private Service
-        # Connect connections can be established to this service attachment from a
-        # single consumer.
-        # If the connection preference of the service attachment is ACCEPT_MANUAL,
-        # the limit applies to each project or network that is listed in the consumer
-        # accept list. If the connection preference of the service attachment is
-        # ACCEPT_AUTOMATIC, the limit applies to each project that contains a
-        # connected endpoint.
+        # The maximum number of propagated Private Service Connect connections that
+        # can be established to this service attachment from the following resources:
+        # 
+        # 
+        # - If the connection preference is ACCEPT_MANUAL, the limit
+        # applies to each project, network, or endpoint that is listed in the
+        # consumer accept list.
+        # - If the connection preference is ACCEPT_AUTOMATIC, the
+        # limit applies to each project that contains a connected endpoint.
         # If unspecified, the default propagated connection limit is 250.
         # Corresponds to the JSON property `propagatedConnectionLimit`
         # @return [Fixnum]
@@ -63212,7 +63198,6 @@ module Google
         attr_accessor :self_link
       
         # Output only. [Output Only] Unreachable resources.
-        # end_interface: MixerListResponseWithEtagBuilder
         # Corresponds to the JSON property `unreachables`
         # @return [Array<String>]
         attr_accessor :unreachables
@@ -63353,7 +63338,6 @@ module Google
         attr_accessor :self_link
       
         # Output only. [Output Only] Unreachable resources.
-        # end_interface: MixerListResponseWithEtagBuilder
         # Corresponds to the JSON property `unreachables`
         # @return [Array<String>]
         attr_accessor :unreachables
@@ -66370,10 +66354,10 @@ module Google
         # Certificate Manager Certificates.
         # Certificate Manager Certificates accepted formats are:
         # 
-        # - //certificatemanager.googleapis.com/projects/`project`/locations/`
-        # location`/certificates/`resourceName`.
-        # - https://certificatemanager.`universeDomain`/v1alpha1/projects/`project`/
-        # locations/`location`/certificates/`resourceName`.
+        # - `//certificatemanager.googleapis.com/projects/`project`/locations/`
+        # location`/certificates/`resourceName``.
+        # - `https://certificatemanager.`universeDomain`/v1alpha1/projects/`project`/
+        # locations/`location`/certificates/`resourceName``.
         # Corresponds to the JSON property `sslCertificates`
         # @return [Array<String>]
         attr_accessor :ssl_certificates
@@ -73272,7 +73256,6 @@ module Google
         attr_accessor :self_link
       
         # Output only. [Output Only] Unreachable resources.
-        # end_interface: MixerListResponseWithEtagBuilder
         # Corresponds to the JSON property `unreachables`
         # @return [Array<String>]
         attr_accessor :unreachables
