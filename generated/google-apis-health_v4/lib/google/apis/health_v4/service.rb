@@ -661,7 +661,8 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Updates the user's settings details.
+        # Updates the user's settings details. Setting enum fields to `*_UNSPECIFIED`
+        # values is not supported and returns an `INVALID_ARGUMENT` error.
         # @param [String] name
         #   Identifier. The resource name of this Settings resource. Format: `users/`user`/
         #   settings` Example: `users/1234567890/settings` or `users/me/settings` The `
@@ -1051,9 +1052,7 @@ module Google
         #   Health User ID, which can be retrieved by calling GetIdentity (see Identity.
         #   health_user_id). The ``data_type`` ID corresponds to the kebab-case version of
         #   the field names in the DataPoint data union field, e.g. `heart-rate` for the `
-        #   heart_rate` field. The ``data_point`` ID can be client-provided or system-
-        #   generated. If client-provided, it must be a string of 4-63 characters,
-        #   containing only lowercase letters, numbers, and hyphens.
+        #   heart_rate` field. The ``data_point`` ID is system-generated.
         # @param [Google::Apis::HealthV4::DataPoint] data_point_object
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
