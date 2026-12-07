@@ -1,5 +1,9 @@
 # Release history for google-apis-mybusinessverifications_v1
 
+### v0.27.0 (2026-12-06)
+
+* Regenerated from discovery document revision 20261201
+
 ### v0.26.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261110
