@@ -1,5 +1,9 @@
 # Release history for google-apis-storage_v1
 
+### v0.72.0 (2026-12-06)
+
+* Regenerated from discovery document revision 20261117
+
 ### v0.71.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261111
