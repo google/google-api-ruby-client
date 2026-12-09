@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    google-apis-documentai_v1beta3 (0.130.0)
+    google-apis-documentai_v1beta3 (0.131.0)
       google-apis-core (>= 0.15.0, < 2.a)
 
 GEM
