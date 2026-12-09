@@ -1,5 +1,9 @@
 # Release history for google-apis-dns_v1beta2
 
+### v0.63.0 (2026-12-06)
+
+* Unspecified changes
+
 ### v0.62.0 (2026-11-29)
 
 * Regenerated using generator version 0.19.3

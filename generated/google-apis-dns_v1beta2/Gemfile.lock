@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    google-apis-dns_v1beta2 (0.62.0)
+    google-apis-dns_v1beta2 (0.63.0)
       google-apis-core (>= 0.15.0, < 2.a)
 
 GEM
