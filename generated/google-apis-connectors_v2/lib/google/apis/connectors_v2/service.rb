@@ -653,6 +653,12 @@ module Google
         # @param [String] entity_type
         #   Required. Resource name of the Entity Type. Format: projects/`project`/
         #   locations/`location`/connections/`connection`/entityTypes/`type`
+        # @param [Array<String>, String] condition_parameter_types
+        #   Optional. Data types for each entry in `condition_parameter_values`. Must be
+        #   empty or the same length as `condition_parameter_values`; empty lists and `
+        #   DATA_TYPE_UNSPECIFIED` entries default to `VARCHAR`.
+        # @param [Array<String>, String] condition_parameter_values
+        #   Optional. Values bound, in order, to the `?` placeholders in `conditions`.
         # @param [String] conditions
         #   Required. Conditions to be used when deleting entities. From a proto
         #   standpoint, There are no restrictions on what can be passed using this field.
@@ -682,11 +688,13 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def delete_project_location_connection_entity_type_entity_entities_with_conditions(entity_type, conditions: nil, execution_config_headers: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def delete_project_location_connection_entity_type_entity_entities_with_conditions(entity_type, condition_parameter_types: nil, condition_parameter_values: nil, conditions: nil, execution_config_headers: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:post, 'v2/{+entityType}/entities:deleteEntitiesWithConditions', options)
           command.response_representation = Google::Apis::ConnectorsV2::Empty::Representation
           command.response_class = Google::Apis::ConnectorsV2::Empty
           command.params['entityType'] = entity_type unless entity_type.nil?
+          command.query['conditionParameterTypes'] = condition_parameter_types unless condition_parameter_types.nil?
+          command.query['conditionParameterValues'] = condition_parameter_values unless condition_parameter_values.nil?
           command.query['conditions'] = conditions unless conditions.nil?
           command.query['executionConfig.headers'] = execution_config_headers unless execution_config_headers.nil?
           command.query['fields'] = fields unless fields.nil?
@@ -743,6 +751,12 @@ module Google
         # @param [String] parent
         #   Required. Resource name of the Entity Type. Format: projects/`project`/
         #   locations/`location`/connections/`connection`/entityTypes/`type`
+        # @param [Array<String>, String] condition_parameter_types
+        #   Optional. Data types for each entry in `condition_parameter_values`. Must be
+        #   empty or the same length as `condition_parameter_values`; empty lists and `
+        #   DATA_TYPE_UNSPECIFIED` entries default to `VARCHAR`.
+        # @param [Array<String>, String] condition_parameter_values
+        #   Optional. Values bound, in order, to the `?` placeholders in `conditions`.
         # @param [String] conditions
         #   Conditions to be used when listing entities. From a proto standpoint, There
         #   are no restrictions on what can be passed using this field. The connector
@@ -777,11 +791,13 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def list_project_location_connection_entity_type_entities(parent, conditions: nil, execution_config_headers: nil, page_size: nil, page_token: nil, sort_by: nil, sort_order: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def list_project_location_connection_entity_type_entities(parent, condition_parameter_types: nil, condition_parameter_values: nil, conditions: nil, execution_config_headers: nil, page_size: nil, page_token: nil, sort_by: nil, sort_order: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:get, 'v2/{+parent}/entities', options)
           command.response_representation = Google::Apis::ConnectorsV2::ListEntitiesResponse::Representation
           command.response_class = Google::Apis::ConnectorsV2::ListEntitiesResponse
           command.params['parent'] = parent unless parent.nil?
+          command.query['conditionParameterTypes'] = condition_parameter_types unless condition_parameter_types.nil?
+          command.query['conditionParameterValues'] = condition_parameter_values unless condition_parameter_values.nil?
           command.query['conditions'] = conditions unless conditions.nil?
           command.query['executionConfig.headers'] = execution_config_headers unless execution_config_headers.nil?
           command.query['pageSize'] = page_size unless page_size.nil?
@@ -842,6 +858,12 @@ module Google
         #   Required. Resource name of the Entity Type. Format: projects/`project`/
         #   locations/`location`/connections/`connection`/entityTypes/`type`
         # @param [Google::Apis::ConnectorsV2::Entity] entity_object
+        # @param [Array<String>, String] condition_parameter_types
+        #   Optional. Data types for each entry in `condition_parameter_values`. Must be
+        #   empty or the same length as `condition_parameter_values`; empty lists and `
+        #   DATA_TYPE_UNSPECIFIED` entries default to `VARCHAR`.
+        # @param [Array<String>, String] condition_parameter_values
+        #   Optional. Values bound, in order, to the `?` placeholders in `conditions`.
         # @param [String] conditions
         #   Required. Conditions to be used when updating entities. From a proto
         #   standpoint, There are no restrictions on what can be passed using this field.
@@ -871,13 +893,15 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def update_project_location_connection_entity_type_entity_entities_with_conditions(entity_type, entity_object = nil, conditions: nil, execution_config_headers: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def update_project_location_connection_entity_type_entity_entities_with_conditions(entity_type, entity_object = nil, condition_parameter_types: nil, condition_parameter_values: nil, conditions: nil, execution_config_headers: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:post, 'v2/{+entityType}/entities:updateEntitiesWithConditions', options)
           command.request_representation = Google::Apis::ConnectorsV2::Entity::Representation
           command.request_object = entity_object
           command.response_representation = Google::Apis::ConnectorsV2::UpdateEntitiesWithConditionsResponse::Representation
           command.response_class = Google::Apis::ConnectorsV2::UpdateEntitiesWithConditionsResponse
           command.params['entityType'] = entity_type unless entity_type.nil?
+          command.query['conditionParameterTypes'] = condition_parameter_types unless condition_parameter_types.nil?
+          command.query['conditionParameterValues'] = condition_parameter_values unless condition_parameter_values.nil?
           command.query['conditions'] = conditions unless conditions.nil?
           command.query['executionConfig.headers'] = execution_config_headers unless execution_config_headers.nil?
           command.query['fields'] = fields unless fields.nil?
