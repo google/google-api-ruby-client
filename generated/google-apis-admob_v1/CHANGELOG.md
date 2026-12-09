@@ -1,5 +1,9 @@
 # Release history for google-apis-admob_v1
 
+### v0.28.0 (2026-12-06)
+
+* Regenerated from discovery document revision 20261130
+
 ### v0.27.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261117
