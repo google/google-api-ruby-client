@@ -344,6 +344,8 @@ module Google
         # @raise [Google::Apis::UniverseDomainError] if there is a mismatch
         def verify_universe_domain!
           auth = authorization
+          return true if auth.respond_to?(:disable_universe_domain_check) && auth.disable_universe_domain_check
+
           auth_universe_domain = auth.universe_domain if auth.respond_to? :universe_domain
           if auth_universe_domain && auth_universe_domain != universe_domain
             raise UniverseDomainError,

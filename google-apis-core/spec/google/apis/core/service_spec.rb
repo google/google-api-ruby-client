@@ -731,5 +731,52 @@ EOF
         service_ud.verify_universe_domain!
       end.to raise_error(Google::Apis::UniverseDomainError)
     end
+
+    it "skips universe domain lookup when disable_universe_domain_check is true" do
+      auth = Class.new do
+        def disable_universe_domain_check
+          true
+        end
+
+        def universe_domain
+          raise "universe_domain must not be called when check is disabled"
+        end
+      end.new
+
+      service_ud.universe_domain = "mydomain.com"
+      service_ud.authorization = auth
+      expect(service_ud.verify_universe_domain!).to be(true)
+    end
+
+    it "skips universe domain lookup for GCECredentials and wrapped Credentials" do
+      gce = Google::Auth::GCECredentials.new
+      expect(gce).not_to receive(:universe_domain)
+      service_ud.universe_domain = "mydomain.com"
+      service_ud.authorization = gce
+      expect(service_ud.verify_universe_domain!).to be(true)
+
+      wrapped = Google::Auth::Credentials.new(gce, project_id: "test-project")
+      expect(wrapped).not_to receive(:universe_domain)
+      service_ud.authorization = wrapped
+      expect(service_ud.verify_universe_domain!).to be(true)
+    end
+
+    [false, nil].each do |flag|
+      it "enforces universe domain check when disable_universe_domain_check is #{flag.inspect}" do
+        service_ud.authorization = OpenStruct.new(
+          universe_domain: "mydomain.com",
+          disable_universe_domain_check: flag
+        )
+        expect do
+          service_ud.verify_universe_domain!
+        end.to raise_error(Google::Apis::UniverseDomainError)
+
+        service_ud.authorization = OpenStruct.new(
+          universe_domain: "googleapis.com",
+          disable_universe_domain_check: flag
+        )
+        expect(service_ud.verify_universe_domain!).to be(true)
+      end
+    end
   end
 end
