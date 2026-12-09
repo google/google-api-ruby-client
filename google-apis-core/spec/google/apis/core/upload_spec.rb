@@ -15,6 +15,7 @@
 require 'spec_helper'
 require 'google/apis/core/upload'
 require 'google/apis/core/json_representation'
+require_relative 'shared_upload_url_examples'
 
 RSpec.describe Google::Apis::Core::RawUploadCommand do
   include TestHelpers
@@ -242,6 +243,98 @@ RSpec.describe Google::Apis::Core::ResumableUploadCommand do
 
     it 'should raise error' do
       expect { command.execute(client) }.to raise_error Google::Apis::ClientError
+    end
+  end
+
+  describe 'upload URL scheme validation' do
+    let(:start_url) { 'https://www.googleapis.com/zoo/animals' }
+    let(:emulator_command_url) { 'http://localhost:9000/zoo/animals' }
+    let(:emulator_start_url) { emulator_command_url }
+    let(:follow_up_method) { :post }
+
+    def build_upload_command(target_url)
+      cmd = Google::Apis::Core::ResumableUploadCommand.new(:post, target_url)
+      cmd.upload_source = StringIO.new(+'Hello world')
+      cmd.upload_content_type = 'text/plain'
+      cmd
+    end
+
+    def start_response_headers(upload_url)
+      headers = { 'X-Goog-Upload-Status' => 'active' }
+      headers['X-Goog-Upload-URL'] = upload_url unless upload_url.nil?
+      headers
+    end
+
+    def final_response_headers(upload_url = nil)
+      headers = { 'X-Goog-Upload-Status' => 'final' }
+      headers['X-Goog-Upload-URL'] = upload_url unless upload_url.nil?
+      headers
+    end
+
+    it_behaves_like 'upload URL scheme validation'
+
+    context 'when retry query after interruption returns an http upload URL' do
+      let(:session_url) { 'https://www.googleapis.com/upload/session-1' }
+      let(:downgraded_url) { 'http://upload.example.com/session-2' }
+
+      before(:example) do
+        command.options.base_interval = 0
+        command.options.max_interval = 0
+        stub_request(:post, start_url)
+          .to_return(headers: { 'X-Goog-Upload-Status' => 'active', 'X-Goog-Upload-URL' => session_url })
+        stub_request(:post, session_url)
+          .to_return(status: [500, 'Server error'])
+          .to_return(headers: {
+                       'X-Goog-Upload-Status' => 'active',
+                       'X-Goog-Upload-Size-Received' => '6',
+                       'X-Goog-Upload-URL' => downgraded_url
+                     })
+        stub_request(:post, downgraded_url)
+          .to_return(headers: { 'X-Goog-Upload-Status' => 'final' }, body: 'OK')
+      end
+
+      it 'should raise ClientError and send no follow-up upload request' do
+        expect { command.execute(client) }
+          .to raise_error(Google::Apis::ClientError, 'Upload URL must be a valid https URL')
+        expect(a_request(:post, session_url)
+          .with { |req| req.headers['X-Goog-Upload-Command'] == 'query' }).to have_been_made.once
+        expect(a_request(:post, session_url)
+          .with { |req| req.headers['X-Goog-Upload-Command'].include?('upload') }).to have_been_made.once
+        expect(a_request(:post, downgraded_url)).not_to have_been_made
+      end
+    end
+
+    context 'when start returns retriable 500 with active status and an https upload URL' do
+      let(:failed_session_url) { 'https://www.googleapis.com/upload/session-1' }
+      let(:retry_session_url) { 'https://www.googleapis.com/upload/session-2' }
+
+      before(:example) do
+        command.options.base_interval = 0
+        command.options.max_interval = 0
+        stub_request(:post, start_url)
+          .to_return(status: [500, 'Server error'],
+                     headers: { 'X-Goog-Upload-Status' => 'active', 'X-Goog-Upload-URL' => failed_session_url })
+          .to_return(headers: { 'X-Goog-Upload-Status' => 'active', 'X-Goog-Upload-URL' => retry_session_url })
+        stub_request(:post, failed_session_url)
+          .to_return(headers: { 'X-Goog-Upload-Status' => 'final' }, body: 'WRONG')
+        stub_request(:post, retry_session_url)
+          .to_return(headers: { 'X-Goog-Upload-Status' => 'final' }, body: 'OK')
+      end
+
+      it 'should raise ServerError when retries are disabled' do
+        command.options.retries = 0
+        expect { command.execute(client) }.to raise_error(Google::Apis::ServerError)
+        expect(a_request(:post, failed_session_url)).not_to have_been_made
+      end
+
+      it 'should retry start cleanly without advancing state to active' do
+        command.options.retries = 1
+        expect(command.execute(client)).to eq('OK')
+        expect(a_request(:post, start_url)
+          .with { |req| req.headers['X-Goog-Upload-Command'] == 'start' }).to have_been_made.twice
+        expect(a_request(:post, failed_session_url)).not_to have_been_made
+        expect(a_request(:post, retry_session_url).with(body: 'Hello world')).to have_been_made.once
+      end
     end
   end
 end
