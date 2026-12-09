@@ -224,6 +224,7 @@ module Google
           batch_command = BatchCommand.new(:post, Addressable::URI.parse(root_url + batch_path))
           batch_command.options = request_options.merge(options)
           apply_command_defaults(batch_command)
+          verify_credential_universe_domain!(batch_command.options&.authorization)
           begin
             start_batch(batch_command)
             yield self
@@ -256,6 +257,7 @@ module Google
           batch_command = BatchUploadCommand.new(:put, Addressable::URI.parse(root_url + upload_path))
           batch_command.options = request_options.merge(options)
           apply_command_defaults(batch_command)
+          verify_credential_universe_domain!(batch_command.options&.authorization)
           begin
             start_batch(batch_command)
             yield self

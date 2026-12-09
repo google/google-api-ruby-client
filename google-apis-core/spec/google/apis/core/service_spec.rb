@@ -884,6 +884,24 @@ EOF
           .to_return(headers: { "Content-Type" => "multipart/mixed; boundary=batch123" }, body: batch_response_body)
       end
 
+      it "raises on outer batch authorization mismatch with 0 requests and clean thread state" do
+        expect do |b|
+          expect { service.batch(authorization: mismatched_auth, &b) }
+            .to raise_error(Google::Apis::UniverseDomainError)
+        end.not_to yield_control
+
+        expect(a_request(:any, /.*/)).not_to have_been_made
+        expect(Thread.current[:google_api_batch]).to be_nil
+        expect(Thread.current[:google_api_batch_service]).to be_nil
+
+        expect do |b|
+          service.batch do |s|
+            cmd = s.send(:make_simple_command, :get, "zoo/animals", {})
+            s.send(:execute_or_queue_command, cmd, &b)
+          end
+        end.to yield_with_args("Hello", nil)
+      end
+
       it "raises on inner queued call per-request authorization mismatch with 0 requests" do
         expect do
           service.batch do |s|
@@ -902,6 +920,24 @@ EOF
       before(:example) do
         stub_request(:put, "https://www.googleapis.com/upload/")
           .to_return(headers: { "Content-Type" => "multipart/mixed; boundary=batch123" }, body: batch_response_body)
+      end
+
+      it "raises on outer batch_upload authorization mismatch with 0 requests and clean thread state" do
+        expect do |b|
+          expect { service.batch_upload(authorization: mismatched_auth, &b) }
+            .to raise_error(Google::Apis::UniverseDomainError)
+        end.not_to yield_control
+
+        expect(a_request(:any, /.*/)).not_to have_been_made
+        expect(Thread.current[:google_api_batch]).to be_nil
+        expect(Thread.current[:google_api_batch_service]).to be_nil
+
+        expect do |b|
+          service.batch_upload do |s|
+            cmd = build_command(s, :make_upload_command, nil)
+            s.send(:execute_or_queue_command, cmd, &b)
+          end
+        end.to yield_with_args("Hello", nil)
       end
 
       it "raises on inner queued upload per-request authorization mismatch with 0 requests" do
@@ -948,14 +984,14 @@ EOF
           expect(target.http(:get, "https://#{host}/zoo/animals", options: { authorization: auth })).to eq("ok")
 
           expect do |b|
-            target.batch do |s|
+            target.batch(authorization: auth) do |s|
               batch_cmd = s.send(:make_simple_command, :get, "zoo/animals", authorization: auth)
               s.send(:execute_or_queue_command, batch_cmd, &b)
             end
           end.to yield_with_args("Hello", nil)
 
           expect do |b|
-            target.batch_upload do |s|
+            target.batch_upload(authorization: auth) do |s|
               upload_cmd = build_command(s, :make_upload_command, auth)
               s.send(:execute_or_queue_command, upload_cmd, &b)
             end
@@ -1040,7 +1076,7 @@ EOF
       [nil, "mydomain.com"].each do |custom_universe|
         label = custom_universe || "googleapis.com"
 
-        it "skips universe_domain lookup across per-request, http, and queued batch calls on #{label}" do
+        it "skips universe_domain lookup across per-request, http, batch, and batch_upload on #{label}" do
           target = custom_universe ? service_ud : service
           target.universe_domain = custom_universe if custom_universe
           host = custom_universe ? "www.mydomain.com" : "www.googleapis.com"
@@ -1058,14 +1094,14 @@ EOF
           expect(target.http(:get, "https://#{host}/zoo/animals", options: { authorization: auth })).to eq("ok")
 
           expect do |b|
-            target.batch do |s|
+            target.batch(authorization: auth) do |s|
               batch_cmd = s.send(:make_simple_command, :get, "zoo/animals", authorization: auth)
               s.send(:execute_or_queue_command, batch_cmd, &b)
             end
           end.to yield_with_args("Hello", nil)
 
           expect do |b|
-            target.batch_upload do |s|
+            target.batch_upload(authorization: auth) do |s|
               upload_cmd = build_command(s, :make_upload_command, auth)
               s.send(:execute_or_queue_command, upload_cmd, &b)
             end
@@ -1093,12 +1129,26 @@ EOF
             service.http(:get, "https://www.googleapis.com/zoo/animals", options: { authorization: mismatched })
           end.to raise_error(Google::Apis::UniverseDomainError)
 
+          expect do |b|
+            expect { service.batch(authorization: mismatched, &b) }
+              .to raise_error(Google::Apis::UniverseDomainError)
+          end.not_to yield_control
+          expect(Thread.current[:google_api_batch]).to be_nil
+          expect(Thread.current[:google_api_batch_service]).to be_nil
+
           expect do
             service.batch do |s|
               batch_cmd = s.send(:make_simple_command, :get, "zoo/animals", authorization: mismatched)
               s.send(:execute_or_queue_command, batch_cmd)
             end
           end.to raise_error(Google::Apis::UniverseDomainError)
+          expect(Thread.current[:google_api_batch]).to be_nil
+          expect(Thread.current[:google_api_batch_service]).to be_nil
+
+          expect do |b|
+            expect { service.batch_upload(authorization: mismatched, &b) }
+              .to raise_error(Google::Apis::UniverseDomainError)
+          end.not_to yield_control
           expect(Thread.current[:google_api_batch]).to be_nil
           expect(Thread.current[:google_api_batch_service]).to be_nil
 
@@ -1118,14 +1168,14 @@ EOF
             .to eq("ok")
 
           expect do |b|
-            service.batch do |s|
+            service.batch(authorization: matching) do |s|
               batch_cmd = s.send(:make_simple_command, :get, "zoo/animals", authorization: matching)
               s.send(:execute_or_queue_command, batch_cmd, &b)
             end
           end.to yield_with_args("Hello", nil)
 
           expect do |b|
-            service.batch_upload do |s|
+            service.batch_upload(authorization: matching) do |s|
               upload_cmd = build_command(s, :make_upload_command, matching)
               s.send(:execute_or_queue_command, upload_cmd, &b)
             end
