@@ -1,5 +1,9 @@
 # Release history for google-apis-displayvideo_v2
 
+### v0.70.0 (2026-12-06)
+
+* Regenerated from discovery document revision 20261201
+
 ### v0.69.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261117
