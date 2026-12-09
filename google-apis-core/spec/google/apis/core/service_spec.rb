@@ -914,6 +914,96 @@ EOF
         expect(Thread.current[:google_api_batch]).to be_nil
         expect(Thread.current[:google_api_batch_service]).to be_nil
       end
+
+      it "raises when service.authorization is mutated mid-batch before execute" do
+        expect do
+          service.batch do |s|
+            cmd = s.send(:make_simple_command, :get, "zoo/animals", {})
+            s.send(:execute_or_queue_command, cmd)
+            s.authorization = mismatched_auth
+          end
+        end.to raise_error(Google::Apis::UniverseDomainError)
+
+        expect(a_request(:any, /.*/)).not_to have_been_made
+        expect(Thread.current[:google_api_batch]).to be_nil
+        expect(Thread.current[:google_api_batch_service]).to be_nil
+      end
+
+      it "raises when outer batch has matching auth and inner inherited-options call sees mid-batch mutation" do
+        expect do
+          service.batch(authorization: matching_default_auth) do |s|
+            cmd = s.send(:make_simple_command, :get, "zoo/animals", nil)
+            s.send(:execute_or_queue_command, cmd)
+            s.authorization = mismatched_auth
+          end
+        end.to raise_error(Google::Apis::UniverseDomainError)
+
+        expect(a_request(:any, /.*/)).not_to have_been_made
+        expect(Thread.current[:google_api_batch]).to be_nil
+        expect(Thread.current[:google_api_batch_service]).to be_nil
+      end
+
+      it "raises when service.universe_domain is changed mid-batch before execute" do
+        service.authorization = matching_default_auth
+        expect do
+          service.batch do |s|
+            cmd = s.send(:make_simple_command, :get, "zoo/animals", {})
+            s.send(:execute_or_queue_command, cmd)
+            s.universe_domain = "mydomain.com"
+          end
+        end.to raise_error(Google::Apis::UniverseDomainError)
+
+        expect(a_request(:any, /.*/)).not_to have_been_made
+        expect(Thread.current[:google_api_batch]).to be_nil
+        expect(Thread.current[:google_api_batch_service]).to be_nil
+      end
+
+      it "raises when both universe_domain and authorization are changed mid-batch before execute" do
+        expect do
+          service.batch do |s|
+            cmd = s.send(:make_simple_command, :get, "zoo/animals", {})
+            s.send(:execute_or_queue_command, cmd)
+            s.universe_domain = "mydomain.com"
+            s.authorization = matching_custom_auth
+          end
+        end.to raise_error(Google::Apis::UniverseDomainError)
+
+        expect(a_request(:any, /.*/)).not_to have_been_made
+        expect(Thread.current[:google_api_batch]).to be_nil
+        expect(Thread.current[:google_api_batch_service]).to be_nil
+      end
+
+      it "clears thread-local batch call tracking when invalid queued command is rescued" do
+        expect do
+          service.batch do |s|
+            invalid_cmd = s.send(:make_download_command, :get, "zoo/animals", {})
+            begin
+              s.send(:execute_or_queue_command, invalid_cmd)
+            rescue Google::Apis::ClientError
+              # Expected rejection for media command inside batch.
+            end
+          end
+        end.to raise_error(Google::Apis::BatchError)
+
+        expect(Thread.current[:google_api_batch]).to be_nil
+        expect(Thread.current[:google_api_batch_service]).to be_nil
+
+        expect do |b|
+          service.batch do |s|
+            valid_cmd = s.send(:make_simple_command, :get, "zoo/animals", {})
+            s.send(:execute_or_queue_command, valid_cmd, &b)
+            invalid_cmd = s.send(:make_download_command, :get, "zoo/animals", {})
+            begin
+              s.send(:execute_or_queue_command, invalid_cmd)
+            rescue Google::Apis::ClientError
+              # Rejected invalid command must not stay in tracked calls.
+            end
+          end
+        end.to yield_with_args("Hello", nil)
+
+        expect(Thread.current[:google_api_batch]).to be_nil
+        expect(Thread.current[:google_api_batch_service]).to be_nil
+      end
     end
 
     context "with service.batch_upload" do
@@ -945,6 +1035,35 @@ EOF
           service.batch_upload do |s|
             cmd = build_command(s, :make_upload_command, mismatched_auth)
             s.send(:execute_or_queue_command, cmd)
+          end
+        end.to raise_error(Google::Apis::UniverseDomainError)
+
+        expect(a_request(:any, /.*/)).not_to have_been_made
+        expect(Thread.current[:google_api_batch]).to be_nil
+        expect(Thread.current[:google_api_batch_service]).to be_nil
+      end
+
+      it "raises when service.authorization is mutated mid-batch_upload before execute" do
+        expect do
+          service.batch_upload do |s|
+            cmd = build_command(s, :make_upload_command, nil)
+            s.send(:execute_or_queue_command, cmd)
+            s.authorization = mismatched_auth
+          end
+        end.to raise_error(Google::Apis::UniverseDomainError)
+
+        expect(a_request(:any, /.*/)).not_to have_been_made
+        expect(Thread.current[:google_api_batch]).to be_nil
+        expect(Thread.current[:google_api_batch_service]).to be_nil
+      end
+
+      it "raises when both universe_domain and authorization are changed mid-batch_upload before execute" do
+        expect do
+          service.batch_upload do |s|
+            cmd = build_command(s, :make_upload_command, nil)
+            s.send(:execute_or_queue_command, cmd)
+            s.universe_domain = "mydomain.com"
+            s.authorization = matching_custom_auth
           end
         end.to raise_error(Google::Apis::UniverseDomainError)
 

@@ -221,16 +221,18 @@ module Google
         # @yield [self]
         # @return [void]
         def batch(options = nil)
+          batch_universe_domain = universe_domain
           batch_command = BatchCommand.new(:post, Addressable::URI.parse(root_url + batch_path))
           batch_command.options = request_options.merge(options)
           apply_command_defaults(batch_command)
-          verify_credential_universe_domain!(batch_command.options&.authorization)
+          verify_credential_universe_domain!(batch_command.options&.authorization, batch_universe_domain)
           begin
             start_batch(batch_command)
             yield self
           ensure
             end_batch
           end
+          verify_batch_universe_domain!(batch_command, batch_universe_domain)
           batch_command.execute(client)
         end
 
@@ -254,16 +256,18 @@ module Google
         # @yield [self]
         # @return [void]
         def batch_upload(options = nil)
+          batch_universe_domain = universe_domain
           batch_command = BatchUploadCommand.new(:put, Addressable::URI.parse(root_url + upload_path))
           batch_command.options = request_options.merge(options)
           apply_command_defaults(batch_command)
-          verify_credential_universe_domain!(batch_command.options&.authorization)
+          verify_credential_universe_domain!(batch_command.options&.authorization, batch_universe_domain)
           begin
             start_batch(batch_command)
             yield self
           ensure
             end_batch
           end
+          verify_batch_universe_domain!(batch_command, batch_universe_domain)
           batch_command.execute(client)
         end
 
@@ -517,15 +521,24 @@ module Google
 
         private
 
-        def verify_credential_universe_domain!(auth)
+        def verify_credential_universe_domain!(auth, expected_universe_domain = universe_domain)
           return true if auth.respond_to?(:disable_universe_domain_check) && auth.disable_universe_domain_check
 
           auth_universe_domain = auth.universe_domain if auth.respond_to? :universe_domain
-          if auth_universe_domain && auth_universe_domain != universe_domain
+          if auth_universe_domain && auth_universe_domain != expected_universe_domain
             raise UniverseDomainError,
-                  "Universe domain is #{universe_domain} but credentials are in #{auth_universe_domain}"
+                  "Universe domain is #{expected_universe_domain} but credentials are in #{auth_universe_domain}"
           end
           true
+        end
+
+        def verify_batch_universe_domain!(batch_command, batch_universe_domain)
+          [batch_universe_domain, universe_domain].uniq.each do |expected_universe_domain|
+            verify_credential_universe_domain!(batch_command.options&.authorization, expected_universe_domain)
+            batch_command.calls.each do |call, _callback|
+              verify_credential_universe_domain!(call.options&.authorization, expected_universe_domain)
+            end
+          end
         end
 
         # Get the current batch context
