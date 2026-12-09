@@ -106,6 +106,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudRecaptchaenterpriseV1BotVerificationInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudRecaptchaenterpriseV1ChallengeMetrics
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -697,6 +703,15 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :bot_type, as: 'botType'
           property :name, as: 'name'
+          property :verification_info, as: 'verificationInfo', class: Google::Apis::RecaptchaenterpriseV1::GoogleCloudRecaptchaenterpriseV1BotVerificationInfo, decorator: Google::Apis::RecaptchaenterpriseV1::GoogleCloudRecaptchaenterpriseV1BotVerificationInfo::Representation
+      
+        end
+      end
+      
+      class GoogleCloudRecaptchaenterpriseV1BotVerificationInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :verification_level, as: 'verificationLevel'
         end
       end
       
@@ -1167,6 +1182,8 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :challenge, as: 'challenge'
+          collection :detected_bots, as: 'detectedBots', class: Google::Apis::RecaptchaenterpriseV1::GoogleCloudRecaptchaenterpriseV1Bot, decorator: Google::Apis::RecaptchaenterpriseV1::GoogleCloudRecaptchaenterpriseV1Bot::Representation
+      
           collection :extended_verdict_reasons, as: 'extendedVerdictReasons'
           property :last_challenge_type, as: 'lastChallengeType'
           collection :reasons, as: 'reasons'
