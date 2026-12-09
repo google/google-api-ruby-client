@@ -16,7 +16,7 @@ module Google
   module Apis
     module GkehubV1beta
       # Version of the google-apis-gkehub_v1beta gem
-      GEM_VERSION = "0.103.0"
+      GEM_VERSION = "0.104.0"
 
       # Version of the code generator used to generate this client
       GENERATOR_VERSION = "0.19.3"

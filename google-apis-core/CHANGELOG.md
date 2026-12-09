@@ -1,5 +1,11 @@
 # Release History
 
+### 1.4.2 (2026-12-07)
+
+#### Bug Fixes
+
+* reject non-https upload URLs on https uploads ([#28926](https://github.com/googleapis/google-api-ruby-client/issues/28926)) 
+
 ### 1.4.1 (2026-11-01)
 
 #### Bug Fixes
