@@ -413,6 +413,13 @@ module Google
         # @return [String]
         attr_accessor :uri
       
+        # Output only. The URI of the worker pool that the revision belongs to. The
+        # format is: projects/`project`/locations/`location`/workerPools/`workerPool`.
+        # Mutually exclusive with service_uri.
+        # Corresponds to the JSON property `workerPoolUri`
+        # @return [String]
+        attr_accessor :worker_pool_uri
+      
         def initialize(**args)
            update!(**args)
         end
@@ -421,6 +428,7 @@ module Google
         def update!(**args)
           @service_uri = args[:service_uri] if args.key?(:service_uri)
           @uri = args[:uri] if args.key?(:uri)
+          @worker_pool_uri = args[:worker_pool_uri] if args.key?(:worker_pool_uri)
         end
       end
       
@@ -728,6 +736,58 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @network_uri = args[:network_uri] if args.key?(:network_uri)
+          @region = args[:region] if args.key?(:region)
+          @selected_ip_address = args[:selected_ip_address] if args.key?(:selected_ip_address)
+          @selected_ip_range = args[:selected_ip_range] if args.key?(:selected_ip_range)
+          @subnetwork_uri = args[:subnetwork_uri] if args.key?(:subnetwork_uri)
+        end
+      end
+      
+      # For display only. Metadata associated with resolving an endpoint supporting
+      # direct VPC ingress.
+      class DirectVpcIngressConnectionInfo
+        include Google::Apis::Core::Hashable
+      
+        # URI of the endpoint to which the destination IP address is resolved.
+        # Corresponds to the JSON property `endpointUri`
+        # @return [String]
+        attr_accessor :endpoint_uri
+      
+        # URI of the VPC network for direct ingress. Format: `projects/`project`/global/
+        # networks/`network``
+        # Corresponds to the JSON property `networkUri`
+        # @return [String]
+        attr_accessor :network_uri
+      
+        # Region in which the Direct VPC ingress is deployed.
+        # Corresponds to the JSON property `region`
+        # @return [String]
+        attr_accessor :region
+      
+        # Selected destination IP address, from the selected IP range.
+        # Corresponds to the JSON property `selectedIpAddress`
+        # @return [String]
+        attr_accessor :selected_ip_address
+      
+        # Selected IP range.
+        # Corresponds to the JSON property `selectedIpRange`
+        # @return [String]
+        attr_accessor :selected_ip_range
+      
+        # URI of the subnetwork for direct ingress. Format: `projects/`project`/regions/`
+        # region`/subnetworks/`subnetwork``
+        # Corresponds to the JSON property `subnetworkUri`
+        # @return [String]
+        attr_accessor :subnetwork_uri
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @endpoint_uri = args[:endpoint_uri] if args.key?(:endpoint_uri)
           @network_uri = args[:network_uri] if args.key?(:network_uri)
           @region = args[:region] if args.key?(:region)
           @selected_ip_address = args[:selected_ip_address] if args.key?(:selected_ip_address)
@@ -3205,6 +3265,52 @@ module Google
         end
       end
       
+      # For display only. Metadata associated with ARRIVE_AT_SERVERLESS_ENDPOINT state.
+      class ServerlessEndpointInfo
+        include Google::Apis::Core::Hashable
+      
+        # Type of the serverless endpoint.
+        # Corresponds to the JSON property `endpointType`
+        # @return [String]
+        attr_accessor :endpoint_type
+      
+        # IP address of the serverless endpoint.
+        # Corresponds to the JSON property `ipAddress`
+        # @return [String]
+        attr_accessor :ip_address
+      
+        # URI of the serverless endpoint network. Format: `projects/`project`/global/
+        # networks/`network``
+        # Corresponds to the JSON property `networkUri`
+        # @return [String]
+        attr_accessor :network_uri
+      
+        # URI of the serverless endpoint. Currently only Cloud Run worker pool revisions
+        # are supported, in format: `projects/`project`/locations/`location`/revisions/`
+        # revision``
+        # Corresponds to the JSON property `uri`
+        # @return [String]
+        attr_accessor :uri
+      
+        # URI of the worker pool that is parent to the revision (if relevant).
+        # Corresponds to the JSON property `workerPoolUri`
+        # @return [String]
+        attr_accessor :worker_pool_uri
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @endpoint_type = args[:endpoint_type] if args.key?(:endpoint_type)
+          @ip_address = args[:ip_address] if args.key?(:ip_address)
+          @network_uri = args[:network_uri] if args.key?(:network_uri)
+          @uri = args[:uri] if args.key?(:uri)
+          @worker_pool_uri = args[:worker_pool_uri] if args.key?(:worker_pool_uri)
+        end
+      end
+      
       # For display only. Metadata associated with a serverless public connection.
       class ServerlessExternalConnectionInfo
         include Google::Apis::Core::Hashable
@@ -3481,6 +3587,12 @@ module Google
         # @return [Google::Apis::NetworkmanagementV1beta1::DirectVpcEgressConnectionInfo]
         attr_accessor :direct_vpc_egress_connection
       
+        # For display only. Metadata associated with resolving an endpoint supporting
+        # direct VPC ingress.
+        # Corresponds to the JSON property `directVpcIngressConnection`
+        # @return [Google::Apis::NetworkmanagementV1beta1::DirectVpcIngressConnectionInfo]
+        attr_accessor :direct_vpc_ingress_connection
+      
         # For display only. Metadata associated with a Private Connection.
         # Corresponds to the JSON property `dmsPrivateConnection`
         # @return [Google::Apis::NetworkmanagementV1beta1::PrivateConnectionInfo]
@@ -3618,6 +3730,11 @@ module Google
         # @return [Google::Apis::NetworkmanagementV1beta1::RouteInfo]
         attr_accessor :route
       
+        # For display only. Metadata associated with ARRIVE_AT_SERVERLESS_ENDPOINT state.
+        # Corresponds to the JSON property `serverlessEndpoint`
+        # @return [Google::Apis::NetworkmanagementV1beta1::ServerlessEndpointInfo]
+        attr_accessor :serverless_endpoint
+      
         # For display only. Metadata associated with a serverless public connection.
         # Corresponds to the JSON property `serverlessExternalConnection`
         # @return [Google::Apis::NetworkmanagementV1beta1::ServerlessExternalConnectionInfo]
@@ -3677,6 +3794,7 @@ module Google
           @deliver = args[:deliver] if args.key?(:deliver)
           @description = args[:description] if args.key?(:description)
           @direct_vpc_egress_connection = args[:direct_vpc_egress_connection] if args.key?(:direct_vpc_egress_connection)
+          @direct_vpc_ingress_connection = args[:direct_vpc_ingress_connection] if args.key?(:direct_vpc_ingress_connection)
           @dms_private_connection = args[:dms_private_connection] if args.key?(:dms_private_connection)
           @drop = args[:drop] if args.key?(:drop)
           @endpoint = args[:endpoint] if args.key?(:endpoint)
@@ -3702,6 +3820,7 @@ module Google
           @redis_cluster = args[:redis_cluster] if args.key?(:redis_cluster)
           @redis_instance = args[:redis_instance] if args.key?(:redis_instance)
           @route = args[:route] if args.key?(:route)
+          @serverless_endpoint = args[:serverless_endpoint] if args.key?(:serverless_endpoint)
           @serverless_external_connection = args[:serverless_external_connection] if args.key?(:serverless_external_connection)
           @serverless_neg = args[:serverless_neg] if args.key?(:serverless_neg)
           @state = args[:state] if args.key?(:state)
