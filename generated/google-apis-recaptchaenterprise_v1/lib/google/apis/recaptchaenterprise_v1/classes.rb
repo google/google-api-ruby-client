@@ -483,6 +483,11 @@ module Google
         # @return [String]
         attr_accessor :name
       
+        # Verification metadata and trust assessment for a detected bot.
+        # Corresponds to the JSON property `verificationInfo`
+        # @return [Google::Apis::RecaptchaenterpriseV1::GoogleCloudRecaptchaenterpriseV1BotVerificationInfo]
+        attr_accessor :verification_info
+      
         def initialize(**args)
            update!(**args)
         end
@@ -491,6 +496,27 @@ module Google
         def update!(**args)
           @bot_type = args[:bot_type] if args.key?(:bot_type)
           @name = args[:name] if args.key?(:name)
+          @verification_info = args[:verification_info] if args.key?(:verification_info)
+        end
+      end
+      
+      # Verification metadata and trust assessment for a detected bot.
+      class GoogleCloudRecaptchaenterpriseV1BotVerificationInfo
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The verification level indicating reCAPTCHA's confidence in the bot'
+        # s identity.
+        # Corresponds to the JSON property `verificationLevel`
+        # @return [String]
+        attr_accessor :verification_level
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @verification_level = args[:verification_level] if args.key?(:verification_level)
         end
       end
       
@@ -539,8 +565,7 @@ module Google
       class GoogleCloudRecaptchaenterpriseV1ChallengeRule
         include Google::Apis::Core::Hashable
       
-        # An outcome that indicates that a challenge of a specified difficulty should be
-        # presented to the user.
+        # Indicates that a challenge should be presented to the user.
         # Corresponds to the JSON property `challenge`
         # @return [Google::Apis::RecaptchaenterpriseV1::GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcome]
         attr_accessor :challenge
@@ -555,7 +580,7 @@ module Google
         # @return [String]
         attr_accessor :condition
       
-        # An outcome that indicates that no challenge should be presented to the user.
+        # Indicates that no challenge should be presented to the user.
         # Corresponds to the JSON property `noChallenge`
         # @return [Google::Apis::RecaptchaenterpriseV1::GoogleCloudRecaptchaenterpriseV1ChallengeRuleNoChallengeOutcome]
         attr_accessor :no_challenge
@@ -572,8 +597,7 @@ module Google
         end
       end
       
-      # An outcome that indicates that a challenge of a specified difficulty should be
-      # presented to the user.
+      # Indicates that a challenge should be presented to the user.
       class GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcome
         include Google::Apis::Core::Hashable
       
@@ -637,7 +661,7 @@ module Google
         end
       end
       
-      # An outcome that indicates that no challenge should be presented to the user.
+      # Indicates that no challenge should be presented to the user.
       class GoogleCloudRecaptchaenterpriseV1ChallengeRuleNoChallengeOutcome
         include Google::Apis::Core::Hashable
       
@@ -2031,6 +2055,14 @@ module Google
         # @return [String]
         attr_accessor :challenge
       
+        # Output only. Bots detected in the event, ordered from highest to lowest trust
+        # and confidence in the bot's identity (`VERIFIED`, `SELF_IDENTIFIED`, `
+        # UNDECLARED`, `SUSPECTED`). Empty when no bots are detected, and typically
+        # contains at most one entry unless multiple bot signatures match the event.
+        # Corresponds to the JSON property `detectedBots`
+        # @return [Array<Google::Apis::RecaptchaenterpriseV1::GoogleCloudRecaptchaenterpriseV1Bot>]
+        attr_accessor :detected_bots
+      
         # Output only. Additional reasons contributing to the risk analysis verdict.
         # These reasons are available to Enterprise tier projects only. Contact sales
         # for more information. The set of reasons is subject to change.
@@ -2069,6 +2101,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @challenge = args[:challenge] if args.key?(:challenge)
+          @detected_bots = args[:detected_bots] if args.key?(:detected_bots)
           @extended_verdict_reasons = args[:extended_verdict_reasons] if args.key?(:extended_verdict_reasons)
           @last_challenge_type = args[:last_challenge_type] if args.key?(:last_challenge_type)
           @reasons = args[:reasons] if args.key?(:reasons)

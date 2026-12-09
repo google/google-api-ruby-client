@@ -1,5 +1,9 @@
 # Release history for google-apis-alertcenter_v1beta1
 
+### v0.53.0 (2026-12-06)
+
+* Unspecified changes
+
 ### v0.52.0 (2026-11-29)
 
 * Regenerated using generator version 0.19.3
