@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    google-apis-deploymentmanager_v2beta (0.44.0)
+    google-apis-deploymentmanager_v2beta (0.45.0)
       google-apis-core (>= 0.15.0, < 2.a)
 
 GEM
