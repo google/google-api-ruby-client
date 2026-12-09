@@ -1,5 +1,9 @@
 # Release history for google-apis-recaptchaenterprise_v1
 
+### v0.78.0 (2026-12-06)
+
+* Regenerated from discovery document revision 20261202
+
 ### v0.77.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261106

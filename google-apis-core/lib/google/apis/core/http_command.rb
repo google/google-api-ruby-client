@@ -14,6 +14,7 @@
 
 require 'addressable/uri'
 require 'addressable/template'
+require 'uri'
 require 'google/apis/options'
 require 'google/apis/errors'
 require 'retriable'
@@ -576,6 +577,34 @@ module Google
           # Each segment is then fully encoded, including '%' itself (as '%25').
           unreserved = Addressable::URI::CharacterClasses::UNRESERVED
           value.split('/', -1).map { |segment| Addressable::URI.encode_component(segment, unreserved) }.join('/')
+        end
+
+        # Verifies that a server-returned upload session URL uses https when the
+        # command was initiated over https, preventing scheme downgrade on
+        # follow-up upload requests.
+        #
+        # @param [String] upload_url
+        #   Server-returned upload URL from Location or X-Goog-Upload-URL.
+        # @return [String]
+        #   Validated upload URL, normalized via URI::RFC3986_PARSER (with a
+        #   lowercase https scheme for Faraday compatibility) on https commands.
+        # @raise [Google::Apis::ClientError]
+        #   If the command uses https and the upload URL is not a valid https
+        #   URL with a non-empty host.
+        def verify_upload_url_scheme(upload_url)
+          return upload_url unless url.normalized_scheme == 'https'
+
+          uri = begin
+                  URI::RFC3986_PARSER.parse(upload_url)
+                rescue URI::Error
+                  nil
+                end
+          unless uri.is_a?(URI::HTTPS) && !uri.host.to_s.empty? &&
+                 !upload_url.to_str.match?(/[[:cntrl:][:space:]]/)
+            raise Google::Apis::ClientError, 'Upload URL must be a valid https URL'
+          end
+
+          uri.to_s
         end
       end
     end
