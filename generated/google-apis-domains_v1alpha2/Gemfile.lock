@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    google-apis-domains_v1alpha2 (0.48.0)
+    google-apis-domains_v1alpha2 (0.49.0)
       google-apis-core (>= 0.15.0, < 2.a)
 
 GEM
