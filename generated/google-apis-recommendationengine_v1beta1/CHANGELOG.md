@@ -1,5 +1,9 @@
 # Release history for google-apis-recommendationengine_v1beta1
 
+### v0.33.0 (2026-12-06)
+
+* Unspecified changes
+
 ### v0.32.0 (2026-11-29)
 
 * Regenerated using generator version 0.19.3
