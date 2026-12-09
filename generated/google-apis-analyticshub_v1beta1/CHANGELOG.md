@@ -1,5 +1,9 @@
 # Release history for google-apis-analyticshub_v1beta1
 
+### v0.39.0 (2026-12-06)
+
+* Unspecified changes
+
 ### v0.38.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20260914
