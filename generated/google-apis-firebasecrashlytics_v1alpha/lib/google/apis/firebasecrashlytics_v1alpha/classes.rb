@@ -759,20 +759,17 @@ module Google
         # @return [String]
         attr_accessor :alert_type
       
-        # Optional. Channel format to generate the alert policy for, which determines
-        # both the template format and language. `EMAIL` always uses the requester's
-        # language preference with a rich HTML template, and `INTEGRATION` always uses
-        # en-US with a concise Markdown template. Defaults to EMAIL behavior when
-        # unspecified.
+        # Optional. Channel format to generate the alert policy for. `EMAIL` renders a
+        # rich HTML template (using `language`, defaulting to the requester's language
+        # preference), and `INTEGRATION` always uses en-US with a concise Markdown
+        # template. Defaults to EMAIL behavior when unspecified.
         # Corresponds to the JSON property `channelFormat`
         # @return [String]
         attr_accessor :channel_format
       
-        # Optional. Deprecated: Prefer `channel_format`, which determines both the
-        # template format and language (`EMAIL` always uses the requester's language
-        # preference with a rich HTML template, and `INTEGRATION` always uses en-US with
-        # a concise Markdown template). Optional. Language to use for the alert policy.
-        # Defaults to USER_PREFERENCE.
+        # Optional. Language to use for the alert policy. Defaults to USER_PREFERENCE
+        # for `EMAIL` policies (can be set to `EN_US` for shared email channels such as
+        # PagerDuty email integrations). `INTEGRATION` policies always use `en-US`.
         # Corresponds to the JSON property `language`
         # @return [String]
         attr_accessor :language
