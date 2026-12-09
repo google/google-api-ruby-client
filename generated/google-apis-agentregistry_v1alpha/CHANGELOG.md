@@ -1,5 +1,9 @@
 # Release history for google-apis-agentregistry_v1alpha
 
+### v0.13.0 (2026-12-06)
+
+* Unspecified changes
+
 ### v0.12.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261114
