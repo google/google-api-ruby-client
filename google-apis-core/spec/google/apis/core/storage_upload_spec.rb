@@ -15,6 +15,7 @@
 require 'spec_helper'
 require 'google/apis/core/storage_upload'
 require 'google/apis/core/json_representation'
+require_relative 'shared_upload_url_examples'
 
 RSpec.describe Google::Apis::Core::StorageUploadCommand do
   include TestHelpers
@@ -533,4 +534,55 @@ RSpec.describe Google::Apis::Core::StorageUploadCommand do
     end
   end
 
+  describe 'upload URL scheme validation' do
+    let(:file) { StringIO.new(+'Hello world') }
+    let(:start_url) { 'https://www.googleapis.com/zoo/animals?uploadType=resumable' }
+    let(:emulator_command_url) { 'http://localhost:9000/zoo/animals' }
+    let(:emulator_start_url) { 'http://localhost:9000/zoo/animals?uploadType=resumable' }
+    let(:follow_up_method) { :put }
+
+    def build_upload_command(target_url)
+      cmd = Google::Apis::Core::StorageUploadCommand.new(:post, target_url)
+      cmd.upload_source = file
+      cmd.upload_content_type = 'text/plain'
+      cmd
+    end
+
+    def start_response_headers(upload_url)
+      upload_url.nil? ? {} : { 'Location' => upload_url }
+    end
+
+    def final_response_headers(upload_url = nil)
+      upload_url.nil? ? {} : { 'Location' => upload_url }
+    end
+
+    it_behaves_like 'upload URL scheme validation'
+
+    context 'when multi-chunk 308 response returns an http Location' do
+      let(:file) { StringIO.new(+'Hello world' * 2) }
+      let(:session_url) { 'https://www.googleapis.com/upload/session-1' }
+      let(:downgraded_url) { 'http://upload.example.com/session-2' }
+
+      before(:example) do
+        stub_request(:post, start_url)
+          .to_return(headers: { 'Location' => session_url }, body: '')
+        stub_request(:put, session_url)
+          .with(headers: { 'Content-Range' => 'bytes 0-10/22' })
+          .to_return(status: [308, 'Resume Incomplete'], headers: { 'Location' => downgraded_url })
+        stub_request(:put, session_url)
+          .with(headers: { 'Content-Range' => 'bytes 11-21/22' })
+          .to_return(body: 'OK')
+        stub_request(:put, downgraded_url)
+          .to_return(body: 'OK')
+      end
+
+      it 'should raise ClientError and send no subsequent PUT requests' do
+        command.options.upload_chunk_size = 11
+        expect { command.execute(client) }
+          .to raise_error(Google::Apis::ClientError, 'Upload URL must be a valid https URL')
+        expect(a_request(:put, session_url)).to have_been_made.once
+        expect(a_request(:put, downgraded_url)).not_to have_been_made
+      end
+    end
+  end
 end
