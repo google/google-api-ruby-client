@@ -1,5 +1,9 @@
 # Release history for google-apis-pollen_v1
 
+### v0.6.0 (2026-12-06)
+
+* Unspecified changes
+
 ### v0.5.0 (2026-11-29)
 
 * Regenerated using generator version 0.19.3
