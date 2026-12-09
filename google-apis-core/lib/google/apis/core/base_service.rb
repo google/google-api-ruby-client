@@ -343,15 +343,7 @@ module Google
         #
         # @raise [Google::Apis::UniverseDomainError] if there is a mismatch
         def verify_universe_domain!
-          auth = authorization
-          return true if auth.respond_to?(:disable_universe_domain_check) && auth.disable_universe_domain_check
-
-          auth_universe_domain = auth.universe_domain if auth.respond_to? :universe_domain
-          if auth_universe_domain && auth_universe_domain != universe_domain
-            raise UniverseDomainError,
-                  "Universe domain is #{universe_domain} but credentials are in #{auth_universe_domain}"
-          end
-          true
+          verify_credential_universe_domain!(authorization)
         end
 
         # Restarts An interrupted Resumable upload
@@ -396,7 +388,6 @@ module Google
         #  Request-specific options
         # @return [Google::Apis::Core::UploadCommand]
         def make_upload_command(method, path, options)
-          verify_universe_domain!
           template = Addressable::Template.new(root_url + upload_path + path)
           if batch?
             command = MultipartUploadCommand.new(method, template, client_version: client_version)
@@ -421,7 +412,6 @@ module Google
         #  Request-specific options
         # @return [Google::Apis::Core::StorageUploadCommand]
         def make_storage_upload_command(method, path, options)
-          verify_universe_domain!
           template = Addressable::Template.new(root_url + upload_path + path)
           command = StorageUploadCommand.new(method, template, client_version: client_version)
           command.options = request_options.merge(options)
@@ -443,7 +433,6 @@ module Google
         #  Request-specific options
         # @return [Google::Apis::Core::DownloadCommand]
         def make_download_command(method, path, options)
-          verify_universe_domain!
           template = Addressable::Template.new(root_url + base_path + path)
           command = DownloadCommand.new(method, template, client_version: client_version)
           command.options = request_options.merge(options)
@@ -463,7 +452,6 @@ module Google
         #  Request-specific options
         # @return [Google::Apis::Core::StorageDownloadCommand]
         def make_storage_download_command(method, path, options)
-          verify_universe_domain!
           template = Addressable::Template.new(root_url + base_path + path)
           command = StorageDownloadCommand.new(method, template, client_version: client_version)
           command.options = request_options.merge(options)
@@ -486,7 +474,6 @@ module Google
         #  Request-specific options
         # @return [Google::Apis::Core::DownloadCommand]
         def make_simple_command(method, path, options)
-          verify_universe_domain!
           full_path =
             if path.start_with? "/"
               path[1..-1]
@@ -510,6 +497,7 @@ module Google
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
         def execute_or_queue_command(command, &callback)
+          verify_credential_universe_domain!(command.options&.authorization)
           batch_command = current_batch
           if batch_command
             fail "Can not combine services in a batch" if Thread.current[:google_api_batch_service] != self
@@ -526,6 +514,17 @@ module Google
         end
 
         private
+
+        def verify_credential_universe_domain!(auth)
+          return true if auth.respond_to?(:disable_universe_domain_check) && auth.disable_universe_domain_check
+
+          auth_universe_domain = auth.universe_domain if auth.respond_to? :universe_domain
+          if auth_universe_domain && auth_universe_domain != universe_domain
+            raise UniverseDomainError,
+                  "Universe domain is #{universe_domain} but credentials are in #{auth_universe_domain}"
+          end
+          true
+        end
 
         # Get the current batch context
         #

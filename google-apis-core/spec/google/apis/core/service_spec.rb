@@ -151,9 +151,11 @@ RSpec.describe Google::Apis::Core::BaseService do
 
     it "should verify universe domain" do
       service.authorization = OpenStruct.new universe_domain: "mydomain.com"
+      cmd = service.send(:make_simple_command, :get, 'zoo/animals', nil)
       expect do
-        command
+        service.send(:execute_or_queue_command, cmd)
       end.to raise_error(Google::Apis::UniverseDomainError)
+      expect(a_request(:any, /.*/)).not_to have_been_made
     end
 
     it 'should not include Accept-Encoding header' do
@@ -776,6 +778,359 @@ EOF
           disable_universe_domain_check: flag
         )
         expect(service_ud.verify_universe_domain!).to be(true)
+      end
+    end
+  end
+
+  describe "universe domain verification across request paths" do
+    let(:matching_default_auth) { OpenStruct.new(universe_domain: "googleapis.com") }
+    let(:matching_custom_auth) { OpenStruct.new(universe_domain: "mydomain.com") }
+    let(:mismatched_auth) { OpenStruct.new(universe_domain: "other.example.com") }
+    let(:plain_token_auth) { "plain-token" }
+
+    let(:batch_response_body) do
+      <<~EOF.gsub(/\n/, "\r\n")
+        --batch123
+        Content-Type: application/http
+
+        HTTP/1.1 200 OK
+        Content-Type: text/plain; charset=UTF-8
+
+        Hello
+        --batch123--
+      EOF
+    end
+
+    around(:example) do |example|
+      original_default_auth = Google::Apis::RequestOptions.default.authorization
+      Google::Apis::RequestOptions.default.authorization = nil
+      example.run
+    ensure
+      Google::Apis::RequestOptions.default.authorization = original_default_auth
+    end
+
+    def build_command(target_service, factory_method, auth)
+      http_method = factory_method.to_s.include?("upload") ? :post : :get
+      cmd = target_service.send(factory_method, http_method, "zoo/animals", authorization: auth)
+      if cmd.respond_to?(:upload_source=)
+        cmd.upload_source = StringIO.new(+"payload")
+        cmd.upload_content_type = "text/plain"
+      end
+      cmd
+    end
+
+    context "with per-request options[:authorization] mismatch" do
+      %i[
+        make_simple_command
+        make_download_command
+        make_upload_command
+        make_storage_upload_command
+        make_storage_download_command
+      ].each do |factory_method|
+        it "raises UniverseDomainError and sends 0 HTTP requests for #{factory_method}" do
+          stub_request(:any, %r{^https://www\.googleapis\.com/}).to_return(status: 200, body: "ok")
+
+          cmd = build_command(service, factory_method, mismatched_auth)
+          expect do
+            service.send(:execute_or_queue_command, cmd)
+          end.to raise_error(Google::Apis::UniverseDomainError)
+          expect(a_request(:any, /.*/)).not_to have_been_made
+        end
+      end
+    end
+
+    context "with service.http" do
+      before(:example) do
+        stub_request(:get, "https://www.googleapis.com/zoo/animals").to_return(status: 200, body: "ok")
+      end
+
+      it "raises UniverseDomainError on service-level authorization mismatch with 0 requests" do
+        service.authorization = mismatched_auth
+        expect do
+          service.http(:get, "https://www.googleapis.com/zoo/animals")
+        end.to raise_error(Google::Apis::UniverseDomainError)
+        expect(a_request(:any, /.*/)).not_to have_been_made
+      end
+
+      it "raises UniverseDomainError on per-request options[:authorization] mismatch with 0 requests" do
+        expect do
+          service.http(:get, "https://www.googleapis.com/zoo/animals", options: { authorization: mismatched_auth })
+        end.to raise_error(Google::Apis::UniverseDomainError)
+        expect(a_request(:any, /.*/)).not_to have_been_made
+      end
+
+      it "raises UniverseDomainError on download_dest path for both service-level and per-request mismatches" do
+        service.authorization = mismatched_auth
+        expect do
+          service.http(:get, "https://www.googleapis.com/zoo/animals", download_dest: StringIO.new)
+        end.to raise_error(Google::Apis::UniverseDomainError)
+
+        service.authorization = nil
+        expect do
+          service.http(
+            :get,
+            "https://www.googleapis.com/zoo/animals",
+            download_dest: StringIO.new,
+            options: { authorization: mismatched_auth }
+          )
+        end.to raise_error(Google::Apis::UniverseDomainError)
+        expect(a_request(:any, /.*/)).not_to have_been_made
+      end
+    end
+
+    context "with service.batch" do
+      before(:example) do
+        stub_request(:post, "https://www.googleapis.com/batch")
+          .to_return(headers: { "Content-Type" => "multipart/mixed; boundary=batch123" }, body: batch_response_body)
+      end
+
+      it "raises on inner queued call per-request authorization mismatch with 0 requests" do
+        expect do
+          service.batch do |s|
+            cmd = s.send(:make_simple_command, :get, "zoo/animals", authorization: mismatched_auth)
+            s.send(:execute_or_queue_command, cmd)
+          end
+        end.to raise_error(Google::Apis::UniverseDomainError)
+
+        expect(a_request(:any, /.*/)).not_to have_been_made
+        expect(Thread.current[:google_api_batch]).to be_nil
+        expect(Thread.current[:google_api_batch_service]).to be_nil
+      end
+    end
+
+    context "with service.batch_upload" do
+      before(:example) do
+        stub_request(:put, "https://www.googleapis.com/upload/")
+          .to_return(headers: { "Content-Type" => "multipart/mixed; boundary=batch123" }, body: batch_response_body)
+      end
+
+      it "raises on inner queued upload per-request authorization mismatch with 0 requests" do
+        expect do
+          service.batch_upload do |s|
+            cmd = build_command(s, :make_upload_command, mismatched_auth)
+            s.send(:execute_or_queue_command, cmd)
+          end
+        end.to raise_error(Google::Apis::UniverseDomainError)
+
+        expect(a_request(:any, /.*/)).not_to have_been_made
+        expect(Thread.current[:google_api_batch]).to be_nil
+        expect(Thread.current[:google_api_batch_service]).to be_nil
+      end
+    end
+
+    context "with matching or unannotated credentials" do
+      {
+        "matching default universe credentials" => {
+          universe: nil, auth_key: :matching_default_auth, host: "www.googleapis.com"
+        },
+        "matching custom universe credentials" => {
+          universe: "mydomain.com", auth_key: :matching_custom_auth, host: "www.mydomain.com"
+        },
+        "credentials without #universe_domain" => {
+          universe: "mydomain.com", auth_key: :plain_token_auth, host: "www.mydomain.com"
+        }
+      }.each do |label, cfg|
+        it "succeeds across per-request, http, batch, and batch_upload for #{label}" do
+          target = cfg[:universe] ? service_ud : service
+          target.universe_domain = cfg[:universe] if cfg[:universe]
+          auth = send(cfg[:auth_key])
+          host = cfg[:host]
+
+          stub_request(:get, "https://#{host}/zoo/animals").to_return(status: 200, body: "ok")
+          stub_request(:post, "https://#{host}/batch")
+            .to_return(headers: { "Content-Type" => "multipart/mixed; boundary=batch123" }, body: batch_response_body)
+          stub_request(:put, "https://#{host}/upload/")
+            .to_return(headers: { "Content-Type" => "multipart/mixed; boundary=batch123" }, body: batch_response_body)
+
+          cmd = target.send(:make_simple_command, :get, "zoo/animals", authorization: auth)
+          expect(target.send(:execute_or_queue_command, cmd)).to eq("ok")
+
+          expect(target.http(:get, "https://#{host}/zoo/animals", options: { authorization: auth })).to eq("ok")
+
+          expect do |b|
+            target.batch do |s|
+              batch_cmd = s.send(:make_simple_command, :get, "zoo/animals", authorization: auth)
+              s.send(:execute_or_queue_command, batch_cmd, &b)
+            end
+          end.to yield_with_args("Hello", nil)
+
+          expect do |b|
+            target.batch_upload do |s|
+              upload_cmd = build_command(s, :make_upload_command, auth)
+              s.send(:execute_or_queue_command, upload_cmd, &b)
+            end
+          end.to yield_with_args("Hello", nil)
+        end
+      end
+    end
+
+    context "when overriding mismatched default or service authorization per request" do
+      def stub_all_command_endpoints
+        stub_request(:get, "https://www.googleapis.com/zoo/animals").to_return(status: 200, body: "ok")
+        stub_request(:get, "https://www.googleapis.com/zoo/animals?alt=media").to_return(status: 200, body: "ok")
+        stub_request(:post, "https://www.googleapis.com/upload/zoo/animals")
+          .to_return(headers: { "x-goog-upload-status" => "final" }, body: "ok")
+        stub_request(:post, "https://www.googleapis.com/upload/zoo/animals?uploadType=resumable")
+          .to_return(headers: { "Location" => "https://www.googleapis.com/upload/session-1" }, body: "ok")
+        stub_request(:put, "https://www.googleapis.com/upload/session-1").to_return(status: 200, body: "ok")
+        stub_request(:post, "https://www.googleapis.com/batch")
+          .to_return(headers: { "Content-Type" => "multipart/mixed; boundary=batch123" }, body: batch_response_body)
+      end
+
+      {
+        "mismatched service.authorization" => false,
+        "mismatched RequestOptions.default.authorization" => true
+      }.each do |label, use_default_auth|
+        it "succeeds across all 5 command factories, http, and batch when overriding #{label}" do
+          stub_all_command_endpoints
+
+          if use_default_auth
+            Google::Apis::RequestOptions.default.authorization = mismatched_auth
+            target = Google::Apis::Core::BaseService.new(
+              "https://www.googleapis.com/", "", client_version: client_version
+            )
+          else
+            target = service
+            target.authorization = mismatched_auth
+          end
+
+          %i[
+            make_simple_command
+            make_download_command
+            make_upload_command
+            make_storage_upload_command
+            make_storage_download_command
+          ].each do |factory_method|
+            cmd = build_command(target, factory_method, matching_default_auth)
+            expect(target.send(:execute_or_queue_command, cmd)).not_to be_nil
+          end
+
+          response = target.http(
+            :get, "https://www.googleapis.com/zoo/animals", options: { authorization: matching_default_auth }
+          )
+          expect(response).to eq("ok")
+
+          expect do |b|
+            target.batch(authorization: matching_default_auth) do |s|
+              batch_cmd = s.send(:make_simple_command, :get, "zoo/animals", authorization: matching_default_auth)
+              s.send(:execute_or_queue_command, batch_cmd, &b)
+            end
+          end.to yield_with_args("Hello", nil)
+        end
+      end
+    end
+
+    context "with disable_universe_domain_check" do
+      def build_disabled_check_auth
+        Class.new do
+          def disable_universe_domain_check
+            true
+          end
+
+          def universe_domain
+            raise "universe_domain must not be called when check is disabled"
+          end
+
+          def apply!(headers)
+            headers["Authorization"] = "Bearer gce-token"
+          end
+        end.new
+      end
+
+      [nil, "mydomain.com"].each do |custom_universe|
+        label = custom_universe || "googleapis.com"
+
+        it "skips universe_domain lookup across per-request, http, and queued batch calls on #{label}" do
+          target = custom_universe ? service_ud : service
+          target.universe_domain = custom_universe if custom_universe
+          host = custom_universe ? "www.mydomain.com" : "www.googleapis.com"
+          auth = build_disabled_check_auth
+
+          stub_request(:get, "https://#{host}/zoo/animals").to_return(status: 200, body: "ok")
+          stub_request(:post, "https://#{host}/batch")
+            .to_return(headers: { "Content-Type" => "multipart/mixed; boundary=batch123" }, body: batch_response_body)
+          stub_request(:put, "https://#{host}/upload/")
+            .to_return(headers: { "Content-Type" => "multipart/mixed; boundary=batch123" }, body: batch_response_body)
+
+          cmd = target.send(:make_simple_command, :get, "zoo/animals", authorization: auth)
+          expect(target.send(:execute_or_queue_command, cmd)).to eq("ok")
+
+          expect(target.http(:get, "https://#{host}/zoo/animals", options: { authorization: auth })).to eq("ok")
+
+          expect do |b|
+            target.batch do |s|
+              batch_cmd = s.send(:make_simple_command, :get, "zoo/animals", authorization: auth)
+              s.send(:execute_or_queue_command, batch_cmd, &b)
+            end
+          end.to yield_with_args("Hello", nil)
+
+          expect do |b|
+            target.batch_upload do |s|
+              upload_cmd = build_command(s, :make_upload_command, auth)
+              s.send(:execute_or_queue_command, upload_cmd, &b)
+            end
+          end.to yield_with_args("Hello", nil)
+        end
+      end
+
+      [false, nil].each do |flag|
+        it "enforces mismatch and allows match when disable_universe_domain_check is #{flag.inspect}" do
+          mismatched = OpenStruct.new(universe_domain: "other.example.com", disable_universe_domain_check: flag)
+          matching = OpenStruct.new(universe_domain: "googleapis.com", disable_universe_domain_check: flag)
+
+          stub_request(:get, "https://www.googleapis.com/zoo/animals").to_return(status: 200, body: "ok")
+          stub_request(:post, "https://www.googleapis.com/batch")
+            .to_return(headers: { "Content-Type" => "multipart/mixed; boundary=batch123" }, body: batch_response_body)
+          stub_request(:put, "https://www.googleapis.com/upload/")
+            .to_return(headers: { "Content-Type" => "multipart/mixed; boundary=batch123" }, body: batch_response_body)
+
+          cmd = service.send(:make_simple_command, :get, "zoo/animals", authorization: mismatched)
+          expect do
+            service.send(:execute_or_queue_command, cmd)
+          end.to raise_error(Google::Apis::UniverseDomainError)
+
+          expect do
+            service.http(:get, "https://www.googleapis.com/zoo/animals", options: { authorization: mismatched })
+          end.to raise_error(Google::Apis::UniverseDomainError)
+
+          expect do
+            service.batch do |s|
+              batch_cmd = s.send(:make_simple_command, :get, "zoo/animals", authorization: mismatched)
+              s.send(:execute_or_queue_command, batch_cmd)
+            end
+          end.to raise_error(Google::Apis::UniverseDomainError)
+          expect(Thread.current[:google_api_batch]).to be_nil
+          expect(Thread.current[:google_api_batch_service]).to be_nil
+
+          expect do
+            service.batch_upload do |s|
+              upload_cmd = build_command(s, :make_upload_command, mismatched)
+              s.send(:execute_or_queue_command, upload_cmd)
+            end
+          end.to raise_error(Google::Apis::UniverseDomainError)
+          expect(Thread.current[:google_api_batch]).to be_nil
+          expect(Thread.current[:google_api_batch_service]).to be_nil
+          expect(a_request(:any, /.*/)).not_to have_been_made
+
+          ok_cmd = service.send(:make_simple_command, :get, "zoo/animals", authorization: matching)
+          expect(service.send(:execute_or_queue_command, ok_cmd)).to eq("ok")
+          expect(service.http(:get, "https://www.googleapis.com/zoo/animals", options: { authorization: matching }))
+            .to eq("ok")
+
+          expect do |b|
+            service.batch do |s|
+              batch_cmd = s.send(:make_simple_command, :get, "zoo/animals", authorization: matching)
+              s.send(:execute_or_queue_command, batch_cmd, &b)
+            end
+          end.to yield_with_args("Hello", nil)
+
+          expect do |b|
+            service.batch_upload do |s|
+              upload_cmd = build_command(s, :make_upload_command, matching)
+              s.send(:execute_or_queue_command, upload_cmd, &b)
+            end
+          end.to yield_with_args("Hello", nil)
+        end
       end
     end
   end
