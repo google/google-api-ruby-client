@@ -266,16 +266,89 @@ RSpec.describe Google::Apis::Core::HttpCommand do
 
     before(:example) do
       stub_request(:get, 'https://www.googleapis.com/zoo/animals')
-        .to_return(status: [302, 'Redirect'], headers: { 'Location' => 'https://zoo.googleapis.com/animals' })
+        .to_return(
+          status: [302, 'Redirect'],
+          headers: { 'Location' => 'https://zoo.googleapis.com/animals' },
+          body: '<html>Redirecting to https://zoo.googleapis.com/animals</html>'
+        )
       stub_request(:get, 'https://zoo.googleapis.com/animals')
         .to_return(body: %(Hello world))
     end
 
-    it 'should raise RedirectError without following or retrying' do
+    it 'should raise RedirectError without following or retrying and sanitize message' do
       command.options.retries = 2
-      expect { command.execute(client) }.to raise_error(Google::Apis::RedirectError)
+
+      err = nil
+      begin
+        command.execute(client)
+      rescue Google::Apis::RedirectError => e
+        err = e
+      end
+
+      expect(err).to be_a(Google::Apis::RedirectError)
+      expect(err.message).to eq('Unexpected redirect (HTTP 302)')
+      expect(err.message).not_to include('zoo.googleapis.com')
+      expect(err.message).not_to include('<html>')
+      expect(err.status_code).to eq(302)
+      expect(err.header['location']).to eq('https://zoo.googleapis.com/animals')
       expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
       expect(a_request(:get, 'https://zoo.googleapis.com/animals')).not_to have_been_made
+    end
+
+    [300, 301, 302, 303, 305, 306, 307, 308, 309].each do |status_code|
+      it "should raise non-retryable RedirectError on HTTP #{status_code}" do
+        command.options.retries = 2
+        stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+          .to_return(
+            status: [status_code, 'Redirect'],
+            headers: { 'Location' => 'https://zoo.googleapis.com/animals' },
+            body: 'redirect body'
+          )
+
+        err = nil
+        begin
+          command.execute(client)
+        rescue Google::Apis::RedirectError => e
+          err = e
+        end
+
+        expect(err).to be_a(Google::Apis::RedirectError)
+        expect(err.message).to eq("Unexpected redirect (HTTP #{status_code})")
+        expect(err.message).not_to include('zoo.googleapis.com')
+        expect(err.status_code).to eq(status_code)
+        expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
+        expect(a_request(:get, 'https://zoo.googleapis.com/animals')).not_to have_been_made
+      end
+    end
+
+    it 'should preserve ClientError without retry on HTTP 304' do
+      command.options.retries = 2
+      stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+        .to_return(status: [304, 'Not Modified'])
+
+      expect { command.execute(client) }.to raise_error(Google::Apis::ClientError)
+      expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
+    end
+
+    it 'should handle nil header in check_status without NoMethodError' do
+      expect { command.check_status(302, nil, nil) }
+        .to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 302)')
+    end
+
+    it 'should raise RedirectError on 308 responses for base HttpCommand' do
+      put_cmd = Google::Apis::Core::HttpCommand.new(:put, 'https://www.googleapis.com/upload/resumable')
+      put_cmd.options.retries = 2
+      stub_request(:put, 'https://www.googleapis.com/upload/resumable')
+        .to_return(
+          status: [308, 'Resume Incomplete'],
+          headers: { 'Location' => 'https://www.googleapis.com/other' },
+          body: 'partial'
+        )
+
+      expect { put_cmd.execute(client) }
+        .to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 308)')
+      expect(a_request(:put, 'https://www.googleapis.com/upload/resumable')).to have_been_made.once
+      expect(a_request(:get, 'https://www.googleapis.com/other')).not_to have_been_made
     end
   end
 
@@ -300,6 +373,20 @@ RSpec.describe Google::Apis::Core::HttpCommand do
         result = command.execute(client)
         expect(result).to eql 'Hello world'
       end
+    end
+
+    it 'should not follow 308 redirects' do
+      put_cmd = Google::Apis::Core::HttpCommand.new(:put, 'https://www.googleapis.com/upload/resumable')
+      stub_request(:put, 'https://www.googleapis.com/upload/resumable')
+        .to_return(
+          status: [308, 'Resume Incomplete'],
+          headers: { 'Location' => 'https://www.googleapis.com/other' },
+          body: 'partial'
+        )
+
+      expect { put_cmd.execute(client) }
+        .to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 308)')
+      expect(a_request(:get, 'https://www.googleapis.com/other')).not_to have_been_made
     end
 
     context('with too many redirects') do

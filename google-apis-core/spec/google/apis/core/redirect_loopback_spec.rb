@@ -222,7 +222,19 @@ RSpec.describe 'Two-origin loopback HTTP redirect handling' do
     expect(headers['x-goog-encryption-key']).to eq('loopback-enc-key')
   end
 
-  redirect_status_codes = [301, 302, 303, 307].freeze
+  def assert_sanitized_redirect_error(err, status_code, origin_b_url, html_marker)
+    expect(err).to be_a(Google::Apis::RedirectError)
+    expect(err.status_code).to eq(status_code)
+    expect(err.message).to eq("Unexpected redirect (HTTP #{status_code})")
+    expect(err.message).not_to include(origin_b_url)
+    expect(err.message).not_to include('Location')
+    expect(err.message).not_to include(html_marker)
+    expect(err.message).not_to include('loopback-token')
+    expect(err.message).not_to include('loopback-api-key')
+    expect(err.message).not_to include('loopback-enc-key')
+  end
+
+  redirect_status_codes = [301, 302, 303, 307, 308].freeze
 
   describe 'default client behavior across two origins' do
     redirect_status_codes.each do |status_code|
@@ -250,8 +262,7 @@ RSpec.describe 'Two-origin loopback HTTP redirect handling' do
             captured_error = e
           end
 
-          expect(captured_error).to be_a(Google::Apis::RedirectError)
-          expect(captured_error.status_code).to eq(status_code)
+          assert_sanitized_redirect_error(captured_error, status_code, origin_b.base_url, '<html>')
           expect(captured_error.header['location']).to eq("#{origin_b.base_url}/target")
           expect(origin_a.requests.size).to eq(1)
           assert_credentials_present(origin_a.requests.first.headers)
@@ -291,8 +302,7 @@ RSpec.describe 'Two-origin loopback HTTP redirect handling' do
             captured_error = e
           end
 
-          expect(captured_error).to be_a(Google::Apis::RedirectError)
-          expect(captured_error.status_code).to eq(status_code)
+          assert_sanitized_redirect_error(captured_error, status_code, origin_b.base_url, '<html>')
           expect(origin_a.requests.size).to eq(1)
           expect(origin_a.requests.first.method).to eq('POST')
           expect(origin_a.requests.first.body).to eq('{"item":"alpha"}')
@@ -330,8 +340,7 @@ RSpec.describe 'Two-origin loopback HTTP redirect handling' do
             captured_error = e
           end
 
-          expect(captured_error).to be_a(Google::Apis::RedirectError)
-          expect(captured_error.status_code).to eq(status_code)
+          assert_sanitized_redirect_error(captured_error, status_code, origin_b.base_url, '<html>')
           expect(dest.string).to be_empty
           expect(origin_a.requests.size).to eq(1)
           expect(origin_b.requests).to be_empty
@@ -367,8 +376,7 @@ RSpec.describe 'Two-origin loopback HTTP redirect handling' do
             captured_error = e
           end
 
-          expect(captured_error).to be_a(Google::Apis::RedirectError)
-          expect(captured_error.status_code).to eq(status_code)
+          assert_sanitized_redirect_error(captured_error, status_code, origin_b.base_url, '<html>')
           expect(dest.string).to be_empty
           expect(origin_a.requests.size).to eq(1)
           expect(origin_b.requests).to be_empty
@@ -376,6 +384,54 @@ RSpec.describe 'Two-origin loopback HTTP redirect handling' do
           origin_a&.close
           origin_b&.close
         end
+      end
+    end
+
+    it 'does not parse retriable JSON error payloads on HTTP 302' do
+      origin_b = LoopbackHttpServer.new { [200, {}, 'unused'] }
+      json_body = '{"error":{"errors":[{"reason":"rateLimitExceeded","message":"Rate limit exceeded"}],"code":403}}'
+      origin_a = LoopbackHttpServer.new do
+        [302, { 'Location' => "#{origin_b.base_url}/target", 'Content-Type' => 'application/json' }, json_body]
+      end
+
+      begin
+        service = build_service(origin_a.base_url)
+        command = Google::Apis::Core::ApiCommand.new(:get, "#{origin_a.base_url}/items")
+        attach_credentials(command)
+
+        captured_error = nil
+        begin
+          command.execute(service.client)
+        rescue Google::Apis::RedirectError => e
+          captured_error = e
+        end
+
+        assert_sanitized_redirect_error(captured_error, 302, origin_b.base_url, 'rateLimitExceeded')
+        expect(origin_a.requests.size).to eq(1)
+        expect(origin_b.requests).to be_empty
+      ensure
+        origin_a&.close
+        origin_b&.close
+      end
+    end
+
+    it 'preserves ClientError without retry on HTTP 304 Not Modified' do
+      origin_b = LoopbackHttpServer.new { [200, {}, 'unused'] }
+      origin_a = LoopbackHttpServer.new do
+        [304, { 'Location' => "#{origin_b.base_url}/unused" }, '']
+      end
+
+      begin
+        service = build_service(origin_a.base_url)
+        command = Google::Apis::Core::ApiCommand.new(:get, "#{origin_a.base_url}/items")
+        command.options.retries = 2
+
+        expect { command.execute(service.client) }.to raise_error(Google::Apis::ClientError)
+        expect(origin_a.requests.size).to eq(1)
+        expect(origin_b.requests).to be_empty
+      ensure
+        origin_a&.close
+        origin_b&.close
       end
     end
 
@@ -393,14 +449,15 @@ RSpec.describe 'Two-origin loopback HTTP redirect handling' do
         command = Google::Apis::Core::ApiCommand.new(:get, "#{origin_a.base_url}/items")
         attach_credentials(command)
 
-        expect { command.execute(service.client) }.to raise_error(Google::Apis::RedirectError)
+        expect { command.execute(service.client) }
+          .to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 302)')
         expect(origin_a.requests.size).to eq(1)
       ensure
         origin_a&.close
       end
     end
 
-    it 'continues accepting 308 Resume Incomplete on StorageUploadCommand while rejecting 302' do
+    it 'continues accepting 308 Resume Incomplete on StorageUploadCommand while rejecting 302 and initiation 308' do
       origin_b = LoopbackHttpServer.new { [200, {}, 'unexpected'] }
       origin_a = nil
       origin_a = LoopbackHttpServer.new do |req|
@@ -412,6 +469,8 @@ RSpec.describe 'Two-origin loopback HTTP redirect handling' do
           [200, { 'Content-Type' => 'application/json' }, '{"done":true}']
         elsif req.method == 'POST' && req.path == '/redirect-init?uploadType=resumable'
           [302, { 'Location' => "#{origin_b.base_url}/session" }, 'redirect']
+        elsif req.method == 'POST' && req.path == '/redirect-init-308?uploadType=resumable'
+          [308, { 'Location' => "#{origin_b.base_url}/session" }, 'redirect']
         elsif req.method == 'POST' && req.path == '/redirect-chunk?uploadType=resumable'
           [200, { 'Location' => "#{origin_a.base_url}/chunk-302-session" }, '']
         elsif req.method == 'PUT' && req.path == '/chunk-302-session'
@@ -436,16 +495,26 @@ RSpec.describe 'Two-origin loopback HTTP redirect handling' do
         redirect_cmd.upload_source = StringIO.new(+'0123456789')
         redirect_cmd.upload_content_type = 'text/plain'
         redirect_cmd.options.retries = 2
-        expect { redirect_cmd.execute(service.client) }.to raise_error(Google::Apis::RedirectError)
+        expect { redirect_cmd.execute(service.client) }
+          .to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 302)')
         expect(origin_a.requests.size).to eq(4)
+
+        init_308_cmd = Google::Apis::Core::StorageUploadCommand.new(:post, "#{origin_a.base_url}/redirect-init-308")
+        init_308_cmd.upload_source = StringIO.new(+'0123456789')
+        init_308_cmd.upload_content_type = 'text/plain'
+        init_308_cmd.options.retries = 2
+        expect { init_308_cmd.execute(service.client) }
+          .to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 308)')
+        expect(origin_a.requests.size).to eq(5)
 
         chunk_302_cmd = Google::Apis::Core::StorageUploadCommand.new(:post, "#{origin_a.base_url}/redirect-chunk")
         chunk_302_cmd.upload_source = StringIO.new(+'0123456789')
         chunk_302_cmd.upload_content_type = 'text/plain'
         chunk_302_cmd.options.upload_chunk_size = 5
         chunk_302_cmd.options.retries = 2
-        expect { chunk_302_cmd.execute(service.client) }.to raise_error(Google::Apis::RedirectError)
-        expect(origin_a.requests.size).to eq(6)
+        expect { chunk_302_cmd.execute(service.client) }
+          .to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 302)')
+        expect(origin_a.requests.size).to eq(7)
         expect(origin_b.requests).to be_empty
       ensure
         origin_a&.close
@@ -475,6 +544,31 @@ RSpec.describe 'Two-origin loopback HTTP redirect handling' do
         expect(origin_a.requests.size).to eq(1)
         expect(origin_b.requests.size).to eq(1)
         assert_credentials_present(origin_a.requests.first.headers)
+      ensure
+        origin_a&.close
+        origin_b&.close
+      end
+    end
+
+    it 'still refuses 308 redirects on ApiCommand even when opt-in redirect following is enabled' do
+      origin_b = LoopbackHttpServer.new do
+        [200, { 'Content-Type' => 'text/plain' }, 'should-not-reach']
+      end
+      origin_a = LoopbackHttpServer.new do
+        [308, { 'Location' => "#{origin_b.base_url}/target" }, 'permanent']
+      end
+
+      begin
+        service = build_service(origin_a.base_url)
+        service.client.response :follow_redirects_google_apis_core, limit: 5
+
+        command = Google::Apis::Core::ApiCommand.new(:get, "#{origin_a.base_url}/items")
+        attach_credentials(command)
+
+        expect { command.execute(service.client) }
+          .to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 308)')
+        expect(origin_a.requests.size).to eq(1)
+        expect(origin_b.requests).to be_empty
       ensure
         origin_a&.close
         origin_b&.close

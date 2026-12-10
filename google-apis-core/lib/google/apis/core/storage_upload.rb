@@ -224,6 +224,24 @@ module Google
           result
         end
 
+        # Treat 308 Resume Incomplete as an expected status for GCS resumable uploads
+        # once an upload session URL has been established.
+        #
+        # @param [Integer] status
+        #   HTTP status code of response
+        # @param [Hash] header
+        #   HTTP response headers
+        # @param [String] body
+        #   HTTP response body
+        # @param [String] message
+        #   Error message text
+        # @return [void]
+        def check_status(status, header = nil, body = nil, message = nil)
+          return nil if status == 308 && @upload_url
+
+          super
+        end
+
         def check_resumable_upload(client)
           # Setting up request header
           request_header = header.dup

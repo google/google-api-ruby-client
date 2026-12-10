@@ -92,7 +92,23 @@ RSpec.describe Google::Apis::Core::DownloadCommand do
 
       it 'should raise RedirectError and not follow redirect' do
         command.options.retries = 2
-        expect { received }.to raise_error(Google::Apis::RedirectError)
+        expect { received }.to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 302)')
+        expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
+        expect(a_request(:get, 'https://content.googleapis.com/files/12345')).not_to have_been_made
+      end
+    end
+
+    context 'with 308 redirect' do
+      before(:example) do
+        stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+          .to_return(status: [308, 'Permanent Redirect'], headers: { 'Location' => 'https://content.googleapis.com/files/12345' }, body: %(Content moved))
+        stub_request(:get, 'https://content.googleapis.com/files/12345')
+          .to_return(headers: { 'Content-Type' => 'application/json' }, body: %(Hello world))
+      end
+
+      it 'should raise RedirectError and not follow redirect' do
+        command.options.retries = 2
+        expect { received }.to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 308)')
         expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
         expect(a_request(:get, 'https://content.googleapis.com/files/12345')).not_to have_been_made
       end
@@ -181,21 +197,26 @@ RSpec.describe Google::Apis::Core::DownloadCommand do
   context 'when server responds with redirect status' do
     let(:dest) { StringIO.new(+'') }
 
-    it 'raises RedirectError and writes 0 bytes on HTTP 302' do
-      command.options.retries = 2
-      stub_request(:get, 'https://www.googleapis.com/zoo/animals')
-        .to_return(
-          status: [302, 'Redirect'],
-          headers: { 'Location' => 'https://content.googleapis.com/files/12345' },
-          body: 'Content moved'
-        )
-      stub_request(:get, 'https://content.googleapis.com/files/12345')
-        .to_return(headers: { 'Content-Type' => 'application/json' }, body: 'Hello world')
+    [302, 308].each do |status_code|
+      it "raises RedirectError and writes 0 bytes on HTTP #{status_code}" do
+        command.options.retries = 2
+        stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+          .to_return(
+            status: [status_code, 'Redirect'],
+            headers: { 'Location' => 'https://content.googleapis.com/files/12345' },
+            body: 'Content moved'
+          )
+        stub_request(:get, 'https://content.googleapis.com/files/12345')
+          .to_return(headers: { 'Content-Type' => 'application/json' }, body: 'Hello world')
 
-      expect { command.execute(client) }.to raise_error(Google::Apis::RedirectError)
-      expect(dest.string).to be_empty
-      expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
-      expect(a_request(:get, 'https://content.googleapis.com/files/12345')).not_to have_been_made
+        expect { command.execute(client) }.to raise_error(
+          Google::Apis::RedirectError,
+          "Unexpected redirect (HTTP #{status_code})"
+        )
+        expect(dest.string).to be_empty
+        expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
+        expect(a_request(:get, 'https://content.googleapis.com/files/12345')).not_to have_been_made
+      end
     end
   end
 
