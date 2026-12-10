@@ -1,5 +1,14 @@
 # Release History
 
+### 1.4.3 (2026-12-10)
+
+#### Bug Fixes
+
+* honor disable_universe_domain_check in verify_universe_domain! 
+* re-verify batch credentials before execution 
+* verify effective credentials in execute_or_queue_command 
+* verify outer credentials in batch and batch_upload 
+
 ### 1.4.2 (2026-12-07)
 
 #### Bug Fixes
