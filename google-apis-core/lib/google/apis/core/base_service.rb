@@ -589,11 +589,11 @@ module Google
         # Verify that a URL given to {#http} will be sent over https if the root URL of the service
         # uses https. A service with any other root URL, such as a local emulator, is not checked.
         #
-        # The scheme of the root URL is matched case-insensitively. The URL itself has to start
-        # with lowercase `https://`, because that is the only form Faraday sends over https by
-        # default. It resolves anything that starts with neither `http://` nor `https://` (an
-        # uppercase or missing scheme, a relative path) against the URL prefix of the connection,
-        # which is plain http unless one is configured.
+        # Both checks are simple `https://` prefix comparisons, with no URL parsing. The root URL
+        # is compared case-insensitively. The URL itself has to be lowercase, because Faraday
+        # resolves anything that starts with neither `http://` nor `https://` (an uppercase or
+        # missing scheme, a relative path) against the URL prefix of the connection, which is
+        # plain http unless one is configured.
         #
         # @param [String, Addressable::URI, Addressable::Template] url
         #   URL given by the caller
@@ -601,7 +601,7 @@ module Google
         # @raise [Google::Apis::ClientError] if the root URL of the service uses https and the URL
         #   does not start with `https://`
         def verify_http_url_scheme!(url)
-          return unless root_url.to_s.match?(%r{\Ahttps://}i)
+          return unless root_url.to_s.downcase.start_with?('https://')
 
           target = url.is_a?(Addressable::Template) ? url.pattern : url.to_s
           return if target.start_with?('https://')
