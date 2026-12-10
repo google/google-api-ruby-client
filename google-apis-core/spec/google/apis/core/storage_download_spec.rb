@@ -96,8 +96,11 @@ RSpec.describe Google::Apis::Core::StorageDownloadCommand do
           .to_return(headers: { 'Content-Type' => 'application/json' }, body: %(Hello world))
       end
 
-      it 'should receive content' do
-        expect(received).to eql 'Hello world'
+      it 'should raise RedirectError and not follow redirect' do
+        command.options.retries = 2
+        expect { received }.to raise_error(Google::Apis::RedirectError)
+        expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
+        expect(a_request(:get, 'https://content.googleapis.com/files/12345')).not_to have_been_made
       end
     end
   end
@@ -178,6 +181,27 @@ RSpec.describe Google::Apis::Core::StorageDownloadCommand do
       end
       expect { command.execute(client) }.to raise_error(Google::Apis::ServerError)
       expect(dest.string).to be_empty
+    end
+  end
+
+  context 'when server responds with redirect status' do
+    let(:dest) { StringIO.new(+'') }
+
+    it 'raises RedirectError and writes 0 bytes on HTTP 302' do
+      command.options.retries = 2
+      stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+        .to_return(
+          status: [302, 'Redirect'],
+          headers: { 'Location' => 'https://content.googleapis.com/files/12345' },
+          body: 'Content moved'
+        )
+      stub_request(:get, 'https://content.googleapis.com/files/12345')
+        .to_return(headers: { 'Content-Type' => 'application/json' }, body: 'Hello world')
+
+      expect { command.execute(client) }.to raise_error(Google::Apis::RedirectError)
+      expect(dest.string).to be_empty
+      expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
+      expect(a_request(:get, 'https://content.googleapis.com/files/12345')).not_to have_been_made
     end
   end
 end

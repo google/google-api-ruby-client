@@ -271,24 +271,46 @@ RSpec.describe Google::Apis::Core::HttpCommand do
         .to_return(body: %(Hello world))
     end
 
-    it 'should return the response body' do
-      result = command.execute(client)
-      expect(result).to eql 'Hello world'
+    it 'should raise RedirectError without following or retrying' do
+      command.options.retries = 2
+      expect { command.execute(client) }.to raise_error(Google::Apis::RedirectError)
+      expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
+      expect(a_request(:get, 'https://zoo.googleapis.com/animals')).not_to have_been_made
     end
   end
 
-  context('with too many redirects') do
+  context('with opt-in redirect following') do
     let(:command) do
       Google::Apis::Core::HttpCommand.new(:get, 'https://www.googleapis.com/zoo/animals')
     end
 
     before(:example) do
-      stub_request(:get, 'https://www.googleapis.com/zoo/animals')
-        .to_return(status: [302, 'Redirect'], headers: { 'Location' => 'https://www.googleapis.com/zoo/animals' }).times(6)
+      client.response :follow_redirects_google_apis_core, limit: 5
     end
 
-    it 'should raise error if retries exceeded' do
-      expect { command.execute(client) }.to raise_error(Google::Apis::RedirectError)
+    context('with a valid redirect') do
+      before(:example) do
+        stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+          .to_return(status: [302, 'Redirect'], headers: { 'Location' => 'https://zoo.googleapis.com/animals' })
+        stub_request(:get, 'https://zoo.googleapis.com/animals')
+          .to_return(body: %(Hello world))
+      end
+
+      it 'should return the response body' do
+        result = command.execute(client)
+        expect(result).to eql 'Hello world'
+      end
+    end
+
+    context('with too many redirects') do
+      before(:example) do
+        stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+          .to_return(status: [302, 'Redirect'], headers: { 'Location' => 'https://www.googleapis.com/zoo/animals' }).times(6)
+      end
+
+      it 'should raise error if retries exceeded' do
+        expect { command.execute(client) }.to raise_error(Google::Apis::RedirectError)
+      end
     end
   end
 
