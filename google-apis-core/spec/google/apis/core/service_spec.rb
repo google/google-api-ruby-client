@@ -100,6 +100,87 @@ RSpec.describe Google::Apis::Core::BaseService do
           .with(body: 'hello')).to have_been_made
       end
     end
+
+    context 'with an https root URL' do
+      let(:http_url) { 'http://www.googleapis.com/zoo/animals' }
+      let(:other_host_url) { 'https://docs.google.com/zoo/animals' }
+
+      before(:example) do
+        stub_request(:any, /.*/).to_return(body: 'hello world')
+      end
+
+      # Expects the block to raise before any request is sent.
+      def expect_rejected(&block)
+        expect(&block).to raise_error(
+          Google::Apis::ClientError, 'URL must start with https:// because the root URL of the service uses https'
+        )
+        expect(a_request(:any, /.*/)).not_to have_been_made
+      end
+
+      [
+        'http://www.googleapis.com/zoo/animals',
+        'HTTPS://www.googleapis.com/zoo/animals',
+        '/zoo/animals'
+      ].each do |url|
+        it "should reject #{url.inspect} without sending a request" do
+          expect_rejected { service.http(:get, url) }
+        end
+      end
+
+      it 'should reject an http URL given as an Addressable::URI or Addressable::Template' do
+        expect_rejected { service.http(:get, Addressable::URI.parse(http_url)) }
+        expect_rejected { service.http(:get, Addressable::Template.new(http_url)) }
+      end
+
+      {
+        'an Addressable::URI' => Addressable::URI.parse('https://www.googleapis.com/'),
+        'an uppercase HTTPS URL' => 'HTTPS://www.googleapis.com/'
+      }.each do |description, root_url|
+        it "should reject an http URL when the root URL is #{description}" do
+          service.root_url = root_url
+          expect_rejected { service.http(:get, http_url) }
+        end
+      end
+
+      it 'should reject an http URL for downloads' do
+        expect_rejected { service.http(:get, http_url, download_dest: StringIO.new) }
+      end
+
+      it 'should reject an http URL in a batch' do
+        expect_rejected { service.batch { |s| s.http(:get, http_url) } }
+      end
+
+      it 'should raise the error rather than pass it to a block' do
+        expect_rejected { service.http(:get, http_url) { |_result, _err| raise 'block called' } }
+      end
+
+      it 'should allow an https URL on another host' do
+        expect(service.http(:get, other_host_url)).to eq 'hello world'
+        expect(a_request(:get, other_host_url)).to have_been_made.once
+      end
+
+      it 'should allow an https URL given as an Addressable::URI or Addressable::Template' do
+        expect(service.http(:get, Addressable::URI.parse(other_host_url))).to eq 'hello world'
+        expect(service.http(:get, Addressable::Template.new(other_host_url))).to eq 'hello world'
+        expect(a_request(:get, other_host_url)).to have_been_made.twice
+      end
+    end
+
+    context 'with an http root URL' do
+      let(:emulator_service) do
+        Google::Apis::Core::BaseService.new('http://localhost:9000/', '', client_version: client_version)
+      end
+      let(:emulator_url) { 'http://localhost:9000/zoo/animals' }
+
+      before(:example) do
+        stub_request(:get, emulator_url).to_return(body: 'hello world')
+      end
+
+      it 'should allow an http URL' do
+        expect(emulator_service.http(:get, emulator_url)).to eq 'hello world'
+        expect(a_request(:get, emulator_url)).to have_been_made.once
+      end
+    end
   end
 
   context 'with proxy' do
