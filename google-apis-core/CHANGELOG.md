@@ -1,5 +1,11 @@
 # Release History
 
+### 1.4.4 (2026-12-11)
+
+#### Bug Fixes
+
+* reject non-https URLs in BaseService#http on https services ([#29302](https://github.com/googleapis/google-api-ruby-client/issues/29302)) 
+
 ### 1.4.3 (2026-12-10)
 
 #### Bug Fixes
